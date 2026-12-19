@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { LIMITE, LOTE, PARTE, termos, type Resultado } from '@indagatrix/nucleo/busca';
+import { caminhoOperacao, GRUPOS_OPERACOES, sqlOperacoes } from './operacoes.ts';
 export { normalizar, radical } from '@indagatrix/nucleo/busca';
 
 // Uma entrada por destino. Nas fichas com vários itens, todas as descrições participam da busca.
@@ -33,6 +34,15 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
       fichas.set(u, ficha);
     }
   }
+  // O Grupo 2 tem fichas de normas futuras e históricas, inclusive as do IS 2027.
+  for (const g of GRUPOS_OPERACOES) {
+    for (const { codigo_rota: c, descricao_rota: d } of db.prepare(sqlOperacoes(g)).iterate() as Iterable<{ codigo_rota: string; descricao_rota: string }>) {
+      const u = caminhoOperacao(g, c);
+      const ficha = fichas.get(u) ?? { c, t: g.nome, d: d.length > 90 ? d.slice(0, 89) + '…' : d, u, palavras: new Set<string>() };
+      for (const termo of termos(`${c} ${g.nome} ${d}`)) ficha.palavras.add(termo);
+      fichas.set(u, ficha);
+    }
+  }
   const prioridade = (t: string) => t === 'NCM' ? 0 : t === 'CEST' ? 1 : 2;
   const ordenadas = [...fichas.values()].sort((a, b) =>
     prioridade(a.t) - prioridade(b.t) || a.c.localeCompare(b.c, 'pt-BR', { numeric: true }));
@@ -41,15 +51,19 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
   const texto = new Map<string, Map<string, number[]>>();
   for (const { palavras, ...doc } of ordenadas) {
     const id = docs.push(doc) - 1;
-    if (/^\d+$/.test(doc.c)) {
-      const inicial = doc.c.charAt(0);
+    if (/^\d+$|^[A-Z]{2}\d{6}$/.test(doc.c)) {
+      const codigo = doc.c.toLowerCase();
+      const inicial = codigo.charAt(0);
       const primeiros = codigos.get(inicial) ?? [];
-      if (primeiros.length < LIMITE) primeiros.push(doc);
+      if (codigo.length === 1) primeiros.unshift(doc);
+      else if (primeiros.length < LIMITE) primeiros.push(doc);
       codigos.set(inicial, primeiros);
-      const prefixo = doc.c.slice(0, 2);
-      const lista = codigos.get(prefixo) ?? [];
-      lista.push(doc);
-      codigos.set(prefixo, lista);
+      const prefixo = codigo.slice(0, 2);
+      if (prefixo !== inicial) {
+        const lista = codigos.get(prefixo) ?? [];
+        lista.push(doc);
+        codigos.set(prefixo, lista);
+      }
     }
     for (const palavra of palavras) {
       const prefixo = palavra.slice(0, 3);
@@ -85,9 +99,9 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
       salvar(arquivo, lista);
       return;
     }
-    const resumo = lista.slice(0, LIMITE);
+    const resumo = [...lista].sort((a, b) => Number(b.c.toLowerCase() === prefixo) - Number(a.c.toLowerCase() === prefixo)).slice(0, LIMITE);
     salvar(arquivo, [{ ...resumo[0], subdividido: true }, ...resumo.slice(1)]);
-    const grupos = Map.groupBy(lista, doc => doc.c.slice(0, prefixo.length + 1));
+    const grupos = Map.groupBy(lista, doc => doc.c.toLowerCase().slice(0, prefixo.length + 1));
     for (const [p, itens] of grupos) if (p !== prefixo) salvarCodigos(p, itens);
   }
   for (const [prefixo, lista] of codigos) salvarCodigos(prefixo, lista);

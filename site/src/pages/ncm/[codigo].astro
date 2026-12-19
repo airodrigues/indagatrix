@@ -6,10 +6,12 @@ import Historico from '../../components/Historico.astro';
 import Origem from '../../components/Origem.astro';
 import Transparencia from '../../components/Transparencia.astro';
 import ValorVigente from '../../components/ValorVigente.astro';
+import Celula from '../../components/Celula.astro';
 import { pt } from '../../i18n/pt.ts';
 import { consultar, irmaosMesmaAliquota, temFichaNcm } from '../../lib/dados.ts';
 import { dadosDaFicha, FONTES_DA_FICHA, fonteOu } from '../../lib/ficha-ncm.ts';
 import { aliquota, cest as fmtCest, data, ncm as fmtNcm } from '../../lib/formato.ts';
+import { linkAnexo, linkFicha } from '../../lib/operacoes.ts';
 
 export function getStaticPaths() {
   return consultar<{ chave: string }>('SELECT DISTINCT chave FROM ncm WHERE length(chave) = 8 ORDER BY chave').map((r) => ({ params: { codigo: r.chave } }));
@@ -115,6 +117,11 @@ const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunt
     </section>
   </div>
 
+  {(d.reforma.length > 0 || d.impostoSeletivo > 0) && <section class="cartao bloco" aria-labelledby="t-reforma">
+    <h2 id="t-reforma">Reforma tributária</h2>
+    {d.reforma.length > 0 && <><p class="mudo">Relações da SVRS. Consulte as condições, permissões e vedações nas fichas de classificação e anexo.</p><ul class="limpa">{d.reforma.map(l => <li><Celula c={linkFicha('cclasstrib', l.cclasstrib!, `cClassTrib ${l.cclasstrib}`)} /> — <Celula c={linkAnexo(l)} /></li>)}</ul></>}
+    {d.impostoSeletivo > 0 && <p><a href={`/imposto-seletivo/ncm/${codigo}`}>Imposto Seletivo — parâmetros oficiais por NCM</a></p>}
+  </section>}
   {irmaos.length > 0 && (
     <section class="cartao bloco" aria-labelledby="t-irmaos">
       <h2 id="t-irmaos">{pt.ncm.irmaos}</h2>

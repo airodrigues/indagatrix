@@ -21,13 +21,13 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | 7 | Anexos da LC 214 | validado | Codex, 19/12/2026 | 4.449 relações de 4.728 ocorrências SVRS e 476 itens legais; cinco NCMs ausentes na base; 6 testes novos. |
 | 8 | Imposto Seletivo 2027 | validado | Codex, 19/12/2026 | 83 parâmetros legais, 149 produtos/EXTIPI, 5 CST e 39 classificações futuros; 7 testes novos. |
 | 9 | cBenef | testado; 7 UFs validadas | Codex, 19/12/2026 | 2.856 registros (2.838 códigos distintos); RJ sem fonte, modelo disponível. Sete testes novos. |
-| 10 | Catálogo, fichas, busca e SEO | pendente | — | Reutilizar componentes da fundação. |
+| 10 | Catálogo, fichas, busca e SEO | validado | Codex, 19/12/2026 | 4.224 fichas, 4.517 páginas novas, busca e sitemaps; build e Playwright locais aprovados. |
 | 11 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Preservar pendências anteriores e avaliar novo inventário. |
 | 12 | Fechamento local | pendente | — | Uma revisão independente, testes e registro final. |
 
 ## Próximo passo
 
-Tarefa 9: incorporar a tabela vigente do RJ assim que obtido o arquivo oficial. A Tarefa 10 (catálogo, fichas, busca e SEO) pode usar a base das sete UFs validadas enquanto o RJ permanece pendente. Ver [plano](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md).
+Tarefa 11 (cobertura, acessibilidade e orçamentos locais): ampliar as ferramentas para os destinos do Grupo 2 e manter as ausências registradas. A tabela vigente de cBenef-RJ permanece pendente da fonte oficial; o site apresenta o índice estadual sem códigos. Ver [plano](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md).
 
 ## Pendências do Plano 2
 
@@ -111,6 +111,13 @@ Tarefa 9: incorporar a tabela vigente do RJ assim que obtido o arquivo oficial. 
 - TDD: testes dirigidos falharam na ausência da implementação, depois sete novos testes passaram (incluindo isolamento de partições e transcrições). `pnpm test` → exit 0, 35 arquivos/133 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `$env:NODE_USE_SYSTEM_CA='1'; pnpm importar --fonte 'sefaz-sp-cbenef,sefaz-es-cbenef,sefaz-rs-cbenef,sefaz-go-cbenef,manual-cbenef-df,manual-cbenef-pr,manual-cbenef-sc,manual-cbenef-rj' --local` → exit 0, 2.856 inclusões nas sete fontes disponíveis, RJ `sem-fonte`; repetição com `--forcar` → sem mudança. Ajustado o identificador textual do ato de DF na primeira coleta local e reconferida a base. `pnpm base` → exit 0. Comparação extração/SQLite: 62.832 campos sem diferenças. Dos 2.844 registros de códigos (2.838 distintos), 266 encerrados e um futuro. Os 2.813 destinos de código das sete UFs no inventário têm correspondente oficial, 652 destinos RJ permanecem pendentes.
 - Atualizados sete CSVs, três transcrições, quatro modelos, metadados, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha cBenef](fontes/cbenef.md) e sprint. Toda a execução foi local. Tarefa 10 utiliza a base disponível; RJ aguarda a fonte.
+
+### 19/12/2026 — Codex — Tarefa 10
+
+- Reutilizados layout Órbita e componentes da fundação. O Grupo 2 tem 4.224 identidades de ficha (CFOP 695, CST/CSOSN 268, cClassTrib 173, cIndOp 40, cCredPres 13, anexos legais e técnicos 30, IS 167 e cBenef 2.838). Incluídas versões vigentes, futuras e encerradas, índices por UF/sistema, filtros estáticos por situação, paginação, fontes e relações. NCM passa a mostrar links para classificação/anexo e IS quando existentes. O RJ mantém página de índice sem códigos.
+- TDD: três testes de navegação falharam antes da implementação, posteriormente quatro testes de Grupo 2 aprovados e dez combinações adicionais de modo/paleta verificadas. `pnpm test` → exit 0, 35 arquivos/133 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. `pnpm --filter @indagatrix/site e2e --workers=2` → exit 0, 69 testes. A rodada paralela anterior com Vitest perdeu `_headers` na fixture compartilhada; execução sequencial corrigiu o problema.
+- `pnpm base` → exit 0; `pnpm site:build` com a base real → exit 0, 51.661 páginas (inclui 404), 14m26s. Auditoria local das 4.517 novas páginas e das 10.516 fichas NCM: 375.125 links internos absolutos conferidos, zero destinos inexistentes; os oito sitemaps coincidem exatamente com as rotas geradas e as 4.224 fichas indexadas existem. Metadados canônicos, JSON-LD e OG conferidos nas novas páginas. 53.709 arquivos no build, 2.000 na busca, máximo das novas páginas 22.972 bytes gzip e 1.110 nós. Busca real conferida por código numérico, prefixo alfanumérico e termos, incluindo CFOP e IS.
+- Playwright avulso em prévia exclusivamente local (`127.0.0.1:4322`, encerrada ao final): dez rotas reais abriram com HTTP 200 e sem transbordamento horizontal em 390 px; três amostras (cBenef, cClassTrib, anexo LC 214) passaram no axe WCAG 2.2 AA. Navegação da busca por teclado conferida com código SP010010. Atualizados `SITE.md`, `ARQUITETURA.md`, `ERROS_E_CORRECOES.md` e esta sprint. Pendências de fontes e cobertura preservadas, verificação formal da Tarefa 11 é o próximo passo. Nenhuma publicação ou execução remota.
 
 ## Recomendações
 

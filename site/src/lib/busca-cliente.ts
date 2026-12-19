@@ -18,15 +18,16 @@ function carregar(arquivo: string): Promise<unknown> {
 
 export async function buscar(consulta: string, ler = carregar): Promise<Resultado[]> {
   const q = consulta.trim();
-  if (/^[\d.]*$/.test(q)) {
-    const codigo = q.replaceAll('.', '');
+  if (/^[\d.]*$/.test(q) || /^[a-z]{2}\d+$/i.test(q)) {
+    const codigo = q.replaceAll('.', '').toLowerCase();
     if (!codigo) return [];
     let prefixo = codigo.slice(0, 2);
     for (;;) {
       const lista = await ler('codigo/' + prefixo + '.json') as (Resultado & { subdividido?: boolean })[] | null;
       if (!lista?.length) return [];
       if (!lista[0]!.subdividido || prefixo === codigo) {
-        return lista.filter(doc => doc.c.startsWith(codigo)).slice(0, LIMITE);
+        const encontrados = lista.filter(doc => doc.c.toLowerCase().startsWith(codigo));
+        return encontrados.sort((a, b) => Number(b.c.toLowerCase() === codigo) - Number(a.c.toLowerCase() === codigo)).slice(0, LIMITE);
       }
       prefixo = codigo.slice(0, prefixo.length + 1);
     }

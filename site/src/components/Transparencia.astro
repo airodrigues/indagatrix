@@ -10,6 +10,6 @@ const { fontes, inicio } = Astro.props;
   <p>{pt.ficha.historicoInicio}: {data(inicio)}.</p>
   <table>
     <thead><tr><th scope="col">{pt.ficha.fonte}</th><th scope="col">{pt.ficha.situacao}</th><th scope="col">{pt.ficha.ultimaColeta}</th></tr></thead>
-    <tbody>{fontes.map((f) => <tr><td><a href={f.url} rel="external">{f.nome}</a> <span class="mudo">({f.orgao})</span></td><td>{f.situacao}</td><td>{data(f.ultima_coleta)}</td></tr>)}</tbody>
+    <tbody>{fontes.map((f) => <tr><td>{/^(https?):\/\//i.test(f.url) ? <a href={f.url} rel="external">{f.nome}</a> : f.nome} <span class="mudo">({f.orgao})</span></td><td>{f.situacao}</td><td>{data(f.ultima_coleta)}</td></tr>)}</tbody>
   </table>
 </section>

@@ -4,7 +4,7 @@ interface Props { fonte: string; url: string; ato?: string; desde?: string; conf
 const { fonte, url, ato, desde, conferido } = Astro.props;
 ---
 <p class="origem">
-  <span>{pt.ficha.fonte}: <a href={url} rel="external">{fonte}</a></span>
+  <span>{pt.ficha.fonte}: {/^(https?):\/\//i.test(url) ? <a href={url} rel="external">{fonte}</a> : fonte}</span>
   {ato && <span>{pt.ficha.ato}: {ato}</span>}
   {desde && <span>{pt.ficha.vigenteDesde} {desde}</span>}
   <span>{pt.ficha.conferidoEm} {conferido}</span>

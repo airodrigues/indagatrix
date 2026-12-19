@@ -26,7 +26,7 @@ export function jsonLd(url: string, migalhas: Migalha[], termo?: Termo): string 
 }
 
 /** Seções do site: imagem de compartilhamento e sitemap por seção. */
-export const SECOES_SITE = ['ncm', 'tec', 'tipi', 'cest', 'lessin', 'producao-nacional', 'regime-tarifario', 'duimp', 'correlacao-ncm', 'antidumping', 'medicamentos', 'geral'] as const;
+export const SECOES_SITE = ['ncm', 'tec', 'tipi', 'cest', 'lessin', 'producao-nacional', 'regime-tarifario', 'duimp', 'correlacao-ncm', 'antidumping', 'medicamentos', 'cfop', 'cst', 'cclasstrib', 'cindop', 'ccredpres', 'reforma', 'imposto-seletivo', 'cbenef', 'geral'] as const;
 export function secaoDaUrl(url: string): string {
   const p = url.split('/').filter(Boolean)[0] ?? '';
   return p === 'secao' ? 'ncm' : (SECOES_SITE as readonly string[]).includes(p) ? p : 'geral';

@@ -1,6 +1,7 @@
 import { consultar } from './dados.ts';
+import { ROOTS, resumoRaiz } from './operacoes.ts';
 
-/** Seções do Grupo 1 para a capa e o índice de tabelas, com a contagem vigente de cada uma. */
+/** Seções para a capa e o índice de tabelas. O Grupo 2 inclui códigos históricos e futuros. */
 export function catalogo(): { nome: string; href: string; info: string; ok: boolean }[] {
   const n = (t: string, extra = '') => Number(consultar<{ n: number }>(`SELECT count(*) AS n FROM ${t}_vigente ${extra}`)[0]?.n ?? 0);
   const fmt = (x: number) => x.toLocaleString('pt-BR');
@@ -21,7 +22,11 @@ export function catalogo(): { nome: string; href: string; info: string; ok: bool
     ['Zona Franca de Manaus', '/zona-franca/', n('zfm'), 'itens'],
     ['DIRBI', '/dirbi/', n('dirbi'), 'benefícios'],
   ];
-  return itens.map(([nome, href, q, rot]) => ({ nome, href, info: q ? `${fmt(q)} ${rot}` : '', ok: q > 0 }));
+  const operacoes = Object.entries(ROOTS).map(([raiz, r]) => {
+    const total = resumoRaiz(raiz).reduce((s, x) => s + x.total, 0);
+    return { nome: r.nome, href: `/${raiz}/`, info: total ? `${fmt(total)} ${raiz === 'reforma' ? 'anexos' : 'códigos ou agrupamentos'}` : '', ok: total > 0 };
+  });
+  return [...itens.map(([nome, href, q, rot]) => ({ nome, href, info: q ? `${fmt(q)} ${rot}` : '', ok: q > 0 })), ...operacoes];
 }
 
 export function ultimasAtualizacoes(): { data: string; tabelas: { tabela: string; incluidos: number; alterados: number; excluidos: number }[] }[] {

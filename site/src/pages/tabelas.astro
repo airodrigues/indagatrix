@@ -3,5 +3,5 @@ import ListaSimples from '../components/ListaSimples.astro';
 import { catalogo } from '../lib/catalogo.ts';
 import { pt } from '../i18n/pt.ts';
 ---
-<ListaSimples titulo="Tabelas" descricao="Todas as tabelas do Indagatrix, com a quantidade de registros em vigor." fontes={[]}
+<ListaSimples titulo="Tabelas" descricao="Todas as tabelas do Indagatrix e a quantidade de registros disponíveis." fontes={[]}
   itens={catalogo().map((s) => ({ href: s.href, rotulo: s.nome, descricao: s.ok ? s.info : pt.capa.semFonte }))} />

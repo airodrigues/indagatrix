@@ -4,7 +4,7 @@ O desenho está na spec, seção 5, e não é repetido aqui. Este arquivo regist
 
 ## Estado
 
-Monorepo pnpm implementado para Fundação e Mercadorias. SQLite e site estático são gerados no PC, a partir dos dados versionados. Os workflows de automação estão preparados e a execução remota foi suspensa por decisão do usuário (Tarefa 17).
+Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributação. SQLite e site estático são gerados no PC, a partir dos dados versionados. Os workflows de automação estão preparados e a execução remota foi suspensa por decisão do usuário (Tarefa 17 do Plano 1).
 
 ## Mapa dos pacotes
 
@@ -37,3 +37,4 @@ Formato: data · decisão · justificativa.
 - 2026-12-19 · Fixtures em `pacotes/importadores/test/fixtures/**` marcadas `-text` no `.gitattributes` · O bruto oficial precisa chegar ao teste com os bytes originais (CRLF, BOM, Latin-1).
 - 2026-12-19 · A integração `indice-busca` roda em `astro:config:setup` no build e no dev para gerar `site/public/busca/` antes da cópia dos arquivos estáticos. O Playwright usa `INDAGATRIX_PUBLIC` em `.teste/public` para isolar a fixture. Gerador e navegador compartilham `@indagatrix/nucleo/busca` sem importar SQLite no cliente.
 - 2026-12-19 · A revisão da Tarefa 17 fechou a integração das seções manuais com o índice e o registro diário de atualizações acumula as categorias e campos de cada chave durante o dia, preservando todas as rodadas.
+- 2026-12-19 · Plano 2: `pacotes/base/src/operacoes.ts` declara uma identidade e consulta comum por coleção do Grupo 2, reutilizada pelo índice de busca e pelas fichas. As rotas Astro e sitemaps compartilham a enumeração de páginas; índices SQLite por código e classificação aceleram as relações com NCM e IS.

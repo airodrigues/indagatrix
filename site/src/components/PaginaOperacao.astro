@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaCodigos from './ListaCodigos.astro';
+import FaltaDeDado from './FaltaDeDado.astro';
+import Celula from './Celula.astro';
+import Origem from './Origem.astro';
+import Transparencia from './Transparencia.astro';
+import Paginacao from './Paginacao.astro';
+import { consultar } from '../lib/dados.ts';
+import { fonteOu } from '../lib/ficha-ncm.ts';
+import { data } from '../lib/formato.ts';
+import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, type RotaOperacao } from '../lib/operacoes.ts';
+interface Props { r: RotaOperacao }
+const { r } = Astro.props;
+const { raiz, grupo: g, codigo, filtro, pagina, paginas } = r;
+const root = ROOTS[raiz]!;
+const ficha = g && codigo ? fichaOperacao(g, codigo) : undefined;
+const todos = g && !codigo ? listaGrupo(g) : [];
+const lista = filtro ? todos.filter(i => i.filtro === filtro) : todos;
+const filtros = Map.groupBy(todos, i => i.filtro);
+const grupos = !g ? resumoRaiz(raiz) : [];
+const marcadores = g?.tabela === 'cbenef' && !codigo && !filtro && pagina === 1 ? consultar<Record<string, string>>("SELECT * FROM cbenef_vigente WHERE uf = ? AND tipo_registro <> 'codigo' ORDER BY tipo_registro", g.rota.split('/')[1]!.toUpperCase()) : [];
+const ids = ficha?.fontes ?? (g ? consultar<{ fonte: string }>(`SELECT DISTINCT fonte FROM ${g.tabela}${g.filtro ? ` WHERE ${g.filtro}` : ''}`).map(l => l.fonte) : []);
+const fontes = ids.map(fonteOu).filter(x => x !== undefined);
+const inicio = fontes.reduce((m, x) => x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m, '');
+const titulo = ficha ? ficha.titulo : `${g?.nome ?? root.nome}${filtro ? ` — ${FILTROS_SITUACAO[filtro]}` : ''}`;
+const descricao = ficha?.descricao ?? root.descricao;
+const tituloSeo = `${titulo}${pagina > 1 ? ` — página ${pagina}` : ''}`;
+const base = ficha ? `/${g!.rota}/${ficha.codigo.toLowerCase()}` : g ? `/${g.rota}${filtro ? `/situacao/${filtro}` : ''}` : `/${raiz}`;
+const migalhas = [{ nome: 'Tabelas', url: '/tabelas' }, { nome: root.nome, url: `/${raiz}/` }, ...(g && g.rota !== raiz ? [{ nome: g.nome, url: `/${g.rota}/` }] : []), ...(filtro ? [{ nome: FILTROS_SITUACAO[filtro], url: base }] : []), ...(ficha ? [{ nome: ficha.codigo, url: base }] : []), ...(pagina > 1 ? [{ nome: `Página ${pagina}`, url: `${base}/pagina/${pagina}` }] : [])];
+const termo = ficha ? { codigo: ficha.codigo, nome: ficha.descricao, conjunto: g!.nome, urlConjunto: `/${g!.rota}/` } : undefined;
+const favorito = ficha ? { codigo: `${g!.rota}/${ficha.codigo}`, titulo: ficha.titulo } : undefined;
+const versoes = ficha?.versoes.slice((pagina - 1) * TAMANHO_VERSOES, pagina * TAMANHO_VERSOES) ?? [];
+const exibicaoFonte = (l: Record<string, string>) => { const f = fonteOu(l.fonte!); return { nome: f?.nome ?? l.fonte!, url: l.url_fonte || f?.url || '', conferido: data(f?.ultima_coleta || l.visto_em || '') }; };
+---
+<Base titulo={tituloSeo} descricao={descricao.slice(0, 240)} {migalhas} {termo} {favorito}>
+  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((m, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{m.nome}</span> : <a href={m.url}>{m.nome}</a>}</>)}</nav>
+  <p class="rotulo">{ficha ? g!.nome : 'Operações e tributação'}</p>
+  <h1>{titulo}</h1>
+  {(!ficha || ficha.versoes.length === 0) && <p class="mudo">{descricao}</p>}
+  {!g && <ul class="grade grupos">{grupos.map(({ g: sub, total }) => <li class="cartao"><a href={`/${sub.rota}/`}>{sub.nome}</a><p class="mudo">{total ? `${total.toLocaleString('pt-BR')} códigos` : 'Sem dados oficiais carregados'}</p></li>)}</ul>}
+  {g && !codigo && <>
+    {todos.length > 0 && <nav class="filtros" aria-label="Filtrar por situação"><a href={`/${g.rota}/`} aria-current={!filtro ? 'page' : undefined}>Todos ({todos.length})</a>{[...filtros].map(([id, itens]) => <a href={`/${g.rota}/situacao/${id}`} aria-current={filtro === id ? 'page' : undefined}>{FILTROS_SITUACAO[id]} ({itens.length})</a>)}</nav>}
+    {lista.length ? <><p class="mudo">{lista.length.toLocaleString('pt-BR')} códigos ou agrupamentos.</p><ListaCodigos itens={lista.slice((pagina - 1) * TAMANHO_LISTA, pagina * TAMANHO_LISTA)} {pagina} {paginas} base={base} /></> : <FaltaDeDado motivo="Nenhum código oficial disponível para esta tabela." />}
+    {marcadores.length > 0 && <section class="cartao bloco"><h2>Instruções de preenchimento publicadas</h2><table><thead><tr><th scope="col">Marcador</th><th scope="col">Descrição</th><th scope="col">CST afirmativos</th><th scope="col">Observação</th></tr></thead><tbody>{marcadores.map(l => <tr><td>{l.codigo || 'Campo vazio'}</td><td>{l.descricao || l.base_legal}</td><td>{l.csts || '—'}</td><td>{l.observacao}</td></tr>)}</tbody></table></section>}
+  </>}
+  {ficha && <>
+    {ficha.versoes.length === 0 && <Origem fonte={exibicaoFonte(ficha.registro).nome} url={exibicaoFonte(ficha.registro).url} ato={ficha.registro.ato || undefined} conferido={exibicaoFonte(ficha.registro).conferido} />}
+    {versoes.map(v => <section class="cartao bloco">
+      <h2>{situacao(v.registro)}</h2>
+      <p class="mudo">{v.estado} · Observado em {data(v.registro.visto_em!)}{v.registro.visto_ate && ` até ${data(v.registro.visto_ate)}`}</p>
+      <Origem fonte={exibicaoFonte(v.registro).nome} url={exibicaoFonte(v.registro).url} ato={v.registro.ato || undefined} conferido={exibicaoFonte(v.registro).conferido} />
+      <dl class="campos">{v.campos.map(([k, vals]) => <><dt>{k}</dt><dd>{vals.length ? vals.map((c, i) => <>{i > 0 && ', '}<Celula c={c} /></>) : 'Não informado'}</dd></>)}</dl>
+    </section>)}
+    {ficha.tabelas.map(t => {
+      const linhas = t.linhas.slice((pagina - 1) * TAMANHO_TABELA, pagina * TAMANHO_TABELA);
+      return linhas.length ? <section class="cartao bloco"><h2>{t.titulo} ({t.linhas.length.toLocaleString('pt-BR')})</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table>{t.linhas.length > TAMANHO_TABELA && <p class="mudo">Mostrando {(pagina - 1) * TAMANHO_TABELA + 1}–{(pagina - 1) * TAMANHO_TABELA + linhas.length} de {t.linhas.length}.</p>}</section> : null;
+    })}
+    <Paginacao {base} {pagina} {paginas} />
+  </>}
+  {fontes.length > 0 && <Transparencia {fontes} {inicio} />}
+</Base>
+<style>
+  .migalhas { font-size: 0.9rem; margin: 0 0 0.8rem; }
+  .grupos { list-style: none; padding: 0; }
+  .grupos p { margin: 0.2rem 0 0; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin: 0.8rem 0; }
+  .filtros [aria-current=page] { font-weight: 700; }
+  .bloco { margin-top: var(--espaco); overflow-x: auto; }
+  .campos { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: 0.4rem 1rem; margin-bottom: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  td { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .campos { grid-template-columns: 1fr; } .campos dd { margin-bottom: 0.5rem; } }
+</style>

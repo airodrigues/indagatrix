@@ -41,6 +41,7 @@ export function gerarBase(o: OpcoesBase): void {
       inserir(db, def.nome, colunasVersionadas(def), linhas);
     }
     if (['lc214_relacao', 'cclasstrib', 'ncm'].every((t) => vistas.has(t))) {
+      db.exec('CREATE INDEX lc214_relacao_codigo ON lc214_relacao (tipo_codigo, codigo); CREATE INDEX lc214_relacao_classificacao ON lc214_relacao (cclasstrib);');
       // A relação oficial é candidata a consulta; permissões, vedações e condições continuam na linha.
       db.exec(`CREATE VIEW lc214_relacao_ncm_vigente AS
         SELECT r.*, n.codigo AS ncm
@@ -49,6 +50,7 @@ export function gerarBase(o: OpcoesBase): void {
         JOIN ncm_vigente n ON length(n.codigo) = 8 AND n.codigo LIKE r.codigo || '%'
         WHERE r.tipo_codigo = 'NCM'`);
     }
+    if (vistas.has('is_ncm')) db.exec('CREATE INDEX is_ncm_codigo ON is_ncm (ncm)');
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

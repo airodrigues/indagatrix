@@ -1,11 +1,13 @@
 import { consultar } from './dados.ts';
 import { POR_PAGINA, SECOES } from './secoes.ts';
 import { SECOES_SITE, SITE } from './seo.ts';
+import { ROOTS, rotasOperacao } from './operacoes.ts';
 
 const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
 
 /** Caminhos publicados de cada seção (sem /favoritos e 404, que não são indexados). */
 export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
+  if (Object.hasOwn(ROOTS, secao)) return rotasOperacao(secao).map(r => r.caminho);
   const generica = (id: string) => {
     const s = SECOES.find((x) => x.id === id)!;
     const n = Math.ceil(s.lista().length / POR_PAGINA);

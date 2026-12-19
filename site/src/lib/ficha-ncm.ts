@@ -50,10 +50,13 @@ export function dadosDaFicha(codigo: string) {
       codigo,
     ),
     nesh: vigente<L>('nesh', codigo.slice(0, 4)),
+    reforma: consultar<L>(`SELECT DISTINCT r.cclasstrib, r.anexo, r.tipo_anexo FROM lc214_relacao_vigente r JOIN cclasstrib_vigente c ON c.codigo = r.cclasstrib AND c.inicio = r.inicio_classificacao WHERE r.tipo_codigo = 'NCM' AND r.codigo IN ${emLista(ps.join(','))} ORDER BY r.cclasstrib, r.anexo`, ...ps),
+    impostoSeletivo: consultar<{ n: number }>('SELECT count(*) AS n FROM is_ncm WHERE ncm = ?', codigo)[0]?.n ?? 0,
   };
 }
 
 export const FONTES_DA_FICHA = [
   'siscomex-ncm', 'camex-tec', 'manual-tipi', 'nfe-utrib', 'confaz-cest', 'manual-monofasico_ncm', 'mdic-antidumping', 'manual-antidumping_ncm',
   'gecex-lessin', 'secex-producao-nacional', 'gecex-regime-tarifario', 'manual-zfm', 'siscomex-atributos-duimp', 'manual-nesh',
+  'svrs-cclasstrib', 'nfe-ncmis',
 ];

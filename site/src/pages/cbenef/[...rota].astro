@@ -1,0 +1,7 @@
+---
+import PaginaOperacao from '../../components/PaginaOperacao.astro';
+import { caminhosAstro, type RotaOperacao } from '../../lib/operacoes.ts';
+export function getStaticPaths() { return caminhosAstro('cbenef'); }
+const { r } = Astro.props as { r: RotaOperacao };
+---
+<PaginaOperacao {r} />
