@@ -17,10 +17,6 @@ const tipi: DefinicaoTabela<Tipi> = {
   nome: 'tipi', arquivo: () => 'tipi.csv', campos: ['ncm', 'ex', 'aliquota'],
   esquema: z.object({ ncm: z.string(), ex: z.string(), aliquota: z.string() }), chave: (r) => `${r.ncm}+${r.ex}`,
 };
-const comex: DefinicaoTabela<{ ncm: string; valor: string }> = {
-  nome: 'comexstat', arquivo: () => 'x', campos: ['ncm', 'valor'], estatistica: true,
-  esquema: z.object({ ncm: z.string(), valor: z.string() }), chave: (r) => r.ncm,
-};
 
 const ctl = (chave: string, extra: Record<string, string> = {}) => ({
   chave, vigencia_inicio: '', vigencia_fim: '', ato: '', visto_em: '2026-12-01', visto_ate: '', fonte: 'f', ...extra,
@@ -47,11 +43,8 @@ function preparar() {
     ],
   }));
   gravarFontes(dados, { f: { id: 'f', nome: 'F', orgao: 'O', url: 'u', formato: 'json', ultimo_hash: 'h', ultima_coleta: '2026-12-19', ultima_mudanca: '2026-12-19', situacao: 'falhou', mensagem: 'HTTP 503', registros: 2 } });
-  const est = join(raiz, 'saida', 'estatistica');
-  mkdirSync(est, { recursive: true });
-  writeFileSync(join(est, 'comexstat.json'), JSON.stringify({ registros: [{ ncm: '22030000', valor: '10' }] }));
   const saida = join(raiz, 'saida', 'indagatrix.sqlite');
-  gerarBase({ dadosDir: dados, saida, hoje: '2026-12-19', tabelas: [ncm, tipi, comex], estatisticaDir: est });
+  gerarBase({ dadosDir: dados, saida, hoje: '2026-12-19', tabelas: [ncm, tipi] });
   return new DatabaseSync(saida, { readOnly: true });
 }
 
@@ -81,9 +74,8 @@ describe('gerarBase', () => {
     ]);
   });
 
-  test('fontes e estatística carregadas', () => {
+  test('fontes e meta carregadas', () => {
     expect(db.prepare('SELECT id, situacao, mensagem FROM fontes').get()).toEqual({ id: 'f', situacao: 'falhou', mensagem: 'HTTP 503' });
-    expect(um('SELECT valor FROM comexstat')).toBe('10');
     expect(um("SELECT valor FROM meta WHERE chave = 'hoje'")).toBe('2026-12-19');
   });
 });

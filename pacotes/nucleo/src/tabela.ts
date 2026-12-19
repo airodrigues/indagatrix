@@ -13,8 +13,6 @@ export interface DefinicaoTabela<T extends Record<string, string>> {
   chave: (r: T) => string;
   /** Padrão 0.05. */
   limiteEncolhimento?: number;
-  /** true → fora do git (spec 5.2). */
-  estatistica?: boolean;
 }
 
 export const LIMITE_ENCOLHIMENTO_PADRAO = 0.05;

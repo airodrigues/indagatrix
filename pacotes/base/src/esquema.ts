@@ -20,11 +20,6 @@ export function ddlVersionada(def: DefinicaoTabela<any>, hoje: string): string[]
   ];
 }
 
-export function ddlEstatistica(def: DefinicaoTabela<any>): string[] {
-  const cols = def.campos.map((c) => `${id(c)} TEXT NOT NULL DEFAULT ''`).join(', ');
-  return [`CREATE TABLE ${id(def.nome)} (${cols})`];
-}
-
 export const DDL_GERAL = [
   `CREATE TABLE meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)`,
   `CREATE TABLE atualizacoes (data TEXT NOT NULL, tabela TEXT NOT NULL, incluidos INTEGER NOT NULL, alterados INTEGER NOT NULL, excluidos INTEGER NOT NULL, json TEXT NOT NULL)`,

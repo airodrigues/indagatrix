@@ -43,11 +43,9 @@ export interface ResultadoRodada {
   mudou: boolean;
   /** Fontes que entraram em situação de problema nesta rodada. */
   problemasNovos: string[];
-  /** Tabelas estatísticas regravadas (fora do git, sem diff por linha). */
-  estatisticas: { tabela: string; linhas: number }[];
 }
 
-type Plano = { def: DefinicaoTabela<any>; registros: Registro<any>[]; arquivos: string[]; diff: Diff } | { def: DefinicaoTabela<any>; estatistica: unknown[] };
+type Plano = { def: DefinicaoTabela<any>; registros: Registro<any>[]; arquivos: string[]; diff: Diff };
 
 const vazio = (d: Diff) => !d.incluidos.length && !d.alterados.length && !d.excluidos.length && !d.reabertos.length;
 
@@ -86,7 +84,7 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
   const log = o.log ?? (() => {});
   const saidaDir = o.saidaDir ?? join(o.dadosDir, '..', 'saida');
   const fontes = lerFontes(o.dadosDir);
-  const resultado: ResultadoRodada = { data: o.hoje, fontes: {}, diffs: [], rejeitados: {}, mudou: false, problemasNovos: [], estatisticas: [] };
+  const resultado: ResultadoRodada = { data: o.hoje, fontes: {}, diffs: [], rejeitados: {}, mudou: false, problemasNovos: [] };
   const alteradas: string[] = [];
 
   for (const imp of importadores) {
@@ -154,10 +152,6 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     try {
       for (const def of imp.tabelas) {
         const coletados = validar(def, extraido.tabelas[def.nome] ?? [], rejeitados);
-        if (def.estatistica) {
-          planos.push({ def, estatistica: coletados.map((c) => c.dados) });
-          continue;
-        }
         const arquivos = arquivosDaTabela(def, coletados);
         const atuais = arquivos.flatMap((a) => lerCsv(join(o.dadosDir, a))) as Registro<any>[];
         const { registros, diff } = aplicarColeta(def, atuais, coletados, o.hoje, imp.id);
@@ -173,15 +167,6 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     let mudouFonte = false;
     let registros = 0;
     for (const p of planos) {
-      if ('estatistica' in p) {
-        const caminho = join(saidaDir, 'estatistica', `${p.def.nome}.json`);
-        mkdirSync(dirname(caminho), { recursive: true });
-        writeFileSync(caminho, jsonEstavel({ tabela: p.def.nome, fonte: imp.id, data: o.hoje, registros: p.estatistica }), { encoding: 'utf8' });
-        registros += p.estatistica.length;
-        resultado.estatisticas.push({ tabela: p.def.nome, linhas: p.estatistica.length });
-        mudouFonte = true;
-        continue;
-      }
       registros += p.registros.filter((r) => r.visto_ate === '').length;
       if (vazio(p.diff)) continue;
       mudouFonte = true;

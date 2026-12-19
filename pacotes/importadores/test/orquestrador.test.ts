@@ -181,15 +181,6 @@ describe('rodar', () => {
     expect(Object.keys(r.fontes).sort()).toEqual(['falso']);
   });
 
-  test('tabela estatística grava em saida/estatistica, não em dados/', async () => {
-    const est = importadorFalso();
-    est.tabelas = [{ ...tabelaNcm, estatistica: true }];
-    const o = opcoes(fetchFalso([dois]));
-    await rodar([est], o);
-    expect(existsSync(join(o.dadosDir, 'ncm.csv'))).toBe(false);
-    const j = JSON.parse(readFileSync(join(o.saidaDir!, 'estatistica', 'ncm.json'), 'utf8'));
-    expect(j.registros).toHaveLength(2);
-  });
 });
 
 describe('resumoMarkdown', () => {

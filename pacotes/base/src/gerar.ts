@@ -2,14 +2,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:f
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { efetivo, lerCsv, lerFontes, type Controle, type Data, type DefinicaoTabela, type Diff } from '@indagatrix/nucleo';
-import { colunasVersionadas, ddlEstatistica, ddlVersionada, DDL_GERAL, id } from './esquema.ts';
+import { colunasVersionadas, ddlVersionada, DDL_GERAL, id } from './esquema.ts';
 
 export interface OpcoesBase {
   dadosDir: string;
   saida: string;
   hoje: Data;
   tabelas: DefinicaoTabela<any>[];
-  estatisticaDir: string;
 }
 
 function inserir(db: DatabaseSync, tabela: string, colunas: string[], linhas: Record<string, unknown>[]): void {
@@ -33,15 +32,6 @@ export function gerarBase(o: OpcoesBase): void {
     for (const def of o.tabelas) {
       if (vistas.has(def.nome)) continue;
       vistas.add(def.nome);
-      if (def.estatistica) {
-        for (const sql of ddlEstatistica(def)) db.exec(sql);
-        const arq = join(o.estatisticaDir, `${def.nome}.json`);
-        if (existsSync(arq)) {
-          const j = JSON.parse(readFileSync(arq, { encoding: 'utf8' })) as { registros: Record<string, string>[] };
-          inserir(db, def.nome, def.campos, j.registros);
-        }
-        continue;
-      }
       for (const sql of ddlVersionada(def, o.hoje)) db.exec(sql);
       const linhas = lerCsv(join(o.dadosDir, def.arquivo({}))).map((r) => {
         const e = efetivo(r as Controle);

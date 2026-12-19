@@ -14,6 +14,5 @@ gerarBase({
   saida,
   hoje,
   tabelas: todas,
-  estatisticaDir: join(raiz, 'saida', 'estatistica'),
 });
 console.log(`base gerada: ${saida} (hoje = ${hoje})`);

@@ -12,7 +12,7 @@ function listar(chaves: string[]): string {
 
 export function resumoMarkdown(r: ResultadoRodada): string {
   const l: string[] = [`# Atualização ${r.data}`, ''];
-  if (!r.diffs.length && !r.estatisticas.length) l.push('Nenhum dado mudou nesta rodada.', '');
+  if (!r.diffs.length) l.push('Nenhum dado mudou nesta rodada.', '');
   for (const d of r.diffs) {
     l.push(`**${d.tabela}**: ${d.incluidos.length} incluídos, ${d.alterados.length} alterados, ${d.excluidos.length} excluídos${d.reabertos.length ? `, ${d.reabertos.length} reabertos` : ''}`);
     if (d.incluidos.length) l.push(`- incluídos: ${listar(d.incluidos)}`);
@@ -21,8 +21,6 @@ export function resumoMarkdown(r: ResultadoRodada): string {
     if (d.reabertos.length) l.push(`- reabertos: ${listar(d.reabertos)}`);
     l.push('');
   }
-  for (const e of r.estatisticas) l.push(`**${e.tabela}** (estatística): ${e.linhas} linhas regravadas`);
-  if (r.estatisticas.length) l.push('');
 
   const problemas = Object.values(r.fontes).filter((f) => SITUACOES_PROBLEMA.includes(f.situacao));
   if (problemas.length) {
