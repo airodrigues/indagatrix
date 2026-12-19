@@ -118,3 +118,44 @@ export async function baixarPeloLink(f: typeof fetch, pagina: string, padrao: Re
   }
   throw new Error(`link ${padrao} não encontrado em ${pagina}`);
 }
+
+const ENTIDADES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const decodificar = (s: string) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e: string) =>
+    e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTIDADES[e] ?? m),
+  );
+
+function textoCelulaOds(corpo: string | undefined): string {
+  if (!corpo) return '';
+  const paragrafos = [...corpo.matchAll(/<text:p\b[^>]*?(?:\/>|>([\s\S]*?)<\/text:p>)/g)].map((m) =>
+    decodificar(
+      (m[1] ?? '')
+        .replace(/<text:s(?:\s+text:c="(\d+)")?\s*\/>/g, (_, n: string | undefined) => ' '.repeat(Number(n ?? 1)))
+        .replace(/<text:(?:line-break|tab)\s*\/>/g, ' ')
+        .replace(/<[^>]+>/g, ''),
+    ),
+  );
+  return paragrafos.join('\n');
+}
+
+/** Lê as abas de uma planilha ODS (zip + content.xml) como matrizes de texto. Sem dependência nova. */
+export function lerOds(bytes: Uint8Array, maxColunas = 64): Map<string, string[][]> {
+  const xml = lerZip(bytes).get('content.xml');
+  if (!xml) throw new Error('ODS sem content.xml');
+  const conteudo = new TextDecoder('utf-8').decode(xml);
+  const abas = new Map<string, string[][]>();
+  for (const t of conteudo.matchAll(/<table:table\b[^>]*table:name="([^"]*)"[^>]*>([\s\S]*?)<\/table:table>/g)) {
+    const linhasAba: string[][] = [];
+    for (const r of t[2]!.matchAll(/<table:table-row\b[^>]*>([\s\S]*?)<\/table:table-row>/g)) {
+      const vals: string[] = [];
+      for (const c of r[1]!.matchAll(/<table:(?:covered-)?table-cell\b([^>]*?)(?:\/>|>([\s\S]*?)<\/table:(?:covered-)?table-cell>)/g)) {
+        const rep = Number(/number-columns-repeated="(\d+)"/.exec(c[1] ?? '')?.[1] ?? 1);
+        const v = textoCelulaOds(c[2]);
+        for (let k = 0; k < rep && vals.length < maxColunas; k++) vals.push(v);
+      }
+      linhasAba.push(vals);
+    }
+    abas.set(decodificar(t[1]!), linhasAba);
+  }
+  return abas;
+}

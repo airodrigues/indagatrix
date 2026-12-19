@@ -16,7 +16,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 5 | Fonte manual (.xlsx) | testado | Claude Code, 19/12/2026 | `pnpm test` → 36 passaram; `pnpm modelos` roda (0 modelos até a Tarefa 8 registrar `manual-secoes`) |
 | 6 | Base SQLite | testado | Claude Code, 19/12/2026 | `pnpm test` → 41 passaram (5 da base); `pnpm base` gera `saida/indagatrix.sqlite` (vazio até a Tarefa 8) |
 | 7 | Reconhecimento das fontes do Grupo 1 | implementado | Claude Code, 19/12/2026 | 18 fichas em `docs/fontes/`: 11 fontes V, 3 P, 3 sem fonte, 1 substituída; 12 fixtures `bruto.*` (≤ 200 KB, recortes reais). `sondar-fontes.yml` escrito, **não rodado** (sem repositório no GitHub) |
-| 8 | Tabelas e importadores do Grupo 1 | em andamento (testado em 10 fontes + 5 planilhas manuais) | Claude Code, 19/12/2026 | ver "Tarefa 8 por fonte"; faltam `secex-producao-nacional` e `anvisa-medicamentos` (e `rfb-dirbi`, pendente de decisão) |
+| 8 | Tabelas e importadores do Grupo 1 | em andamento (testado em 10 fontes + 5 planilhas manuais) | Claude Code, 19/12/2026 | ver "Tarefa 8 por fonte"; falta `anvisa-medicamentos` (e `rfb-dirbi`, pendente de decisão) |
 | 9 | Órbita + esboços — **ponto de controle com o usuário** | pendente | | |
 | 10 | Módulo de dados do site + fichas NCM | pendente | | |
 | 11 | Demais páginas do Grupo 1 | pendente | | |
@@ -41,15 +41,15 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | gecex-regime-tarifario | regime_tarifario | testado + importado | teste de fixture; importação real → 3.093 linhas, com períodos futuros |
 | anvisa-cmed | medicamento | testado + importado | 2 testes; importação real → 27.076 apresentações |
 | mdic-antidumping | antidumping | testado + importado | teste de fixture; importação real → 97 medidas (sem NCM) |
+| secex-producao-nacional | producao_nacional | testado + importado | teste de fixture (ODS); importação real → 36.272 linhas; dado pessoal da coluna "Fabricante Nacional" não republicado |
 | camex-tec (inclui as seções; substitui `manual-secoes`) | secao, tec | testado + importado | teste de fixture; `pnpm importar --fonte camex-tec` → 20 seções (a fonte não traz a III), 10.516 TEC |
 
 ## Próximo passo
 
 Tarefa 8, na branch `plano-1`, nesta ordem (cada uma: teste de fixture → importador → `pnpm importar --fonte <id>` → ficha → commit `feat(fonte): <id>`):
-1. `secex-producao-nacional`: ODS = zip + `content.xml`; ler com `lerZip` (util.ts) e cheerio em modo XML (`table:table-row`, `table:table-cell`, atributo `table:number-columns-repeated`). Cabeçalho na linha 6 da aba `Lista_Consolidada`. A página muda o nome do arquivo: usar `baixarPeloLink` com `/Relacao_dos_resultados_das_apuracoes[^"]*\.ods/i` na página `https://www.gov.br/siscomex/pt-br/informacoes/importacao`. Medir colisões da chave `ncm+modelo+consulta_publica` no arquivo real antes de fixar.
-2. `anvisa-medicamentos`: CSV Latin-1 `;`. Medido: 230.408 linhas, 32.974 números de registro; cada registro se repete (uma linha por classe terapêutica/processo) e 2.393 registros variam em situação/produto; há linhas sem número de registro (produtos de baixo risco). Decidir a chave (provável `registro+processo`) e a regra de consolidação antes de implementar.
-3. Fechar a Tarefa 8: `pnpm test`, `pnpm verificar`, atualizar esta tabela e rodar `ls Fontes/Novas` (arquivos novos do usuário).
-4. Tarefa 9 (Órbita + esboços) e **parar** para a aprovação do usuário.
+1. `anvisa-medicamentos`: CSV Latin-1 `;`. Medido: 230.408 linhas, 32.974 números de registro; cada registro se repete (uma linha por classe terapêutica/processo) e 2.393 registros variam em situação/produto; há linhas sem número de registro (produtos de baixo risco). Decidir a chave (provável `registro+processo`) e a regra de consolidação antes de implementar.
+2. Fechar a Tarefa 8: `pnpm test`, `pnpm verificar`, atualizar esta tabela e rodar `ls Fontes/Novas` (arquivos novos do usuário).
+3. Tarefa 9 (Órbita + esboços) e **parar** para a aprovação do usuário.
 
 ## Para decisão do usuário
 
@@ -64,6 +64,7 @@ Tarefa 8, na branch `plano-1`, nesta ordem (cada uma: teste de fixture → impor
    - **Medicamentos × NCM**: nem a CMED nem a Anvisa trazem NCM; a página de medicamentos fica própria, sem ligação com as fichas do capítulo 30.
    - **DIRBI**: só PDF; extração com `pdfjs-dist`, risco alto de erro.
    - **Seções do SH**: vêm do Anexo I da Res. Gecex 272/2021 (ruling da Tarefa 7), mas **a fonte não traz a Seção III** e, por isso, o último capítulo da Seção II fica indeterminado. Decidir: esperar correção da fonte, achar outro documento oficial com as seções ou aceitar uma planilha manual só para a Seção III.
+   - **Produção nacional — coluna "Fabricante Nacional"**: a fonte traz nome, e-mail e telefone de pessoa de contato. Guardamos só "há fabricante nacional: sim". Decidir se a página deve mostrar o nome da empresa (exige separar empresa de contato, sem dado pessoal).
    - **Planilhas manuais já registradas** (Tarefa 8): `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm`. Modelos em `modelos-manuais/`; preenchidas em `dados/manuais/<tabela>.xlsx`, entram na próxima rodada. Até lá a fonte aparece como `sem-fonte` e as fichas mostram falta de dado.
 
 ## Passos que só o usuário pode fazer (necessários na Tarefa 16)

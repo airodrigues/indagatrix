@@ -160,6 +160,18 @@
     "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
   },
+  "secex-producao-nacional": {
+    "formato": "ods",
+    "id": "secex-producao-nacional",
+    "nome": "Resultados das apurações de produção nacional (Portaria Secex 249/2023, art. 42)",
+    "orgao": "Secex/Decex (MDIC)",
+    "registros": 36272,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "f8e2c6d3982e5c325ce3e579be009665576b73ac2be2b1434a8163e0e54971c7",
+    "url": "https://www.gov.br/siscomex/pt-br/informacoes/importacao"
+  },
   "siscomex-atributos-duimp": {
     "formato": "zip",
     "id": "siscomex-atributos-duimp",
