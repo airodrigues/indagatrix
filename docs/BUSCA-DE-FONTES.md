@@ -10,7 +10,7 @@ Lista de trabalho do usuário. Para cada seção, ela diz **qual arquivo oficial
 - ⚪ mais adiante
 - **[eu]** = o agente consegue resolver sozinho, sem a sua busca
 
-## Grupo 1 — Mercadorias (plano 1, em construção)
+## Grupo 1 — Mercadorias (pendências preservadas do Plano 1)
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
@@ -30,18 +30,20 @@ Lista de trabalho do usuário. Para cada seção, ela diz **qual arquivo oficial
 | — | Seções do SH (21) | — | — | **[eu]**, planilha manual com o texto da NCM |
 | — | CEST | — | — | **[eu]**, a partir do HTML do Convênio 142/18 já baixado (F060) |
 
-## Grupo 2 — Operações e tributação (plano 2)
+## Grupo 2 — Operações e tributação (Plano 2, em andamento)
+
+O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md), com medições, URLs oficiais e hashes. cCredPres e Imposto Seletivo 2027 foram incluídos por decisão do usuário.
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🟡 | cClassTrib + CST IBS/CBS | Planilha oficial da tabela | cClassTrib, CST, descrição, tipo de alíquota, redução, vigência | SVRS / Portal NF-e (F004) |
-| 🟡 | Anexos da LC 214 | Lista de NCM e NBS por anexo | anexo, NCM ou NBS, descrição, redução | API do Conformidade Fácil (F186) bloqueou o robô (403); tentar pelo navegador ou achar planilha |
-| 🟡 | cCredPres | Tabela de crédito presumido | código, descrição, percentual, vigência | SVRS (F058) |
-| 🟡 | cIndOp | Anexo VII da NFS-e | código, descrição, uso | NFS-e, RTC (F050). **[eu]** se o anexo tiver planilha |
-| 🟡 | CST ICMS, IPI, PIS, COFINS e CSOSN | Tabelas | código, descrição, vigência | CONFAZ (F158) e SPED (F046). **[eu]** |
-| 🟡 | CFOP | — | — | **[eu]**, CONFAZ (F063) |
-| 🟡 | cBenef | Tabela de cada uma das 8 UFs (DF, ES, GO, PR, RJ, RS, SC, SP) | código, descrição, CST, base legal, vigência | Site da SEFAZ de cada UF (SP: F048) |
-| 🟡 | Imposto Seletivo 2027 | Ato com as alíquotas | NCM, alíquota, vigência | MP 1.399/2026 (F045; o Planalto deu timeout) |
+| — | cClassTrib + CST IBS/CBS | — | — | **[eu]**. JSON encontrado no HTML oficial SVRS F004 |
+| 🔴 | Anexos da LC 214 | Texto legal atualizado e confirmação das relações | anexo, item, NCM/NBS, classificação e condições/restrições | Relações presentes em F004; API F186 retornou 403; conferir com F115 e atos oficiais |
+| — | cCredPres | — | — | **[eu]**. Tabela HTML F058 reconhecida |
+| — | cIndOp | — | — | **[eu]**. XLSX do Anexo VII NFS-e (F050) baixado |
+| 🔴 | CST ICMS, IPI, PIS, COFINS e CSOSN | Tabelas SPED/RFB | código, descrição, vigência | CONFAZ F158 disponível; SPED F046 exige localizar arquivos. **[eu]** |
+| — | CFOP | — | — | **[eu]**, CONFAZ (F063), HTML reconhecido |
+| 🔴 | cBenef | Tabelas DF, ES, GO, PR, RJ, RS, SC | código, descrição, CST, base legal, vigência, conforme a fonte | Site oficial da SEFAZ de cada UF; XLSX de SP (F048) já baixado |
+| 🔴 | Imposto Seletivo 2027 | Atos oficiais aplicáveis a 2027 | código, alíquota (se definida), unidade, vigência e ato | F045 é uma pista; confirmar situação legal e texto atualizado em fonte oficial |
 
 ## Grupo 3 — Serviços e atividades (plano 3)
 

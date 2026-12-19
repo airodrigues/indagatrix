@@ -7,7 +7,7 @@ Instruções para qualquer agente de IA que trabalhe neste repositório (Claude 
 O Indagatrix é um portal público de consulta fiscal com uma página por código oficial (NCM, CEST, CFOP, LC 116, CNAE etc.). Os dados vêm de fontes oficiais do governo, versionados com vigência e proveniência. O site é estático (Astro), publicado na Cloudflare. Um robô diário abre pull requests com as mudanças, que só vão ao ar depois da aprovação do usuário.
 
 - Design completo: `docs/superpowers/specs/2026-12-19-indagatrix-portal-design.md`
-- Plano em execução: `docs/superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md`
+- Plano em execução: `docs/superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md`
 
 ## 2. Ordem de leitura ao começar
 
@@ -28,16 +28,16 @@ O Indagatrix é um portal público de consulta fiscal com uma página por códig
 3. **Nenhum conteúdo editorial.** Blog, guias, explicações redigidas e "o que fazer" estão fora do produto (decisão do usuário).
 4. **Calculadoras são fase 2.** Não construa nenhuma agora.
 5. **Siga o plano.** Não troque bibliotecas, arquitetura ou padrões por preferência. Melhorias fora do escopo vão para a seção "Recomendações" de `docs/SPRINT_ATUAL.md`, não para o código.
-6. **Ponto de controle da Tarefa 9:** pare e peça a aprovação do usuário para os esboços da capa e da ficha NCM antes de seguir.
+6. **Ponto de controle do Plano 1 (Tarefa 9):** os esboços da capa e da ficha NCM foram aprovados em 19/12/2026. Preserve o design aprovado.
 7. **`Fontes/` e `inventario/` são locais e nunca entram no git.** São o inventário do usuário: endereços oficiais e cópias baixadas. Os textos descritivos ali vêm do cadastro do site original. Use só os endereços e os arquivos oficiais, nunca as descrições. O mapa de uso está em `docs/FONTES.md`.
 8. **Segredos** (tokens Cloudflare, chaves R2) nunca entram em arquivo versionado, documentação, log ou mensagem de commit.
 9. **Etapa local (decisão do usuário em 19/12/2026):** desenvolvimento, testes e commits do plano são feitos no PC. GitHub Actions permanece desativado e a publicação Cloudflare fica adiada até autorização explícita do usuário. Não dispare workflows remotos nem habilite endereços do Worker nesta etapa.
 
 ## 4. Como trabalhar
 
-- **Execução nativa:** você mesmo implementa, tarefa por tarefa. Não dispare subagentes para implementar nem para revisar cada tarefa. A única exceção é uma revisão independente no fim do plano (Tarefa 17).
+- **Execução nativa:** você mesmo implementa, tarefa por tarefa. Não dispare subagentes para implementar nem para revisar cada tarefa. A única exceção é uma revisão independente na tarefa de fechamento de cada plano (Tarefa 12 do Plano 2).
 - **TDD:** teste que falha, implementação mínima, teste que passa, commit. Um commit por tarefa ou passo de commit do plano, com mensagem no padrão `tipo(área): descrição` em português.
-- **Branch:** o plano 1 é executado na branch `plano-1`. Não reescreva histórico (sem `--force`, `rebase` de commits publicados ou `reset --hard`). Faça commit só do que você mudou. Preserve o trabalho de outros agentes.
+- **Branch:** o Plano 2 é executado na branch `plano-2`, a partir do fechamento local de `plano-1`. Não reescreva histórico (sem `--force`, `rebase` de commits publicados ou `reset --hard`). Faça commit só do que você mudou. Preserve o trabalho de outros agentes.
 - **Ao pegar uma tarefa**, registre em `docs/SPRINT_ATUAL.md`: agente, data e tarefa "em andamento".
 - **Ao terminar uma tarefa ou encerrar a sessão**, atualize `docs/SPRINT_ATUAL.md` com o estado real, usando este vocabulário:
 

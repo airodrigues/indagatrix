@@ -265,6 +265,10 @@ Coluna **Dific.**: 1 = arquivo oficial estruturado; 2 = HTML ou PDF oficial que 
 | cIndOp | 44 | Tabela da NFS-e / RTC | C | 1 |
 | Reforma: NCMs por anexo da LC 214 (regimes diferenciados) | ~267, sem os textos | LC 214/2025, anexos (Planalto) | C | 2 |
 | cBenef (8 UFs) | 3.473 | Tabelas de cada SEFAZ (DF, ES, GO, PR, RJ, RS, SC, SP) | C | 3 |
+| cCredPres | a apurar | Tabela de Crédito Presumido da SVRS (F058) | C | 1–2 |
+| Imposto Seletivo 2027 | a apurar | Atos oficiais aplicáveis a 2027, a confirmar (F045 é uma candidata) | C | 2–3 |
+
+O usuário aprovou a inclusão de cCredPres e Imposto Seletivo 2027 no Plano 2 em 19/12/2026. A etapa é local, conforme decisão registrada na sprint.
 
 ### Grupo 3 — Serviços e atividades
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |
@@ -316,7 +320,7 @@ O usuário juntou o inventário em `Fontes/` e `inventario/` na raiz do projeto.
 | Plano | Entrega | Ponto de controle |
 |---|---|---|
 | **1. Fundação + Mercadorias** | Monorepo, núcleo de vigência, base SQLite, orquestrador, robô e publicação; design system Órbita; capa, busca, páginas gerais; todas as seções do Grupo 1; verificação de cobertura; prévia **privada** na Cloudflare | Você aprova o esboço da capa e da ficha NCM; prévia no ar com acesso restrito (Cloudflare Access) |
-| 2. Operações e tributação | Grupo 2 | prévia atualizada |
+| 2. Operações e tributação | Grupo 2 (inclui cCredPres e Imposto Seletivo 2027) | build e validação locais; prévia adiada até autorização |
 | 3. Serviços e atividades | Grupo 3 (ISS pela fonte oficial da NFS-e Nacional; planilha manual só para os municípios sem registro) | prévia atualizada |
 | 4. Documentos fiscais | Grupo 4 | prévia atualizada |
 | 5. Estaduais e arrecadação | Grupo 5 (inclui planilha manual de ICMS-ST) | prévia atualizada |

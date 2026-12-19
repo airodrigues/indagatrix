@@ -1,6 +1,6 @@
 # Fontes oficiais
 
-O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a **situação real** de cada fonte, atualizada no reconhecimento (Tarefa 7 de cada plano). A ficha completa de cada fonte fica em `fontes/<id>.md`: URL, formato, campos, medições e onde roda.
+O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a **situação real** de cada fonte, atualizada durante o seu reconhecimento. A ficha completa de cada fonte fica em `fontes/<id>.md`: URL, formato, campos, medições e onde roda.
 
 | id | Tabela(s) | Situação | Onde roda | Ficha |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | suframa-zfm | zfm | sem-fonte (só listas de consulta pública) | — | [ficha](fontes/suframa-zfm.md) |
 | manual-secoes | — | substituída por `camex-tec` (Anexo I) | — | [ficha](fontes/manual-secoes.md) |
 
-Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados. As fontes sem arquivo e as propostas de exclusão de cobertura estão em [SPRINT_ATUAL.md](SPRINT_ATUAL.md).
+Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
 ## Inventário local (pastas `Fontes/` e `inventario/`, não versionadas)
 
@@ -56,12 +56,14 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 1 | uTrib | F097 | ✗ Portal NF-e |
 | 1 | Zona Franca | F162 | P. Listas preliminares do IPI da ZFM para 2027 |
 | 1 | NESH | — | não está no inventário |
-| 2 | cClassTrib + CST IBS/CBS | F004 | P. Página da SVRS (4,2 MB) |
-| 2 | Anexos da LC 214 por NCM/NBS | F186, F115 | ✗. A API do Conformidade Fácil (SVRS) respondeu 403; o Planalto, timeout |
-| 2 | cIndOp | F050 | P |
+| 2 | cClassTrib + CST IBS/CBS | F004 | V (formato reconhecido localmente). JSON no HTML da SVRS, 18 CST e 173 classificações; importador pendente |
+| 2 | Anexos da LC 214 por NCM/NBS | F004, F186, F115 | P. F004 contém 4.728 relações; conferir os atos e identificadores. A API retornou 403; o Planalto, timeout na tentativa anterior |
+| 2 | cIndOp | F050 | V (XLSX oficial baixado e aberto localmente); importador pendente |
 | 2 | CFOP | F063, F046 | P. Anexo II do Convênio s/nº de 1970 (CONFAZ) + tabelas SPED |
-| 2 | CST ICMS/IPI/PIS/COFINS | F158, F046 | P |
-| 2 | cBenef | F048 | P (página da SEFAZ-SP) |
+| 2 | CST ICMS/IPI/PIS/COFINS e CSOSN | F158, F046 | P. HTML CONFAZ reconhecido; localizar tabelas SPED/RFB |
+| 2 | cBenef | F048 | V para SP (XLSX aberto localmente); P para as outras 7 UFs |
+| 2 | cCredPres | F058 | V (HTML SVRS, 13 códigos reconhecidos); importador pendente |
+| 2 | Imposto Seletivo 2027 | F045 | P. Ato aplicável e vigência a confirmar; timeout anterior no Planalto |
 | 3 | LC 116 | F084 | ✗ Planalto |
 | 3 | NBS | F167 | P |
 | 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | P |
@@ -91,8 +93,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 ### Fontes candidatas fora do catálogo (decisão do usuário em `SPRINT_ATUAL.md`)
 
 - **Tabelas de códigos.** Minha recomendação é incluir cada uma no grupo correspondente:
-  - cCredPres (F058) e cClass setoriais (F057);
-  - Imposto Seletivo 2027 (F045);
+  - cClass setoriais (F057);
   - ocupações e limites do MEI (F090, F091);
   - AFRMM (F121);
   - taxa Siscomex (F174);

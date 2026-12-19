@@ -2,7 +2,7 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
-**Etapa atual:** desenvolvimento e validação locais. Consulte a sprint para as pendências de cobertura e o relatório `saida/cobertura.md` para os códigos ausentes.
+**Etapa atual:** Plano 2 (Operações e tributação), desenvolvimento e validação locais. Consulte a sprint e o histórico do Plano 1 para as pendências de cobertura e o relatório `saida/cobertura.md` para os códigos ausentes.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|
@@ -11,6 +11,9 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 | Erros e aprendizados | [`ERROS_E_CORRECOES.md`](ERROS_E_CORRECOES.md) | Causa raiz, correção e prevenção |
 | Design (spec) | [`superpowers/specs/2026-12-19-indagatrix-portal-design.md`](superpowers/specs/2026-12-19-indagatrix-portal-design.md) | Intenção, escopo, arquitetura, catálogo de seções e fontes (fonte da verdade do design) |
 | Plano 1 | [`superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md`](superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md) | Tarefas da fundação + Grupo 1 (Mercadorias) |
+| Sprint arquivada do Plano 1 | [`SPRINT_PLANO_1.md`](SPRINT_PLANO_1.md) | Fechamento local, pendências e decisões do Plano 1 |
+| Plano 2 | [`superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md`](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md) | Tarefas do Grupo 2 (Operações e tributação) |
+| Reconhecimento inicial do Plano 2 | [`fontes/reconhecimento-plano-2.md`](fontes/reconhecimento-plano-2.md) | Inventário, arquivos oficiais, campos e medições preliminares |
 | Arquitetura | [`ARQUITETURA.md`](ARQUITETURA.md) | Pacotes, fluxo de dados, decisões técnicas tomadas na execução |
 | Dados e vigência | [`DADOS.md`](DADOS.md) | Tabelas existentes, modelo de vigência, regras de validação |
 | Fontes oficiais | [`FONTES.md`](FONTES.md) | Situação de cada fonte, mapa do inventário F001–F200 e restrições de acesso; fichas detalhadas em `fontes/<id>.md` |
