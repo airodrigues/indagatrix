@@ -19,7 +19,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `regime_tarifario` | `regime_tarifario.csv` | ver `pacotes/tabelas/src/index.ts` | gecex-regime-tarifario | 3093 | importado em 19/12/2026 |
 | `medicamento` | `medicamento.csv` | ver `pacotes/tabelas/src/index.ts` | anvisa-cmed | 27076 | importado em 19/12/2026 |
 | `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm` | (planilha manual) | | manual-<tabela> | 0 | sem fonte: aguardam `dados/manuais/<tabela>.xlsx` |
-| `antidumping`, `producao_nacional`, `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |
+| `antidumping` | `antidumping.csv` | id | mdic-antidumping | 97 | importado em 19/12/2026 |
+| `producao_nacional`, `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

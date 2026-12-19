@@ -1,0 +1,11 @@
+{
+  "contagens": { "antidumping": 97 },
+  "registros": {
+    "antidumping": [
+      { "dados": { "id": "acido-adipico", "produto": "Ácido adípico", "paises": "Alemanha, China, Estados Unidos da América, França e Itália", "direito": "Direito Antidumping Definitivo", "prazo": "31/03/2026*" } },
+      { "dados": { "id": "acido-citrico", "produto": "Ácido cítrico", "paises": "China", "direito": "Direito Antidumping Definitivo e Compromisso de Preço", "prazo": "18/10/2028" } },
+      { "dados": { "id": "acido-citrico-2", "produto": "Ácido cítrico", "paises": "Colômbia e Tailândia", "direito": "Direito Antidumping Definitivo", "prazo": "22/08/2027" } },
+      { "dados": { "id": "vidros-planos-flotados", "produto": "Vidros planos flotados incolores", "paises": "Malásia, do Paquistão e da Turquia", "direito": "Direito Antidumping Definitivo", "prazo": "23/12/2030" } }
+    ]
+  }
+}

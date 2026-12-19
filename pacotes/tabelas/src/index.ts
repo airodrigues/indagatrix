@@ -62,7 +62,9 @@ export const monofasicoNcm = definir({
 
 export const antidumping = definir({
   nome: 'antidumping',
-  campos: ['id', 'produto', 'paises', 'direito', 'resolucao'] as const,
+  // a página de medidas em vigor não traz resolução nem NCM; `prazo` é o texto da fonte
+  // (asterisco = prazo prorrogado por revisão em curso), por isso não vira vigencia_fim
+  campos: ['id', 'produto', 'paises', 'direito', 'prazo'] as const,
   chave: (r) => r.id,
 });
 
