@@ -20,14 +20,14 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | 6 | cCredPres | validado | Codex, 19/12/2026 | 13 códigos e 26 pares por tributo (16 futuros, 1 aplicável com início não informado, 9 não aplicáveis); 5 testes novos. |
 | 7 | Anexos da LC 214 | validado | Codex, 19/12/2026 | 4.449 relações de 4.728 ocorrências SVRS e 476 itens legais; cinco NCMs ausentes na base; 6 testes novos. |
 | 8 | Imposto Seletivo 2027 | validado | Codex, 19/12/2026 | 83 parâmetros legais, 149 produtos/EXTIPI, 5 CST e 39 classificações futuros; 7 testes novos. |
-| 9 | cBenef | pendente | — | XLSX SP baixado; DF, ES, GO, PR, RJ, RS e SC a localizar. |
+| 9 | cBenef | testado; 7 UFs validadas | Codex, 19/12/2026 | 2.856 registros (2.838 códigos distintos); RJ sem fonte, modelo disponível. Sete testes novos. |
 | 10 | Catálogo, fichas, busca e SEO | pendente | — | Reutilizar componentes da fundação. |
 | 11 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Preservar pendências anteriores e avaliar novo inventário. |
 | 12 | Fechamento local | pendente | — | Uma revisão independente, testes e registro final. |
 
 ## Próximo passo
 
-Tarefa 9 (cBenef): reconhecer e importar as tabelas oficiais de DF, ES, GO, PR, RJ, RS, SC e SP. Ver [plano](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md).
+Tarefa 9: incorporar a tabela vigente do RJ assim que obtido o arquivo oficial. A Tarefa 10 (catálogo, fichas, busca e SEO) pode usar a base das sete UFs validadas enquanto o RJ permanece pendente. Ver [plano](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md).
 
 ## Pendências do Plano 2
 
@@ -36,6 +36,7 @@ Tarefa 9 (cBenef): reconhecer e importar as tabelas oficiais de DF, ES, GO, PR, 
 - cIndOp: 40 inclusões da v1.03.00 cobrem 40 dos 44 destinos do inventário. Os códigos `030103`, `030104`, `050103` e `050104` constam na v1.00.00, ausentes desde a v1.01.00, sem datas de vigência por linha. Mantidos como pendências da Tarefa 11, sem exclusão aprovada. Ver [comparação das versões](fontes/nfse-cindop.md).
 - Anexos da LC 214: 12 relações SVRS citam cinco NCMs ausentes na base histórica (`02071400`, `07129010`, `28273998`, `30024993`, `90219089`). Preservadas em texto, pendentes de conferência da Tarefa 11. Os números de item na SVRS estão todos vazios; o catálogo legal numerado vem da Câmara. Os cClassTrib de educação e saúde indicam os Anexos II/III, com arrays vazios na SVRS; os itens legais estão na base. F186 retorna 403. Ver [ficha](fontes/camara-lc214-anexos.md).
 - IS: a planilha cClassTribIS v1.00 contém uma data em vez da regra de redução no código `200013`. O valor original foi preservado separadamente, com a regra textual vazia e os parâmetros legais do Anexo VI disponíveis. Aguardará correção oficial da planilha. Todas as regras importadas têm início em 02/02/2027. Ver [ficha IS](fontes/camara-is-2027.md).
+- cBenef: SEFAZ-RJ retornou HTML de bloqueio, sem tabela atualizada após alterações de 2026. Aguardam-se 652 códigos do inventário RJ; modelo manual preparado. ES100044 tem duas redações sobrepostas na fonte e PR820061 tem data inicial impressa como `45383`, sem confirmação. Ver [ficha cBenef](fontes/cbenef.md).
 
 ## Pendências preservadas do Plano 1
 
@@ -103,6 +104,13 @@ Tarefa 9 (cBenef): reconhecer e importar as tabelas oficiais de DF, ES, GO, PR, 
 - TDD: testes dirigidos falharam antes da implementação, depois sete testes aprovados. `pnpm test` → exit 0, 34 arquivos/126 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `$env:NODE_USE_SYSTEM_CA='1'; pnpm importar --fonte 'camara-is-2027,nfe-ncmis,nfe-cclasstribis' --local` → exit 0, 83 parâmetros, 149 linhas NCM/EXTIPI (117 NCMs), 5 CST e 39 classificações, sem rejeições. Repetição com `--forcar` → sem mudança nas três fontes. `pnpm base` → exit 0. Confronto independente com as planilhas e os quadros da lei: respectivamente 3.550 e 377 comparações sem diferenças; 276 registros futuros, zero vigentes hoje, nenhum CST órfão, todos os 117 NCMs presentes na base. Confirmadas as 138 referências aos Anexos IV/V e os 11 registros minerais com alíquota zero declarada.
 - Atualizados os quatro CSVs, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha IS](fontes/camara-is-2027.md) e sprint. A configuração TLS do PC foi aproveitada somente na coleta local. Próximo passo Tarefa 9. Nenhuma execução remota.
+
+### 19/12/2026 — Codex — Tarefa 9
+
+- Localizadas as oito fontes no catálogo NF-e. SP, ES e RS importam XLSX; GO, a IN 1.518/2022 consolidada. DF, PR e SC usam transcrições versionadas com atos oficiais, URLs, versões e hashes. O portal do RJ bloqueou o acesso; solicitado arquivo oficial ao usuário e criado o modelo manual. Sem exclusões de cobertura aprovadas.
+- TDD: testes dirigidos falharam na ausência da implementação, depois sete novos testes passaram (incluindo isolamento de partições e transcrições). `pnpm test` → exit 0, 35 arquivos/133 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `$env:NODE_USE_SYSTEM_CA='1'; pnpm importar --fonte 'sefaz-sp-cbenef,sefaz-es-cbenef,sefaz-rs-cbenef,sefaz-go-cbenef,manual-cbenef-df,manual-cbenef-pr,manual-cbenef-sc,manual-cbenef-rj' --local` → exit 0, 2.856 inclusões nas sete fontes disponíveis, RJ `sem-fonte`; repetição com `--forcar` → sem mudança. Ajustado o identificador textual do ato de DF na primeira coleta local e reconferida a base. `pnpm base` → exit 0. Comparação extração/SQLite: 62.832 campos sem diferenças. Dos 2.844 registros de códigos (2.838 distintos), 266 encerrados e um futuro. Os 2.813 destinos de código das sete UFs no inventário têm correspondente oficial, 652 destinos RJ permanecem pendentes.
+- Atualizados sete CSVs, três transcrições, quatro modelos, metadados, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha cBenef](fontes/cbenef.md) e sprint. Toda a execução foi local. Tarefa 10 utiliza a base disponível; RJ aguarda a fonte.
 
 ## Recomendações
 

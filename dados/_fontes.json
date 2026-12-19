@@ -132,6 +132,55 @@
     "ultimo_hash": "",
     "url": "dados/manuais/antidumping_ncm.xlsx"
   },
+  "manual-cbenef-df": {
+    "formato": "xlsx",
+    "id": "manual-cbenef-df",
+    "nome": "Tabela cBenef × CST DF — transcrição oficial",
+    "orgao": "Indagatrix",
+    "registros": 271,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "66344b23b43b3d1d01fb03bfbe58385463bd3b2bf3c2afa0f4351c739012ce0a",
+    "url": "dados/manuais/cbenef-df.xlsx"
+  },
+  "manual-cbenef-pr": {
+    "formato": "xlsx",
+    "id": "manual-cbenef-pr",
+    "nome": "Tabela cBenef × CST PR — transcrição oficial",
+    "orgao": "Indagatrix",
+    "registros": 503,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "f6e0ee73fc754655ed5d9a6e1f4a34d45d135f5c9ec1e9471fb6308e8b0fbb6a",
+    "url": "dados/manuais/cbenef-pr.xlsx"
+  },
+  "manual-cbenef-rj": {
+    "formato": "xlsx",
+    "id": "manual-cbenef-rj",
+    "mensagem": "planilha manual ainda não preenchida: dados/manuais/cbenef-rj.xlsx",
+    "nome": "Tabela cBenef × CST RJ — transcrição oficial",
+    "orgao": "Indagatrix",
+    "registros": 0,
+    "situacao": "sem-fonte",
+    "ultima_coleta": "",
+    "ultima_mudanca": "",
+    "ultimo_hash": "",
+    "url": "dados/manuais/cbenef-rj.xlsx"
+  },
+  "manual-cbenef-sc": {
+    "formato": "xlsx",
+    "id": "manual-cbenef-sc",
+    "nome": "Tabela cBenef × CST SC — transcrição oficial",
+    "orgao": "Indagatrix",
+    "registros": 666,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "3a848eb76fa05fdd9d01204765d1394e7447c5b5416adea5a833a12716bd9f2f",
+    "url": "dados/manuais/cbenef-sc.xlsx"
+  },
   "manual-monofasico_ncm": {
     "formato": "xlsx",
     "id": "manual-monofasico_ncm",
@@ -267,6 +316,54 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "f8e2c6d3982e5c325ce3e579be009665576b73ac2be2b1434a8163e0e54971c7",
     "url": "https://www.gov.br/siscomex/pt-br/informacoes/importacao"
+  },
+  "sefaz-es-cbenef": {
+    "formato": "xlsx",
+    "id": "sefaz-es-cbenef",
+    "nome": "Tabela cBenef × CST ES",
+    "orgao": "SEFAZ-ES",
+    "registros": 251,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "a4571e74f324b6afa8081f0090fc2195e702839e5f28972286633bedacd78f10",
+    "url": "https://sefaz.es.gov.br/codigos-de-beneficios-fiscais-cbenef"
+  },
+  "sefaz-go-cbenef": {
+    "formato": "html",
+    "id": "sefaz-go-cbenef",
+    "nome": "Tabela cBenef × CST GO",
+    "orgao": "Secretaria da Economia de Goiás",
+    "registros": 305,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "42c1a6ee94a2c9e2d2b2a34d2e493b1931f92c0426681dfe871246ed70195855",
+    "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/Secretario/IN/IN_1518_2022.htm"
+  },
+  "sefaz-rs-cbenef": {
+    "formato": "xlsx",
+    "id": "sefaz-rs-cbenef",
+    "nome": "Tabela cBenef × CST RS",
+    "orgao": "SEFAZ-RS",
+    "registros": 543,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "09be989883e832f27f81a77f578dd42fd18078a6c0df0bfef032d4e31757b162",
+    "url": "https://atendimento.receita.rs.gov.br/central-de-conteudo"
+  },
+  "sefaz-sp-cbenef": {
+    "formato": "xlsx",
+    "id": "sefaz-sp-cbenef",
+    "nome": "Tabela cBenef × CST SP",
+    "orgao": "SEFAZ-SP",
+    "registros": 317,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "708e615b359eba833c109aa8ace703046f6cbeb8bcb07b4f144ea17cb7cb6a6a",
+    "url": "https://portal.fazenda.sp.gov.br/servicos/nfe/Paginas/cBenef.aspx"
   },
   "siscomex-atributos-duimp": {
     "formato": "zip",

@@ -11,6 +11,7 @@ import { ErroSemFonte, type Importador } from '../src/tipos.ts';
 import { importadorConfazCst } from '../src/fontes/confaz-cst.ts';
 import { importadorRfbCst } from '../src/fontes/rfb-cst.ts';
 import { importadorSvrsCclassTrib } from '../src/fontes/svrs-cclasstrib.ts';
+import { importadoresCbenefXlsx } from '../src/fontes/cbenef.ts';
 
 type Ncm = { codigo: string; descricao: string };
 const tabelaNcm: DefinicaoTabela<Ncm> = {
@@ -70,6 +71,27 @@ const dois = json([
 ]);
 
 describe('rodar', () => {
+  test('cBenef isola as partições estaduais inclusive quando uma fonte falha', async () => {
+    const fonte = (uf: string) => {
+      const bytes = readFileSync(new URL(`./fixtures/sefaz-${uf}-cbenef/bruto.xlsx`, import.meta.url));
+      const imp = importadoresCbenefXlsx.find((i) => i.id === `sefaz-${uf}-cbenef`)!;
+      return { ...imp, baixar: async () => ({ bytes, url: `fixture:${uf}`, extensao: 'xlsx' }) };
+    };
+    const sp = fonte('sp'), es = fonte('es');
+    const o = opcoes(fetchFalso([]), { local: true });
+    await rodar([sp], o);
+    const spCsv = join(o.dadosDir, 'cbenef-sp.csv');
+    const antes = readFileSync(spCsv);
+    const r = await rodar([es], o);
+    expect(r.fontes[es.id]?.situacao).toBe('ok');
+    const esCsv = join(o.dadosDir, 'cbenef-es.csv');
+    const antesEs = readFileSync(esCsv);
+    expect(readFileSync(spCsv)).toEqual(antes);
+    const falha = await rodar([{ ...sp, baixar: es.baixar }], { ...o, hoje: '2026-12-20' });
+    expect(falha.fontes[sp.id]?.situacao).toBe('extracao-falhou');
+    expect(readFileSync(spCsv)).toEqual(antes);
+    expect(readFileSync(esCsv)).toEqual(antesEs);
+  });
   test('SVRS grava CST, detalhes e cClassTrib sem alterar os cinco sistemas anteriores', async () => {
     const confaz = readFileSync(new URL('./fixtures/confaz-cst/bruto.html', import.meta.url), 'utf8');
     const svrs = readFileSync(new URL('./fixtures/svrs-cclasstrib/bruto.html', import.meta.url), 'utf8');

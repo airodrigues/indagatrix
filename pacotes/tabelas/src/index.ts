@@ -185,6 +185,22 @@ export const isAnexo2027 = definir({
     aliquota_ad_valorem: percentualIs, aliquota_especifica: percentualIs, ajuste_pp: z.string().regex(/^(?:[+-]?\d+(?:\.\d+)?)?$/), percentual_reducao: percentualIs },
 });
 
+export const ufsCbenef = ['DF', 'ES', 'GO', 'PR', 'RJ', 'RS', 'SC', 'SP'] as const;
+const ufCbenef = z.enum(ufsCbenef);
+const arquivoCbenef = (uf: string) => `cbenef-${ufCbenef.parse(uf).toLowerCase()}.csv`;
+export const cbenef = {
+  ...definir({
+    nome: 'cbenef',
+    campos: ['uf', 'codigo', 'tipo_registro', 'descricao', 'descricao_nfa', 'base_legal', 'beneficio', 'tributo', 'simples_nacional',
+      'csts', 'cst_indicadores', 'observacao', 'inicio', 'inicio_fonte', 'fim_fonte', 'nota_vigencia', 'situacao_fonte', 'versao_fonte', 'url_fonte'] as const,
+    chave: (r) => `${r.uf}+${r.tipo_registro}+${r.codigo}+${r.inicio}`,
+    formas: { uf: ufCbenef, tipo_registro: z.enum(['codigo', 'sem-preenchimento', 'sem-cbenef']), inicio: z.union([z.iso.date(), z.literal('')]),
+      csts: z.string().regex(/^(?:\d{2}(?:;\d{2})*)?$/), situacao_fonte: z.enum(['', 'revogado', 'sem-vigencia']) },
+  }),
+  arquivo: (r: { uf: string }) => arquivoCbenef(r.uf),
+  arquivos: ufsCbenef.map(arquivoCbenef),
+};
+
 const indicadorIndOp = z.enum(['S', 'N', '']);
 export const cindop = definir({
   nome: 'cindop',
@@ -330,5 +346,5 @@ export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef,
 ];

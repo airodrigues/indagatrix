@@ -7,6 +7,8 @@ import { ErroSemFonte, type Importador, type Rejeicao } from './tipos.ts';
 
 export interface DefinicaoManual<T extends Record<string, string>> {
   tabela: DefinicaoTabela<T>;
+  id?: string;
+  nomeModelo?: string;
   /** dados/manuais/<x>.xlsx (relativo à raiz do repositório) ou caminho absoluto. */
   arquivo: string;
   /** Motivo de recusa, ou null se a linha vale. */
@@ -51,7 +53,7 @@ function normalizarData(s: string, coluna: string): string | undefined {
 export function importadorManual<T extends Record<string, string>>(d: DefinicaoManual<T>): Importador {
   const tabela = d.tabela;
   return {
-    id: `manual-${tabela.nome}`,
+    id: d.id ?? `manual-${tabela.nome}`,
     nome: NOME_FONTE_MANUAL,
     orgao: 'Indagatrix',
     url: d.arquivo,

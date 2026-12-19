@@ -1,0 +1,1030 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,uf,codigo,tipo_registro,descricao,descricao_nfa,base_legal,beneficio,tributo,simples_nacional,csts,cst_indicadores,observacao,inicio,inicio_fonte,fim_fonte,nota_vigencia,situacao_fonte,versao_fonte,url_fonte
+ES+codigo+ES000001+2003-11-17,2003-11-17,2032-12-31,"Art. 4º, XIII da Lei 7.000/01
+Art. 4º, XIV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000001,codigo,"Operações relativas ao fornecimento de energia elétrica e prestações de serviços de comunicação feitas por qualquer meio, aos templos de qualquer culto.",,"Art. 4º, XIII da Lei 7.000/01
+Art. 4º, XIV do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2003-11-17,2003-11-17,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000002+2002-01-01,2002-01-01,,"Art. 4º, I da Lei 7.000/01
+Art. 4º, I do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000002,codigo,"Operações com livros, jornais, periódicos e o papel destinado a sua impressão.",,"Art. 4º, I da Lei 7.000/01
+Art. 4º, I do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000003+2005-09-28,2005-09-28,,"Art. 4º, II da Lei 7.000/01
+Art. 4º, II do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000003,codigo,Operações que destinem mercadorias para o exterior ou equiparados.,,"Art. 4º, II da Lei 7.000/01
+Art. 4º, II do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2005-09-28,2005-09-28,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000004+2002-01-01,2002-01-01,,"Art. 4º, III da Lei 7.000/01
+Art. 4º, III do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000004,codigo,"Operações interestaduais relativas à energia elétrica e petróleo, quando destinados à industrialização ou à comercialização.",,"Art. 4º, III da Lei 7.000/01
+Art. 4º, III do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000005+2002-01-01,2002-01-01,,"Art. 4º, IV da Lei 7.000/01
+Art. 4º, IV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000005,codigo,"Operações com ouro, quando definido em lei como ativo financeiro ou instrumento cambial.",,"Art. 4º, IV da Lei 7.000/01
+Art. 4º, IV do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000006+2002-01-01,2002-01-01,,"Art. 4º, V da Lei 7.000/01
+Art. 4º, V do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000006,codigo,Operações sobre as quais incide ISS.,,"Art. 4º, V da Lei 7.000/01
+Art. 4º, V do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000007+2002-01-01,2002-01-01,,"Art. 4º, VI da Lei 7.000/01
+Art. 4º, VI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000007,codigo,"Operações de que decorra a transferência de propriedade de estabelecimento industrial, comercial ou de outra espécie.",,"Art. 4º, VI da Lei 7.000/01
+Art. 4º, VI do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000008+2002-01-01,2002-01-01,,"Art. 4º, VII da Lei 7.000/01
+Art. 4º, VII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000008,codigo,Operações decorrentes de alienação fiduciária em garantia.,,"Art. 4º, VII da Lei 7.000/01
+Art. 4º, VII do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000009+2002-01-01,2002-01-01,,"Art. 4º, VIII da Lei 7.000/01
+Art. 4º, VIII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000009,codigo,Operações de arrendamento mercantil.,,"Art. 4º, VIII da Lei 7.000/01
+Art. 4º, VIII do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000010+2002-01-01,2002-01-01,,"Art. 4º, IX da Lei 7.000/01
+Art. 4º, IX do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000010,codigo,Operações de que decorra a transferência de bens móveis salvados de sinistro para companhias seguradoras.,,"Art. 4º, IX da Lei 7.000/01
+Art. 4º, IX do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000011+2002-01-01,2002-01-01,,"Art. 4º, X da Lei 7.000/01
+Art. 4º, XI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000011,codigo,"Saídas de mercadorias com destino a depósito fechado do próprio contribuinte, localizado neste Estado.",,"Art. 4º, X da Lei 7.000/01
+Art. 4º, XI do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000012+2002-01-01,2002-01-01,,"Art. 4º, XI da Lei 7.000/01
+Art. 4º, XII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000012,codigo,Saídas de mercadorias com destino a armazém geral situado neste Estado.,,"Art. 4º, XI da Lei 7.000/01
+Art. 4º, XII do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000013+2002-01-01,2002-01-01,,"Art. 4º, XII da Lei 7.000/01
+Art. 4º, XIII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000013,codigo,"Saída de mercadorias de depósitos fechados e armazéns gerais, em retorno.",,"Art. 4º, XII da Lei 7.000/01
+Art. 4º, XIII do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-01-01,2002-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000014+2002-10-26,2002-10-26,,"Art. 4º, X do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000014,codigo,Saídas de bens em decorrência de comodato ou locação.,,"Art. 4º, X do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2002-10-26,2002-10-26,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000015+2005-09-28,2005-09-28,,"Art. 4º, XIV da Lei 7.000/01
+Art. 4º, XV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000015,codigo,Serviço de comunicação por radiodifusão sonora e de sons e imagens de recepção livre e gratuita.,,"Art. 4º, XIV da Lei 7.000/01
+Art. 4º, XV do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2005-09-28,2005-09-28,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000016+2017-07-12,2017-07-12,,"Art. 4º, XV da Lei 7.000/01
+Art. 4º, XVI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000016,codigo,"Entrada de mercadorias importadas do exterior para depósito em estabelecimento exclusivamente prestador de serviços de armazém geral situado neste Estado, e sua posterior saída para destinatário localizado em outra unidade da Federação.",,"Art. 4º, XV da Lei 7.000/01
+Art. 4º, XVI do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2017-07-12,2017-07-12,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000017+2022-08-05,2022-08-05,,"Art. 1º da Lei 11.692/22
+Art. 4º, XIV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000017,codigo,Operações de fornecimento de água canalizada às igrejas e de templos de qualquer culto.,,"Art. 1º da Lei 11.692/22
+Art. 4º, XIV do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2022-08-05,2022-08-05,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES000018+2022-06-29,2022-06-29,,"Art. 4º, XVII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES000018,codigo,Serviços de transmissão e distribuição e encargos setoriais vinculados às operações com energia elétrica.,,"Art. 4º, XVII do RICMS/ES",,,SIM,30;41,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":"""",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Não Incidência ou Imunidade do ICMS,2022-06-29,2022-06-29,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100001+2018-03-01,2018-03-01,2032-12-31,"Art. 5º-D da Lei 7.000/01
+Convênio ICMS 190/17
+Lei nº 11.253/2021",2026-12-19,,sefaz-es-cbenef,ES,ES100001,codigo,"Operações de energia elétrica na quantidade correspondente à soma de energia elétrica injetada na rede com créditos de energia ativa, oriundos de micro e minigeração distribuída de energia fotovoltaica aderentes ao Sistema de Compensação de Energia Elétrica, conforme disposições do art. 5º-D da Lei 7.000/2001.",,"Art. 5º-D da Lei 7.000/01
+Convênio ICMS 190/17
+Lei nº 11.253/2021",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2018-03-01,2018-03-01,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100002+2018-12-03,2018-12-03,,"Art. 5º, § 7º da Lei 7.000/01
+Art. 5º, CLXXXVI do RICMS/ES
+Convênio ICMS 57/17
+Convênio ICMS 84/18",2026-12-19,,sefaz-es-cbenef,ES,ES100002,codigo,"Operações internas, interestaduais e de importação com medicamentos destinados ao tratamento da AME.",,"Art. 5º, § 7º da Lei 7.000/01
+Art. 5º, CLXXXVI do RICMS/ES
+Convênio ICMS 57/17
+Convênio ICMS 84/18",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2018-12-03,2018-12-03,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100003+2019-10-07,2019-10-07,,"Art. 5º, § 9º da Lei 7.000/01
+Anexo III, item 4 da Lei 7.000/01
+Convênio ICMS 28/19",2026-12-19,,sefaz-es-cbenef,ES,ES100003,codigo,"Compra de veículo novo habitualmente destinado ao transporte privado de passageiros, intermediado por aplicativos via internet.",,"Art. 5º, § 9º da Lei 7.000/01
+Anexo III, item 4 da Lei 7.000/01
+Convênio ICMS 28/19",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2019-10-07,2019-10-07,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100004+2020-01-28,2020-01-28,,"Art. 5º, § 11 da Lei 7.000/01",2026-12-19,,sefaz-es-cbenef,ES,ES100004,codigo,Aquisições de máquinas e equipamentos por contribuintes estabelecidos nos Municípios abrangidos por estado de emergência ou de calamidade pública motivados pela chuva.,,"Art. 5º, § 11 da Lei 7.000/01",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2020-01-28,2020-01-28,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100005+2021-11-29,2021-11-29,,"Art. 5º-E da Lei 7.000/01
+Art. 5º, CLXXXIV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES100005,codigo,"Operações de saídas internas de arroz, com destino a consumidor final.",,"Art. 5º-E da Lei 7.000/01
+Art. 5º, CLXXXIV do RICMS/ES",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-11-29,2021-11-29,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100006+2021-11-29,2021-11-29,,"Art. 5º-F da Lei 7.000/01
+Art. 5º, CLXXXV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES100006,codigo,"Operações de saídas internas de feijão, com destino a consumidor final.",,"Art. 5º-F da Lei 7.000/01
+Art. 5º, CLXXXV do RICMS/ES",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-11-29,2021-11-29,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100007+2022-05-25,2022-05-25,2032-12-31,Art. 5º-G da Lei 7.000/01,2026-12-19,,sefaz-es-cbenef,ES,ES100007,codigo,Saída interna de pedra britada.,,Art. 5º-G da Lei 7.000/01,,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-05-25,2022-05-25,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100008+2022-07-18,2022-07-18,2032-12-31,Art. 5º-H da Lei 7.000/01,2026-12-19,,sefaz-es-cbenef,ES,ES100008,codigo,"Operações internas de saída de lajes pré-moldadas, tijolos cerâmicos, blocos de concreto, telhas cerâmicas, tijoleiras de cerâmica, etc.",,Art. 5º-H da Lei 7.000/01,,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-07-18,2022-07-18,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100009+2022-12-26,2022-12-26,,Art. 5º-I da Lei 7.000/01,2026-12-19,,sefaz-es-cbenef,ES,ES100009,codigo,Operações internas de saída de pão francês ou de sal.,,Art. 5º-I da Lei 7.000/01,,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-12-26,2022-12-26,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100010+2002-10-25,2002-10-25,,"Art. 5º, I do RICMS/ES
+Convênio ICMS 88/91",2026-12-19,,sefaz-es-cbenef,ES,ES100010,codigo,"Saída de vasilhames, recipientes e embalagens",,"Art. 5º, I do RICMS/ES
+Convênio ICMS 88/91",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100011+2002-10-25,2002-10-25,,"Art. 5º, III do RICMS/ES
+Convênio ICMS 62/97",2026-12-19,,sefaz-es-cbenef,ES,ES100011,codigo,"Recebimento, do exterior, de máquinas, aparelhos e equipamentos recebidos em doação ou adquiridos pelo Serviço Nacional de Aprendizagem Industrial – SENAI",,"Art. 5º, III do RICMS/ES
+Convênio ICMS 62/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100012+2005-02-15,2005-02-15,,"Art. 5º, IV do RICMS/ES
+Convênio ICMS 93/98
+Convênio ICMS 111/04",2026-12-19,,sefaz-es-cbenef,ES,ES100012,codigo,"Operações de importação beneficiada com as isenções previstas na Lei federal n.º 8.010, de 29 /03/ 1990 (bens destinados à pesquisa científica e tecnológica).",,"Art. 5º, IV do RICMS/ES
+Convênio ICMS 93/98
+Convênio ICMS 111/04",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-02-15,2005-02-15,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100013+2002-10-25,2002-10-25,,"Art. 5º, VII do RICMS/ES
+Convênio ICMS 20/89
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100013,codigo,"Fornecimento, para consumo residencial, de energia elétrica até 50 kwh mensais ou 250kwh mensais, quando gerada por fonte termelétrica em sistema isolado.",,"Art. 5º, VII do RICMS/ES
+Convênio ICMS 20/89
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100014+2002-10-25,2002-10-25,,"Art. 5º, VIII do RICMS/ES
+Convênio ICMS 37/89
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100014,codigo,Prestação de serviço de transporte de passageiros.,,"Art. 5º, VIII do RICMS/ES
+Convênio ICMS 37/89
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100015+2002-10-25,2002-10-25,,"Art. 5º, IX do RICMS/ES
+Convênio ICMS 08/89
+Convênio ICMS 102/96",2026-12-19,,sefaz-es-cbenef,ES,ES100015,codigo,"Serviço local de difusão sonora, visando o combate à sonegação.",,"Art. 5º, IX do RICMS/ES
+Convênio ICMS 08/89
+Convênio ICMS 102/96",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100016+2002-10-25,2002-10-25,,"Art. 5º, X do RICMS/ES
+Convênio ICMS 44/75
+Convênio ICMS 68/90
+Convênio ICMS 124/93",2026-12-19,,sefaz-es-cbenef,ES,ES100016,codigo,"Saída, exceto quando destinada à industrialização, e a respectiva prestação de serviços de transporte, de flores, funcho e frutas secas, produtos hortícolas, ovos, caprinos, etc.",,"Art. 5º, X do RICMS/ES
+Convênio ICMS 44/75
+Convênio ICMS 68/90
+Convênio ICMS 124/93",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100017+2002-10-25,2002-10-25,,"Art. 5º, XI do RICMS/ES
+Convênio ICMS 80/95",2026-12-19,,sefaz-es-cbenef,ES,ES100017,codigo,"Recebimento, por doação, de produtos importados, do exterior, diretamente por órgãos ou entidades da administração pública direta ou indireta, fundações ou entidades beneficentes ou de assistência social.",,"Art. 5º, XI do RICMS/ES
+Convênio ICMS 80/95",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100018+2002-10-25,2002-10-25,,"Art. 5º, XII do RICMS/ES
+Convênio ICMS 55/89",2026-12-19,,sefaz-es-cbenef,ES,ES100018,codigo,"Entrada, decorrente de importação, e a posterior saída, de mercadorias doadas por organizações internacionais ou estrangeiras, para distribuição gratuita em programas implementados por instituição educacional ou de assistência social.",,"Art. 5º, XII do RICMS/ES
+Convênio ICMS 55/89",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100019+2002-10-25,2002-10-25,,"Art. 5º, XIII do RICMS/ES
+Convênio ICMS 26/75
+Convênio ICMS 39/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100019,codigo,"Saída de mercadorias em decorrência de doações a entidades, para assistência a vítimas de calamidade pública.",,"Art. 5º, XIII do RICMS/ES
+Convênio ICMS 26/75
+Convênio ICMS 39/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100020+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 78/92
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100020,codigo,Saída de mercadoria decorrente de doação efetuada à Secretaria de Estado da Educação.,,"Art. 5º, XIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 78/92
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100021+2002-10-25,2002-10-25,,"Art. 5º, XVI do RICMS/ES
+Convênio ICMS 136/94",2026-12-19,,sefaz-es-cbenef,ES,ES100021,codigo,"Saída de produtos alimentícios, considerados ""perdas"", com destino aos estabelecimentos do Banco de Alimentos (Food Bank) e do Instituto de Integração e de Promoção da Cidadania (INTEGRA).",,"Art. 5º, XVI do RICMS/ES
+Convênio ICMS 136/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100022+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 57/98
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100022,codigo,"Saídas de mercadorias, em decorrência de doação a órgãos e entidades da administração pública ou a entidades assistenciais, para assistência às vítimas de situação de seca nacionalmente reconhecida.",,"Art. 5º, XVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 57/98
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100023+2002-10-25,2002-10-25,,"Art. 5º, XVIII do RICMS/ES
+Convênio ICMS 15/00",2026-12-19,,sefaz-es-cbenef,ES,ES100023,codigo,"Saída de material de consumo, equipamentos e outros bens móveis doados pela EMBRATEL.",,"Art. 5º, XVIII do RICMS/ES
+Convênio ICMS 15/00",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100024+2004-09-30,2004-09-30,,"Art. 5º, XIX do RICMS/ES
+Convênio ICMS 35/77
+Convênio ICMS 46/90
+Convênio ICMS 12/04
+Convênio ICMS 74/04",2026-12-19,,sefaz-es-cbenef,ES,ES100024,codigo,"Operações realizadas com reprodutores e matrizes de animais vacuns, ovinos, suínos e bufalinos.",,"Art. 5º, XIX do RICMS/ES
+Convênio ICMS 35/77
+Convênio ICMS 46/90
+Convênio ICMS 12/04
+Convênio ICMS 74/04",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2004-09-30,2004-09-30,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100025+2011-04-01,2011-04-01,,"Art. 5º, XX do RICMS/ES
+Convênio ICMS 25/83
+Convênio ICMS 43/90
+Convênio ICMS 124/93",2026-12-19,,sefaz-es-cbenef,ES,ES100025,codigo,Saída interna de leite in natura.,,"Art. 5º, XX do RICMS/ES
+Convênio ICMS 25/83
+Convênio ICMS 43/90
+Convênio ICMS 124/93",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-04-01,2011-04-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100026+2019-05-01,2019-05-01,,"Art. 5º, XXI do RICMS/ES
+Anexo III, item 1 da Lei 7.000/01
+Convênio ICMS 10/02
+Convênio ICMS 01/19",2026-12-19,,sefaz-es-cbenef,ES,ES100026,codigo,Operações com medicamento destinado ao tratamento dos portadores do vírus da AIDS.,,"Art. 5º, XXI do RICMS/ES
+Anexo III, item 1 da Lei 7.000/01
+Convênio ICMS 10/02
+Convênio ICMS 01/19",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2019-05-01,2019-05-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100027+2002-10-25,2002-10-25,,"Art. 5º, XXII do RICMS/ES
+Convênio ICMS 40/75
+Convênio ICMS 41/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100027,codigo,"Operações com produtos farmacêuticos, realizadas entre órgãos ou entidades públicas.",,"Art. 5º, XXII do RICMS/ES
+Convênio ICMS 40/75
+Convênio ICMS 41/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100028+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 41/91
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100028,codigo,Operação de importação de medicamentos pela Associação de Pais e Amigos dos Excepcionais (APAE).,,"Art. 5º, XXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 41/91
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100029+2019-05-01,2019-05-01,,"Art. 5º, XXIV do RICMS/ES
+Anexo III, item 3 da Lei 7.000/01
+Convênio ICMS 162/94
+Convênio ICMS 03/19",2026-12-19,,sefaz-es-cbenef,ES,ES100029,codigo,Operações com medicamentos destinados ao tratamento de câncer.,,"Art. 5º, XXIV do RICMS/ES
+Anexo III, item 3 da Lei 7.000/01
+Convênio ICMS 162/94
+Convênio ICMS 03/19",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2019-05-01,2019-05-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100030+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XXV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 95/98
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100030,codigo,"Operações de importação, pela Fundação Nacional de Saúde e pelo Ministério da Saúde, de produtos destinados às campanhas de vacinação e de combate à dengue, à malária e à febre amarela e outros agravos.",,"Art. 5º, XXV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 95/98
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100031+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XXVI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 87/02
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100031,codigo,"Operações com fármacos e medicamentos destinados a órgãos da Administração Pública Direta Federal, Estadual e Municipal.",,"Art. 5º, XXVI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 87/02
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100032+2002-10-25,2002-10-25,,"Art. 5º, XXVIII do RICMS/ES
+Convênio ICMS 01/75
+Convênio ICMS 35/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100032,codigo,"Fornecimento de refeições, nos termos especificados.",,"Art. 5º, XXVIII do RICMS/ES
+Convênio ICMS 01/75
+Convênio ICMS 35/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100033+2002-10-25,2002-10-25,,"Art. 5º, XXIX do RICMS/ES
+V Convênio do RJ de 1968
+Convênio ICMS 12/85
+Convênio ICMS 31/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100033,codigo,"Saída, real ou simbólica, de sucata.",,"Art. 5º, XXIX do RICMS/ES
+V Convênio do RJ de 1968
+Convênio ICMS 12/85
+Convênio ICMS 31/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100034+2002-10-25,2002-10-25,,"Art. 5º, XXX do RICMS/ES
+Convênio AE 05/72
+Protocolo AE 09/73
+Convênio ICMS 33/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100034,codigo,"Saída, de estabelecimento de concessionária de serviços públicos de energia elétrica ou de telecomunicações, de bens destinados à utilização em suas próprias instalações.",,"Art. 5º, XXX do RICMS/ES
+Convênio AE 05/72
+Protocolo AE 09/73
+Convênio ICMS 33/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100035+2002-10-25,2002-10-25,,"Art. 5º, XXXI do RICMS/ES
+Convênio ICMS 38/82
+Convênio ICMS 52/90
+Convênio ICMS 121/95",2026-12-19,,sefaz-es-cbenef,ES,ES100035,codigo,"Saída de mercadorias de produção própria, promovida por instituição de assistência social e educação.",,"Art. 5º, XXXI do RICMS/ES
+Convênio ICMS 38/82
+Convênio ICMS 52/90
+Convênio ICMS 121/95",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100036+2002-10-25,2002-10-25,,"Art. 5º, XXXII do RICMS/ES
+I Convênio do RJ de 1967
+Convênio de Cuiabá de 1967
+Convênio ICMS 30/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100036,codigo,Saída e retorno de mercadorias com destino a exposições ou feiras.,,"Art. 5º, XXXII do RICMS/ES
+I Convênio do RJ de 1967
+Convênio de Cuiabá de 1967
+Convênio ICMS 30/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100037+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XXXIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 32/95
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100037,codigo,"Saídas internas de veículos automotores, máquinas e equipamentos, quando adquiridos por corpos de bombeiros voluntários.",,"Art. 5º, XXXIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 32/95
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100038+2002-10-25,2002-10-25,,"Art. 5º, XXXV do RICMS/ES
+Convênio ICMS 34/92",2026-12-19,,sefaz-es-cbenef,ES,ES100038,codigo,"Saída interna de veículos, quando adquiridos pela Secretaria de Estado de Segurança Pública e pela Secretaria de Estado da Fazenda.",,"Art. 5º, XXXV do RICMS/ES
+Convênio ICMS 34/92",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100039+2002-10-25,2002-10-25,,"Art. 5º, XXXVI do RICMS/ES
+Convênio ICMS 12/93
+Convênio ICMS 91/93",2026-12-19,,sefaz-es-cbenef,ES,ES100039,codigo,"Saída interna com peças de argamassa armada, destinada à obras objeto de convênio ou contrato firmados com a Administração Pública.",,"Art. 5º, XXXVI do RICMS/ES
+Convênio ICMS 12/93
+Convênio ICMS 91/93",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100040+2002-10-25,2002-10-25,,"Art. 5º, XXXVII do RICMS/ES
+Convênio ICMS 32/75
+Convênio ICMS 40/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100040,codigo,Saída de produtos típicos de artesanato regional.,,"Art. 5º, XXXVII do RICMS/ES
+Convênio ICMS 32/75
+Convênio ICMS 40/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100041+2014-02-19,2014-02-19,,"Art. 5º, XXXVIII do RICMS/ES
+Convênio ICMS 91/91
+Convênio ICMS 04/14",2026-12-19,,sefaz-es-cbenef,ES,ES100041,codigo,Saída de produtos industrializados promovidas por lojas francas (free shops) instaladas nas zonas primárias dos aeroportos de categoria internacional.,,"Art. 5º, XXXVIII do RICMS/ES
+Convênio ICMS 91/91
+Convênio ICMS 04/14",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2014-02-19,2014-02-19,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100042+2002-10-25,2002-10-25,,"Art. 5º, XXXIX do RICMS/ES
+Convênio ICMS 30/96",2026-12-19,,sefaz-es-cbenef,ES,ES100042,codigo,Serviço de transporte ferroviário de carga vinculado às operações de exportação e importação de países signatários do Acordo sobre o Transporte Internacional.,,"Art. 5º, XXXIX do RICMS/ES
+Convênio ICMS 30/96",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100043+2002-10-25,2002-10-25,,"Art. 5º, XL do RICMS/ES
+Convênio ICMS 70/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100043,codigo,"Saída interna e retorno de bens integrados ao ativo imobilizado, de moldes, matrizes, gabaritos, padrões, chapelonas, modelos e estampas.",,"Art. 5º, XL do RICMS/ES
+Convênio ICMS 70/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100044+2002-10-25,2002-10-25,,"Art. 5º, XLI do RICMS/ES
+Convênio ICMS 70/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100044,codigo,"Saída interna, entre estabelecimentos de uma mesma empresa, de bens integrados ao ativo imobilizado.",,"Art. 5º, XLI do RICMS/ES
+Convênio ICMS 70/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100044+2026-05-28,2026-05-28,2026-12-21,"Art. 5º, XLI do RICMS/ES
+Convênio ICMS 77/19
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100044,codigo,"Valor do imposto destinado pelos contribuintes a projetos culturais credenciados pela Secretaria de Estado da Cultura,",,"Art. 5º, XLI do RICMS/ES
+Convênio ICMS 77/19
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2026-05-28,2026-05-28,2026-12-21,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100045+2002-10-25,2002-10-25,,"Art. 5º, XLII do RICMS/ES
+Convênio ICMS 88/91",2026-12-19,,sefaz-es-cbenef,ES,ES100045,codigo,"Saída decorrente de destroca de botijões vazios, destinados ao acondicionamento de GLP.",,"Art. 5º, XLII do RICMS/ES
+Convênio ICMS 88/91",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100046+2002-10-25,2002-10-25,,"Art. 5º, XLIII do RICMS/ES
+Convênio ICMS 35/92",2026-12-19,,sefaz-es-cbenef,ES,ES100046,codigo,Saída de trava-blocos para a construção de casas populares.,,"Art. 5º, XLIII do RICMS/ES
+Convênio ICMS 35/92",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100047+2002-10-25,2002-10-25,,"Art. 5º, XLIV do RICMS/ES
+Convênio ICMS 01/91",2026-12-19,,sefaz-es-cbenef,ES,ES100047,codigo,"Saída de papel-moeda, moeda metálica e cupom de distribuição de leite, promovida pela Casa da Moeda do Brasil.",,"Art. 5º, XLIV do RICMS/ES
+Convênio ICMS 01/91",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100048+2015-06-30,2015-06-30,,"Art. 5º, XLV do RICMS/ES
+Convênio ICMS 70/92
+Convênio ICMS 26/15",2026-12-19,,sefaz-es-cbenef,ES,ES100048,codigo,"Operações internas e interestaduais com oócito, embrião ou sêmen, congelado ou resfriado, de bovinos, ovinos, caprinos ou suínos.",,"Art. 5º, XLV do RICMS/ES
+Convênio ICMS 70/92
+Convênio ICMS 26/15",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2015-06-30,2015-06-30,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100049+2012-04-05,2012-04-05,,"Art. 5º, XLVI do RICMS/ES
+Convênio ICMS 65/88
+Convênio ICMS 36/97",2026-12-19,,sefaz-es-cbenef,ES,ES100049,codigo,"Saída de produtos constantes da lista anexa ao Convênio ICM 07/89, com destino à Zona Franca de Manaus.",,"Art. 5º, XLVI do RICMS/ES
+Convênio ICMS 65/88
+Convênio ICMS 36/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2012-04-05,2012-04-05,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100050+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XLVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 24/89
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100050,codigo,"Operações de entrada de mercadoria importadas para a industrialização de componentes e derivados de sangue, nos casos que especifica.",,"Art. 5º, XLVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 24/89
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100051+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XLVIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 38/91
+Convênio ICMS 226/23",2026-12-19,,sefaz-es-cbenef,ES,ES100051,codigo,"Aquisições de equipamentos e acessórios destinados às instituições que atendam aos portadores de deficiência física, auditiva, mental, visual e múltipla.",,"Art. 5º, XLVIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 38/91
+Convênio ICMS 226/23",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100052+2002-10-25,2002-10-25,,"Art. 5º, XLIX do RICMS/ES
+Convênio ICMS 85/94",2026-12-19,,sefaz-es-cbenef,ES,ES100052,codigo,"Saída interna de produtos resultantes do trabalho de reeducação dos detentos, promovida pelos estabelecimentos do sistema penitenciário deste Estado.",,"Art. 5º, XLIX do RICMS/ES
+Convênio ICMS 85/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100053+2010-05-13,2010-05-13,,"Art. 5º, L do RICMS/ES
+Convênio ICMS 59/91
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100053,codigo,"Saída de obra de arte, nas condições especificadas.",,"Art. 5º, L do RICMS/ES
+Convênio ICMS 59/91
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-05-13,2010-05-13,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100054+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, LI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 104/89
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100054,codigo,"Operação de importação de aparelhos, máquinas, equipamentos e instrumentos médico hospitalares ou técnico-científicos laboratoriais, sem similar produzido no país.",,"Art. 5º, LI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 104/89
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100055+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, LII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 05/98
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100055,codigo,"Operação de importação de equipamento médico hospitalar, sem similar produzido no País, realizada por clínica ou hospital que se comprometa a compensar este benefício.",,"Art. 5º, LII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 05/98
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100056+2002-10-25,2002-10-25,,"Art. 5º, LIV do RICMS/ES
+Convênio ICMS 54/91",2026-12-19,,sefaz-es-cbenef,ES,ES100056,codigo,"Saída interna de mudas de plantas, exceto as ornamentais.",,"Art. 5º, LIV do RICMS/ES
+Convênio ICMS 54/91",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100057+2021-04-01,2021-04-01,2027-12-31,"Art. 5º, LV do RICMS/ES
+Convênio ICMS 100/97
+Convênio ICMS 79/25",2026-12-19,,sefaz-es-cbenef,ES,ES100057,codigo,"Saída interna, dos seguintes insumos, estendido o benefício à remessa com destino à apicultura, à aquicultura, à avicultura, à cunicultura, à ranicultura e à sericultura e dispensada a anulação do crédito relativo à entrada",,"Art. 5º, LV do RICMS/ES
+Convênio ICMS 100/97
+Convênio ICMS 79/25",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-04-01,2021-04-01,2027-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100058+2002-10-25,2002-10-25,,"Art. 5º, LVII do RICMS/ES
+Convênio ICMS 48/93",2026-12-19,,sefaz-es-cbenef,ES,ES100058,codigo,"Operação de importação, por órgão da administração pública direta, suas autarquias e fundações, de mercadorias destinadas a integrar seu ativo fixo ou para seu uso ou consumo.",,"Art. 5º, LVII do RICMS/ES
+Convênio ICMS 48/93",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100059+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, LVIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 55/92
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100059,codigo,Saída de produtos que divulguem atividades da Fundação Pró-Tamar e do Programa Nacional de Proteção às Tartarugas Marinhas.,,"Art. 5º, LVIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 55/92
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100060+2002-10-25,2002-10-25,,"Art. 5º, LIX do RICMS/ES
+Convênio ICMS 10/75
+Convênio ICMS 36/90",2026-12-19,,sefaz-es-cbenef,ES,ES100060,codigo,Saída de materiais e equipamentos destinados à Itaipu Binacional.,,"Art. 5º, LIX do RICMS/ES
+Convênio ICMS 10/75
+Convênio ICMS 36/90",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100061+2010-11-26,2010-11-26,,"Art. 5º, LX do RICMS/ES
+Convênio ICMS 126/10",2026-12-19,,sefaz-es-cbenef,ES,ES100061,codigo,Operações com artigos e aparelhos ortopédicos e para fraturas e outros que especifica.,,"Art. 5º, LX do RICMS/ES
+Convênio ICMS 126/10",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-11-26,2010-11-26,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100062+2002-10-25,2002-10-25,,"Art. 5º, LXI do RICMS/ES
+Convênio ICMS 107/95",2026-12-19,,sefaz-es-cbenef,ES,ES100062,codigo,"Operação interna de fornecimento de energia elétrica e serviços de telecomunicação, destinada a consumo por órgãos da administração pública estadual direta e suas fundações e autarquias.",,"Art. 5º, LXI do RICMS/ES
+Convênio ICMS 107/95",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100063+2010-01-21,2010-01-21,,"Art. 5º, LXII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 64/95",2026-12-19,,sefaz-es-cbenef,ES,ES100063,codigo,Operações realizadas pela Empresa Brasileira de Pesquisa Agropecuária – EMBRAPA.,,"Art. 5º, LXII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 64/95",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-01-21,2010-01-21,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100064+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, LXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 42/95
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100064,codigo,"Operação de importação pela companhia estadual de saneamento, de produtos importados do exterior, destinados à implantação de projeto de saneamento básico.",,"Art. 5º, LXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 42/95
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100065+2002-10-25,2002-10-25,,"Art. 5º, LXIV do RICMS/ES
+Convênio ICMS 105/95",2026-12-19,,sefaz-es-cbenef,ES,ES100065,codigo,Saída interestadual e o respectivo retorno de equipamentos de propriedade da EMBRATEL.,,"Art. 5º, LXIV do RICMS/ES
+Convênio ICMS 105/95",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100066+2002-10-25,2002-10-25,,"Art. 5º, LXV do RICMS/ES
+Convênio ICMS 18/95",2026-12-19,,sefaz-es-cbenef,ES,ES100066,codigo,"Operação de importação com mercadorias ou bens, provenientes do exterior, na forma que especifica.",,"Art. 5º, LXV do RICMS/ES
+Convênio ICMS 18/95",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100067+2002-10-25,2002-10-25,,"Art. 5º, LXVI do RICMS/ES
+Convênio ICMS 29/90",2026-12-19,,sefaz-es-cbenef,ES,ES100067,codigo,"Saída, a título de distribuição gratuita, de amostra de produto.",,"Art. 5º, LXVI do RICMS/ES
+Convênio ICMS 29/90",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100068+2002-10-25,2002-10-25,,"Art. 5º, LXVII do RICMS/ES
+Convênio ICMS 04/97",2026-12-19,,sefaz-es-cbenef,ES,ES100068,codigo,Operação de venda do bem arrendado ao arrendatário.,,"Art. 5º, LXVII do RICMS/ES
+Convênio ICMS 04/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100069+2002-10-25,2002-10-25,,"Art. 5º, LXIX do RICMS/ES
+Convênio ICMS 68/97",2026-12-19,,sefaz-es-cbenef,ES,ES100069,codigo,Operação de importação e saída de mercadorias  em decorrência de aquisições efetuadas pelo executor do Projeto Gasoduto Brasil-Bolívia.,,"Art. 5º, LXIX do RICMS/ES
+Convênio ICMS 68/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100070+2002-10-25,2002-10-25,,"Art. 5º, LXXII do RICMS/ES
+Convênio ICMS 61/97",2026-12-19,,sefaz-es-cbenef,ES,ES100070,codigo,Operação de importação e internas com mercadorias destinadas à aplicação no sistema de informática da Secretaria de Estado da Fazenda (SEFAZ).,,"Art. 5º, LXXII do RICMS/ES
+Convênio ICMS 61/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100071+2012-04-05,2012-04-05,,"Art. 5º, LXXIII do RICMS/ES
+Convênio ICMS 65/88
+Convênio ICMS 25/08",2026-12-19,,sefaz-es-cbenef,ES,ES100071,codigo,"Saídas de produtos constantes da lista anexa ao Convênio ICM 07/89, de origem nacional, para comercialização ou industrialização nas Áreas de Livre Comércio.",,"Art. 5º, LXXIII do RICMS/ES
+Convênio ICMS 65/88
+Convênio ICMS 25/08",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2012-04-05,2012-04-05,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100072+2002-10-25,2002-10-25,,"Art. 5º, LXXIV do RICMS/ES
+Convênio ICMS 18/97",2026-12-19,,sefaz-es-cbenef,ES,ES100072,codigo,"Operação de transferência interestadual,  realizada pelas empresas prestadoras de serviços de transporte aéreo.",,"Art. 5º, LXXIV do RICMS/ES
+Convênio ICMS 18/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100073+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, LXXVI do RICMS/ES
+Anexo III, item 15 da Lei 7.000/01
+Convênio ICMS 38/01
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100073,codigo,Saídas internas e interestaduais de automóveis destinados a motoristas profissionais (taxistas).,,"Art. 5º, LXXVI do RICMS/ES
+Anexo III, item 15 da Lei 7.000/01
+Convênio ICMS 38/01
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100074+2002-10-25,2002-10-25,,"Art. 5º, LXXVII do RICMS/ES
+Convênio ICMS 04/79
+Convênio ICMS 47/90
+Convênio ICMS 124/93",2026-12-19,,sefaz-es-cbenef,ES,ES100074,codigo,Saída de produtos com destino a empresa nacional exportadora de serviços.,,"Art. 5º, LXXVII do RICMS/ES
+Convênio ICMS 04/79
+Convênio ICMS 47/90
+Convênio ICMS 124/93",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100075+2002-10-25,2002-10-25,,"Art. 5º, LXXVIII do RICMS/ES
+Convênio ICMS 70/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES100075,codigo,Operação interna com material de uso e consumo de um para outro estabelecimento da mesma empresa.,,"Art. 5º, LXXVIII do RICMS/ES
+Convênio ICMS 70/90
+Convênio ICMS 151/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100076+2002-10-25,2002-10-25,,"Art. 5º, LXXIX do RICMS/ES
+Convênio ICMS 158/94
+Convênio ICMS 90/97",2026-12-19,,sefaz-es-cbenef,ES,ES100076,codigo,"Operações destinadas a missões diplomáticas, repartições consulares e representações de organismos internacionais e respectivos funcionários estrangeiros.",,"Art. 5º, LXXIX do RICMS/ES
+Convênio ICMS 158/94
+Convênio ICMS 90/97",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100077+2021-12-27,2021-12-27,,"Art. 5º, LXXX do RICMS/ES
+Convênio ICMS 101/97
+Convênio ICMS 156/17",2026-12-19,,sefaz-es-cbenef,ES,ES100077,codigo,Operações com equipamentos e componentes para o aproveitamento das energias solar e eólica que especifica.,,"Art. 5º, LXXX do RICMS/ES
+Convênio ICMS 101/97
+Convênio ICMS 156/17",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-12-27,2021-12-27,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100078+2005-03-10,2005-03-10,,"Art. 5º, LXXXI do RICMS/ES
+Convênio ICMS 33/77
+Convênio ICMS 44/90
+Convênio ICMS 102/96",2026-12-19,,sefaz-es-cbenef,ES,ES100078,codigo,"Saída de embarcações construídas no País, e fornecimento de peças, partes e componentes, utilizados no reparo, no conserto e na reconstrução.",,"Art. 5º, LXXXI do RICMS/ES
+Convênio ICMS 33/77
+Convênio ICMS 44/90
+Convênio ICMS 102/96",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-03-10,2005-03-10,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100079+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, LXXXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 91/98
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100079,codigo,"Operação interna com veículos automotores adquiridos pela APAE, e prestação de serviços de transporte desses veículos.",,"Art. 5º, LXXXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 91/98
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100080+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, Art. 5º, LXXXIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 116/98
+Convênio ICMS 13/26",2026-12-19,,sefaz-es-cbenef,ES,ES100080,codigo,Operações com preservativos.,,"Art. 5º, Art. 5º, LXXXIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 116/98
+Convênio ICMS 13/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100081+2002-10-25,2002-10-25,,"Art. 5º, LXXXVI do RICMS/ES
+Convênio ICMS 93/91",2026-12-19,,sefaz-es-cbenef,ES,ES100081,codigo,Operação de importação de máquinas de limpar e selecionar frutas.,,"Art. 5º, LXXXVI do RICMS/ES
+Convênio ICMS 93/91",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100082+2002-10-25,2002-10-25,,"Art. 5º, LXXXVII do RICMS/ES
+Convênio ICMS 43/99",2026-12-19,,sefaz-es-cbenef,ES,ES100082,codigo,"Saída de microcomputadores usados, semi-novos, doados para escolas públicas especiais, associações e comunidades carentes.",,"Art. 5º, LXXXVII do RICMS/ES
+Convênio ICMS 43/99",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100083+2002-10-25,2002-10-25,,"Art. 5º, LXXXVIII do RICMS/ES
+Convênio ICMS 62/00",2026-12-19,,sefaz-es-cbenef,ES,ES100083,codigo,"Operações que envolvam aquisições para a construção das Usinas Hidrelétricas de São João e Bicame, pertencentes a Castelo Energética S.A.",,"Art. 5º, LXXXVIII do RICMS/ES
+Convênio ICMS 62/00",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100084+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XC do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 84/97
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100084,codigo,"Operações com produtos e equipamentos utilizados em diagnóstico de imuno-hematologia, sorologia e coagulação, destinados à Administração Pública.",,"Art. 5º, XC do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 84/97
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100085+2002-10-25,2002-10-25,,"Art. 5º, XCII do RICMS/ES
+Convênio ICMS 29/01",2026-12-19,,sefaz-es-cbenef,ES,ES100085,codigo,"Operações internas com lâmpadas fluorescentes compactas, a título de doação, para as unidades consumidoras residenciais de baixa renda.",,"Art. 5º, XCII do RICMS/ES
+Convênio ICMS 29/01",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100086+2002-10-25,2002-10-25,,"Art. 5º, XCIV do RICMS/ES
+Convênio ICMS 42/01",2026-12-19,,sefaz-es-cbenef,ES,ES100086,codigo,Operações de devolução obrigatória de embalagens vazias de agrotóxicos.,,"Art. 5º, XCIV do RICMS/ES
+Convênio ICMS 42/01",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100087+2022-03-07,2022-03-07,2026-12-31,"Art. 5º, XCVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 140/01
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100087,codigo,Operações com os medicamentos relacionados.,,"Art. 5º, XCVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 140/01
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100088+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, XCIX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 18/03
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100088,codigo,"Saída de mercadorias, em decorrência das doações, nas operações internas e interestaduais destinadas ao atendimento do Programa de Segurança Alimentar e Nutricional.",,"Art. 5º, XCIX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 18/03
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100089+2003-09-09,2003-09-09,,"Art. 5º, C do RICMS/ES
+Convênio ICMS 26/03",2026-12-19,,sefaz-es-cbenef,ES,ES100089,codigo,"Operações ou prestações internas, relativas a aquisição de bens, mercadorias ou serviços por órgãos da administração pública estadual direta e suas fundações e autarquias.",,"Art. 5º, C do RICMS/ES
+Convênio ICMS 26/03",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2003-09-09,2003-09-09,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100090+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 02/04
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100090,codigo,"Operações e prestações internas, referentes às saídas de mercadorias desincorporadas do ativo imobilizado do estabelecimento, em decorrência de doação a órgãos e entidades da Administração Pública.",,"Art. 5º, CI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 02/04
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100091+2004-03-01,2004-03-01,,"Art. 5º, CII do RICMS/ES
+Convênio ICMS 122/03",2026-12-19,,sefaz-es-cbenef,ES,ES100091,codigo,Operação de aquisição de veículos pelo Departamento de Polícia Rodoviária Federal – DPRF.,,"Art. 5º, CII do RICMS/ES
+Convênio ICMS 122/03",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2004-03-01,2004-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100092+2004-03-01,2004-03-01,,"Art. 5º, CIII do RICMS/ES
+Convênio ICMS 131/03",2026-12-19,,sefaz-es-cbenef,ES,ES100092,codigo,"Operação interna de fornecimento de alimentação, destinada a consumo por órgãos da Administração Pública Estadual e Autarquias.",,"Art. 5º, CIII do RICMS/ES
+Convênio ICMS 131/03",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2004-03-01,2004-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100093+2004-03-01,2004-03-01,,"Art. 5º, CIV do RICMS/ES
+Convênio ICMS 132/03",2026-12-19,,sefaz-es-cbenef,ES,ES100093,codigo,Operação de fornecimento de água natural canalizada.,,"Art. 5º, CIV do RICMS/ES
+Convênio ICMS 132/03",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2004-03-01,2004-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100094+2005-05-24,2005-05-24,,"Art. 5º, CVII do RICMS/ES
+Convênio ICMS 27/05",2026-12-19,,sefaz-es-cbenef,ES,ES100094,codigo,Saídas de pilhas e baterias usadas.,,"Art. 5º, CVII do RICMS/ES
+Convênio ICMS 27/05",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-05-24,2005-05-24,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100095+2012-03-01,2012-03-01,,"Art. 5º, CVIII do RICMS/ES
+Convênio ICMS 42/05
+Convênio ICMS 133/11",2026-12-19,,sefaz-es-cbenef,ES,ES100095,codigo,"Operação de importação, realizada pela FAHUCAM, de matérias-primas destinadas à produção de kit Rapid Check HIV 1&2 e de Kit Diagnóstico Rapid Check Sifilis.",,"Art. 5º, CVIII do RICMS/ES
+Convênio ICMS 42/05
+Convênio ICMS 133/11",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2012-03-01,2012-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100096+2005-05-24,2005-05-24,,"Art. 5º, CIX do RICMS/ES
+Convênio ICMS 48/05",2026-12-19,,sefaz-es-cbenef,ES,ES100096,codigo,"Operação de importação, por empresa portuária, de guindastes móveis, portuários, a diesel, hidráulicos, sobre pneus, para movimentação de containers e granéis sólidos em navios.",,"Art. 5º, CIX do RICMS/ES
+Convênio ICMS 48/05",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-05-24,2005-05-24,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100097+2005-05-30,2005-05-30,,"Art. 5º, CX do RICMS/ES
+Convênio ICMS 105/03
+Convênio ICMS 11/05",2026-12-19,,sefaz-es-cbenef,ES,ES100097,codigo,"Saídas, nas operações internas, de produtos vegetais destinados à produção de biodiesel.",,"Art. 5º, CX do RICMS/ES
+Convênio ICMS 105/03
+Convênio ICMS 11/05",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-05-30,2005-05-30,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100098+2005-05-30,2005-05-30,,"Art. 5º, CXI do RICMS/ES
+Convênio ICMS 77/93
+Convênio ICMS 24/05",2026-12-19,,sefaz-es-cbenef,ES,ES100098,codigo,Operação de importação de tratores agrícolas de quatro rodas e de colheitadeiras mecânicas de algodão.,,"Art. 5º, CXI do RICMS/ES
+Convênio ICMS 77/93
+Convênio ICMS 24/05",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-05-30,2005-05-30,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100099+2008-08-08,2008-08-08,,"Art. 5º, CXII do RICMS/ES
+Convênio ICMS 81/08",2026-12-19,,sefaz-es-cbenef,ES,ES100099,codigo,"Saídas de produtos farmacêuticos e de fraldas geriátricas da Fundação Oswaldo Cruz – Fiocruz, destinadas às farmácias que façam parte do Programa Farmácia Popular do Brasil.",,"Art. 5º, CXII do RICMS/ES
+Convênio ICMS 81/08",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-08-08,2008-08-08,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100100+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 79/05
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100100,codigo,"Operações com mercadorias e prestações de serviços de transporte a elas relativas, destinadas a programas de fortalecimento e modernização das áreas fiscal, de gestão, de planejamento e de controle externo.",,"Art. 5º, CXIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 79/05
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100101+2005-09-02,2005-09-02,,"Art. 5º, CXIV do RICMS/ES
+Convênio ICMS 80/05",2026-12-19,,sefaz-es-cbenef,ES,ES100101,codigo,"Saídas de selos destinados ao controle fiscal federal, promovidas pela Casa da Moeda do Brasil.",,"Art. 5º, CXIV do RICMS/ES
+Convênio ICMS 80/05",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2005-09-02,2005-09-02,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100102+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 28/05
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100102,codigo,Operação de importação de bens destinados à modernização de Zonas Portuárias do Estado.,,"Art. 5º, CXV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 28/05
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100103+2008-05-01,2008-05-01,,"Art. 5º, CXVI do RICMS/ES
+Convênio ICMS 58/99",2026-12-19,,sefaz-es-cbenef,ES,ES100103,codigo,Operação de importação de mercadoria ou bem importado sob o Regime Especial de Admissão Temporária.,,"Art. 5º, CXVI do RICMS/ES
+Convênio ICMS 58/99",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-05-01,2008-05-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100104+2010-05-01,2010-05-01,,"Art. 5º, CXIX do RICMS/ES
+Convênio ICMS 69/06",2026-12-19,,sefaz-es-cbenef,ES,ES100104,codigo,"Saídas de medidores de vazão, condutivímetros e de aparelhos para o controle, registro e gravação dos quantitativos medidos.",,"Art. 5º, CXIX do RICMS/ES
+Convênio ICMS 69/06",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-05-01,2010-05-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100105+2006-08-17,2006-08-17,,"Art. 5º, CXX do RICMS/ES
+Convênio ICMS 38/06",2026-12-19,,sefaz-es-cbenef,ES,ES100105,codigo,"Saídas internas com veículos automotores, máquinas e equipamentos, para utilização exclusiva do Corpo de Bombeiros Militar do Estado do Espírito Santo.",,"Art. 5º, CXX do RICMS/ES
+Convênio ICMS 38/06",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2006-08-17,2006-08-17,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100106+2011-10-19,2011-10-19,,"Art. 5º, CXXII do RICMS/ES
+Convênio ICMS 49/06",2026-12-19,,sefaz-es-cbenef,ES,ES100106,codigo,"Saídas internas de refrigeradores e lâmpadas de até 100 W, decorrentes de doações efetuadas pela ESCELSA a pessoas físicas consideradas de baixa renda, no âmbito do Projeto Redução de Perdas de Energia Elétrica.",,"Art. 5º, CXXII do RICMS/ES
+Convênio ICMS 49/06",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-10-19,2011-10-19,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100107+2014-12-30,2014-12-30,,"Art. 5º, CXXIII do RICMS/ES
+Convênio ICMS 114/14",2026-12-19,,sefaz-es-cbenef,ES,ES100107,codigo,Operação de importação de medicamentos destinados ao tratamento do câncer.,,"Art. 5º, CXXIII do RICMS/ES
+Convênio ICMS 114/14",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2014-12-30,2014-12-30,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100108+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXXIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 09/07
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100108,codigo,"Operações internas e interestaduais e de importação de medicamentos e reagentes químicos, para o desenvolvimento de novos medicamentos.",,"Art. 5º, CXXIV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 09/07
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100109+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXXV do RICMS/ES
+Anexo III, item 17 da Lei 7.000/01
+Convênio ICMS 10/07
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100109,codigo,Operação de importação de máquinas e equipamentos por empresa concessionária da prestação de serviços públicos de radiodifusão sonora e de sons e imagens de recepção livre e gratuita.,,"Art. 5º, CXXV do RICMS/ES
+Anexo III, item 17 da Lei 7.000/01
+Convênio ICMS 10/07
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100110+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXXVI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 23/07
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100110,codigo,Saída de reagente para diagnóstico da doença de Chagas.,,"Art. 5º, CXXVI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 23/07
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100111+2008-03-25,2008-03-25,,"Art. 5º, CXXXV do RICMS/ES
+Convênio ICMS 27/07",2026-12-19,,sefaz-es-cbenef,ES,ES100111,codigo,Remessa da peça defeituosa para o fabricante até trinta dias após o prazo de vencimento da garantia.,,"Art. 5º, CXXXV do RICMS/ES
+Convênio ICMS 27/07",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-03-25,2008-03-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100112+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXXX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 89/07
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100112,codigo,"Fornecimento de alimentação e bebida não alcoólica, realizado por restaurantes populares integrantes de programas específicos.",,"Art. 5º, CXXX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 89/07
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100113+2008-01-01,2008-01-01,,"Art. 5º, CXXXII do RICMS/ES
+Convênio ICMS 141/07",2026-12-19,,sefaz-es-cbenef,ES,ES100113,codigo,Prestação de serviço de comunicação referente ao acesso a internet e ao de conectividade em banda larga no âmbito do Programa Governo Eletrônico de Serviço de Atendimento do Cidadão – GESAC.,,"Art. 5º, CXXXII do RICMS/ES
+Convênio ICMS 141/07",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-01-01,2008-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100114+2008-01-01,2008-01-01,,"Art. 5º, CXXXIV do RICMS/ES
+Convênio ICMS 144/07",2026-12-19,,sefaz-es-cbenef,ES,ES100114,codigo,Saída de óleo comestível usado destinado à utilização como insumo industrial.,,"Art. 5º, CXXXIV do RICMS/ES
+Convênio ICMS 144/07",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-01-01,2008-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100115+2008-05-01,2008-05-01,,"Art. 5º, CXXXVI do RICMS/ES
+Convênio ICMS 47/08",2026-12-19,,sefaz-es-cbenef,ES,ES100115,codigo,Prestação de serviço de comunicação referente ao acesso à internet e à conectividade em banda larga e doação de equipamentos destinados a escolas públicas.,,"Art. 5º, CXXXVI do RICMS/ES
+Convênio ICMS 47/08",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-05-01,2008-05-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100116+2022-03-23,2022-03-23,2026-04-30,"Art. 5º, CXXXVII do RICMS/ES
+Anexo III, item 18 da Lei 7.000/01
+Convênio ICMS 38/12
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100116,codigo,"Saída interna e interestadual de veículo automotor novo, quando adquirido por pessoas com deficiência física, visual, mental severa ou profunda, síndrome de Down ou autistas.",,"Art. 5º, CXXXVII do RICMS/ES
+Anexo III, item 18 da Lei 7.000/01
+Convênio ICMS 38/12
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-23,2022-03-23,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100117+2008-08-08,2008-08-08,,"Art. 5º, CXL do RICMS/ES
+Convênio ICMS 84/08",2026-12-19,,sefaz-es-cbenef,ES,ES100117,codigo,"Operações e prestações realizadas ou contratadas no mercado interno ou externo, no âmbito do Tratado Binacional Brasil-Ucrânia, pela Alcântara Cyclone Space – ACS.",,"Art. 5º, CXL do RICMS/ES
+Convênio ICMS 84/08",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-08-08,2008-08-08,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100118+2010-08-20,2010-08-20,,"Art. 5º, CXLI do RICMS/ES
+Convênio ICMS 94/05
+Convênio ICMS 79/10",2026-12-19,,sefaz-es-cbenef,ES,ES100118,codigo,Operações internas e interestaduais com maçã e pêra.,,"Art. 5º, CXLI do RICMS/ES
+Convênio ICMS 94/05
+Convênio ICMS 79/10",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-08-20,2010-08-20,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100119+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXLII do RICMS/ES
+Convênio ICMS 130/07
+Convênio ICMS 226/23",2026-12-19,,sefaz-es-cbenef,ES,ES100119,codigo,"Operação de importação de bens ou mercadorias destinadas às atividades de pesquisa, exploração ou produção de petróleo e gás natural.",,"Art. 5º, CXLII do RICMS/ES
+Convênio ICMS 130/07
+Convênio ICMS 226/23",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100120+2008-11-17,2008-11-17,,"Art. 5º, CXLIII do RICMS/ES
+Convênio ICMS 103/08",2026-12-19,,sefaz-es-cbenef,ES,ES100120,codigo,Aquisição de tratores de até 75 CV por pequenos agricultores.,,"Art. 5º, CXLIII do RICMS/ES
+Convênio ICMS 103/08",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2008-11-17,2008-11-17,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100121+2009-05-07,2009-05-07,,"Art. 5º, CXLIV do RICMS/ES
+Convênio ICMS 28/09",2026-12-19,,sefaz-es-cbenef,ES,ES100121,codigo,"Operação de importação de inseticidas, pulverizadores e outros produtos, destinados ao combate à dengue, malária e febre amarela.",,"Art. 5º, CXLIV do RICMS/ES
+Convênio ICMS 28/09",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2009-05-07,2009-05-07,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100122+2010-01-21,2010-01-21,,"Art. 5º, CXLVI do RICMS/ES
+Convênio ICMS 11/93
+Convênio ICMS 108/09",2026-12-19,,sefaz-es-cbenef,ES,ES100122,codigo,Saída dos produtos resultantes das aulas práticas dos cursos profissionalizantes ministrados pelo Serviço Nacional de Aprendizagem Comercial – Senac.,,"Art. 5º, CXLVI do RICMS/ES
+Convênio ICMS 11/93
+Convênio ICMS 108/09",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-01-21,2010-01-21,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100123+2010-01-21,2010-01-21,,"Art. 5º, CXLVII do RICMS/ES
+Convênio ICMS 115/09",2026-12-19,,sefaz-es-cbenef,ES,ES100123,codigo,"Prestações de serviço de transporte ferroviário intermunicipal de passageiros, com finalidade turística, histórica e cultural.",,"Art. 5º, CXLVII do RICMS/ES
+Convênio ICMS 115/09",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-01-21,2010-01-21,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100124+2010-05-13,2010-05-13,,"Art. 5º, CXLVIII do RICMS/ES
+Convênio ICMS 33/10",2026-12-19,,sefaz-es-cbenef,ES,ES100124,codigo,"Saídas de pneus usados que tenham como objetivo reciclagem, tratamento ou disposição final ambientalmente adequada.",,"Art. 5º, CXLVIII do RICMS/ES
+Convênio ICMS 33/10",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-05-13,2010-05-13,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100125+2010-05-13,2010-05-13,,"Art. 5º, CXLIX do RICMS/ES
+Convênio ICMS 43/10",2026-12-19,,sefaz-es-cbenef,ES,ES100125,codigo,"Operações e prestações na aquisição de equipamentos de segurança eletrônica, realizadas por meio do Departamento Penitenciário Nacional.",,"Art. 5º, CXLIX do RICMS/ES
+Convênio ICMS 43/10",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2010-05-13,2010-05-13,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100126+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CL do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 73/10
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100126,codigo,"Operações com fosfato de oseltamivir, vinculadas ao Programa Farmácia Popular do Brasil –  Aqui Tem Farmácia Popular – e destinadas ao tratamento dos portadores da Gripe A – H1N1.",,"Art. 5º, CL do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 73/10
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100127+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CLIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 106/10
+Convênio ICMS 21/23",2026-12-19,,sefaz-es-cbenef,ES,ES100127,codigo,"Saída do sanduíche Big Mac, pelas lojas próprias e franqueadas da Rede McDonald’s estabelecidas no Estado que participarem do evento McDia Feliz.",,"Art. 5º, CLIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 106/10
+Convênio ICMS 21/23",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100128+2011-07-18,2011-07-18,,"Art. 5º, CLVI do RICMS/ES
+Convênio ICMS 196/10",2026-12-19,,sefaz-es-cbenef,ES,ES100128,codigo,"Operações internas com CDs produzidos com músicas de artistas capixabas, comercializados por meio de cooperativa de músicos estabelecida neste Estado.",,"Art. 5º, CLVI do RICMS/ES
+Convênio ICMS 196/10",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-07-18,2011-07-18,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100129+2011-04-26,2011-04-26,,"Art. 5º, CLVIII do RICMS/ES
+Convênio ICMS 38/09
+Convênio ICMS 30/11",2026-12-19,,sefaz-es-cbenef,ES,ES100129,codigo,Prestações de serviço de comunicação referentes ao acesso à internet por conectividade em banda larga prestadas no âmbito do Programa Internet Popular.,,"Art. 5º, CLVIII do RICMS/ES
+Convênio ICMS 38/09
+Convênio ICMS 30/11",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-04-26,2011-04-26,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100130+2011-08-01,2011-08-01,,"Art. 5º, CLIX do RICMS/ES
+Convênio ICMS 55/11",2026-12-19,,sefaz-es-cbenef,ES,ES100130,codigo,Operações internas com gêneros alimentícios regionais destinados à merenda escolar da rede pública de ensino.,,"Art. 5º, CLIX do RICMS/ES
+Convênio ICMS 55/11",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-08-01,2011-08-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100131+2011-10-21,2011-10-21,,"Art. 5º, CLXII do RICMS/ES
+Convênio ICMS 103/11",2026-12-19,,sefaz-es-cbenef,ES,ES100131,codigo,"Operações com fármacos e medicamentos derivados do plasma humano, efetuadas pela Empresa Brasileira de Hemoderivados e Biotecnlogia - HEMOBRÁS.",,"Art. 5º, CLXII do RICMS/ES
+Convênio ICMS 103/11",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-10-21,2011-10-21,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100132+2011-10-21,2011-10-21,,"Art. 5º, CLXIII do RICMS/ES
+Convênio ICMS 93/11",2026-12-19,,sefaz-es-cbenef,ES,ES100132,codigo,"Operações realizadas pela EDP ESCELSA, decorrentes da implementação do Projeto de Eficiência Energética.",,"Art. 5º, CLXIII do RICMS/ES
+Convênio ICMS 93/11",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-10-21,2011-10-21,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100133+2012-12-01,2012-12-01,,"Art. 5º, CLXXII do RICMS/ES
+Convênio ICMS 94/12",2026-12-19,,sefaz-es-cbenef,ES,ES100133,codigo,Operações com bens e mercadorias destinados às redes de transportes públicos sobre trilhos de passageiros.,,"Art. 5º, CLXXII do RICMS/ES
+Convênio ICMS 94/12",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2012-12-01,2012-12-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100134+2015-10-01,2015-10-01,,"Art. 5º, CLXXVI do RICMS/ES
+Convênio ICMS 81/15",2026-12-19,,sefaz-es-cbenef,ES,ES100134,codigo,"Operações com matéria-prima, material secundário, embalagens, partes, peças, máquinas e equipamentos, a serem empregados na execução do Programa de Desenvolvimento de Submarinos – Prosub.",,"Art. 5º, CLXXVI do RICMS/ES
+Convênio ICMS 81/15",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2015-10-01,2015-10-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100135+2014-06-01,2014-06-01,,"Art. 5º, CLXXVIII do RICMS/ES
+Convênio ICMS 143/10
+Convênio ICMS 11/14",2026-12-19,,sefaz-es-cbenef,ES,ES100135,codigo,Saída de gêneros alimentícios para alimentação escolar promovida por agricultor familiar ou empreendedor familiar rural ou por suas organizações.,,"Art. 5º, CLXXVIII do RICMS/ES
+Convênio ICMS 143/10
+Convênio ICMS 11/14",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2014-06-01,2014-06-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100136+2014-08-25,2014-08-25,,"Art. 5º, CLXXIX do RICMS/ES
+Convênio ICMS 84/13
+Convênio ICMS 58/14",2026-12-19,,sefaz-es-cbenef,ES,ES100136,codigo,"Aquisição de bens destinados a integrar o ativo imobilizado para aparelhamento, modernização e utilização das indústrias de panificação.",,"Art. 5º, CLXXIX do RICMS/ES
+Convênio ICMS 84/13
+Convênio ICMS 58/14",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2014-08-25,2014-08-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100137+2014-09-05,2014-09-05,,"Art. 5º, CLXXX do RICMS/ES
+Convênio ICMS 92/14",2026-12-19,,sefaz-es-cbenef,ES,ES100137,codigo,"Operação interna de um veículo automóvel categoria utilitário furgão ou van, adaptado para transporte de pessoas com deficiência, adquirido pela Prefeitura Municipal da Serra.",,"Art. 5º, CLXXX do RICMS/ES
+Convênio ICMS 92/14",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2014-09-05,2014-09-05,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100138+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CLXXXII do RICMS/ES
+Anexo III, item 5 da Lei 7.000/01
+Convênio ICMS 75/19
+Convênio ICMS 2/",2026-12-19,,sefaz-es-cbenef,ES,ES100138,codigo,"Operações internas com mercadorias ou bens, em doações destinadas a entidades filantrópicas.",,"Art. 5º, CLXXXII do RICMS/ES
+Anexo III, item 5 da Lei 7.000/01
+Convênio ICMS 75/19
+Convênio ICMS 2/",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100139+2020-02-21,2020-02-21,,"Anexo III, item 9 da Lei 7.000/01
+Art. 5º, CLXXXVII do RICMS/ES
+Convênio ICMS 96/18",2026-12-19,,sefaz-es-cbenef,ES,ES100139,codigo,"Operações com medicamento Spinraza (Nusinersena) injection 12mg/5ml, destinado a tratamento da Atrofia Muscular Espinal – AME.",,"Anexo III, item 9 da Lei 7.000/01
+Art. 5º, CLXXXVII do RICMS/ES
+Convênio ICMS 96/18",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2020-02-21,2020-02-21,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100140+2021-12-15,2021-12-15,,"Anexo III, item 24 da Lei 7.000/01
+Art. 5º, CLXXXVIII do RICMS/ES
+Convênio ICMS 52/20
+Convênio ICMS 80/20",2026-12-19,,sefaz-es-cbenef,ES,ES100140,codigo,"Operações com o medicamento Zolgensma (princípio ativo OnasemnogeneAbeparvovec-xioi), destinado a tratamento da Atrofia Muscular Espinal – AME.",,"Anexo III, item 24 da Lei 7.000/01
+Art. 5º, CLXXXVIII do RICMS/ES
+Convênio ICMS 52/20
+Convênio ICMS 80/20",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-12-15,2021-12-15,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100141+2021-12-15,2021-12-15,,"Anexo III, item 26 da Lei 7.000/01
+Art. 5º, CLXXXIX do RICMS/ES
+Convênio ICMS 100/21",2026-12-19,,sefaz-es-cbenef,ES,ES100141,codigo,"Operações com o princípio ativo Risdiplam, destinado a tratamento da Atrofia Muscular Espinal – AME.",,"Anexo III, item 26 da Lei 7.000/01
+Art. 5º, CLXXXIX do RICMS/ES
+Convênio ICMS 100/21",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-12-15,2021-12-15,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100142+2022-05-24,2022-05-24,,"Anexo III, item 27 da Lei 7.000/01
+Art. 5º, CXC do RICMS/ES
+Convênio ICMS 99/18",2026-12-19,,sefaz-es-cbenef,ES,ES100142,codigo,"Operações internas e interestaduais com produtos eletrônicos e seus componentes, no âmbito do sistema de logística reversa.",,"Anexo III, item 27 da Lei 7.000/01
+Art. 5º, CXC do RICMS/ES
+Convênio ICMS 99/18",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-05-24,2022-05-24,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100143+2022-12-23,2022-12-23,,"Anexo III, item 31 da Lei 7.000/01
+Art. 5º, CXCI do RICMS/ES
+Convênio ICMS 128/22",2026-12-19,,sefaz-es-cbenef,ES,ES100143,codigo,"Operações com medicamentos que possuem como princípios ativos Ivacaftor, Lumacaftor, Tezacaftor e Elexacaftor, destinados ao tratamento da Fibrose Cística - FC.",,"Anexo III, item 31 da Lei 7.000/01
+Art. 5º, CXCI do RICMS/ES
+Convênio ICMS 128/22",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-12-23,2022-12-23,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100144+2022-12-30,2022-12-30,,"Anexo III, item 38 da Lei 7.000/01
+Art. 5º, CXCII do RICMS/ES
+Convênio ICMS 58/06",2026-12-19,,sefaz-es-cbenef,ES,ES100144,codigo,"Fornecimento, pelas respectivas concessionárias de energia elétrica, para unidades consumidoras residenciais onde existam pessoas usuárias de equipamentos de autonomia limitada, vitais à preservação da vida humana.",,"Anexo III, item 38 da Lei 7.000/01
+Art. 5º, CXCII do RICMS/ES
+Convênio ICMS 58/06",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-12-30,2022-12-30,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100145+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, LXXXV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 01/99
+Convênio ICMS 226/23",2026-12-19,,sefaz-es-cbenef,ES,ES100145,codigo,Operações com equipamentos e insumos destinados à prestação de serviços de saúde.,,"Art. 5º, LXXXV do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 01/99
+Convênio ICMS 226/23",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100146+2024-01-01,2024-01-01,,"Art. 3º, § 10 da Lei 7.000/01
+Art. 3º, § 13 do RICMS/ES
+Art. 136-E a 136-J do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES100146,codigo,Operaçôes internas ou interestaduas de bens e mercadorias entre estabelecimentos da mesma titularidade.,,"Art. 3º, § 10 da Lei 7.000/01
+Art. 3º, § 13 do RICMS/ES
+Art. 136-E a 136-J do RICMS/ES",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-01-01,2024-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100147+2018-03-01,2018-03-01,,"Art. 5º, § 6º da Lei 7.000/01
+Convênio ICMS 16/15
+Convênio ICMS 215/17",2026-12-19,,sefaz-es-cbenef,ES,ES100147,codigo,"Operações de energia elétrica na quantidade correspondente à soma de energia elétrica injetada na rede com créditos de energia ativa, oriundos de micro e minigeração distribuída de energia, aderentes ao Sistema de Compensação de Energia Elétrica, conforme disposições do Art. 5º, § 6º da Lei 7.000/01 (Convênio ICMS 16/15 e 215/17).",,"Art. 5º, § 6º da Lei 7.000/01
+Convênio ICMS 16/15
+Convênio ICMS 215/17",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2018-03-01,2018-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100148+2018-03-01,2018-03-01,,"Art. 5º, § 5º da Lei 7.000/01
+Art. 5º, CLXXI do RICMS/ES
+Convênio ICMS 16/15
+Convênio ICMS 215/17",2026-12-19,,sefaz-es-cbenef,ES,ES100148,codigo,"Saídas de mercadorias, promovidas pela Associação dos Militares Estaduais da Diretoria de Saúde da Polícia Militar do ES, quando destinadas aos seus associados.",,"Art. 5º, § 5º da Lei 7.000/01
+Art. 5º, CLXXI do RICMS/ES
+Convênio ICMS 16/15
+Convênio ICMS 215/17",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2018-03-01,2018-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100149+2024-04-24,2024-04-24,2024-12-31,"Art. 179-J da Lei 7.000/01
+Art. 1257 do RICMS/ES
+Convênio ICMS 14/24",2026-12-19,,sefaz-es-cbenef,ES,ES100149,codigo,"Operação de aquisição de bens destinados ao imobilizado aos estabelecimentos localizados nos Municípios nos quais tenha sido declarada Situação de Emergência ou Estado de Calamidade Pública, em decorrência das chuvas ocorridas neste Estado, nos termos que especifica.",,"Art. 179-J da Lei 7.000/01
+Art. 1257 do RICMS/ES
+Convênio ICMS 14/24",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-04-24,2024-04-24,2024-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100150+2024-03-23,2024-03-23,2024-04-30,"Art. 179-K da Lei 7.000/01
+Art. 1258 do RICMS/ES
+Convênio ICMS 14/24",2026-12-19,,sefaz-es-cbenef,ES,ES100150,codigo,"Saídas de mercadorias em decorrência de doações a entidades governamentais ou assistenciais, devendo o destinatário final estar situado no Município nos quais tenha sido declarado Situação de Emergência ou Estado de Calamidade Pública, em decorrência das chuvas ocorridas neste Estado.",,"Art. 179-K da Lei 7.000/01
+Art. 1258 do RICMS/ES
+Convênio ICMS 14/24",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-03-23,2024-03-23,2024-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100151+2024-02-01,2024-02-01,,"Art. 5º, CXCVI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES100151,codigo,"Saídas de equipamentos, peças, partes e componentes utilizados para microgeração e minigeração de energia solar fotovoltaica, exceto as mercadorias de que trata o art. 5º, LXXX do RICMS/ES.",,"Art. 5º, CXCVI do RICMS/ES",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-02-01,2024-02-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100152+2024-07-15,2024-07-15,,"Anexo III, item 43 da Lei 7.000/01
+Art. 5º, CXCVII do RICMS/ES
+Convênio ICMS 99/98
+Convênio ICMS 136/16",2026-12-19,,sefaz-es-cbenef,ES,ES100152,codigo,Saídas internas destinadas a estabelecimentos localizados em Zona de Processamento de Exportação (ZPE).,,"Anexo III, item 43 da Lei 7.000/01
+Art. 5º, CXCVII do RICMS/ES
+Convênio ICMS 99/98
+Convênio ICMS 136/16",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-07-15,2024-07-15,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100153+2024-08-30,2024-08-30,2026-04-30,"Art. 5º, CXCVIII do RICMS/ES
+Convênio ICMS 33/01
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES100153,codigo,Saídas de bolas de aço forjadas e fundidas.,,"Art. 5º, CXCVIII do RICMS/ES
+Convênio ICMS 33/01
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-08-30,2024-08-30,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100154+2024-08-30,2024-08-30,2026-04-30,"Art. 5º, CXCIX do RICMS/ES
+Convênio ICMS 42/12",2026-12-19,,sefaz-es-cbenef,ES,ES100154,codigo,"Operações com máquinas, aparelhos e equipamentos industriais que especifica, destinados a CGHs ou PCHs.",,"Art. 5º, CXCIX do RICMS/ES
+Convênio ICMS 42/12",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-08-30,2024-08-30,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100155+2024-12-23,2024-12-23,,Lei 12.322/24,2026-12-19,,sefaz-es-cbenef,ES,ES100155,codigo,Operações de importação de gás natural a ser utilizado na geração de energia elétrica por empresas termelétricas vencedoras de leilões.,,Lei 12.322/24,,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2024-12-23,2024-12-23,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES100156+2026-07-01,2026-07-01,,"RICMS Art. 5º CC - saídas internas promovidas por estabelecimentos fabricantes ou por seus revendedores autorizados, de veículos novos de passageiros, quando destinados a condutor que exerça a atividade de transporte privado remunerado individual de passageiros",2026-12-19,,sefaz-es-cbenef,ES,ES100156,codigo,Isenção para motoristas de aplicativos,,"RICMS Art. 5º CC - saídas internas promovidas por estabelecimentos fabricantes ou por seus revendedores autorizados, de veículos novos de passageiros, quando destinados a condutor que exerça a atividade de transporte privado remunerado individual de passageiros",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2026-07-01,2026-07-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES120001+2016-07-01,2016-07-01,2032-12-31,Lei 10.550/2016,2026-12-19,,sefaz-es-cbenef,ES,ES120001,codigo,Operações sob amparo do Programa de Incentivo ao Investimento no Estado do Espírito Santo - INVEST-ES.,,Lei 10.550/2016,,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2016-07-01,2016-07-01,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES130001+2021-12-16,2021-12-16,2026-12-31,"Art. 5º-C, II da Lei 7.000/01
+Art. 5º, CXXXVIII e CXXXIX do RICMS/ES
+Convênio ICMS 03/18
+Convênio ICMS 130/07
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES130001,codigo,Operações realizadas no âmbito do REPETRO.,,"Art. 5º-C, II da Lei 7.000/01
+Art. 5º, CXXXVIII e CXXXIX do RICMS/ES
+Convênio ICMS 03/18
+Convênio ICMS 130/07
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2021-12-16,2021-12-16,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES130002+2002-10-25,2002-10-25,,"Art. 5º, II do RICMS/ES
+Convênio ICMS 130/94",2026-12-19,,sefaz-es-cbenef,ES,ES130002,codigo,"Entrada, do exterior, amparada pelo BEFIEX.",,"Art. 5º, II do RICMS/ES
+Convênio ICMS 130/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES130003+2011-03-01,2011-03-01,,"Art. 5º, V do RICMS/ES
+Convênio ICMS 27/90
+Convênio ICMS 94/94",2026-12-19,,sefaz-es-cbenef,ES,ES130003,codigo,Operações de importação realizadas sob o regime de drawback.,,"Art. 5º, V do RICMS/ES
+Convênio ICMS 27/90
+Convênio ICMS 94/94",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2011-03-01,2011-03-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES130004+2022-03-07,2022-03-07,2026-04-30,"Art. 5º, CXVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 03/06
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES130004,codigo,Operação interna de bens destinados a integrar o ativo imobilizado de empresas beneficiadas pelo Regime Tributário para Incentivo à Modernização e à Ampliação da Estrutura Portuária – Reporto.,,"Art. 5º, CXVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 03/06
+Convênio ICMS 21/26",,,SIM,30;40,"{""10"":"""",""20"":"""",""30"":""SIM"",""40"":""SIM"",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Isenção do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200001+2014-12-03,2014-12-03,2032-12-31,"Art. 70, LX do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200001,codigo,Operações internas com minérios de ferro especificamente discriminados por NCM.,,"Art. 70, LX do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2014-12-03,2014-12-03,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200002+2010-04-08,2010-04-08,2032-12-31,"Art. 70, LXI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200002,codigo,Operações internas com coque.,,"Art. 70, LXI do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2010-04-08,2010-04-08,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200003+2017-03-29,2017-03-29,2032-12-31,"Art. 70, XXXV do RICMS/ES
+Art. 5º-A, I da Lei 7.000/01
+Convênio ICMS 132/92",2026-12-19,,sefaz-es-cbenef,ES,ES200003,codigo,Saída de veículos usados arrolados no Anexo II do Convênio ICMS 132/92.,,"Art. 70, XXXV do RICMS/ES
+Art. 5º-A, I da Lei 7.000/01
+Convênio ICMS 132/92",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200004+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, II da Lei 7.000/01
+Art. 70, XXXVIII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200004,codigo,Operações internas com insumos para rochas ornamentais.,,"Art. 5º-A, II da Lei 7.000/01
+Art. 70, XXXVIII do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200005+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, III da Lei 7.000/01
+Art. 70, XLIV do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200005,codigo,"Operações internas com massas alimentícias não cozidas, pães, biscoitos e bolachas.",,"Art. 5º-A, III da Lei 7.000/01
+Art. 70, XLIV do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200006+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, IV da Lei 7.000/01
+Art. 70, LI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200006,codigo,Saídas de produtos cerâmicos que especifica.,,"Art. 5º-A, IV da Lei 7.000/01
+Art. 70, LI do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200007+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, VI da Lei 7.000/01",2026-12-19,,sefaz-es-cbenef,ES,ES200007,codigo,Saídas de gás natural com destino a UTE.,,"Art. 5º-A, VI da Lei 7.000/01",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200008+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, VII da Lei 7.000/01
+Art. 534-Z-Z-A do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200008,codigo,Operações internas por estabelecimento comercial distribuidor atacadista.,,"Art. 5º-A, VII da Lei 7.000/01
+Art. 534-Z-Z-A do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200009+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, VIII da Lei 7.000/01",2026-12-19,,sefaz-es-cbenef,ES,ES200009,codigo,"Operações internas com peixes, crustáceos, moluscos e rã.",,"Art. 5º-A, VIII da Lei 7.000/01",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200010+2017-03-29,2017-03-29,2032-12-31,"Art. 5º-A, IX e §9º a 12  da Lei 7.000/01
+Art. 70, LXXI e  §13-A do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200010,codigo,Operações internas com carnes e produtos semelhantes especificados.,,"Art. 5º-A, IX e §9º a 12  da Lei 7.000/01
+Art. 70, LXXI e  §13-A do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200011+2017-05-08,2017-05-08,2032-12-31,"Art. 5º-A, X da Lei 7.000/01
+Art. 70, LXXIII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200011,codigo,"Saídas internas promovidas por estabelecimento distribuidor atacadista, responsável tributário por substituição, de mercadorias especificadas.",,"Art. 5º-A, X da Lei 7.000/01
+Art. 70, LXXIII do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-05-08,2017-05-08,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200012+2017-07-12,2017-07-12,2032-12-31,"Art. 5º-A, XIII da Lei 7.000/01
+Art. 70, LXXII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200012,codigo,Operações internas com produtos químicos destinados a indústria preponderantemente exportadora.,,"Art. 5º-A, XIII da Lei 7.000/01
+Art. 70, LXXII do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-07-12,2017-07-12,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200013+2017-07-12,2017-07-12,2032-12-31,"Art. 5º-A, XIV da Lei 7.000/01
+Art. 70, LXX do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200013,codigo,"Saídas interestaduais de café arábica cru, em coco ou em grão.",,"Art. 5º-A, XIV da Lei 7.000/01
+Art. 70, LXX do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-07-12,2017-07-12,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200014+2017-07-12,2017-07-12,2032-12-31,"Art. 5º-A, XV da Lei 7.000/01",2026-12-19,,sefaz-es-cbenef,ES,ES200014,codigo,Saídas internas pelos estabelecimentos especificados.,,"Art. 5º-A, XV da Lei 7.000/01",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-07-12,2017-07-12,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200015+2017-03-29,2017-03-29,2032-12-31,"Art. 179-F,I da Lei 7.000/01",2026-12-19,,sefaz-es-cbenef,ES,ES200015,codigo,"Operações internas com farinha de trigo, misturas para bolos e pizzas.",,"Art. 179-F,I da Lei 7.000/01",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-03-29,2017-03-29,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200016+2017-06-19,2017-06-19,2032-12-31,"Art. 70, XX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênios ICMS 13/94
+Convênio ICMS 178/21",2026-12-19,,sefaz-es-cbenef,ES,ES200016,codigo,Saídas internas de pedra britada e de mão.,,"Art. 70, XX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênios ICMS 13/94
+Convênio ICMS 178/21",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2017-06-19,2017-06-19,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200017+2010-05-13,2010-05-13,2032-12-31,"Art. 70, II, a do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200017,codigo,Fornecimento de energia elétrica a produtor rural ou empresa agropecuária.,,"Art. 70, II, a do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2010-05-13,2010-05-13,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200018+2020-02-27,2020-02-27,,"Art. 5º-A, XVI da Lei 7.000/01
+Art. 70, LXXIV, a do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200018,codigo,Operações internas com vidro.,,"Art. 5º-A, XVI da Lei 7.000/01
+Art. 70, LXXIV, a do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2020-02-27,2020-02-27,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200019+2021-12-15,2021-12-15,,"Art. 5º-A, XVII e §19 da Lei 7.000/01
+Convênio ICMS 19/18",2026-12-19,,sefaz-es-cbenef,ES,ES200019,codigo,Prestações internas de comunicação.,,"Art. 5º-A, XVII e §19 da Lei 7.000/01
+Convênio ICMS 19/18",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2021-12-15,2021-12-15,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200020+2009-10-01,2009-10-01,,"Art. 70, V do RICMS/ES
+Convênio ICMS 15/81
+Convênio ICMS 50/90",2026-12-19,,sefaz-es-cbenef,ES,ES200020,codigo,Saídas de mercadorias desincorporadas do ativo imobilizado.,,"Art. 70, V do RICMS/ES
+Convênio ICMS 15/81
+Convênio ICMS 50/90",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2009-10-01,2009-10-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200021+2002-10-25,2002-10-25,,"Art. 70, VI do RICMS/ES
+Convênio ICMS 15/81
+Convênio ICMS 50/90
+Convênio ICMS 151/94",2026-12-19,,sefaz-es-cbenef,ES,ES200021,codigo,"Saídas de aparelhos, máquinas, veículos, motores, móveis e vestuários usados.",,"Art. 70, VI do RICMS/ES
+Convênio ICMS 15/81
+Convênio ICMS 50/90
+Convênio ICMS 151/94",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200022+2021-04-01,2021-04-01,2025-12-31,"Art. 70, VII do RICMS/ES
+Convênio ICMS 100/97
+Convênio ICMS 79/25",2026-12-19,,sefaz-es-cbenef,ES,ES200022,codigo,"Operações interestaduais com os insumos discriminados, estendido o benefício à remessa com destino à apicultura, à aquicultura, à avicultura, à cunicultura, à ranicultura e à sericultura",,"Art. 70, VII do RICMS/ES
+Convênio ICMS 100/97
+Convênio ICMS 79/25",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2021-04-01,2021-04-01,2025-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200023+2021-04-01,2021-04-01,2025-12-31,"Art. 70, VIII do RICMS/ES
+Convênio ICMS 100/97
+Convênio ICMS 79/25",2026-12-19,,sefaz-es-cbenef,ES,ES200023,codigo,"Operações interestaduais com produtos como farelos, tortas, milho.",,"Art. 70, VIII do RICMS/ES
+Convênio ICMS 100/97
+Convênio ICMS 79/25",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2021-04-01,2021-04-01,2025-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200024+2006-04-03,2006-04-03,,"Art. 70, IX do RICMS/ES
+Convênio ICMS 128/94",2026-12-19,,sefaz-es-cbenef,ES,ES200024,codigo,"Operações internas com produtos como arroz, feijão, fubá, sal, óle, açúcar, etc (cesta básica).",,"Art. 70, IX do RICMS/ES
+Convênio ICMS 128/94",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2006-04-03,2006-04-03,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200025+2023-01-24,2023-01-24,2026-04-30,"Art. 70, XII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 75/91
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES200025,codigo,"Operações com aeronaves, veículos espaciais, paraquedas e similares.",,"Art. 70, XII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 75/91
+Convênio ICMS 21/26",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2023-01-24,2023-01-24,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200026+2022-03-07,2022-03-07,2026-04-30,"Art. 70, XIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 33/96
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES200026,codigo,Operações internas com ferro e aço não planos comuns.,,"Art. 70, XIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 33/96
+Convênio ICMS 21/26",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200027+2002-10-25,2002-10-25,,"Art. 70, XIV do RICMS/ES
+Convênio ICMS 130/94
+Convênio ICMS 23/95",2026-12-19,,sefaz-es-cbenef,ES,ES200027,codigo,Operações de entrada de mercadorias estrangeiras no estabelecimento importador industrial para integração no seu ativo imobilizado.,,"Art. 70, XIV do RICMS/ES
+Convênio ICMS 130/94
+Convênio ICMS 23/95",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2002-10-25,2002-10-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200028+2016-01-01,2016-01-01,,"Art. 70, XVII do RICMS/ES
+Convênio ICMS 78/15
+Convênio ICMS 99/15",2026-12-19,,sefaz-es-cbenef,ES,ES200028,codigo,Prestação de serviço de televisão por assinatura e a cabo.,,"Art. 70, XVII do RICMS/ES
+Convênio ICMS 78/15
+Convênio ICMS 99/15",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-01-01,2016-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200029+2022-03-25,2022-03-25,,"Art. 70, XXI do RICMS/ES
+Convênio ICMS 86/99",2026-12-19,,sefaz-es-cbenef,ES,ES200029,codigo,Prestações de serviço de radiochamada.,,"Art. 70, XXI do RICMS/ES
+Convênio ICMS 86/99",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-25,2022-03-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200030+2013-06-25,2013-06-25,,"Art. 70, XXVIII do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200030,codigo,Operações interestaduais efetuadas por estabelecimento fabricante ou importador com pneumáticos novos de borracha e câmaras de ar de borracha.,,"Art. 70, XXVIII do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2013-06-25,2013-06-25,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200031+2022-03-07,2022-03-07,2026-04-30,"Art. 70, XXIX do RICMS/ES
+Anexo III, item 6 da Lei 7.000/01
+Convênio ICMS 52/91
+Convênio ICMS 10/26",2026-12-19,,sefaz-es-cbenef,ES,ES200031,codigo,"Operações com máquinas, aparelhos e equipamentos industriais arrolados no Anexo I do Convênio ICMS 52/91.",,"Art. 70, XXIX do RICMS/ES
+Anexo III, item 6 da Lei 7.000/01
+Convênio ICMS 52/91
+Convênio ICMS 10/26",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200032+2022-03-07,2022-03-07,2026-04-30,"Art. 70, XXX do RICMS/ES
+Anexo III, item 6 da Lei 7.000/01
+Convênio ICMS 52/91
+Convênio ICMS 10/26",2026-12-19,,sefaz-es-cbenef,ES,ES200032,codigo,Operações com máquinas e implementos agrícolas arrolados no Anexo II do Convênio ICMS 52/91.,,"Art. 70, XXX do RICMS/ES
+Anexo III, item 6 da Lei 7.000/01
+Convênio ICMS 52/91
+Convênio ICMS 10/26",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200033+2022-03-07,2022-03-07,2026-04-30,"Art. 70, XXXI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 133/02
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES200033,codigo,"Operações interestaduais efetuadas por estabelecimento fabricante ou importador, com as mercadorias relacionadas nos Anexos I, II ou III do Convênio ICMS 133/02.",,"Art. 70, XXXI do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 133/02
+Convênio ICMS 21/26",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200034+2018-01-12,2018-01-12,2026-04-30,"Art. 70, XXXIX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 153/04
+Convênio ICMS 226/23",2026-12-19,,sefaz-es-cbenef,ES,ES200034,codigo,Saídas internas de bovinos precoces do estabelecimento produtor.,,"Art. 70, XXXIX do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 153/04
+Convênio ICMS 226/23",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2018-01-12,2018-01-12,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200035+2022-03-07,2022-03-07,2026-04-30,"Art. 70, XL do RICMS/ES
+Convênio ICMS 153/04
+Convênio ICMS 226/23",2026-12-19,,sefaz-es-cbenef,ES,ES200035,codigo,Saídas de produtos resultantes da industrialização da mandioca.,,"Art. 70, XL do RICMS/ES
+Convênio ICMS 153/04
+Convênio ICMS 226/23",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200036+2018-01-12,2018-01-12,,"Art. 70, XLVI do RICMS/ES
+Convênio ICMS 58/99",2026-12-19,,sefaz-es-cbenef,ES,ES200036,codigo,Importação de mercadoria ou bem sob o amparo de regime especial aduaneiro de admissão temporária.,,"Art. 70, XLVI do RICMS/ES
+Convênio ICMS 58/99",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2018-01-12,2018-01-12,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200037+2012-02-01,2012-02-01,,"Art. 70, XLVIII do RICMS/ES
+Convênio ICMS 89/05",2026-12-19,,sefaz-es-cbenef,ES,ES200037,codigo,"Saídas interestaduais de carne e demais produtos comestíveis, resultantes do abate de aves, de leporídeos e de gado bovino, bufalino, caprino, ovino e suínos.",,"Art. 70, XLVIII do RICMS/ES
+Convênio ICMS 89/05",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2012-02-01,2012-02-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200038+2008-05-01,2008-05-01,,"Art. 70, LIV do RICMS/ES
+Convênio ICMS 09/08",2026-12-19,,sefaz-es-cbenef,ES,ES200038,codigo,Prestações de serviço de comunicação por meio de veiculação de mensagens de publicidade e propaganda na televisão por assinatura.,,"Art. 70, LIV do RICMS/ES
+Convênio ICMS 09/08",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2008-05-01,2008-05-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200039+2008-08-15,2008-08-15,,"Art. 70, LVII do RICMS/ES
+Convênio ICMS 139/06",2026-12-19,,sefaz-es-cbenef,ES,ES200039,codigo,"Prestações onerosas de serviço de comunicação, na modalidade de monitoramento e rastreamento de veículo e carga.",,"Art. 70, LVII do RICMS/ES
+Convênio ICMS 139/06",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2008-08-15,2008-08-15,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200040+2009-12-01,2009-12-01,,"Art. 70, LIX do RICMS/ES
+Convênio ICMS 114/09",2026-12-19,,sefaz-es-cbenef,ES,ES200040,codigo,"Saídas internas e interestaduais com mercadorias adquiridas por órgãos da administração pública direta federal, estadual e municipal, para aplicação nas Unidades Modulares de Saúde – UMS.",,"Art. 70, LIX do RICMS/ES
+Convênio ICMS 114/09",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2009-12-01,2009-12-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200041+2011-06-01,2011-06-01,,"Art. 70, LXIV do RICMS/ES
+Convênio ICMS 08/11",2026-12-19,,sefaz-es-cbenef,ES,ES200041,codigo,Operações com produtos para tratamento e controle de efluentes industriais e domésticos.,,"Art. 70, LXIV do RICMS/ES
+Convênio ICMS 08/11",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2011-06-01,2011-06-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200042+2011-12-01,2011-12-01,,"Art. 70, LXVI do RICMS/ES
+Convênio ICMS 102/11",2026-12-19,,sefaz-es-cbenef,ES,ES200042,codigo,Operações internas e interestaduais realizadas pelas cooperativas singulares de produtores agropecuários e extrativistas vegetais.,,"Art. 70, LXVI do RICMS/ES
+Convênio ICMS 102/11",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2011-12-01,2011-12-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200043+2022-03-07,2022-03-07,2026-04-30,"Art. 70, LXVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 61/12
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES200043,codigo,"Operações de importação, efetuadas por microempresas optantes pelo Simples Nacional, previamente habilitadas a operar no Regime de Tributação Unificada – RTU.",,"Art. 70, LXVII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 61/12
+Convênio ICMS 21/26",,,SIM,,"{""10"":"""",""20"":"""",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":"""",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200044+2022-03-07,2022-03-07,2026-12-31,"Art. 70, LXVIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 95/12
+Convênio ICMS 21/26",2026-12-19,,sefaz-es-cbenef,ES,ES200044,codigo,Operações realizadas pelo estabelecimento industrial fabricante com destino ao Ministério da Defesa.,,"Art. 70, LXVIII do RICMS/ES
+Anexo III, item 7 da Lei 7.000/01
+Convênio ICMS 95/12
+Convênio ICMS 21/26",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2022-03-07,2022-03-07,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200045+2024-01-01,2024-01-01,,Art. 5º-K da Lei 7.000/01,2026-12-19,,sefaz-es-cbenef,ES,ES200045,codigo,Operações de saídas internas de gás natural destinadas a estabelecimento industrial situado neste Estado.,,Art. 5º-K da Lei 7.000/01,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2024-01-01,2024-01-01,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200046+2024-12-23,2024-12-23,2026-12-31,Lei 12.322/24,2026-12-19,,sefaz-es-cbenef,ES,ES200046,codigo,"Aquisição de imobilizado por consórcios ou empresas termelétricas no ES, que implementem novos projetos de geração de energia elétrica.",,Lei 12.322/24,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2024-12-23,2024-12-23,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200047+2024-11-22,2024-11-22,,"Convênio ICMS 111/24
+Art. 70. LXXVI do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES200047,codigo,"Saídas interestaduais de café conilon cru, em coco ou em grão.",,"Convênio ICMS 111/24
+Art. 70. LXXVI do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2024-11-22,2024-11-22,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES200048+2026-04-30,2026-04-30,2026-12-31,"RICMS Art. 70, LXXVII - operações de saídas internas com biogás e biometano, realizadas por estabelecimentos industriais produtores, destinadas à distribuidora de gás canalizado, ambos estabelecidos no território deste Estado
+Convênio ICMS 129/24
+Convênio ICMS 21/26)",2026-12-19,,sefaz-es-cbenef,ES,ES200048,codigo,"Saída interna com biogás e biomentano realizada por estabelecimento industrial, produtores, destinados à distribuidora de gás canalizado (ambos estabelecidos no ES)",,"RICMS Art. 70, LXXVII - operações de saídas internas com biogás e biometano, realizadas por estabelecimentos industriais produtores, destinadas à distribuidora de gás canalizado, ambos estabelecidos no território deste Estado
+Convênio ICMS 129/24
+Convênio ICMS 21/26)",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2026-04-30,2026-04-30,2026-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210001+2016-07-27,2016-07-27,2032-12-31,"Art. 5º, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210001,codigo,"Saídas pela indústria metalmecânica, nos termos especificados (COMPETE).",,"Art. 5º, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210002+2016-07-27,2016-07-27,2032-12-31,"Art. 7º, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210002,codigo,"Operações internas pela indústria de rochas ornamentais, nos termos especificados (COMPETE).",,"Art. 7º, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210003+2016-07-27,2016-07-27,2032-12-31,Art. 8º  da Lei 10.568/2016,2026-12-19,,sefaz-es-cbenef,ES,ES210003,codigo,"Operações interestaduais com açúcar e café torrado e moído, pela indústria açucareira e de torrefação (COMPETE).",,Art. 8º  da Lei 10.568/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210004+2016-07-27,2016-07-27,2032-12-31,Art. 9º da Lei 10.568/2016,2026-12-19,,sefaz-es-cbenef,ES,ES210004,codigo,Saídas de móveis sob encomendas a consumidor final (COMPETE).,,Art. 9º da Lei 10.568/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210005+2016-07-27,2016-07-27,2032-12-31,Art. 11 da Lei 10.568/2016,2026-12-19,,sefaz-es-cbenef,ES,ES210005,codigo,"Saídas internas com água mineral pela indústria de envasamento, nos termos especificados (COMPETE).",,Art. 11 da Lei 10.568/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210006+2016-07-27,2016-07-27,2032-12-31,Art. 12 da Lei 10.568/2016,2026-12-19,,sefaz-es-cbenef,ES,ES210006,codigo,"Operações internas pela indústria moveleira, nos termos especificados (COMPETE).",,Art. 12 da Lei 10.568/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210007+2016-07-27,2016-07-27,2032-12-31,"Art. 13, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210007,codigo,"Operações internas por indústria do vestuário, de confecções ou calçados, nos termos especificados (COMPETE).",,"Art. 13, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210008+2016-07-27,2016-07-27,2032-12-31,"Art. 14, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210008,codigo,"Operações internas por indústrias de embalagem de material plástico, de papel e papelão, e de reciclagem plástica, nos termos especificados (COMPETE).",,"Art. 14, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210009+2016-07-27,2016-07-27,2032-12-31,"Art. 15, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210009,codigo,"Saídas internas pela indústria de produção de aguardente de cana-de-açúcar, melaço e outros, nos termos especificados (COMPETE).",,"Art. 15, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210010+2016-07-27,2016-07-27,2032-12-31,"Art. 17, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210010,codigo,"Operações internas pela indústria de produção de cimentos, argamassas e concretos, não refratários (COMPETE).",,"Art. 17, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210011+2016-07-27,2016-07-27,2032-12-31,"Art. 19, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210011,codigo,"Operações internas pela indústria de tintas e complementos, nos termos especificados (COMPETE).",,"Art. 19, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210012+2016-07-27,2016-07-27,2032-12-31,Art. 20 da Lei 10.568/2016,2026-12-19,,sefaz-es-cbenef,ES,ES210012,codigo,"Operações realizadas por bares, restaurantes, empresas preparadoras de refeições coletivas e similares, nos termos especificados (COMPETE).",,Art. 20 da Lei 10.568/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210013+2016-07-27,2016-07-27,2032-12-31,"Art. 21, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210013,codigo,"Operações internas pela indústria de moagem de calcários e mármores, nos termos especificados (COMPETE).",,"Art. 21, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210014+2016-07-27,2016-07-27,2032-12-31,"Art. 22, II da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210014,codigo,"Operações internas pela indústria de tempeiros e condimentos, nos termos especificados (COMPETE).",,"Art. 22, II da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210015+2016-07-27,2016-07-27,2032-12-31,"Art. 24, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210015,codigo,"Operações internas pela indústria de perfumaria e cosméticos, nos termos especificados (COMPETE).",,"Art. 24, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210016+2016-06-16,2016-06-16,2032-12-31,"Art. 25-A, I da Lei 10.568/2016",2026-12-19,,sefaz-es-cbenef,ES,ES210016,codigo,"Operações internas pela indústria de cervejas artesanais, nos termos especificados (COMPETE).",,"Art. 25-A, I da Lei 10.568/2016",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-06-16,2016-06-16,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210017+2018-10-19,2018-10-19,2032-12-31,Art. 25-B da Lei 10.568/2016,2026-12-19,,sefaz-es-cbenef,ES,ES210017,codigo,"Saída interna de querosene de aviação (QAV), nos termos especificados (COMPETE).",,Art. 25-B da Lei 10.568/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2018-10-19,2018-10-19,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES210018+2016-07-27,2016-07-27,2032-12-31,"Art. 20 da Lei 10.568/2016
+Art. 530-L-R-F do RICMS/ES",2026-12-19,,sefaz-es-cbenef,ES,ES210018,codigo,"Operações realizadas por bares, restaurantes, empresas preparadoras de refeições coletivas e similares, nos termos especificados (COMPETE).",,"Art. 20 da Lei 10.568/2016
+Art. 530-L-R-F do RICMS/ES",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-27,2016-07-27,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES220001+2016-07-01,2016-07-01,2032-12-31,Lei 10.550/2016,2026-12-19,,sefaz-es-cbenef,ES,ES220001,codigo,Operações sob amparo do Programa de Incentivo ao Investimento no Estado do Espírito Santo - INVEST-ES.,,Lei 10.550/2016,,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2016-07-01,2016-07-01,2032-12-31,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES230001+2021-12-16,2021-12-16,2026-04-30,"Art. 5º-C, I da Lei 7.000/01
+Art. 70, LV do RICMS/ES
+Convênio ICMS 03/18
+Convênio ICMS 130/07
+Convênio ICMS 226/23",2026-12-19,,sefaz-es-cbenef,ES,ES230001,codigo,Operações realizadas no âmbito do REPETRO.,,"Art. 5º-C, I da Lei 7.000/01
+Art. 70, LV do RICMS/ES
+Convênio ICMS 03/18
+Convênio ICMS 130/07
+Convênio ICMS 226/23",,,SIM,20;70,"{""10"":"""",""20"":""SIM"",""30"":"""",""40"":"""",""41"":"""",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Redução de BC do ICMS,2021-12-16,2021-12-16,2026-04-30,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+codigo+ES999999+,,,Benefício fiscal cujo cBenef não foi contemplado na lista. Informar capitulação legal nas informações complementares.,2026-12-19,,sefaz-es-cbenef,ES,ES999999,codigo,Situações não previstas nos cBenefs anteriores.,,Benefício fiscal cujo cBenef não foi contemplado na lista. Informar capitulação legal nas informações complementares.,,,SIM,20;30;40;41;70,"{""10"":"""",""20"":""SIM"",""30"":""SIM"",""40"":""SIM"",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",Outros,,,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+sem-cbenef+SEM CBENEF+,,,,2026-12-19,,sefaz-es-cbenef,ES,SEM CBENEF,sem-cbenef,Item sem cBenef e UF exige cBenef para o CST.,,,,,SIM,20;30;40;41;70,"{""10"":"""",""20"":""SIM"",""30"":""SIM"",""40"":""SIM"",""41"":""SIM"",""50"":"""",""51"":"""",""60"":"""",""70"":""SIM"",""90"":"""",""00"":""""}",,,,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000
+ES+sem-preenchimento+-+,,,,2026-12-19,,sefaz-es-cbenef,ES,-,sem-preenchimento,Sem preenchimento do cBenef.,,Sem preenchimento do cBenef,,,SIM,00;10;50;51;60;90,"{""10"":""SIM"",""20"":"""",""30"":"""",""40"":"""",""41"":"""",""50"":""SIM"",""51"":""SIM"",""60"":""SIM"",""70"":"""",""90"":""SIM"",""00"":""SIM""}",,,,,,,codigos-de-beneficios-fiscais-cbenef.xlsx,https://sefaz.es.gov.br/media/Acesso%20Rapido/codigos-de-beneficios-fiscais-cbenef.xlsx?v=1794503723000

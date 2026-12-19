@@ -32,6 +32,10 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | nfe-cclasstribis | cst_is, cclass_is | V (XLSX IT 2026.004 v1.00, 5 CST e 39 classificações) | qualquer (cookie e CA do sistema no PC) | [ficha IS](fontes/camara-is-2027.md) |
 | nfse-cindop | cindop | V (XLSX Anexo VII v1.03.00; 40 códigos) | qualquer | [ficha](fontes/nfse-cindop.md) |
 | svrs-ccredpres | ccredpres, ccredpres_tributo | V (HTML; 13 códigos e 26 pares por tributo) | qualquer | [ficha](fontes/svrs-ccredpres.md) |
+| sefaz-sp-cbenef, sefaz-es-cbenef, sefaz-rs-cbenef | cbenef | V (XLSX; 317, 251 e 543 registros) | qualquer | [ficha cBenef](fontes/cbenef.md) |
+| sefaz-go-cbenef | cbenef | V (HTML; 305 registros) | qualquer | [ficha cBenef](fontes/cbenef.md) |
+| manual-cbenef-df, manual-cbenef-pr, manual-cbenef-sc | cbenef | V (transcrições oficiais; 271, 503 e 666 registros) | qualquer | [ficha cBenef](fontes/cbenef.md) |
+| manual-cbenef-rj | cbenef | sem-fonte (acesso bloqueado; modelo disponível) | — | [ficha cBenef](fontes/cbenef.md) |
 
 Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
@@ -72,7 +76,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 2 | CFOP | F063 | V. Anexo II do Convênio s/nº de 1970; Ajustes SINIEF 03/24 e 39/25 conferidos. 619 operações, 76 agrupamentos e uma redação histórica |
 | 2 | CST ICMS e CSOSN | F158 | V. Anexos I e III-A do CONFAZ importados; regra ABB e redações documentadas |
 | 2 | CST IPI/PIS/COFINS | F046; IN RFB 1.009/2010 e tabelas SPED 4.3.3/4.3.4 localizadas | V. 80 códigos federais transcritos do ato, tabelas PIS/COFINS conferidas com os downloads oficiais |
-| 2 | cBenef | F048 | V para SP (XLSX aberto localmente); P para as outras 7 UFs |
+| 2 | cBenef | F048 e sete portais estaduais | V para DF, ES, GO, PR, RS, SC e SP (2.838 códigos distintos). RJ sem fonte, bloqueio de acesso. Ver [ficha cBenef](fontes/cbenef.md). |
 | 2 | cCredPres | F058 | V (13 códigos e 26 pares por tributo importados e validados) |
 | 2 | Imposto Seletivo 2027 | F045, Lei 15.588/2026, IT 2026.004 | V (83 parâmetros legais, 149 produtos/EXTIPI, 5 CST e 39 classificações; efeitos a partir de 02/02/2027) |
 | 3 | LC 116 | F084 | ✗ Planalto |

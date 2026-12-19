@@ -7,8 +7,9 @@ const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const destinoDir = join(raiz, 'modelos-manuais');
 mkdirSync(destinoDir, { recursive: true });
 for (const d of manuais) {
-  const destino = join(destinoDir, `${d.tabela.nome}.xlsx`);
+  const nome = d.nomeModelo ?? d.tabela.nome;
+  const destino = join(destinoDir, `${nome}.xlsx`);
   await gerarModelo(d, destino);
-  console.log(`modelo gerado: modelos-manuais/${d.tabela.nome}.xlsx`);
+  console.log(`modelo gerado: modelos-manuais/${nome}.xlsx`);
 }
 console.log(`${manuais.length} modelo(s).`);
