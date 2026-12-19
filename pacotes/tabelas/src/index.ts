@@ -1,7 +1,11 @@
+import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { aliquota, definir, digitos, ncm8 } from './definir.ts';
 
 export { definir, ncm8, digitos, aliquota };
+
+/** Resumo curto e estável de um texto (8 hex do SHA-1), para chaves compostas. */
+export const resumo = (t: string) => createHash('sha1').update(t).digest('hex').slice(0, 8);
 
 const ROMANO = z.string().regex(/^[IVX]+$/, 'número romano');
 
@@ -85,8 +89,10 @@ export const nesh = definir({
 
 export const lessin = definir({
   nome: 'lessin',
-  campos: ['ncm', 'ex', 'descricao', 'codigo_lessin', 'aliquota_ii', 'fundamento'] as const,
-  chave: (r) => `${r.ncm}+${r.ex}+${r.codigo_lessin}`,
+  campos: ['ncm', 'ex', 'descricao', 'codigo_lessin', 'aliquota_ii', 'quota', 'unidade_quota', 'fundamento'] as const,
+  // a mesma NCM aparece por fundamentos diferentes (TEB, desabastecimento…) e a fonte repete o nº de Ex
+  // para produtos diferentes: a chave leva um resumo da descrição
+  chave: (r) => `${r.ncm}+${r.ex}+${r.codigo_lessin}+${resumo(r.fundamento)}+${resumo(r.descricao)}`,
   formas: { ncm: ncm8, aliquota_ii: aliquota },
 });
 

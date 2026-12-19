@@ -23,6 +23,18 @@
     "ultimo_hash": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18"
   },
+  "gecex-lessin": {
+    "formato": "xlsx",
+    "id": "gecex-lessin",
+    "nome": "Lista de Bens sem Similar Nacional (LESSIN)",
+    "orgao": "Secretaria-Executiva da Camex (MDIC)",
+    "registros": 23007,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "5471f91124e5ae8d0c30fc481acc996ee81e6fcfc2aec25fa563caace4084796",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/lista-de-bens-sem-similar-nacional-lessin"
+  },
   "nfe-utrib": {
     "formato": "xlsx",
     "id": "nfe-utrib",

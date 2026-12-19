@@ -1,0 +1,97 @@
+{
+  "contagens": {
+    "lessin": 153
+  },
+  "registros": {
+    "lessin": [
+      {
+        "dados": {
+          "ncm": "25030010",
+          "ex": "",
+          "descricao": "A granel",
+          "codigo_lessin": "S",
+          "aliquota_ii": "0",
+          "quota": "",
+          "unidade_quota": "",
+          "fundamento": "Res. Gecex 272/2021 - Anexo II (TEB)"
+        },
+        "ato": "Res. Gecex 391/2022",
+        "vigencia_inicio": "2022-09-01"
+      },
+      {
+        "dados": {
+          "ncm": "25101010",
+          "ex": "",
+          "descricao": "Fosfatos de cálcio naturais",
+          "codigo_lessin": "S",
+          "aliquota_ii": "0",
+          "quota": "",
+          "unidade_quota": "",
+          "fundamento": "Res. Gecex 272/2021 - Anexo II (TEB)"
+        },
+        "ato": "Res. Gecex 391/2022",
+        "vigencia_inicio": "2022-09-01"
+      },
+      {
+        "dados": {
+          "ncm": "26131010",
+          "ex": "",
+          "descricao": "Molibdenita",
+          "codigo_lessin": "S",
+          "aliquota_ii": "0",
+          "quota": "",
+          "unidade_quota": "",
+          "fundamento": "Res. Gecex 272/2021 - Anexo II (TEB)"
+        },
+        "ato": "Res. Gecex 391/2022",
+        "vigencia_inicio": "2022-09-01"
+      },
+      {
+        "dados": {
+          "ncm": "28112220",
+          "ex": "",
+          "descricao": "Tipo aerogel",
+          "codigo_lessin": "S",
+          "aliquota_ii": "0",
+          "quota": "",
+          "unidade_quota": "",
+          "fundamento": "Res. Gecex 272/2021 - Anexo II (TEB)"
+        },
+        "ato": "Res. Gecex 391/2022",
+        "vigencia_inicio": "2022-09-01"
+      },
+      {
+        "dados": {
+          "ncm": "28332710",
+          "ex": "",
+          "descricao": "Com um teor de BaSO4 igual ou superior a 97,5 %, em peso",
+          "codigo_lessin": "S",
+          "aliquota_ii": "0",
+          "quota": "",
+          "unidade_quota": "",
+          "fundamento": "Res. Gecex 272/2021 - Anexo II (TEB)"
+        },
+        "ato": "Res. Gecex 391/2022",
+        "vigencia_inicio": "2022-09-01"
+      },
+      {
+        "dados": {
+          "ncm": "28191000",
+          "ex": "",
+          "descricao": "Trióxido de cromo",
+          "codigo_lessin": "S",
+          "aliquota_ii": "0",
+          "quota": "8000",
+          "unidade_quota": "Toneladas",
+          "fundamento": "Res. Gecex 272/2021 - Anexo IV (Desabastecimento)"
+        },
+        "ato": "Res. Gecex 962/2026",
+        "vigencia_inicio": "2026-09-28",
+        "vigencia_fim": "2027-09-27"
+      }
+    ]
+  },
+  "rejeitados": [
+    "linha repetida"
+  ]
+}
