@@ -184,6 +184,18 @@
     "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
   },
+  "nfse-cindop": {
+    "formato": "xlsx",
+    "id": "nfse-cindop",
+    "nome": "cIndOp — Anexo VII IBS/CBS da NFS-e",
+    "orgao": "SE/CGNFS-e",
+    "registros": 40,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "95f30a44ee94adeea57fb92f3a0337b1e62fdc106f393e73894087889be9e5aa",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc"
+  },
   "rfb-cst-manual": {
     "formato": "xlsx",
     "id": "rfb-cst-manual",

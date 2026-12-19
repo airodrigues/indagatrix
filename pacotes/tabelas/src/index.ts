@@ -122,6 +122,22 @@ export const cclasstrib = definir({
   },
 });
 
+const indicadorIndOp = z.enum(['S', 'N', '']);
+export const cindop = definir({
+  nome: 'cindop',
+  campos: [
+    'codigo', 'tipo_operacao', 'caracteristica_fornecimento', 'local_fornecimento', 'dispositivo_legal', 'observacao',
+    'ind_nfe', 'ind_nfse', 'ind_nfse_via', 'local_incidencia_ibs_nfse', 'versao_fonte', 'url_fonte',
+  ] as const,
+  chave: (r) => r.codigo,
+  formas: {
+    codigo: digitos(6, 6), tipo_operacao: z.string().min(1), caracteristica_fornecimento: z.string().min(1),
+    local_fornecimento: z.string().min(1), dispositivo_legal: z.string().min(1),
+    ind_nfe: indicadorIndOp, ind_nfse: indicadorIndOp, ind_nfse_via: indicadorIndOp,
+    versao_fonte: z.string().regex(/^(?:\d+\.\d{2,3}\.\d{2,3})?$/),
+  },
+});
+
 export const monofasicoNcm = definir({
   nome: 'monofasico_ncm',
   campos: ['ncm_prefixo', 'regime', 'lei', 'artigo'] as const,
@@ -234,5 +250,5 @@ export const registroMedicamento = definir({
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
-  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib,
+  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop,
 ];

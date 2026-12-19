@@ -16,7 +16,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | 2 | CFOP | validado | Codex, 19/12/2026 | 696 linhas importadas (619 operações vigentes, 76 agrupamentos e uma redação encerrada); 5 testes novos. Código 3217 pendente de fonte oficial. |
 | 3 | CST/CSOSN ICMS, IPI, PIS e COFINS | validado | Codex, 19/12/2026 | 467 redações importadas, 249 vigentes (225 códigos de situação/compostos e 24 componentes ICMS); 8 testes novos. |
 | 4 | CST IBS/CBS e cClassTrib | validado | Codex, 19/12/2026 | 18 CST, 18 detalhes e 173 classificações importadas (170 vigentes); 7 testes novos. |
-| 5 | cIndOp | pendente | — | XLSX oficial baixado. |
+| 5 | cIndOp | validado | Codex, 19/12/2026 | 40 códigos da v1.03.00 importados; quatro códigos históricos do inventário pendentes; 5 testes novos. |
 | 6 | cCredPres | pendente | — | HTML F058 disponível. |
 | 7 | Anexos da LC 214 | pendente | — | Relações F004; texto legal e chaves a conferir. |
 | 8 | Imposto Seletivo 2027 | pendente | — | Atos aplicáveis e vigência a confirmar. |
@@ -27,12 +27,13 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 
 ## Próximo passo
 
-Tarefa 5 (cIndOp): reconhecer e importar o XLSX oficial do Anexo VII da NFS-e F050 (versão 1.03.00 NT009), baixado no reconhecimento inicial. Preservar códigos de seis dígitos, campos da operação e indicadores por documento. Ver [reconhecimento inicial](fontes/reconhecimento-plano-2.md).
+Tarefa 6 (cCredPres): reconhecer, conferir e importar a tabela oficial SVRS F058. Ver [reconhecimento inicial](fontes/reconhecimento-plano-2.md).
 
 ## Pendências do Plano 2
 
 - CFOP 3217 do inventário (619 de 620 operações cobertas pelos dados oficiais reconhecidos). A ausência seguirá para a Tarefa 11; sem exclusão aprovada nem confirmação de ato legal que sustente essa ficha. A implementação de páginas está na Tarefa 10.
 - CST ICMS: cinco códigos adicionais do inventário (`101`, `103`, `201`, `203`, `900`) pertencem à tabela oficial CSOSN. Diferença de inventário mantida para a Tarefa 11, sem exclusão aprovada. As redações históricas não disponíveis nos atos reconhecidos (incluindo componentes de origem ICMS de 2008–2012, CSOSN anterior à transferência do anexo e CST federais anteriores à IN 1.009/2010) não foram reconstruídas.
+- cIndOp: 40 inclusões da v1.03.00 cobrem 40 dos 44 destinos do inventário. Os códigos `030103`, `030104`, `050103` e `050104` constam na v1.00.00, ausentes desde a v1.01.00, sem datas de vigência por linha. Mantidos como pendências da Tarefa 11, sem exclusão aprovada. Ver [comparação das versões](fontes/nfse-cindop.md).
 
 ## Pendências preservadas do Plano 1
 
@@ -71,6 +72,13 @@ Tarefa 5 (cIndOp): reconhecer e importar o XLSX oficial do Anexo VII da NFS-e F0
 - TDD: teste dirigido falhou na ausência do importador; depois 6 testes da SVRS e 1 teste de integração aprovados. `pnpm test` → exit 0, 29 arquivos/103 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `pnpm importar --fonte svrs-cclasstrib --local` → exit 0, 18 CST, 18 detalhes (`cst_ibs_cbs`) e 173 classificações (`cclasstrib`), sem rejeições. Mesmo comando com `--forcar` → sem mudança. `pnpm base` → exit 0. Confronto independente do JSON com o SQLite: 7.918 comparações de campos nos 209 registros, nenhuma diferença ou vínculo órfão, 170 classificações vigentes, três encerradas (`220001`, `220002`, `220003`), nenhuma futura. Normalizados os espaços finais das linhas de texto antes do commit; 865 textos/URLs reconferidos na base final. Os cinco CSVs CST anteriores ficaram idênticos; a cobertura de dados desta tarefa coincide integralmente com os inventários (18 e 173 códigos, incluindo histórico).
 - Atualizados os três CSVs, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha SVRS](fontes/svrs-cclasstrib.md) e sprint. A materialização de 4.728 relações de anexos fica na Tarefa 7 e as fichas estão previstas na Tarefa 10. Próximo passo Tarefa 5. Toda a execução foi local.
+
+### 19/12/2026 — Codex — Tarefa 5
+
+- Reconhecidas a planilha F050 v1.03.00 do Anexo VII e as três versões anteriores na documentação RTC da NFS-e. Conferidas as notas técnicas, os campos, as versões, os hashes e as diferenças de cobertura. Ausência de datas originais de vigência por código; preservada a observação e a origem do XLSX.
+- TDD: teste dirigido falhou na ausência do importador; depois cinco testes passaram. `pnpm test` → exit 0, 30 arquivos/108 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte nfse-cindop --local` → exit 0, 40 inclusões, nenhuma rejeição. Mesmo comando com `--forcar` → exit 0, sem mudança. `pnpm base` → exit 0. Conferência do XLSX com SQLite: 640 campos de dado e controle comparados, sem diferenças, 40 códigos únicos na visão vigente por observação, zero futuros. A comparação das quatro versões documenta a diferença de quatro códigos do inventário.
+- Atualizados o CSV, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha NFS-e](fontes/nfse-cindop.md) e sprint. Fichas públicas estão na Tarefa 10. Próximo passo Tarefa 6; toda a execução e os commits são locais.
 
 ## Recomendações
 

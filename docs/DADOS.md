@@ -26,6 +26,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `cst` | `cst-<sistema>.csv` | sistema+tabela+codigo+inicio | confaz-cst, rfb-cst-manual, svrs-cclasstrib | 485 | importado em 19/12/2026 |
 | `cst_ibs_cbs` | `cst_ibs_cbs.csv` | codigo+inicio | svrs-cclasstrib | 18 | importado em 19/12/2026 |
 | `cclasstrib` | `cclasstrib.csv` | codigo+inicio | svrs-cclasstrib | 173 | importado em 19/12/2026 |
+| `cindop` | `cindop.csv` | codigo | nfse-cindop | 40 | importado em 19/12/2026 |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -46,3 +47,4 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `cfop`: 6 grupos, 70 subgrupos, 619 códigos de operação e uma redação de operação encerrada; a chave inclui o início declarado da redação. Consultar as versões por `codigo`, usando a vigência efetiva, e distinguir os agrupamentos das operações pelo `nivel`. Detalhes em [fontes/confaz-cfop.md](fontes/confaz-cfop.md).
 - `cst`: 267 redações vigentes e 218 encerradas. ICMS distingue `origem`, `tributacao` (componentes A e B) e `composto` (ABB, vigência na interseção das versões); CSOSN, IPI, PIS, COFINS e IBS/CBS usam `situacao`. As páginas devem consultar por sistema, tabela e código, com o intervalo efetivo da redação. Ver [CONFAZ](fontes/confaz-cst.md), [RFB](fontes/rfb-cst-manual.md) e [SVRS](fontes/svrs-cclasstrib.md).
 - `cst_ibs_cbs` complementa somente os CST do sistema `ibs-cbs`, com os oito indicadores e datas originais da SVRS (vínculo por código e início). `cclasstrib` tem 170 classificações vigentes e três encerradas; vincula-se ao CST do sistema `ibs-cbs` pelo campo `cst`. Buscar a redação pelo código e intervalo efetivo; indicadores `sim`/`nao`/vazio, percentuais em texto (`0` preservado). `nro_anexo` é o identificador original, cuja relação detalhada será importada na Tarefa 7. Ver [ficha SVRS](fontes/svrs-cclasstrib.md).
+- `cindop`: código de seis dígitos em texto, com tipo de operação, características, local, dispositivo da LC 214, observação, indicadores `S`/`N`/vazio, local da incidência e versão/URL do XLSX. Sem datas declaradas por código; vigência efetiva inicia pela observação. Ver [ficha NFS-e](fontes/nfse-cindop.md).
