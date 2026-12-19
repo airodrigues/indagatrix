@@ -14,7 +14,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 |---|---|---|---|---|
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 19/12/2026 | Inventário e formatos oficiais conferidos localmente; validação detalhada por fonte nas próximas tarefas. |
 | 2 | CFOP | validado | Codex, 19/12/2026 | 696 linhas importadas (619 operações vigentes, 76 agrupamentos e uma redação encerrada); 5 testes novos. Código 3217 pendente de fonte oficial. |
-| 3 | CST/CSOSN ICMS, IPI, PIS e COFINS | pendente | — | F158 disponível; localizar arquivos SPED/RFB. |
+| 3 | CST/CSOSN ICMS, IPI, PIS e COFINS | validado | Codex, 19/12/2026 | 467 redações importadas, 249 vigentes (225 códigos de situação/compostos e 24 componentes ICMS); 8 testes novos. |
 | 4 | CST IBS/CBS e cClassTrib | pendente | — | JSON estruturado em F004. |
 | 5 | cIndOp | pendente | — | XLSX oficial baixado. |
 | 6 | cCredPres | pendente | — | HTML F058 disponível. |
@@ -27,11 +27,12 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 
 ## Próximo passo
 
-Tarefa 3 (CST/CSOSN ICMS, IPI, PIS e COFINS): reconhecer F158 e localizar arquivos oficiais SPED/RFB, examinando vigência, origem ICMS e distinção entre tabelas de tributos. O roteiro inicial está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
+Tarefa 4 (CST IBS/CBS e cClassTrib): reconhecer o JSON F004 e a versão oficial, usar a partição `cst-ibs-cbs.csv` para integrar os CST sem afetar os sistemas anteriores e importar as classificações. O roteiro inicial está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
 ## Pendências do Plano 2
 
 - CFOP 3217 do inventário (619 de 620 operações cobertas pelos dados oficiais reconhecidos). A ausência seguirá para a Tarefa 11; sem exclusão aprovada nem confirmação de ato legal que sustente essa ficha. A implementação de páginas está na Tarefa 10.
+- CST ICMS: cinco códigos adicionais do inventário (`101`, `103`, `201`, `203`, `900`) pertencem à tabela oficial CSOSN. Diferença de inventário mantida para a Tarefa 11, sem exclusão aprovada. As redações históricas não disponíveis nos atos reconhecidos (incluindo componentes de origem ICMS de 2008–2012, CSOSN anterior à transferência do anexo e CST federais anteriores à IN 1.009/2010) não foram reconstruídas.
 
 ## Pendências preservadas do Plano 1
 
@@ -55,6 +56,14 @@ Tarefa 3 (CST/CSOSN ICMS, IPI, PIS e COFINS): reconhecer F158 e localizar arquiv
 - TDD: teste dirigido falhou na ausência do importador; depois 5 testes de CFOP aprovados. `pnpm test` → exit 0, 26 arquivos/88 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `pnpm importar --fonte confaz-cfop --local` → exit 0, 696 inclusões, nenhuma rejeição. `pnpm importar --fonte confaz-cfop --local --forcar` → exit 0, sem mudança. `pnpm base` → exit 0. Confronto do SQLite com o bruto: 696 cabeçalhos e textos idênticos, 695 vigentes, 619 operações vigentes, 0 futuras, nenhuma chave duplicada na visão vigente ou pai ausente. Ficha da fonte, hash e diferença 3217 em [fontes/confaz-cfop.md](fontes/confaz-cfop.md).
 - Incluídos CSV, metadados da fonte e diff local do dia. Atualizados `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md` e esta sprint. Próximo passo Tarefa 3; nenhuma execução de CI remota ou publicação.
+
+### 19/12/2026 — Codex — Tarefa 3
+
+- F158 conferido com os Ajustes SINIEF 39/23, 38/23, 50/23 e 20/24. Mantidas redações com efeitos e a regra ABB, sem reativar a tabela do Ajuste 11/19 ou os cinco itens que ficaram sem efeitos. Corrigida a data divergente da remissão do Anexo III-A usando a cláusula de efeitos do ato (01/12/2023); anotação original preservada. A história moderna composta é gerada pela interseção de vigências explícitas, desde 2013.
+- Localizada a IN RFB 1.009/2010 no DOU oficial, p. 25. Tabelas SPED 4.3.3 e 4.3.4, versão 1.0.0 em DOC, baixadas e abertas; 66 descrições/códigos conferidos com o DOU após normalização de pontuação e espaços. Transcrição versionada em `dados/manuais/cst.xlsx`, modelo em `modelos-manuais/cst.xlsx`, fontes e hashes nas fichas [CONFAZ](fontes/confaz-cst.md) e [RFB](fontes/rfb-cst-manual.md).
+- TDD: testes dirigidos falharam antes da implementação; partições separadas por sistema e leitura unificada no SQLite. `pnpm test` → 28 arquivos/96 testes (8 novos), exit 0; `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte 'confaz-cst,rfb-cst-manual' --local` → 387 + 80 inclusões, nenhuma rejeição; o mesmo comando com `--forcar` → sem mudança nas duas fontes. `pnpm base` → exit 0. Confronto do SQLite com os brutos: 153 registros diretos conferidos em códigos e textos, todos os 314 compostos com componentes válidos nos respectivos intervalos. Total 467, 249 vigentes e zero futuras ou chaves simultâneas duplicadas. Dos 230 destinos de situação tributária do inventário desta tarefa, 225 têm correspondente oficial no sistema esperado; as cinco diferenças seguem pendentes.
+- Atualizados dados, modelo manual, fontes, arquitetura da leitura das partições em `DADOS.md`, registro de erros e sprint. Nenhuma publicação ou execução remota. Próximo passo Tarefa 4.
 
 ## Recomendações
 

@@ -23,6 +23,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `producao_nacional` | `producao_nacional.csv` | ncm+modelo+consulta | secex-producao-nacional | 36272 | importado em 19/12/2026 |
 | `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |
 | `cfop` | `cfop.csv` | codigo+inicio | confaz-cfop | 696 | importado em 19/12/2026 |
+| `cst` | `cst-<sistema>.csv` | sistema+tabela+codigo+inicio | confaz-cst, rfb-cst-manual | 467 | importado em 19/12/2026 |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -32,7 +33,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - Registros com fim efetivo anterior ao início não entram na visão futura nem na vigente. O histórico conserva as datas originais, inclusive os seis intervalos incompatíveis identificados na LESSIN no fechamento do plano.
 - A página Atualizações agrega por dia e tabela. Coletas repetidas no mesmo dia somam chaves distintas em cada categoria e unem os campos alterados da mesma chave.
 - `_fontes.json`: `ultima_coleta` = último download bem-sucedido; `ultima_mudanca` = última rodada que alterou dado; `registros` = versões abertas depois da última gravação.
-- Tabelas particionadas (`arquivo` que depende do registro): o orquestrador só lê e regrava as partições que aparecem na coleta. Uma partição que some inteira da fonte não é fechada. Nenhuma tabela do plano 1 é particionada; rever no plano 3 (ISS por UF).
+- Tabelas particionadas (`arquivo` que depende do registro): o orquestrador só lê e regrava as partições que aparecem na coleta. Uma partição que some inteira da fonte não é fechada. A base SQLite une os CSVs declarados em `DefinicaoTabela.arquivos`. A primeira tabela particionada é `cst`, por sistema; cada importador confirma que as partições que lhe cabem estão completas.
 
 - `ato` só recebe ato legal citado pela fonte (resolução, convênio, decreto). Cadastro, tabela técnica ou nome de arquivo não é ato: o campo fica vazio e a origem está em `fonte`.
 
@@ -41,3 +42,4 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `producao_nacional`: a presença de contato na coluna Fabricante Nacional é armazenada apenas como indicativo. O recorte de teste foi sanitizado para remover contato e metadados pessoais.
 - `antidumping`: identificadores mantidos da fonte oficial. A correspondência entre slugs de inventários distintos permanece pendente de conferência.
 - `cfop`: 6 grupos, 70 subgrupos, 619 códigos de operação e uma redação de operação encerrada; a chave inclui o início declarado da redação. Consultar as versões por `codigo`, usando a vigência efetiva, e distinguir os agrupamentos das operações pelo `nivel`. Detalhes em [fontes/confaz-cfop.md](fontes/confaz-cfop.md).
+- `cst`: 249 redações vigentes e 218 encerradas. ICMS distingue `origem`, `tributacao` (componentes A e B) e `composto` (ABB, vigência na interseção das versões); CSOSN, IPI, PIS e COFINS usam `situacao`. As páginas devem consultar por sistema, tabela e código, com o intervalo efetivo da redação. A partição `ibs-cbs` fica disponível para a Tarefa 4. Ver [CONFAZ](fontes/confaz-cst.md) e [RFB](fontes/rfb-cst-manual.md).

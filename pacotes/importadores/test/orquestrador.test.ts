@@ -8,6 +8,8 @@ import { baixarUrl } from '../src/bruto.ts';
 import { rodar, type OpcoesRodada } from '../src/orquestrador.ts';
 import { resumoMarkdown } from '../src/resumo.ts';
 import { ErroSemFonte, type Importador } from '../src/tipos.ts';
+import { importadorConfazCst } from '../src/fontes/confaz-cst.ts';
+import { importadorRfbCst } from '../src/fontes/rfb-cst.ts';
 
 type Ncm = { codigo: string; descricao: string };
 const tabelaNcm: DefinicaoTabela<Ncm> = {
@@ -67,6 +69,22 @@ const dois = json([
 ]);
 
 describe('rodar', () => {
+  test('fontes CST independentes preservam as partições dos outros sistemas em nova coleta', async () => {
+    const html = readFileSync(new URL('./fixtures/confaz-cst/bruto.html', import.meta.url), 'utf8');
+    const bytes = readFileSync(new URL('./fixtures/rfb-cst-manual/bruto.xlsx', import.meta.url));
+    const federal = { ...importadorRfbCst, baixar: async () => ({ bytes, url: 'fixture:rfb-cst', extensao: 'xlsx' }) };
+    const o = opcoes(fetchFalso([html]), { local: true });
+    await rodar([federal, importadorConfazCst], o);
+    const ipi = readFileSync(join(o.dadosDir, 'cst-ipi.csv'));
+    const icms = readFileSync(join(o.dadosDir, 'cst-icms.csv'));
+    const resultado = await rodar([importadorConfazCst], { ...o, hoje: '2026-12-20', fetch: fetchFalso([html.replace('Tributada integralmente</p>', 'Tributada integralmente (teste)</p>')]) });
+    expect(resultado.fontes['confaz-cst']?.situacao).toBe('ok');
+    expect(readFileSync(join(o.dadosDir, 'cst-icms.csv'))).not.toEqual(icms);
+    expect(readFileSync(join(o.dadosDir, 'cst-ipi.csv'))).toEqual(ipi);
+    expect(lerCsv(join(o.dadosDir, 'cst-pis.csv'))).toHaveLength(33);
+    expect(lerCsv(join(o.dadosDir, 'cst-cofins.csv'))).toHaveLength(33);
+  });
+
   test('rodada nova grava CSV, bruto e _fontes.json com situação ok', async () => {
     const o = opcoes(fetchFalso([dois]));
     const r = await rodar([importadorFalso()], o);

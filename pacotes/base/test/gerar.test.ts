@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
+import { cst } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -20,6 +21,21 @@ const tipi: DefinicaoTabela<Tipi> = {
 
 const ctl = (chave: string, extra: Record<string, string> = {}) => ({
   chave, vigencia_inicio: '', vigencia_fim: '', ato: '', visto_em: '2026-12-01', visto_ate: '', fonte: 'f', ...extra,
+});
+
+test('gera uma única tabela CST a partir de partições independentes, preservando códigos coincidentes', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-cst-'));
+  const dadosDir = join(raiz, 'dados');
+  for (const sistema of ['ipi', 'pis']) {
+    const dados = cst.esquema.parse({ sistema, tabela: 'situacao', codigo: '01', descricao: sistema, texto: '', origem: '', tributacao: '', inicio: '2010-04-01', nota: '' });
+    escreverCsv(join(dadosDir, cst.arquivo(dados)), [...CAMPOS_CONTROLE, ...cst.campos], [{ ...ctl(cst.chave(dados)), ...dados }]);
+  }
+  const saida = join(raiz, 'saida', 'indagatrix.sqlite');
+  gerarBase({ dadosDir, saida, hoje: '2026-12-19', tabelas: [cst] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT sistema,codigo FROM cst_vigente ORDER BY sistema').all()).toEqual([{ sistema: 'ipi', codigo: '01' }, { sistema: 'pis', codigo: '01' }]);
+  } finally { db.close(); }
 });
 
 function preparar() {

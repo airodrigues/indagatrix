@@ -33,7 +33,8 @@ export function gerarBase(o: OpcoesBase): void {
       if (vistas.has(def.nome)) continue;
       vistas.add(def.nome);
       for (const sql of ddlVersionada(def, o.hoje)) db.exec(sql);
-      const linhas = lerCsv(join(o.dadosDir, def.arquivo({}))).map((r) => {
+      const arquivos = def.arquivos ?? [def.arquivo({})];
+      const linhas = arquivos.flatMap((arquivo) => lerCsv(join(o.dadosDir, arquivo))).map((r) => {
         const e = efetivo(r as Controle);
         return { ...r, efetivo_inicio: e.inicio, efetivo_fim: e.fim };
       });

@@ -40,7 +40,7 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 | 🔴 | Anexos da LC 214 | Texto legal atualizado e confirmação das relações | anexo, item, NCM/NBS, classificação e condições/restrições | Relações presentes em F004; API F186 retornou 403; conferir com F115 e atos oficiais |
 | — | cCredPres | — | — | **[eu]**. Tabela HTML F058 reconhecida |
 | — | cIndOp | — | — | **[eu]**. XLSX do Anexo VII NFS-e (F050) baixado |
-| 🔴 | CST ICMS, IPI, PIS, COFINS e CSOSN | Tabelas SPED/RFB | código, descrição, vigência | CONFAZ F158 disponível; SPED F046 exige localizar arquivos. **[eu]** |
+| — | CST ICMS, IPI, PIS, COFINS e CSOSN | — | — | Anexos CONFAZ e IN RFB 1.009/2010 importados; tabelas SPED 4.3.3 e 4.3.4 conferidas. Ver [ficha CONFAZ](fontes/confaz-cst.md) e [ficha RFB](fontes/rfb-cst-manual.md) |
 | — | CFOP | — | — | CONFAZ F063 importado e validado. Código 3217 do inventário aguarda confirmação de fonte oficial; ver [ficha](fontes/confaz-cfop.md) |
 | 🔴 | cBenef | Tabelas DF, ES, GO, PR, RJ, RS, SC | código, descrição, CST, base legal, vigência, conforme a fonte | Site oficial da SEFAZ de cada UF; XLSX de SP (F048) já baixado |
 | 🔴 | Imposto Seletivo 2027 | Atos oficiais aplicáveis a 2027 | código, alíquota (se definida), unidade, vigência e ato | F045 é uma pista; confirmar situação legal e texto atualizado em fonte oficial |

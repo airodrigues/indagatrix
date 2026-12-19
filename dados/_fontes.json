@@ -47,6 +47,18 @@
     "ultimo_hash": "2d333c80791c0fe0f73e5471d11a235bc5d2d5b2abda9055f2d67a46168ea4c1",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24"
   },
+  "confaz-cst": {
+    "formato": "html",
+    "id": "confaz-cst",
+    "nome": "CST ICMS e CSOSN — Convênio s/nº de 1970",
+    "orgao": "CONFAZ",
+    "registros": 387,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "6bddd69c537441eceeb15fd16e160e6bcd60124ef251425a559b8f70dab98f27",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cvsn_70"
+  },
   "gecex-correlacao": {
     "formato": "xlsx",
     "id": "gecex-correlacao",
@@ -171,6 +183,18 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
+  },
+  "rfb-cst-manual": {
+    "formato": "xlsx",
+    "id": "rfb-cst-manual",
+    "nome": "CST IPI, PIS e COFINS — transcrição da IN RFB 1.009/2010",
+    "orgao": "Receita Federal do Brasil",
+    "registros": 80,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "26d65bc202dfbdaa63a1919dd2dcab5324e0273c5cb17b5f29e4c932c5760b33",
+    "url": "https://www.gov.br/mme/pt-br/arquivos/do-11-02-2010-s1.pdf/@@download/file"
   },
   "secex-producao-nacional": {
     "formato": "ods",

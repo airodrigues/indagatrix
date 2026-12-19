@@ -66,6 +66,28 @@ export const cfop = definir({
   },
 });
 
+const sistemasCst = z.enum(['icms', 'csosn', 'ipi', 'pis', 'cofins', 'ibs-cbs']);
+const arquivoCst = (sistema: string) => `cst-${sistemasCst.parse(sistema)}.csv`;
+
+/** Cada origem oficial atualiza apenas as partições dos sistemas que fornece. */
+export const cst = {
+  ...definir({
+    nome: 'cst',
+    campos: ['sistema', 'tabela', 'codigo', 'descricao', 'texto', 'origem', 'tributacao', 'inicio', 'nota'] as const,
+    chave: (r) => `${r.sistema}+${r.tabela}+${r.codigo}+${r.inicio}`,
+    formas: {
+      sistema: sistemasCst,
+      tabela: z.enum(['origem', 'tributacao', 'composto', 'situacao']),
+      codigo: digitos(1, 3),
+      origem: z.string().regex(/^\d?$/),
+      tributacao: z.string().regex(/^\d{0,2}$/),
+      inicio: z.union([z.iso.date(), z.literal('')]),
+    },
+  }),
+  arquivo: (r: { sistema: string }) => arquivoCst(r.sistema),
+  arquivos: sistemasCst.options.map(arquivoCst),
+};
+
 export const monofasicoNcm = definir({
   nome: 'monofasico_ncm',
   campos: ['ncm_prefixo', 'regime', 'lei', 'artigo'] as const,
@@ -178,5 +200,5 @@ export const registroMedicamento = definir({
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
-  medicamento, registroMedicamento, cfop,
+  medicamento, registroMedicamento, cfop, cst,
 ];

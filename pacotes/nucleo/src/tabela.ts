@@ -7,6 +7,8 @@ export interface DefinicaoTabela<T extends Record<string, string>> {
   nome: string;
   /** Caminho relativo a dados/, ex.: () => 'ncm.csv'. */
   arquivo: (r: T) => string;
+  /** Lista de partições conhecidas que a base deve ler; ausência = arquivo único. */
+  arquivos?: readonly string[];
   /** Colunas de dado, na ordem do CSV. */
   campos: (keyof T & string)[];
   esquema: ZodType<T>;

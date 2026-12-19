@@ -12,6 +12,8 @@ Só aprendizados reutilizáveis. Formato: **problema** · causa raiz · correç�
 
 ## Deste projeto
 
+- **A anotação do Anexo III-A diverge do ato que o incluiu** (19/12/2026) · O HTML consolidado indica 01/10/2024 para CSOSN, enquanto a regra de vigência aplicável do Ajuste SINIEF 39/23, corroborada pelo Ajuste 38/23, produz efeitos em 01/12/2023 · Conferir a cláusula e o dispositivo efetivamente alterados, preservar a remissão divergente e adotar a data sustentada pelo ato. Ver `fontes/confaz-cst.md`.
+- **Importação de várias fontes falha com identificador único separado por espaço no PowerShell** (19/12/2026) · A vírgula sem aspas é interpretada como um array pelo shell e o pnpm passa o argumento com espaço · Usar `pnpm importar --fonte 'fonte-a,fonte-b' --local`.
 - **Intervalo impossível aparecia como futuro** (19/12/2026) · Seis linhas LESSIN têm fim efetivo anterior ao início. A visão SQLite futura e a consulta do núcleo agora exigem intervalo não invertido. As datas informadas permanecem no histórico.
 - **Links para NCM ausente da base histórica** (19/12/2026) · Códigos citados em tabelas oficiais eram convertidos em URL mesmo sem ficha gerada. O site confere a existência antes de criar o link e conserva o código mostrado. O teste cobre o caso sem ficha.
 - **Páginas de fontes manuais permanentemente vazias** (19/12/2026) · Monofásico e ZFM tinham listas e fichas fixas vazias, apesar de as tabelas já existirem. Agora consultam a base vigente e entram no índice quando há dado.
