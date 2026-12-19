@@ -13,3 +13,4 @@ playwright-report/
 /inventario/
 /*.zip
 *.tsbuildinfo
+_*.mjs
