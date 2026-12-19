@@ -105,8 +105,10 @@ export const producaoNacional = definir({
 
 export const regimeTarifario = definir({
   nome: 'regime_tarifario',
-  campos: ['anexo', 'ncm', 'ex', 'descricao', 'aliquota', 'quota', 'unidade_quota'] as const,
-  chave: (r) => `${r.anexo}+${r.ncm}+${r.ex}`,
+  // a mesma NCM/Ex aparece em períodos sucessivos (inclusive futuros) e em tabelas diferentes do mesmo anexo:
+  // `inicio` repete o início de vigência declarado para distinguir os períodos
+  campos: ['anexo', 'ncm', 'ex', 'descricao', 'aliquota', 'quota', 'unidade_quota', 'inicio'] as const,
+  chave: (r) => `${r.anexo}+${r.ncm}+${r.ex}+${r.inicio}+${resumo(r.descricao)}`,
   formas: { ncm: digitos(4, 8), aliquota },
 });
 

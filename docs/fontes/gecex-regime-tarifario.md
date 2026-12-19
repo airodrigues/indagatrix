@@ -10,3 +10,5 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Mapeamento → `regime_tarifario`** (chave `anexo+ncm+ex`): `anexo`, `ncm`, `ex`, `descricao`, `aliquota`, `quota`, `unidade_quota`; `ato`, `vigencia_inicio`, `vigencia_fim` da linha.
 - **Ex-tarifários BIT/BK** ficam fora: a página de ex-tarifários vigentes (MDIC) não foi conferida nesta tarefa.
 - **Fixture:** a mesma de `camex-tec` (abas III a XI recortadas).
+- **Chave revista (Tarefa 8):** `anexo+ncm+ex+inicio+resumo(descricao)`. A mesma NCM/Ex aparece em períodos sucessivos (ex.: DCC 7005.29.00, um período até 25/12/2026 e outro a partir de 26/12/2026, pela Res. 998) e em tabelas diferentes do Anexo III; `inicio` repete o início de vigência declarado. Medido no arquivo real antes de escolher: 46 colisões com a chave antiga `anexo+ncm+ex`.
+- **Importação real (19/12/2026):** 3.093 linhas dos Anexos III, IV, V, VI, VIII, IX, X e XI; nenhuma rejeição. Anexo III: códigos de 6 dígitos, sem alíquota por linha (a regra está no título da tabela).

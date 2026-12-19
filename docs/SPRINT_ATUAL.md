@@ -38,6 +38,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | gecex-correlacao | correlacao_ncm | testado + importado | teste de fixture; importação real → 1.338 pares |
 | siscomex-atributos-duimp | atributo_duimp, atributo_duimp_ncm | testado + importado | teste de fixture; importação real → 1.308 atributos, 62.744 vínculos |
 | manual-tipi, manual-nesh, manual-zfm, manual-monofasico_ncm, manual-antidumping_ncm | tipi, nesh, zfm, monofasico_ncm, antidumping_ncm | testado (sem dado) | 3 testes (registro, TIPI com "NT" e ex-tarifário, prefixo do monofásico); `pnpm importar` → `sem-fonte` |
+| gecex-regime-tarifario | regime_tarifario | testado + importado | teste de fixture; importação real → 3.093 linhas, com períodos futuros |
 | camex-tec (inclui as seções; substitui `manual-secoes`) | secao, tec | testado + importado | teste de fixture; `pnpm importar --fonte camex-tec` → 20 seções (a fonte não traz a III), 10.516 TEC |
 
 ## Próximo passo

@@ -1,0 +1,12 @@
+{
+  "contagens": { "regime_tarifario": 251 },
+  "registros": {
+    "regime_tarifario": [
+      { "dados": { "anexo": "III", "ncm": "271012", "ex": "", "descricao": "", "aliquota": "", "quota": "", "unidade_quota": "", "inicio": "" }, "ato": "Resolução Gecex nº 272/2021, Anexo III (Atualizada até a Resolução Gecex nº 310, de 24 de fevereiro de 2022)" },
+      { "dados": { "anexo": "III", "ncm": "844332", "ex": "", "descricao": "TABELA 2 - LISTA DE REDUÇÕES TARIFÁRIAS PARA PRODUTOS DO SETOR AERONÁUTICO GRAFADOS COMO BENS DE CAPITAL OU BENS DE INFORMÁTICA E TELECOMUNICAÇÕES", "aliquota": "", "quota": "", "unidade_quota": "", "inicio": "" }, "ato": "Resolução Gecex nº 272/2021, Anexo III (Atualizada até a Resolução Gecex nº 310, de 24 de fevereiro de 2022)" },
+      { "dados": { "anexo": "IV", "ncm": "11090000", "ex": "", "descricao": "Glúten de trigo, mesmo seco", "aliquota": "0", "quota": "28000", "unidade_quota": "Toneladas", "inicio": "2026-01-21" }, "ato": "Resolução Gecex nº 846", "vigencia_inicio": "2026-01-21", "vigencia_fim": "2027-01-20" },
+      { "dados": { "anexo": "IX", "ncm": "28092011", "ex": "", "descricao": "Ácido fosfórico com teor de ferro inferior a 750 ppm", "aliquota": "17.5", "quota": "", "unidade_quota": "", "inicio": "2026-10-17" }, "ato": "Resolução Gecex nº 963", "vigencia_inicio": "2026-10-17", "vigencia_fim": "2027-10-16" },
+      { "dados": { "anexo": "IX", "ncm": "28046900", "ex": "", "descricao": "--Outro", "aliquota": "10", "quota": "", "unidade_quota": "", "inicio": "2026-06-08" }, "ato": "Resolução Gecex nº 901", "vigencia_inicio": "2026-06-08", "vigencia_fim": "2027-06-07" }
+    ]
+  }
+}

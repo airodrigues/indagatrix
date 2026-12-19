@@ -47,6 +47,18 @@
     "ultimo_hash": "5471f91124e5ae8d0c30fc481acc996ee81e6fcfc2aec25fa563caace4084796",
     "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/lista-de-bens-sem-similar-nacional-lessin"
   },
+  "gecex-regime-tarifario": {
+    "formato": "xlsx",
+    "id": "gecex-regime-tarifario",
+    "nome": "Regimes tarifários e exceções à TEC (Anexos III a XI da Res. Gecex 272/2021)",
+    "orgao": "Secretaria-Executiva da Camex (MDIC)",
+    "registros": 3093,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "6a5daff40d9082c6cf17cbc1b492d17303ee420fb846762a3f6fc9cb36f55ced",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes"
+  },
   "manual-antidumping_ncm": {
     "formato": "xlsx",
     "id": "manual-antidumping_ncm",
