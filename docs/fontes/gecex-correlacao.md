@@ -11,3 +11,5 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Mapeamento → `correlacao_ncm`** (chave `ncm_novo+ncm_antigo`): `ncm_novo`, `ncm_antigo`, `parcial` ("ex" → sim).
 - **Fora:** o Rastreador NCM (F197) é um painel Shiny, sem arquivo estável; as correlações anteriores a 2017 ficam para depois.
 - **Fixture:** `bruto.xlsx` (o arquivo inteiro cabe no limite).
+- **Leitura (Tarefa 8):** lado 2017 com "ex" → `parcial = sim`. 17 linhas trazem texto no lugar do código ("Códigos aplicáveis da posição 30.04", "suprimido (código vazio) 3002.19.00"): o texto vai para `observacao`. `vigencia_inicio` = 01/04/2022, o início da NCM 2022 na `siscomex-ncm` (derivação mecânica).
+- **Importação real (19/12/2026):** 1.338 pares, sem rejeição.

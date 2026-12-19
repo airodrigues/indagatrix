@@ -131,9 +131,10 @@ export const atributoDuimpNcm = definir({
 
 export const correlacaoNcm = definir({
   nome: 'correlacao_ncm',
-  campos: ['ncm_novo', 'ncm_antigo', 'parcial'] as const,
-  chave: (r) => `${r.ncm_novo}+${r.ncm_antigo}`,
-  formas: { ncm_novo: ncm8, ncm_antigo: ncm8, parcial: z.enum(['sim', 'nao']) },
+  // observacao: texto da fonte quando a correlação não é código a código ("Códigos aplicáveis da posição 30.04")
+  campos: ['ncm_novo', 'ncm_antigo', 'parcial', 'observacao'] as const,
+  chave: (r) => `${r.ncm_novo}+${r.ncm_antigo}${r.observacao ? `+${resumo(r.observacao)}` : ''}`,
+  formas: { ncm_novo: z.union([ncm8, z.literal('')]), ncm_antigo: z.union([ncm8, z.literal('')]), parcial: z.enum(['sim', 'nao']) },
 });
 
 export const zfm = definir({
