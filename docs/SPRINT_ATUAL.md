@@ -18,7 +18,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | 4 | CST IBS/CBS e cClassTrib | validado | Codex, 19/12/2026 | 18 CST, 18 detalhes e 173 classificações importadas (170 vigentes); 7 testes novos. |
 | 5 | cIndOp | validado | Codex, 19/12/2026 | 40 códigos da v1.03.00 importados; quatro códigos históricos do inventário pendentes; 5 testes novos. |
 | 6 | cCredPres | validado | Codex, 19/12/2026 | 13 códigos e 26 pares por tributo (16 futuros, 1 aplicável com início não informado, 9 não aplicáveis); 5 testes novos. |
-| 7 | Anexos da LC 214 | pendente | — | Relações F004; texto legal e chaves a conferir. |
+| 7 | Anexos da LC 214 | validado | Codex, 19/12/2026 | 4.449 relações de 4.728 ocorrências SVRS e 476 itens legais; cinco NCMs ausentes na base; 6 testes novos. |
 | 8 | Imposto Seletivo 2027 | pendente | — | Atos aplicáveis e vigência a confirmar. |
 | 9 | cBenef | pendente | — | XLSX SP baixado; DF, ES, GO, PR, RJ, RS e SC a localizar. |
 | 10 | Catálogo, fichas, busca e SEO | pendente | — | Reutilizar componentes da fundação. |
@@ -27,13 +27,14 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 
 ## Próximo passo
 
-Tarefa 7 (Anexos da LC 214): conferir a legislação e as relações F004 de classificação tributária com NCM/NBS. Ver [reconhecimento inicial](fontes/reconhecimento-plano-2.md).
+Tarefa 8 (Imposto Seletivo 2027): localizar os atos oficiais aplicáveis, conferir o Anexo XVII da LC 214 e a vigência das regras. Ver [plano](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md).
 
 ## Pendências do Plano 2
 
 - CFOP 3217 do inventário (619 de 620 operações cobertas pelos dados oficiais reconhecidos). A ausência seguirá para a Tarefa 11; sem exclusão aprovada nem confirmação de ato legal que sustente essa ficha. A implementação de páginas está na Tarefa 10.
 - CST ICMS: cinco códigos adicionais do inventário (`101`, `103`, `201`, `203`, `900`) pertencem à tabela oficial CSOSN. Diferença de inventário mantida para a Tarefa 11, sem exclusão aprovada. As redações históricas não disponíveis nos atos reconhecidos (incluindo componentes de origem ICMS de 2008–2012, CSOSN anterior à transferência do anexo e CST federais anteriores à IN 1.009/2010) não foram reconstruídas.
 - cIndOp: 40 inclusões da v1.03.00 cobrem 40 dos 44 destinos do inventário. Os códigos `030103`, `030104`, `050103` e `050104` constam na v1.00.00, ausentes desde a v1.01.00, sem datas de vigência por linha. Mantidos como pendências da Tarefa 11, sem exclusão aprovada. Ver [comparação das versões](fontes/nfse-cindop.md).
+- Anexos da LC 214: 12 relações SVRS citam cinco NCMs ausentes na base histórica (`02071400`, `07129010`, `28273998`, `30024993`, `90219089`). Preservadas em texto, pendentes de conferência da Tarefa 11. Os números de item na SVRS estão todos vazios; o catálogo legal numerado vem da Câmara. Os cClassTrib de educação e saúde indicam os Anexos II/III, com arrays vazios na SVRS; os itens legais estão na base. F186 retorna 403. Ver [ficha](fontes/camara-lc214-anexos.md).
 
 ## Pendências preservadas do Plano 1
 
@@ -86,6 +87,14 @@ Tarefa 7 (Anexos da LC 214): conferir a legislação e as relações F004 de cla
 - TDD: teste dirigido falhou na ausência do importador; depois os cinco testes passaram. `pnpm test` → exit 0, 31 arquivos/113 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `pnpm importar --fonte svrs-ccredpres --local` → exit 0, 13 códigos e 26 pares por tributo, sem rejeição. Mesmo comando com `--forcar` → exit 0, sem mudança. `pnpm base` → exit 0. Confronto do HTML com SQLite: 351 comparações, nenhuma divergência, nenhum código/ par duplicado ou órfão. Há 16 pares futuros (13 em 2027 e 3 em 2029), nove não aplicáveis e um aplicável com início não informado (código 8, IBS). O inventário não tem raiz dedicada a cCredPres; as fichas estão previstas na Tarefa 10.
 - Atualizados os dois CSVs, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, [ficha SVRS](fontes/svrs-ccredpres.md) e sprint. Próximo passo Tarefa 7. Toda a execução foi local.
+
+### 19/12/2026 — Codex — Tarefa 7
+
+- Reconhecido o texto atualizado da LC 214/2025 pela Câmara, incluindo alterações das LC 227/2026 e 235/2026 e a revogação do Anexo XIV. Planalto retornou ECONNRESET; F186 retornou 403. Importados 476 itens e agrupamentos numerados dos 14 anexos I–XV presentes no consolidado. Códigos e prefixos publicados mantidos no próprio campo ou na descrição legal.
+- F004: 4.728 ocorrências, 4.449 relações distintas após consolidar 279 repetições com IDs preservados; 544 grupos com variantes substantivas. O IT 2025.002 identifica anexos técnicos; na relação `94871` a referência codificada e a URL de cClassTrib divergem, ambas preservadas. Números de item ausentes na SVRS e vínculos por NBS pendentes do Plano 3.
+- TDD: testes falharam antes da implementação das relações, do importador da Câmara e da visão SQLite. `pnpm test` → exit 0, 32 arquivos/119 testes (6 novos). `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte 'svrs-cclasstrib,camara-lc214-anexos' --local --forcar` → exit 0, 4.449 relações e 476 itens, sem rejeições, CSVs CST/cClassTrib idênticos. Repetição forçada → sem mudança nas duas fontes. `pnpm base` → exit 0. Conferência independente com o HTML e o JSON oficiais: 89.832 comparações das ocorrências SVRS e 3.808 dos itens legais, sem divergência. 35 classificações distintas com relações, nenhum órfão; 4.160 correspondências NCM vigentes e 12 relações NCM sem código na base.
+- Atualizados os dois CSVs, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, fichas [SVRS](fontes/svrs-cclasstrib.md) e [anexos legais e técnicos](fontes/camara-lc214-anexos.md), registro de erros e sprint. Próximo passo Tarefa 8. Todo desenvolvimento e testes locais.
 
 ## Recomendações
 

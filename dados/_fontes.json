@@ -11,6 +11,18 @@
     "ultimo_hash": "2ab07b25a3c13487314e83e02cfcd29eeb771b8ff6c93d12cae999fec9b56c8f",
     "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos"
   },
+  "camara-lc214-anexos": {
+    "formato": "html",
+    "id": "camara-lc214-anexos",
+    "nome": "LC 214/2025 — anexos dos regimes diferenciados",
+    "orgao": "Câmara dos Deputados",
+    "registros": 476,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "dc87a43e7a4c293bc3c47817754286438db33a7c42472eb0400258e7707a2bde",
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+  },
   "camex-tec": {
     "formato": "xlsx",
     "id": "camex-tec",
@@ -249,7 +261,7 @@
     "id": "svrs-cclasstrib",
     "nome": "CST IBS/CBS e cClassTrib — SVRS",
     "orgao": "SVRS",
-    "registros": 209,
+    "registros": 4658,
     "situacao": "sem-mudanca",
     "ultima_coleta": "2026-12-19",
     "ultima_mudanca": "2026-12-19",

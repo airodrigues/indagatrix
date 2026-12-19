@@ -1,7 +1,8 @@
 import * as cheerio from 'cheerio';
+import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { Coletado } from '@indagatrix/nucleo';
-import { cclasstrib, cst, cstIbsCbs } from '@indagatrix/tabelas';
+import { cclasstrib, cst, cstIbsCbs, lc214Relacao } from '@indagatrix/tabelas';
 import { baixarUrl } from '../bruto.ts';
 import type { Importador } from '../tipos.ts';
 import { conferirVersoesCst, conferirVersoesTributarias, type LinhaCst } from './cst-versoes.ts';
@@ -28,6 +29,14 @@ const camposCst = {
   IndReducaoBc: booleano, IndTransferenciaCred: booleano, IndCredPresIbsZfm: booleano, IndAjusteCompet: booleano,
   ...camposDatas,
 };
+const itemAnexo = z.strictObject({
+  CodIntProdServ: z.number().int().positive(), NroAnexo: z.number().int().positive(),
+  CodNcmNbs: z.string(), TipoCodigo: z.enum(['NCM', 'NBS']), TipoPermissao: z.enum(['PERMITIDO', 'VEDADO']).nullable(),
+  DescCondicao: textoOpcional, DescExcecao: textoOpcional, Observacao: textoOpcional,
+  DthIniVig: dataHora, DthFimVig: dataHora.nullable(), CtrDthInc: dataHora.nullable(),
+  NroItemAnexoLei: z.union([z.number().int().positive(), z.string().regex(/^\d+(?:\.\d+)*$/)]).nullable(),
+  DescItemAnexo: z.string().trim().min(1), DescAnexo: z.string().trim().min(1),
+});
 const classe = z.strictObject({
   CodClassTrib: codigoClassTrib, Cst: codigoCst, NomeClassTrib: z.string().trim().min(1), NomeReduzido: textoOpcional,
   PercRedIbs: percentual, PercRedCbs: percentual, TipoAliq: enumNumerico([1, 2, 3, 4, 5]),
@@ -42,8 +51,7 @@ const classe = z.strictObject({
   IndDere: booleano, IndDir: booleano, IndDuimp: booleano,
   ...camposDatas,
   CstNavigation: z.strictObject({ ...camposCst, ClassificacoesTributarias: z.null() }),
-  // As relações de produtos e serviços serão reconhecidas na Tarefa 7.
-  Anexos: z.array(z.unknown()), AnexoNew: z.unknown(),
+  Anexos: z.array(itemAnexo), AnexoNew: z.null(),
 });
 const documento = z.array(z.strictObject({ ...camposCst, ClassificacoesTributarias: z.array(classe) })).min(1);
 type Datas = z.infer<z.ZodObject<typeof camposDatas>>;
@@ -79,6 +87,67 @@ function referenciaLegal(valor: string | null) {
   return { url, ato: artigo ? `Lei Complementar nº 214/2025, art. ${artigo}` : '' };
 }
 
+const ROMANOS_ANEXOS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII'];
+
+function identificarAnexo(nro: number) {
+  const anexo = String(nro);
+  const romano = ROMANOS_ANEXOS[nro];
+  if (romano) return { anexo, tipo_anexo: 'legal', artigo_anexo: '', sequencia_anexo: '', ato: `Lei Complementar nº 214/2025, Anexo ${romano}` };
+  const m = /^([89])(\d{3})(\d)$/.exec(anexo);
+  if (!m) throw new Error(`identificador de anexo SVRS desconhecido: ${anexo}`);
+  const artigo = String(Number(m[2]));
+  return {
+    anexo, tipo_anexo: m[1] === '9' ? 'tecnico-lc214' : 'tecnico-regulamento', artigo_anexo: artigo, sequencia_anexo: m[3]!,
+    ato: m[1] === '9' ? `Lei Complementar nº 214/2025, art. ${artigo}` : '',
+  };
+}
+
+type LinhaRelacao = Coletado<ReturnType<typeof lc214Relacao.esquema.parse>>;
+
+/** Consolida só ocorrências com a mesma redação e período, conservando ID e inclusão de cada ocorrência. */
+function relacoesAnexos(filho: z.infer<typeof classe>, inicioClassificacao: string, url: string): LinhaRelacao[] {
+  const grupos = new Map<string, { linha: LinhaRelacao; ocorrencias: { id: string; inclusao: string }[] }>();
+  const ids = new Map<number, string>();
+  for (const item of filho.Anexos) {
+    if (item.NroAnexo !== filho.NroAnexo) throw new Error(`anexo divergente no cClassTrib ${filho.CodClassTrib}`);
+    const padraoCodigo = item.TipoCodigo === 'NCM' ? /^(?:\d{2}|\d{4,8})$/ : /^\d{9}$/;
+    if (!padraoCodigo.test(item.CodNcmNbs)) throw new Error(`código ${item.TipoCodigo} inválido: ${item.CodNcmNbs}`);
+    const anexo = identificarAnexo(item.NroAnexo);
+    const tempo = datas({ ...item, DthPublicacao: null });
+    const redacao = {
+      item_lei: item.NroItemAnexoLei === null ? '' : String(item.NroItemAnexoLei),
+      descricao_anexo: texto(item.DescAnexo), descricao_item: texto(item.DescItemAnexo), permissao: item.TipoPermissao ?? '',
+      condicao: texto(item.DescCondicao), excecao: texto(item.DescExcecao), observacao: texto(item.Observacao),
+    };
+    const dados = lc214Relacao.esquema.parse({
+      cclasstrib: filho.CodClassTrib, inicio_classificacao: inicioClassificacao, anexo: anexo.anexo, tipo_anexo: anexo.tipo_anexo,
+      artigo_anexo: anexo.artigo_anexo, sequencia_anexo: anexo.sequencia_anexo, tipo_codigo: item.TipoCodigo, codigo: item.CodNcmNbs,
+      ...redacao, inicio_fonte: item.DthIniVig, fim_fonte: item.DthFimVig ?? '', url_legislacao: url,
+      variante: createHash('sha256').update(JSON.stringify(redacao)).digest('hex'), ocorrencias_fonte: '',
+    });
+    const assinatura = JSON.stringify(item);
+    const anterior = ids.get(item.CodIntProdServ);
+    if (anterior !== undefined) {
+      if (anterior !== assinatura) throw new Error(`identificador de produto/serviço duplicado e divergente no cClassTrib ${filho.CodClassTrib}`);
+      continue;
+    }
+    ids.set(item.CodIntProdServ, assinatura);
+    const chave = lc214Relacao.chave(dados);
+    const existente = grupos.get(chave);
+    const ocorrencia = { id: String(item.CodIntProdServ), inclusao: item.CtrDthInc ?? '' };
+    if (existente) {
+      if (JSON.stringify(existente.linha.dados) !== JSON.stringify(dados)) throw new Error(`relações de anexo incompatíveis: ${chave}`);
+      existente.ocorrencias.push(ocorrencia);
+    } else {
+      grupos.set(chave, { linha: { dados, ...tempo.controle, ...(anexo.ato ? { ato: anexo.ato } : {}) }, ocorrencias: [ocorrencia] });
+    }
+  }
+  return [...grupos.values()].map(({ linha, ocorrencias }) => {
+    linha.dados.ocorrencias_fonte = JSON.stringify(ocorrencias.sort((a, b) => Number(a.id) - Number(b.id)));
+    return linha;
+  });
+}
+
 /** Apenas a declaração JSON é lida. Nenhum script, expressão ou chamada da página é executado. */
 function lerDocumento(bytes: Uint8Array) {
   const $ = cheerio.load(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -93,12 +162,13 @@ function lerDocumento(bytes: Uint8Array) {
 
 export const importadorSvrsCclassTrib: Importador = {
   id: 'svrs-cclasstrib', nome: 'CST IBS/CBS e cClassTrib — SVRS', orgao: 'SVRS',
-  url: URL_CLASS_TRIB, formato: 'html', ondeRoda: 'qualquer', tabelas: [cst, cstIbsCbs, cclasstrib],
+  url: URL_CLASS_TRIB, formato: 'html', ondeRoda: 'qualquer', tabelas: [cst, cstIbsCbs, cclasstrib, lc214Relacao],
   baixar: (ctx) => baixarUrl(ctx.fetch, URL_CLASS_TRIB, { extensao: 'html' }),
   extrair: async (b) => {
     const csts: LinhaCst[] = [];
     const detalhes: Coletado<ReturnType<typeof cstIbsCbs.esquema.parse>>[] = [];
     const classes: Coletado<ReturnType<typeof cclasstrib.esquema.parse>>[] = [];
+    const relacoes: LinhaRelacao[] = [];
     for (const pai of lerDocumento(b.bytes)) {
       const tempo = datas(pai);
       csts.push({
@@ -137,12 +207,13 @@ export const importadorSvrsCclassTrib: Importador = {
             ind_dere: indicador(filho.IndDere), ind_dir: indicador(filho.IndDir), ind_duimp: indicador(filho.IndDuimp),
           }), ...vigencia.controle, ...(legal.ato ? { ato: legal.ato } : {}),
         });
+        relacoes.push(...relacoesAnexos(filho, vigencia.metadados.inicio, legal.url));
       }
     }
     if (!classes.length) throw new Error('nenhum cClassTrib encontrado na SVRS');
     conferirVersoesCst(csts);
     conferirVersoesTributarias(detalhes, (d) => `CST IBS/CBS ${d.codigo}`);
     conferirVersoesTributarias(classes, (d) => `cClassTrib ${d.codigo}`);
-    return { tabelas: { cst: csts, cst_ibs_cbs: detalhes, cclasstrib: classes }, rejeitados: [] };
+    return { tabelas: { cst: csts, cst_ibs_cbs: detalhes, cclasstrib: classes, lc214_relacao: relacoes }, rejeitados: [] };
   },
 };

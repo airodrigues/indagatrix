@@ -115,3 +115,45 @@ test('alteração de leiaute falha antes de gravar dados; o script nunca é exec
   d.find((l: { Cst: string }) => l.Cst === '410').ClassificacoesTributarias.find((l: { CodClassTrib: string }) => l.CodClassTrib === '410022').DthFimVig = '2025-09-30T00:00:00';
   await expect(extrair(pagina(d))).rejects.toThrow(/invertido/);
 });
+
+test('materializa relações NCM/NBS, distingue anexos legais e técnicos e conserva a vigência do item', async () => {
+  const r = await extrair();
+  expect(r.tabelas.lc214_relacao).toHaveLength(4);
+  const arroz = r.tabelas.lc214_relacao!.find((l) => l.dados.codigo === '10062010')!;
+  expect(arroz).toMatchObject({ ato: 'Lei Complementar nº 214/2025, Anexo I', vigencia_inicio: '2026-01-01', dados: {
+    cclasstrib: '200003', inicio_classificacao: '2025-05-05', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', item_lei: '', permissao: 'PERMITIDO', condicao: 'DESTINADOS À ALIMENTAÇÃO HUMANA',
+  } });
+  expect(r.tabelas.lc214_relacao!.find((l) => l.dados.codigo === '106042100')).toMatchObject({ dados: {
+    cclasstrib: '000002', anexo: '90111', tipo_anexo: 'tecnico-lc214', artigo_anexo: '11', tipo_codigo: 'NBS', permissao: '', observacao: 'Pedágio',
+  } });
+});
+
+test('consolida ocorrências equivalentes conservando os identificadores e distingue condições e vedações', async () => {
+  const a = dados();
+  const c = a.flatMap((p: any) => p.ClassificacoesTributarias).find((x: any) => x.CodClassTrib === '200003');
+  const x = c.Anexos[0];
+  c.Anexos.push({ ...x, CodIntProdServ: 99999, CtrDthInc: '2026-02-19T10:00:00' });
+  c.Anexos.push({ ...x, CodIntProdServ: 99998, TipoPermissao: 'VEDADO', DescExcecao: 'Exceção de teste' });
+  c.Anexos.push({ ...x, CodIntProdServ: 99997, CodNcmNbs: '100620', NroItemAnexoLei: 1 });
+  const r = await extrair(pagina(a));
+  const rel = r.tabelas.lc214_relacao!;
+  expect(rel).toHaveLength(6);
+  const iguais = rel.find((l) => l.dados.codigo === x.CodNcmNbs && l.dados.permissao === 'PERMITIDO')!;
+  expect(JSON.parse(iguais.dados.ocorrencias_fonte)).toEqual([{ id: String(x.CodIntProdServ), inclusao: x.CtrDthInc }, { id: '99999', inclusao: '2026-02-19T10:00:00' }]);
+  expect(rel.find((l) => l.dados.permissao === 'VEDADO')?.dados.excecao).toBe('Exceção de teste');
+  expect(rel.find((l) => l.dados.codigo === '100620')?.dados.item_lei).toBe('1');
+});
+
+test('recusa códigos, permissões, referência ao anexo e identificadores inconsistentes', async () => {
+  const alterar = (f: (x: any, c: any) => void) => {
+    const a = dados();
+    const c = a.flatMap((p: any) => p.ClassificacoesTributarias).find((x: any) => x.CodClassTrib === '200003');
+    f(c.Anexos[0], c);
+    return extrair(pagina(a));
+  };
+  await expect(alterar((x) => { x.CodNcmNbs = '10.062.010'; })).rejects.toThrow();
+  await expect(alterar((x) => { x.TipoPermissao = 'OUTRO'; })).rejects.toThrow();
+  await expect(alterar((x) => { x.NroAnexo = 2; })).rejects.toThrow(/anexo/i);
+  await expect(alterar((x, c) => { c.Anexos.push({ ...x, DescCondicao: 'Divergência' }); })).rejects.toThrow(/identificador|duplicad/i);
+  await expect(alterar((x) => { x.DthFimVig = '2025-12-31T00:00:00'; })).rejects.toThrow(/invertido/i);
+});

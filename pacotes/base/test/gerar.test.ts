@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
-import { cst } from '@indagatrix/tabelas';
+import { cst, cclasstrib, lc214Relacao } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -21,6 +21,37 @@ const tipi: DefinicaoTabela<Tipi> = {
 
 const ctl = (chave: string, extra: Record<string, string> = {}) => ({
   chave, vigencia_inicio: '', vigencia_fim: '', ato: '', visto_em: '2026-12-01', visto_ate: '', fonte: 'f', ...extra,
+});
+
+test('relaciona somente NCMs vigentes existentes e classificações da mesma redação, inclusive prefixos', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-lc214-'));
+  escreverCsv(join(raiz, 'ncm.csv'), [...CAMPOS_CONTROLE, ...ncm.campos], [
+    { ...ctl('10062010'), codigo: '10062010', descricao: 'Arroz' },
+    { ...ctl('10062020'), codigo: '10062020', descricao: 'Arroz' },
+    { ...ctl('100620'), codigo: '100620', descricao: 'Subposição' },
+    { ...ctl('10062030', { vigencia_fim: '2026-12-01' }), codigo: '10062030', descricao: 'Encerrado' },
+  ]);
+  escreverCsv(join(raiz, 'cclasstrib.csv'), [...CAMPOS_CONTROLE, ...cclasstrib.campos], [
+    { ...ctl('200003+2026-01-01'), codigo: '200003', inicio: '2026-01-01' },
+  ]);
+  const rel = (chave: string, codigo: string, tipo_codigo = 'NCM', cclasstrib = '200003', inicio_classificacao = '2026-01-01') => ({
+    ...ctl(chave), codigo, tipo_codigo, cclasstrib, inicio_classificacao, permissao: 'VEDADO',
+  });
+  escreverCsv(join(raiz, 'lc214_relacao.csv'), [...CAMPOS_CONTROLE, ...lc214Relacao.campos], [
+    rel('completo', '10062010'), rel('prefixo', '100620'), rel('ausente', '10062099'), rel('nbs', '100620101', 'NBS'),
+    rel('classe-ausente', '10062010', 'NCM', '200999'), rel('versao-ausente', '10062010', 'NCM', '200003', '2025-01-01'),
+  ]);
+  const saida = join(raiz, 'base.sqlite');
+  gerarBase({ dadosDir: raiz, saida, hoje: '2026-12-19', tabelas: [ncm, cclasstrib, lc214Relacao] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT chave, ncm, permissao FROM lc214_relacao_ncm_vigente ORDER BY chave, ncm').all()).toEqual([
+      { chave: 'completo', ncm: '10062010', permissao: 'VEDADO' },
+      { chave: 'prefixo', ncm: '10062010', permissao: 'VEDADO' },
+      { chave: 'prefixo', ncm: '10062020', permissao: 'VEDADO' },
+    ]);
+    expect(db.prepare('SELECT count(*) n FROM lc214_relacao').get()?.n).toBe(6);
+  } finally { db.close(); }
 });
 
 test('gera uma única tabela CST a partir de partições independentes, preservando códigos coincidentes', () => {

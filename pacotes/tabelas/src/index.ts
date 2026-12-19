@@ -122,6 +122,28 @@ export const cclasstrib = definir({
   },
 });
 
+export const lc214Relacao = definir({
+  nome: 'lc214_relacao',
+  campos: [
+    'cclasstrib', 'inicio_classificacao', 'anexo', 'tipo_anexo', 'artigo_anexo', 'sequencia_anexo', 'tipo_codigo', 'codigo',
+    'item_lei', 'descricao_anexo', 'descricao_item', 'permissao', 'condicao', 'excecao', 'observacao',
+    'inicio_fonte', 'fim_fonte', 'url_legislacao', 'variante', 'ocorrencias_fonte',
+  ] as const,
+  chave: (r) => `${r.cclasstrib}+${r.inicio_classificacao}+${r.anexo}+${r.tipo_codigo}+${r.codigo}+${r.inicio_fonte}+${r.variante}`,
+  formas: {
+    cclasstrib: digitos(6, 6), inicio_classificacao: z.iso.date(), anexo: digitos(1, 5),
+    tipo_anexo: z.enum(['legal', 'tecnico-lc214', 'tecnico-regulamento']), tipo_codigo: z.enum(['NCM', 'NBS']),
+    codigo: digitos(2, 9), permissao: z.enum(['PERMITIDO', 'VEDADO', '']), variante: z.string().regex(/^[0-9a-f]{64}$/),
+  },
+});
+
+export const lc214AnexoItem = definir({
+  nome: 'lc214_anexo_item',
+  campos: ['anexo', 'item', 'titulo_anexo', 'descricao', 'tipo_codigo_fonte', 'codigos_fonte'] as const,
+  chave: (r) => `${r.anexo}+${r.item}`,
+  formas: { anexo: ROMANO, item: z.string().regex(/^\d+(?:\.\d+)*$/), titulo_anexo: z.string().min(1), descricao: z.string().min(1) },
+});
+
 const indicadorIndOp = z.enum(['S', 'N', '']);
 export const cindop = definir({
   nome: 'cindop',
@@ -266,5 +288,5 @@ export const registroMedicamento = definir({
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
-  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo,
+  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
 ];

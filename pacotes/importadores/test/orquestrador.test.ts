@@ -80,10 +80,10 @@ describe('rodar', () => {
     const arquivos = ['icms', 'csosn', 'ipi', 'pis', 'cofins'].map((s) => join(o.dadosDir, `cst-${s}.csv`));
     const antes = arquivos.map((a) => readFileSync(a));
     const r = await rodar([importadorSvrsCclassTrib], o);
-    expect(r.fontes['svrs-cclasstrib']).toMatchObject({ situacao: 'ok', registros: 19 });
+    expect(r.fontes['svrs-cclasstrib']).toMatchObject({ situacao: 'ok', registros: 23 });
     expect(arquivos.map((a) => readFileSync(a))).toEqual(antes);
-    const novos = ['cst-ibs-cbs.csv', 'cst_ibs_cbs.csv', 'cclasstrib.csv'].map((a) => join(o.dadosDir, a));
-    expect(novos.map((a) => lerCsv(a).length)).toEqual([5, 5, 9]);
+    const novos = ['cst-ibs-cbs.csv', 'cst_ibs_cbs.csv', 'cclasstrib.csv', 'lc214_relacao.csv'].map((a) => join(o.dadosDir, a));
+    expect(novos.map((a) => lerCsv(a).length)).toEqual([5, 5, 9, 4]);
     const originais = novos.map((a) => readFileSync(a));
     const falha = await rodar([importadorSvrsCclassTrib], { ...o, hoje: '2026-12-20', fetch: fetchFalso([svrs.replace('"IndNfe": true', '"IndNfe": 1')]) });
     expect(falha.fontes['svrs-cclasstrib']?.situacao).toBe('extracao-falhou');
