@@ -39,7 +39,6 @@ export const importadorNfeUtrib: Importador = {
     if (!ws) throw new Error('planilha sem abas');
     const v = /Vig\s*(\d{1,2})-(\d{1,2})-(\d{4})/i.exec(ws.name);
     const inicio = v ? `${v[3]}-${v[2]!.padStart(2, '0')}-${v[1]!.padStart(2, '0')}` : undefined;
-    const ato = `Tabela NCM × uTrib do Portal NF-e${inicio ? `, vigência ${inicio.split('-').reverse().join('/')}` : ''}`;
     const ls = linhas(ws);
     const iCab = ls.findIndex((l) => limpar(l[0] ?? '').toUpperCase() === 'NCM');
     if (iCab < 0) throw new Error('cabeçalho com a coluna NCM não encontrado');
@@ -54,7 +53,7 @@ export const importadorNfeUtrib: Importador = {
         rejeitados.push({ linha: l.join(' | '), motivo: 'NCM sem 8 dígitos' });
         continue;
       }
-      coletados.push({ dados: { ncm, unidade: limpar(l[cUn] ?? ''), descricao_unidade: limpar(l[cDesc] ?? '') }, ato, ...(inicio ? { vigencia_inicio: inicio } : {}) });
+      coletados.push({ dados: { ncm, unidade: limpar(l[cUn] ?? ''), descricao_unidade: limpar(l[cDesc] ?? '') }, ...(inicio ? { vigencia_inicio: inicio } : {}) });
     }
     return { tabelas: { utrib: coletados }, rejeitados };
   },

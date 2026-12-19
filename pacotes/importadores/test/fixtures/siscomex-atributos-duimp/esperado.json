@@ -1,0 +1,66 @@
+{
+  "contagens": {
+    "atributo_duimp": 17,
+    "atributo_duimp_ncm": 54
+  },
+  "registros": {
+    "atributo_duimp": [
+      {
+        "dados": {
+          "codigo": "ATT_10071",
+          "nome": "Acondicionamento XVI",
+          "forma_preenchimento": "TEXTO",
+          "orgaos": "RECEITA"
+        },
+        "vigencia_inicio": "2023-11-06"
+      },
+      {
+        "dados": {
+          "codigo": "ATT_9332",
+          "nome": "Número do lote II",
+          "forma_preenchimento": "TEXTO",
+          "orgaos": "ANVISA, MAPA"
+        },
+        "vigencia_inicio": "2023-11-06"
+      },
+      {
+        "dados": {
+          "codigo": "ATT_16040",
+          "nome": "Possui CII de bebidas MAPA?",
+          "forma_preenchimento": "BOOLEANO",
+          "orgaos": "MAPA"
+        },
+        "vigencia_inicio": "2026-03-26"
+      }
+    ],
+    "atributo_duimp_ncm": [
+      {
+        "dados": {
+          "ncm": "22030000",
+          "codigo": "ATT_10071",
+          "modalidade": "Importação",
+          "obrigatorio": "nao"
+        },
+        "vigencia_inicio": "2023-11-06"
+      },
+      {
+        "dados": {
+          "ncm": "22030000",
+          "codigo": "ATT_14200",
+          "modalidade": "Importação",
+          "obrigatorio": "sim"
+        },
+        "vigencia_inicio": "2025-06-30"
+      },
+      {
+        "dados": {
+          "ncm": "22030000",
+          "codigo": "ATT_16040",
+          "modalidade": "Importação",
+          "obrigatorio": "sim"
+        },
+        "vigencia_inicio": "2026-04-13"
+      }
+    ]
+  }
+}

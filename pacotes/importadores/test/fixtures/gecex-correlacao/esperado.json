@@ -1,13 +1,63 @@
 {
-  "contagens": { "correlacao_ncm": 1338 },
+  "contagens": {
+    "correlacao_ncm": 1338
+  },
   "registros": {
     "correlacao_ncm": [
-      { "dados": { "ncm_novo": "03061990", "ncm_antigo": "03061990", "parcial": "sim", "observacao": "" }, "ato": "Tabela de correlação NCM 2022 × NCM 2017 (Camex)", "vigencia_inicio": "2022-04-01" },
-      { "dados": { "ncm_novo": "03072100", "ncm_antigo": "03072100", "parcial": "nao", "observacao": "" }, "ato": "Tabela de correlação NCM 2022 × NCM 2017 (Camex)", "vigencia_inicio": "2022-04-01" },
-      { "dados": { "ncm_novo": "03072100", "ncm_antigo": "03079100", "parcial": "sim", "observacao": "" }, "ato": "Tabela de correlação NCM 2022 × NCM 2017 (Camex)", "vigencia_inicio": "2022-04-01" },
-      { "dados": { "ncm_novo": "", "ncm_antigo": "30021900", "parcial": "nao", "observacao": "suprimido (código vazio) 3002.19.00" }, "ato": "Tabela de correlação NCM 2022 × NCM 2017 (Camex)", "vigencia_inicio": "2022-04-01" },
-      { "dados": { "ncm_novo": "30069300", "ncm_antigo": "", "parcial": "nao", "observacao": "Códigos aplicáveis da posição 30.04" }, "ato": "Tabela de correlação NCM 2022 × NCM 2017 (Camex)", "vigencia_inicio": "2022-04-01" },
-      { "dados": { "ncm_novo": "97069000", "ncm_antigo": "97060000", "parcial": "sim", "observacao": "" }, "ato": "Tabela de correlação NCM 2022 × NCM 2017 (Camex)", "vigencia_inicio": "2022-04-01" }
+      {
+        "dados": {
+          "ncm_novo": "03061990",
+          "ncm_antigo": "03061990",
+          "parcial": "sim",
+          "observacao": ""
+        },
+        "vigencia_inicio": "2022-04-01"
+      },
+      {
+        "dados": {
+          "ncm_novo": "03072100",
+          "ncm_antigo": "03072100",
+          "parcial": "nao",
+          "observacao": ""
+        },
+        "vigencia_inicio": "2022-04-01"
+      },
+      {
+        "dados": {
+          "ncm_novo": "03072100",
+          "ncm_antigo": "03079100",
+          "parcial": "sim",
+          "observacao": ""
+        },
+        "vigencia_inicio": "2022-04-01"
+      },
+      {
+        "dados": {
+          "ncm_novo": "",
+          "ncm_antigo": "30021900",
+          "parcial": "nao",
+          "observacao": "suprimido (código vazio) 3002.19.00"
+        },
+        "vigencia_inicio": "2022-04-01"
+      },
+      {
+        "dados": {
+          "ncm_novo": "30069300",
+          "ncm_antigo": "",
+          "parcial": "nao",
+          "observacao": "Códigos aplicáveis da posição 30.04"
+        },
+        "vigencia_inicio": "2022-04-01"
+      },
+      {
+        "dados": {
+          "ncm_novo": "97069000",
+          "ncm_antigo": "97060000",
+          "parcial": "sim",
+          "observacao": ""
+        },
+        "vigencia_inicio": "2022-04-01"
+      }
     ]
   }
 }

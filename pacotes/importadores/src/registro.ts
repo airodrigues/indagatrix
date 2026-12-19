@@ -1,6 +1,7 @@
 import { importadorCamexTec } from './fontes/camex-tec.ts';
 import { importadorConfazCest } from './fontes/confaz-cest.ts';
 import { importadorGecexCorrelacao } from './fontes/gecex-correlacao.ts';
+import { importadorAtributosDuimp } from './fontes/siscomex-atributos-duimp.ts';
 import { importadorGecexLessin } from './fontes/gecex-lessin.ts';
 import { importadorNfeUtrib } from './fontes/nfe-utrib.ts';
 import { importadorSiscomexNcm } from './fontes/siscomex-ncm.ts';
@@ -11,4 +12,4 @@ import type { Importador } from './tipos.ts';
 export const manuais: DefinicaoManual<any>[] = [];
 
 /** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
-export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, ...manuais.map(importadorManual)];
+export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, ...manuais.map(importadorManual)];

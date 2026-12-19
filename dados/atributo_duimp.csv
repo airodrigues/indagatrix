@@ -1,0 +1,1309 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,codigo,nome,forma_preenchimento,orgaos
+ATT_1,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_1,Destaque Exportação NCM 01012100,LISTA_ESTATICA,IBAMA
+ATT_10,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_10,Destaque Exportação NCM 01031000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1000,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1000,Destaque Exportação NCM 62044100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10009,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10009,Espécie de arma de fogo,LISTA_ESTATICA,MIN.DEFESA
+ATT_1001,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1001,Destaque Exportação NCM 62045100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1002,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1002,Destaque Exportação NCM 62046100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10024,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10024,Acondicionamento XI,TEXTO,RECEITA
+ATT_1003,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1003,Destaque Exportação NCM 62059010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10030,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10030,Terras não calcinadas ou não cozidas?,BOOLEANO,MAPA
+ATT_1004,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1004,Destaque Exportação NCM 62062000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10043,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10043,Fórmula química VII,LISTA_ESTATICA,IBAMA
+ATT_10048,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10048,Fórmula química VI,LISTA_ESTATICA,IBAMA
+ATT_1005,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1005,Destaque Exportação NCM 62099010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10052,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10052,Utilizado como combustível?,BOOLEANO,ANP
+ATT_10054,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10054,Fórmula química I,LISTA_ESTATICA,IBAMA
+ATT_1006,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1006,Destaque Exportação NCM 62113300,LISTA_ESTATICA,DFPC
+ATT_1007,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1007,Destaque Exportação NCM 62113910,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10071,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10071,Acondicionamento XVI,TEXTO,RECEITA
+ATT_10076,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10076,Produtor/engarrafador,TEXTO,MAPA
+ATT_1008,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1008,Destaque Exportação NCM 62114300,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_10081,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10081,Produto torrado?,BOOLEANO,MAPA
+ATT_1009,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1009,Destaque Exportação NCM 62142000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1010,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1010,Destaque Exportação NCM 63012000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_10105,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10105,Compostos da tabela 1 da OPAQ 29211999,LISTA_ESTATICA,MCT
+ATT_10107,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10107,Compostos da tabela 2 da OPAQ 38249989,LISTA_ESTATICA,MCT
+ATT_1011,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1011,Destaque Exportação NCM 63019000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_10117,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10117,Fórmula química X,LISTA_ESTATICA,IBAMA
+ATT_1012,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1012,Destaque Exportação NCM 63079090,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_10143,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10143,Compostos da tabela 1 da OPAQ 29319059,LISTA_ESTATICA,MCT
+ATT_10152,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10152,Fórmula química IV,LISTA_ESTATICA,IBAMA
+ATT_10174,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10174,Tipo de aminoácido,LISTA_ESTATICA,DPF
+ATT_102,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_102,Destaque Exp NCM 03077100 e 03089000,LISTA_ESTATICA,IBAMA
+ATT_10229,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10229,Nome comum 382711,LISTA_ESTATICA,IBAMA
+ATT_10256,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10256,Espécie animal (lista),LISTA_ESTATICA,"MAPA, RECEITA"
+ATT_10264,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10264,Substâncias constitutivas III,LISTA_ESTATICA,IBAMA
+ATT_10280,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10280,Nome comum 290379,LISTA_ESTATICA,IBAMA
+ATT_10293,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10293,Produto Inteiro e sob secagem natural?,BOOLEANO,"MAPA, RECEITA"
+ATT_103,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_103,Destaque Exportação NCM 04071900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1033,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1033,Destaque Exportação NCM 65061000,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1035,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_1035,Destaque Exportação NCM 68151010,LISTA_ESTATICA,MCT
+ATT_1038,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1038,Destaque Exportação NCM 69039092,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10384,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10384,Compostos da tabela 1 da OPAQ 29319052,LISTA_ESTATICA,MCT
+ATT_1039,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1039,Destaque Exportação NCM 69039099,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10394,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10394,Compostos da tabela 2 da OPAQ 29309013,LISTA_ESTATICA,MCT
+ATT_1040,2012-07-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_1040,Destaque Exportação NCM 69091990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1041,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1041,Destaque Exportação NCM 70071100,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1042,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1042,Destaque Exportação NCM 70071900,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1043,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1043,Destaque Exportação NCM 70072100,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_10438,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10438,Tipo de ácido inorgânico,LISTA_ESTATICA,DPF
+ATT_1044,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1044,Destaque Exportação NCM 70072900,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_10445,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10445,Estojo escolar?,BOOLEANO,"INMETRO, RECEITA"
+ATT_1045,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1045,Destaque Exportação NCM 70169000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10458,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10458,Fórmula química II,LISTA_ESTATICA,IBAMA
+ATT_1046,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1046,Destaque Exportação NCM 70191100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1047,2012-01-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_1047,Destaque Exportação NCM 70191210,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1048,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1048,Destaque Exportação NCM 70191290,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10481,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10481,Nome comum 38271300,LISTA_ESTATICA,IBAMA
+ATT_10510,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10510,Tipo de produto IX,LISTA_ESTATICA,DPF
+ATT_10556,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10556,Ano de fabricação,TEXTO,RECEITA
+ATT_10577,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10577,Tipo de combustível,LISTA_ESTATICA,IBAMA
+ATT_10582,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10582,Nome comum 290375,LISTA_ESTATICA,IBAMA
+ATT_1059,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1059,Destaque Exportação NCM 70200090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10593,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10593,Nome comum 38271200,LISTA_ESTATICA,IBAMA
+ATT_1060,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1060,Destaque Exportação NCM 71151000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10606,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10606,Confeccionado em madeira?,BOOLEANO,MAPA
+ATT_1061,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1061,Destaque Exportação NCM 71159000,LISTA_ESTATICA,"DECEX, MCT"
+ATT_1062,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1062,Destaque Exportação NCM 72022900,LISTA_ESTATICA,"CNEN, SECEX"
+ATT_1063,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1063,Destaque Exportação NCM 72241000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10635,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10635,Acondicionamento 56012,TEXTO,RECEITA
+ATT_1064,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1064,Destaque Exportação NCM 72249000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1065,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1065,Destaque Exportação NCM 72253000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1066,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1066,Destaque Exportação NCM 72254090,LISTA_ESTATICA,MCT
+ATT_1067,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1067,Destaque Exportação NCM 72255090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10675,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10675,Acondicionamento XV,TEXTO,RECEITA
+ATT_1068,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1068,Destaque Exportação NCM 72259100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10684,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10684,Acondicionamento XII,TEXTO,RECEITA
+ATT_1069,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1069,Destaque Exportação NCM 72259200,LISTA_ESTATICA,"MCT, SECEX"
+ATT_107,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_107,Destaque Exportação NCM 05021090,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1070,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1070,Destaque Exportação NCM 72259990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1071,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1071,Destaque Exportação NCM 72269100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1072,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1072,Destaque Exportação NCM 72269200,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1073,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1073,Destaque Exportação NCM 72269900,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1074,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1074,Destaque Exportação NCM 72279000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1075,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1075,Destaque Exportação NCM 72283000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1076,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1076,Destaque Exportação NCM 72284000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10764,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10764,Titular do registro,TEXTO,IBAMA
+ATT_10768,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10768,Tipo de óleo essencial,LISTA_ESTATICA,DPF
+ATT_1077,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1077,Destaque Exportação NCM 72285000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10771,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10771,Cor II,TEXTO,RECEITA
+ATT_1078,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1078,Destaque Exportação NCM 72286000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1079,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1079,Destaque Exportação NCM 72287000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_108,2015-01-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_108,Destaque Exportação NCM 05029010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1080,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1080,Destaque Exportação NCM 72288000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1081,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1081,Destaque Exportação NCM 73045190,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1082,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1082,Destaque Exportação NCM 73045910,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1083,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1083,Destaque Exportação NCM 73045990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1084,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1084,Destaque Exportação NCM 73049019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10848,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10848,Listada em Conv. Internacional?,BOOLEANO,IBAMA
+ATT_1085,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1085,Destaque Exportação NCM 73049090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10854,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10854,Tipo de produto controlado,LISTA_ESTATICA,MIN.DEFESA
+ATT_1086,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1086,Destaque Exportação NCM 73065000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10860,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10860,Nome comum 290314,LISTA_ESTATICA,IBAMA
+ATT_1087,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1087,Destaque Exportação NCM 73066100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1088,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1088,Destaque Exportação NCM 73066900,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10882,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10882,Acondicionamento II,TEXTO,RECEITA
+ATT_10888,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10888,Número de série DUIMP,TEXTO,"ANVISA, RECEITA"
+ATT_1089,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1089,Destaque Exportação NCM 73069090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10896,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10896,Peso superior a 185 gramas?,BOOLEANO,RECEITA
+ATT_109,2015-01-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_109,Destaque Exportação NCM 05029020,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1090,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1090,Destaque Exportação NCM 73083000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_10905,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_10905,Acondicionamento XIV,TEXTO,RECEITA
+ATT_1091,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1091,Destaque Exportação NCM 75040010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1092,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1092,Destaque Exportação NCM 75051110,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1093,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1093,Destaque Exportação NCM 75051121,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1094,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1094,Destaque Exportação NCM 75051129,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1095,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1095,Destaque Exportação NCM 75052100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1096,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1096,Destaque Exportação NCM 75061000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1097,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1097,Destaque Exportação NCM 75071100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1098,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1098,Destaque Exportação NCM 75072000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1099,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1099,Destaque Exportação NCM 75081000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_11,Destaque Exportação NCM 01039100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_110,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_110,Destaque Exportação NCM 05040019,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1102,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1102,Destaque Exportação NCM 76042911,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1103,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1103,Destaque Exportação NCM 76042919,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1104,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1104,Destaque Exportação NCM 76082010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1105,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1105,Destaque Exportação NCM 76082090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1106,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1106,Destaque Exportação NCM 81019400,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1107,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1107,Destaque Exportação NCM 81019700,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1108,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1108,Destaque Exportação NCM 81019990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1109,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1109,Destaque Exportação NCM 81039000,LISTA_ESTATICA,MCT
+ATT_111,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_111,Destaque Exportação NCM 05040090,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1110,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1110,Destaque Exportação NCM 81041100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1111,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1111,Destaque Exportação NCM 81041900,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1112,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1112,Destaque Exportação NCM 81042000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1113,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1113,Destaque Exportação NCM 81043000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1114,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1114,Destaque Exportação NCM 81049000,LISTA_ESTATICA,"DFPC, DPF, MCT, SECEX"
+ATT_1115,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1115,Destaque Exportação NCM 81060010,LISTA_ESTATICA,MCT
+ATT_1117,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1117,Destaque Exportação NCM 81089000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1121,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1121,Destaque Exportação NCM 81121200,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1122,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1122,Destaque Exportação NCM 81129200,LISTA_ESTATICA,"CNEN, MCT, SECEX"
+ATT_11220,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11220,Destaque da NCM 97061000,LISTA_ESTATICA,IBAMA
+ATT_11221,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11221,Destaque das posições 64 e 65,LISTA_ESTATICA,IBAMA
+ATT_11222,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11222,Destaque da NCM 67010000,LISTA_ESTATICA,IBAMA
+ATT_11223,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11223,Destaque da posição 9603,LISTA_ESTATICA,IBAMA
+ATT_1123,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1123,Destaque Exportação NCM 81129900,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1124,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1124,Destaque Exportação NCM 81130090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11240,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11240,Destaque da NCM 97053900,LISTA_ESTATICA,IBAMA
+ATT_11241,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11241,Destaque da NCM 62101000,LISTA_ESTATICA,IBAMA
+ATT_11242,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11242,Destaque da NCM 92011000,LISTA_ESTATICA,IBAMA
+ATT_1126,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1126,Destaque Exportação NCM 82072000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11260,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11260,Destaque das posições 9101 e 9102,LISTA_ESTATICA,IBAMA
+ATT_11261,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11261,Destaque da NCM 97052200,LISTA_ESTATICA,IBAMA
+ATT_11262,2023-12-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11262,Destaque da NCM 97053100,LISTA_ESTATICA,IBAMA
+ATT_11264,2023-12-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_11264,Destaque IBAMA partes de espécie animal,LISTA_ESTATICA,IBAMA
+ATT_1127,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1127,Destaque Exportação NCM 82073000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1132,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1132,Destaque Exportação NCM 84121000,LISTA_ESTATICA,MIN.DEFESA
+ATT_1133,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1133,Destaque Exportação NCM 84122190,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1134,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1134,Destaque Exportação NCM 84131900,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1135,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1135,Destaque Exportação NCM 84135010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1136,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1136,Destaque Exportação NCM 84135090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1137,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1137,Destaque Exportação NCM 84136011,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1138,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1138,Destaque Exportação NCM 84136019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1139,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1139,Destaque Exportação NCM 84136090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_114,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_114,Destaque Exportação NCM 05061000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1140,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1140,Destaque Exportação NCM 84137080,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1141,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1141,Destaque Exportação NCM 84137090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1142,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1142,Destaque Exportação NCM 84138100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1143,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1143,Destaque Exportação NCM 84141000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1144,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1144,Destaque Exportação NCM 84143099,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11440,2024-04-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_11440,Detalhamento NCM Exportação 44187400,LISTA_ESTATICA,IBAMA
+ATT_1145,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1145,Destaque Exportação NCM 84148029,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1146,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1146,Destaque Exportação NCM 84186999,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11460,2024-04-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_11460,Detalhamento NCM exportação 06012000,LISTA_ESTATICA,IBAMA
+ATT_1147,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1147,Destaque Exportação NCM 84194090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1148,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1148,Destaque Exportação NCM 84196000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1149,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1149,Destaque Exportação NCM 84198940,LISTA_ESTATICA,"MCT, SECEX"
+ATT_115,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_115,Destaque Exportação NCM 05069000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1150,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1150,Tipo de aparelho,LISTA_ESTATICA,MCT
+ATT_11500,2024-04-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_11500,Com alimentação automática,BOOLEANO,ECT
+ATT_1151,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1151,Destaque Exportação NCM 84199020,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1152,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1152,Destaque Exportação NCM 84213990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1153,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1153,Destaque Exportação NCM 84223029,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1154,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1154,Destaque Exportação NCM 84289090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1155,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1155,Destaque Exportação NCM 84351000,LISTA_ESTATICA,MCT
+ATT_1157,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1157,Destaque Exportação NCM 84542090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1158,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1158,Destaque Exportação NCM 84543010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1159,2012-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_1159,Destaque Exportação NCM 84563019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1160,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_1160,Destaque Exportação NCM 84564000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1161,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_1161,Destaque Exportação NCM 84565000,LISTA_ESTATICA,MCT
+ATT_1162,2012-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_1162,Destaque Exportação NCM 84569000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11621,2024-04-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_11621,Destaque de importação NCM 88040000,LISTA_ESTATICA,MIN.DEFESA
+ATT_11622,2024-04-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_11622,Destaque de importação NCM 88052900,LISTA_ESTATICA,MIN.DEFESA
+ATT_1163,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1163,Destaque Exportação NCM 84571000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1164,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1164,Destaque Exportação NCM 84581199,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1165,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1165,Destaque Exportação NCM 84581990,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1167,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1167,Destaque Exportação NCM 84629920,LISTA_ESTATICA,MCT
+ATT_1169,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1169,Destaque Exportação NCM 84631010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_117,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_117,Destaque Exportação NCM 05080000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1170,2012-07-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_1170,Destaque Exportação NCM 84639010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1171,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1171,Destaque Exportação NCM 84639090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1172,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1172,Destaque Exportação NCM 84642090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1173,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1173,Destaque Exportação NCM 84649019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1174,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1174,Destaque Exportação NCM 84649090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1175,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1175,Destaque Exportação NCM 84662090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1176,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1176,Destaque Exportação NCM 84669490,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1177,2012-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_1177,Destaque Exportação NCM 84742090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1178,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1178,Destaque Exportação NCM 84775990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1179,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1179,Destaque Exportação NCM 84793000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_118,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_118,Destaque Exportação NCM 05100090,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1180,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1180,Destaque Exportação NCM 84795000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1184,2012-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_1184,Destaque Exportação NCM 84798210,LISTA_ESTATICA,MCT
+ATT_11840,2024-06-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_11840,Detalhamento NCM Exp 40022099,LISTA_ESTATICA,MCT
+ATT_1185,2012-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_1185,Destaque Exportação NCM 84798290,LISTA_ESTATICA,MCT
+ATT_1186,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1186,Destaque Exportação NCM 84798911,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_1187,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1187,Destaque Exportação NCM 84798999,LISTA_ESTATICA,"DFPC, MCT, MIN.DEFESA"
+ATT_1188,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1188,Destaque Exportação NCM 84799090,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_1189,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1189,Destaque Exportação NCM 84818039,LISTA_ESTATICA,"MCT, SECEX"
+ATT_119,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_119,Destaque Exportação NCM 05119110,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1190,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1190,Destaque Exportação NCM 84818093,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1191,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1191,Destaque Exportação NCM 84818094,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1192,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1192,Destaque Exportação NCM 84818095,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1193,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1193,Destaque Exportação NCM 84818096,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1194,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1194,Destaque Exportação NCM 84818097,LISTA_ESTATICA,"MCT, SECEX"
+ATT_11941,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11941,Substância das tabelas da CPAQ 29315994,LISTA_ESTATICA,MCT
+ATT_11942,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11942,Substância das tabelas da CPAQ 29306000,LISTA_ESTATICA,MCT
+ATT_11943,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11943,Substância das tabelas da CPAQ 29314939,LISTA_ESTATICA,MCT
+ATT_11944,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11944,Substância das tabelas da CPAQ 29314940,LISTA_ESTATICA,MCT
+ATT_11945,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11945,Substância das tabelas da CPAQ 29314990,LISTA_ESTATICA,MCT
+ATT_11946,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11946,Substância das tabelas da CPAQ 38249959,LISTA_ESTATICA,MCT
+ATT_11947,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11947,Substância das tabelas da CPAQ 29335939,LISTA_ESTATICA,MCT
+ATT_11948,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11948,Substância das tabelas da CPAQ 29335949,LISTA_ESTATICA,MCT
+ATT_11949,2024-08-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_11949,Substância das tabelas da CPAQ 38099110,LISTA_ESTATICA,MCT
+ATT_1195,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1195,Destaque Exportação NCM 84818099,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1196,2012-07-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_1196,Destaque Exportação NCM 84821010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1197,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1197,Destaque Exportação NCM 85024010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1198,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1198,Destaque Exportação NCM 85044021,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1199,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1199,Destaque Exportação NCM 85044022,LISTA_ESTATICA,"MCT, SECEX"
+ATT_12,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_12,Destaque Exportação NCM 01039200,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_120,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_120,Destaque Exportação NCM 05119190,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1200,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1200,Destaque Exportação NCM 85044029,LISTA_ESTATICA,"MCT, SECEX"
+ATT_12002,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12002,Detalhamento IMP 89061000 (MD),LISTA_ESTATICA,MIN.DEFESA
+ATT_12003,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12003,Detalhamento 88010000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12004,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12004,Detalhamento 88079000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12005,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12005,Detalhamento 85183000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12006,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12006,Detalhamento 85176299,LISTA_ESTATICA,MIN.DEFESA
+ATT_1201,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1201,Destaque Exportação NCM 85044030,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1202,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1202,Destaque Exportação NCM 85044050,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1203,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1203,Destaque Exportação NCM 85044090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1204,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1204,Destaque Exportação NCM 85059010,LISTA_ESTATICA,MCT
+ATT_12040,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12040,Referência de licenciamento Ibama,LISTA_ESTATICA,IBAMA
+ATT_12042,2024-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12042,Espécies CITES,BOOLEANO,IBAMA
+ATT_1205,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1205,Destaque Exportação NCM 85142011,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1206,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1206,Destaque Exportação NCM 85142019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1209,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1209,Destaque Exportação NCM 85143090,LISTA_ESTATICA,MCT
+ATT_1210,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1210,Destaque Exportação NCM 85144000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1214,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1214,Destaque Exportação NCM 85258029,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1215,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1215,Destaque Exportação NCM 85261000,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_12160,2024-09-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_12160,Número do chassi,TEXTO,RECEITA
+ATT_1218,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1218,Destaque Exportação NCM 85322190,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1219,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1219,Destaque Exportação NCM 85322200,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1220,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1220,Destaque Exportação NCM 85322390,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1221,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1221,Destaque Exportação NCM 85322490,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1222,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1222,Destaque Exportação NCM 85322590,LISTA_ESTATICA,"MCT, SECEX"
+ATT_12221,2024-09-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_12221,Aquariofilia,BOOLEANO,IBAMA
+ATT_1223,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1223,Destaque Exportação NCM 85322990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1224,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1224,Destaque Exportação NCM 85353019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1225,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1225,Destaque Exportação NCM 853590,LISTA_ESTATICA,"MCT, SECEX"
+ATT_12260,2024-09-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12260,Destaque subitem 89079000,LISTA_ESTATICA,MIN.DEFESA
+ATT_1227,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1227,Destaque Exportação NCM 85408990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1228,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1228,Destaque Exportação NCM 85414024,LISTA_ESTATICA,MCT
+ATT_12280,2024-10-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_12280,Tipo de colchão,LISTA_ESTATICA,INMETRO
+ATT_1229,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1229,Destaque Exportação NCM 85431000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1230,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1230,Destaque Exportação NCM 85432000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1231,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1231,Destaque Exportação NCM 854330,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1232,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1232,Destaque Exportação NCM 85437099,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1237,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1237,Destaque Exportação NCM 87032100,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1238,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1238,Destaque Exportação NCM 87032210,LISTA_ESTATICA,"DECEX, DFPC, MIN.DEFESA"
+ATT_1239,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1239,Destaque Exportação NCM 87032290,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_124,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_124,Destaque Exportação NCM 05119991,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1240,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1240,Destaque Exportação NCM 87032310,LISTA_ESTATICA,"DECEX, DFPC, MIN.DEFESA"
+ATT_12400,2024-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_12400,Detalhamento exp 84111100,LISTA_ESTATICA,MCT
+ATT_1241,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1241,Destaque Exportação NCM 87032390,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1242,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1242,Destaque Exportação NCM 87032410,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_12420,2024-11-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_12420,Tipo de Fogos de artifício,LISTA_ESTATICA,INMETRO
+ATT_12421,2024-11-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_12421,Tipo de banheira,LISTA_ESTATICA,INMETRO
+ATT_1243,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1243,Destaque Exportação NCM 87032490,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1244,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1244,Destaque Exportação NCM 87033110,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_12440,2024-10-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_12440,Finalidade do cilindro,LISTA_ESTATICA,INMETRO
+ATT_1245,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1245,Destaque Exportação NCM 87033190,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1246,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1246,Destaque Exportação NCM 87033210,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_12460,2024-10-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_12460,Tamanho da câmara de ar,LISTA_ESTATICA,INMETRO
+ATT_1247,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1247,Destaque Exportação NCM 87033290,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1248,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1248,Destaque Exportação NCM 87033310,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1249,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1249,Destaque Exportação NCM 87033390,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_125,2015-01-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_125,Destaque Exportação NCM 05119999,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_12500,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12500,Tipo de Tapete,LISTA_ESTATICA,INMETRO
+ATT_12521,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12521,Material de aço,LISTA_ESTATICA,INMETRO
+ATT_12522,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12522,Tipo de aquecedor,LISTA_ESTATICA,INMETRO
+ATT_12525,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12525,Detalhamento posição 73053,LISTA_ESTATICA,INMETRO
+ATT_12526,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12526,Destaque subitem 84386000,LISTA_ESTATICA,INMETRO
+ATT_12528,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12528,Destaque subitem 84212200 e 84212990,LISTA_ESTATICA,INMETRO
+ATT_12529,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12529,Destaque subitem 84213910 e 84213990,LISTA_ESTATICA,INMETRO
+ATT_12531,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12531,Destaque subitem 84281000,LISTA_ESTATICA,INMETRO
+ATT_12532,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12532,Destaque subitem 84388090,LISTA_ESTATICA,INMETRO
+ATT_12534,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12534,Destaque posição 87.4,LISTA_ESTATICA,INMETRO
+ATT_12535,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12535,Destaque posição 8504 e 8507,LISTA_ESTATICA,INMETRO
+ATT_12536,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12536,Destaque subitem 84659390 e 84672910,LISTA_ESTATICA,INMETRO
+ATT_12537,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12537,Destaque subitem 87083019,LISTA_ESTATICA,INMETRO
+ATT_12538,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12538,Destaque subitem 85131010,LISTA_ESTATICA,INMETRO
+ATT_12539,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12539,Tipos de jogos,LISTA_ESTATICA,INMETRO
+ATT_12540,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12540,Finalidade 7214 7217,LISTA_ESTATICA,INMETRO
+ATT_1255,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1255,Destaque Exportação NCM 87039000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1256,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1256,Destaque Exportação NCM 87042190,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_12561,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12561,Partes de motocicletas,LISTA_ESTATICA,INMETRO
+ATT_1257,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1257,Destaque Exportação NCM 87059090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1258,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1258,Destaque Exportação NCM 87071000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_12580,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12580,Tipo de caldeira de produção,LISTA_ESTATICA,INMETRO
+ATT_1259,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1259,Destaque Exportação NCM 87079090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_126,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_126,Destaque Exportação NCM 06011000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1260,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1260,Destaque Exportação NCM 87082100,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_12600,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12600,Finalidade de compressor,LISTA_ESTATICA,INMETRO
+ATT_1261,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1261,Destaque Exportação NCM 87082919,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1262,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1262,Destaque Exportação NCM 87082993,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_12620,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12620,Tipo de aparelho II,LISTA_ESTATICA,INMETRO
+ATT_1263,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1263,Destaque Exportação NCM 87082999,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1264,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1264,Destaque Exportação NCM 87089411,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_12640,2024-10-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_12640,Tipo de aparelho III,LISTA_ESTATICA,INMETRO
+ATT_1265,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1265,Destaque Exportação NCM 87089481,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_12660,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12660,Destaque subitem 85366990 I,LISTA_ESTATICA,INMETRO
+ATT_12662,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12662,Destaque subitem 85168010,LISTA_ESTATICA,INMETRO
+ATT_12663,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12663,Lâmpada para veículos,LISTA_ESTATICA,INMETRO
+ATT_12664,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12664,Destaque subitem 96131000,LISTA_ESTATICA,INMETRO
+ATT_12665,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12665,Partes de bicicleta III,LISTA_ESTATICA,INMETRO
+ATT_12666,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12666,Partes de bicicleta IV,LISTA_ESTATICA,INMETRO
+ATT_12667,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12667,Destaque 91031000,LISTA_ESTATICA,INMETRO
+ATT_12668,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12668,Tipo de luminária pública,LISTA_ESTATICA,INMETRO
+ATT_1267,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1267,Destaque Exportação NCM 88010000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12680,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12680,Destaque subitem 88062100,LISTA_ESTATICA,INMETRO
+ATT_12681,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12681,Destaque subitem 92081000,LISTA_ESTATICA,INMETRO
+ATT_12682,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12682,Destaque item 9505,LISTA_ESTATICA,"INMETRO, MIN.DEFESA"
+ATT_12683,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12683,Partes de Bicicleta I,LISTA_ESTATICA,INMETRO
+ATT_12684,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12684,Partes de bicicleta II,LISTA_ESTATICA,INMETRO
+ATT_12685,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12685,Destaque subitem 95064000,LISTA_ESTATICA,INMETRO
+ATT_12686,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12686,Destaque subitem 95066900,LISTA_ESTATICA,INMETRO
+ATT_12687,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12687,Destaque subitem 95067000,LISTA_ESTATICA,INMETRO
+ATT_12688,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12688,Medida da tela,LISTA_ESTATICA,INMETRO
+ATT_12689,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12689,Destaque subitem 85395200,LISTA_ESTATICA,INMETRO
+ATT_12690,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12690,Tipo de assento,LISTA_ESTATICA,INMETRO
+ATT_12691,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12691,Tipo de carrinho para criança,LISTA_ESTATICA,INMETRO
+ATT_12692,2024-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_12692,Destaque subitem 96085000,LISTA_ESTATICA,INMETRO
+ATT_1270,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1270,Destaque Exportação NCM 88021100,LISTA_ESTATICA,MIN.DEFESA
+ATT_1271,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1271,Destaque Exportação NCM 88021210,LISTA_ESTATICA,MIN.DEFESA
+ATT_1272,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1272,Destaque Exportação NCM 88021290,LISTA_ESTATICA,MIN.DEFESA
+ATT_12740,2024-11-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_12740,Detalhamento exp 87164000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12760,2024-11-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_12760,Lavadora de Louça,LISTA_ESTATICA,INMETRO
+ATT_12780,2024-11-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_12780,Tomadas,LISTA_ESTATICA,INMETRO
+ATT_12800,2024-11-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_12800,Destaque subitem 39233010 e 85015310,LISTA_ESTATICA,INMETRO
+ATT_12820,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12820,Destaque da NCM 84224090,LISTA_ESTATICA,INMETRO
+ATT_12840,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12840,Destaque NCM 84148090,LISTA_ESTATICA,INMETRO
+ATT_12841,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12841,Destaque NCM 84248990,LISTA_ESTATICA,INMETRO
+ATT_12842,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12842,Destaque subitem 84211210 e 84211290,LISTA_ESTATICA,INMETRO
+ATT_12843,2024-11-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_12843,Destaque subitem 95069100,LISTA_ESTATICA,INMETRO
+ATT_1285,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1285,Destaque Exportação NCM 88026000,LISTA_ESTATICA,"MCT, MIN.DEFESA"
+ATT_1286,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1286,Destaque Exportação NCM 88031000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12860,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12860,Destaque subitem 84513099,LISTA_ESTATICA,INMETRO
+ATT_1287,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1287,Destaque Exportação NCM 88032000,LISTA_ESTATICA,MIN.DEFESA
+ATT_1288,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1288,Destaque Exportação NCM 88033000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12880,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12880,Destaque da NCM 85044090,LISTA_ESTATICA,INMETRO
+ATT_1289,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1289,Destaque Exportação NCM 88039000,LISTA_ESTATICA,"MCT, MIN.DEFESA"
+ATT_1290,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1290,Destaque Exportação NCM 88040000,LISTA_ESTATICA,MIN.DEFESA
+ATT_12900,2024-11-12,,,2026-12-19,,siscomex-atributos-duimp,ATT_12900,Destaque NCM 84768990,LISTA_ESTATICA,INMETRO
+ATT_1291,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1291,Destaque Exportação NCM 88051000,LISTA_ESTATICA,MIN.DEFESA
+ATT_1292,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1292,Destaque Exportação NCM 88052100,LISTA_ESTATICA,MIN.DEFESA
+ATT_12920,2024-11-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_12920,Destaque subitem 84186910,LISTA_ESTATICA,INMETRO
+ATT_1293,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1293,Destaque Exportação NCM 88052900,LISTA_ESTATICA,MIN.DEFESA
+ATT_1294,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1294,Destaque Exportação NCM 89061000,LISTA_ESTATICA,MIN.DEFESA
+ATT_1295,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1295,Destaque Exportação NCM 89069000,LISTA_ESTATICA,MIN.DEFESA
+ATT_1296,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1296,Destaque Exportação NCM 900211.1,LISTA_ESTATICA,"MCT, SECEX"
+ATT_12960,2024-11-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_12960,Destaque vaso de pressão,LISTA_ESTATICA,INMETRO
+ATT_1297,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1297,Destaque Exportação NCM 90022090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1298,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1298,Destaque Exportação NCM 90029000,LISTA_ESTATICA,MCT
+ATT_12980,2024-11-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_12980,Destaque subitem 84191100,LISTA_ESTATICA,INMETRO
+ATT_13,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_13,Destaque Exportação NCM 01041011,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_13000,2024-11-14,,,2026-12-19,,siscomex-atributos-duimp,ATT_13000,Destaque da NCM 84719011,LISTA_ESTATICA,INMETRO
+ATT_1301,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1301,Destaque Exportação NCM 90058000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_13020,2024-11-14,,,2026-12-19,,siscomex-atributos-duimp,ATT_13020,Destaque das NCM 841581,LISTA_ESTATICA,INMETRO
+ATT_1303,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1303,Destaque Exportação NCM 90069190,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1305,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1305,Destaque Exportação NCM 90132000,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_1307,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1307,Destaque Exportação NCM 90139000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1308,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1308,Destaque Exportação NCM 90142090,LISTA_ESTATICA,MCT
+ATT_1309,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1309,Destaque Exportação NCM 90158090,LISTA_ESTATICA,MIN.DEFESA
+ATT_1310,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1310,Destaque Exportação NCM 90221999,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1311,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1311,Destaque Exportação NCM 90222190,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1312,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1312,Destaque Exportação NCM 90222990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1313,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1313,Destaque Exportação NCM 90262010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1314,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1314,Destaque Exportação NCM 90262090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1315,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1315,Destaque Exportação NCM 90278020,LISTA_ESTATICA,MCT
+ATT_1316,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1316,Destaque Exportação NCM 90292010,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1318,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1318,Destaque Exportação NCM 90311000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1319,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1319,Destaque Exportação NCM 90312090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_1320,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1320,Destaque Exportação NCM 90314990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_13200,2025-01-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_13200,Ref. licenciamento Inmetro 1,LISTA_ESTATICA,INMETRO
+ATT_1321,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1321,Destaque Exportação NCM 90318020,LISTA_ESTATICA,"MCT, SECEX"
+ATT_13220,2025-01-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_13220,Tensão máxima em volts (n. real),NUMERO_REAL,RECEITA
+ATT_1323,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1323,Destaque Exportação NCM 90318099,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_1324,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1324,Destaque Exportação NCM 90328911,LISTA_ESTATICA,"MCT, SECEX"
+ATT_13240,2025-02-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_13240,Ref. licenciamento Inmetro 2,LISTA_ESTATICA,INMETRO
+ATT_13241,2025-02-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_13241,Ref. licenciamento Inmetro 3,LISTA_ESTATICA,INMETRO
+ATT_1325,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_1325,Destaque Exportação NCM 90328919,LISTA_ESTATICA,"MCT, SECEX"
+ATT_13260,2025-02-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_13260,Tipos de roda 2,LISTA_ESTATICA,INMETRO
+ATT_133,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_133,Destaque Exportação NCM 06029021,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_13304,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13304,Tipo de composição MD 29215990,LISTA_ESTATICA,MIN.DEFESA
+ATT_13306,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13306,Tipo de pólvora MD 36010000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13307,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13307,Tipo de explosivos MD 36020000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13310,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13310,Tipo de Substância MD 29209033,LISTA_ESTATICA,MIN.DEFESA
+ATT_13311,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13311,Tipo de aparelho MD 88069900,LISTA_ESTATICA,MIN.DEFESA
+ATT_13314,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13314,Tipo de aparelho MD 88051000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13320,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13320,Tipo de produto MD 84714900,LISTA_ESTATICA,MIN.DEFESA
+ATT_13321,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13321,Tipo de produto MD 72283000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13323,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13323,Tipo de sistema MD 85258914 e 85258922,LISTA_ESTATICA,MIN.DEFESA
+ATT_13324,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13324,Tipo de equipamento MD 85261000,LISTA_ESTATICA,"INMETRO, MIN.DEFESA"
+ATT_13325,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13325,Tipo de aeronave MD 8802,LISTA_ESTATICA,MIN.DEFESA
+ATT_13326,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13326,Tipo de helicóptero MD 8802,LISTA_ESTATICA,MIN.DEFESA
+ATT_13327,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13327,Tipo de produto MD 89079000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13328,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13328,Tipo de munição MD 9306,LISTA_ESTATICA,MIN.DEFESA
+ATT_13329,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13329,Tipo de Produto MD 28500020,LISTA_ESTATICA,MIN.DEFESA
+ATT_13330,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13330,Tipo de estopim MD 36031000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13333,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13333,Tipo de reboque MD 87164000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13334,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13334,Tipo de espoleta MD 36035000,LISTA_ESTATICA,MIN.DEFESA
+ATT_13335,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13335,Tipo de aparelho MD 88052900,LISTA_ESTATICA,MIN.DEFESA
+ATT_13337,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13337,Tipo de equipamento MD 8807,LISTA_ESTATICA,MIN.DEFESA
+ATT_13338,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13338,Tipo de equipamento MD 8906,LISTA_ESTATICA,MIN.DEFESA
+ATT_13339,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13339,Tipo de instrumento MD 90158090,LISTA_ESTATICA,MIN.DEFESA
+ATT_13340,2025-02-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13340,Tipo de arma MD 93020000,LISTA_ESTATICA,MIN.DEFESA
+ATT_134,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_134,Destaque Exportação NCM 06029029,LISTA_ESTATICA,IBAMA
+ATT_13420,2025-02-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_13420,Aplicação da roda/pneu 2,LISTA_ESTATICA,INMETRO
+ATT_1344,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1344,Destaque Exportação NCM 93051000,LISTA_ESTATICA,DFPC
+ATT_1345,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1345,Destaque Exportação NCM 93063000,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_1346,2012-08-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_1346,Destaque Exportação NCM 93069090,LISTA_ESTATICA,"DFPC, MCT, MIN.DEFESA"
+ATT_13460,2025-02-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_13460,Aplicação da máquina de lavar 2,LISTA_ESTATICA,INMETRO
+ATT_1348,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1348,Destaque Exportação NCM 94012000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_13480,2025-02-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_13480,Peso do Helicóptero sem carga em Kg,NUMERO_REAL,RECEITA
+ATT_13481,2025-02-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_13481,Tipo de uso MD,BOOLEANO,MIN.DEFESA
+ATT_1349,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1349,Destaque Exportação NCM 94016900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1350,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1350,Destaque Exportação NCM 94019010,LISTA_ESTATICA,IBAMA
+ATT_1352,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1352,Destaque Exportação NCM 94036000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1353,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1353,Destaque Exportação NCM 94039010,LISTA_ESTATICA,IBAMA
+ATT_1354,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1354,Destaque Exportação NCM 95030099,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_1355,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1355,Destaque Exportação NCM 95081000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1356,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1356,Destaque Exportação NCM 96019000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1366,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_1366,Destaque Exportação NCM 97050000,LISTA_ESTATICA,"DFPC, DNPM, IBAMA"
+ATT_13660,2025-03-25,,,2026-12-19,,siscomex-atributos-duimp,ATT_13660,Destaque NCM 26179000,LISTA_ESTATICA,CNEN
+ATT_13680,2025-03-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_13680,Destaque da NCM 85393220,LISTA_ESTATICA,INMETRO
+ATT_1371,2017-07-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_1371,Destaque Exportação NCM 92079010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1372,2017-07-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_1372,Destaque Exportação NCM 92099200,LISTA_ESTATICA,IBAMA
+ATT_1373,2017-07-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_1373,Destaque Exportação NCM 92099400,LISTA_ESTATICA,IBAMA
+ATT_1374,2017-07-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_1374,Destaque Exportação NCM 92099900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_13780,2025-03-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_13780,Destaque da NCM 39233010,LISTA_ESTATICA,INMETRO
+ATT_138,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_138,Destaque Exportação NCM 06029089,LISTA_ESTATICA,IBAMA
+ATT_13800,2025-04-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_13800,Destaque da NCM 85393230,LISTA_ESTATICA,INMETRO
+ATT_13820,2025-04-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_13820,Dispensador elétrico?,LISTA_ESTATICA,INMETRO
+ATT_1383,2017-12-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_1383,Nº Documento de Origem Florestal (DOF),TEXTO,IBAMA
+ATT_13840,2025-04-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_13840,Destaque do subitem 90262010,LISTA_ESTATICA,INMETRO
+ATT_13860,2025-04-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_13860,Destaque subitem 85444200 II,LISTA_ESTATICA,INMETRO
+ATT_13880,2025-04-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_13880,Partes de bicicleta VI,LISTA_ESTATICA,INMETRO
+ATT_13881,2025-04-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_13881,Destaque subitem 90172000 II,LISTA_ESTATICA,INMETRO
+ATT_139,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_139,Destaque Exportação NCM 06029090,LISTA_ESTATICA,IBAMA
+ATT_13900,2025-04-09,,,2026-12-19,,siscomex-atributos-duimp,ATT_13900,Destaque do subitem 85044010,LISTA_ESTATICA,INMETRO
+ATT_13920,2025-04-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_13920,"Desperdícios, resíduos ou sucata",BOOLEANO,IBAMA
+ATT_13981,2025-04-25,,,2026-12-19,,siscomex-atributos-duimp,ATT_13981,Resíduos ou desperdícios,BOOLEANO,IBAMA
+ATT_14,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_14,Destaque Exportação NCM 01041019,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_1416,2017-12-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_1416,Tipo de uso,LISTA_ESTATICA,ANVISA
+ATT_14160,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14160,De animal doméstico (Port. Ibama 93/98),BOOLEANO,IBAMA
+ATT_14161,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14161,Animal doméstico (Port. Ibama 93/98),BOOLEANO,IBAMA
+ATT_14162,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14162,De animal silvestre,BOOLEANO,IBAMA
+ATT_14163,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14163,Peles e penas de aves silvestres,BOOLEANO,IBAMA
+ATT_14164,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14164,Espécies Cites II,BOOLEANO,IBAMA
+ATT_14165,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14165,Penas de aves silvestres,BOOLEANO,IBAMA
+ATT_14166,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14166,Peles e couros de animais silvestres,BOOLEANO,IBAMA
+ATT_14167,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14167,Possui animal de espécies silvestres,BOOLEANO,IBAMA
+ATT_14168,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14168,Para captura de aves silvestres,BOOLEANO,IBAMA
+ATT_14169,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14169,Ovos de animais silvestres p/ incubação,BOOLEANO,IBAMA
+ATT_14170,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14170,Com teclado feito de marfim,BOOLEANO,IBAMA
+ATT_14171,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14171,Com pelo de animal de espécie silvestre,BOOLEANO,IBAMA
+ATT_14172,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14172,Espécie ameaçada de extinção ou cites,BOOLEANO,IBAMA
+ATT_14173,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14173,Com espécie dos apêndices da Cites,BOOLEANO,IBAMA
+ATT_14174,2025-05-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_14174,Exclusivamente resíduos,BOOLEANO,IBAMA
+ATT_14200,2025-05-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_14200,AreaTematicaMAPA,LISTA_ESTATICA,MAPA
+ATT_14219,2025-05-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_14219,NumeroRegistroImportadorMAPA_,TEXTO,MAPA
+ATT_14303,2025-05-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_14303,NumeroRegistroFabricanteMAPA_,TEXTO,MAPA
+ATT_14320,2025-05-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_14320,Pulseira de couro de animal silvestre,BOOLEANO,IBAMA
+ATT_14500,2025-06-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_14500,Município do destino final - DUIMP,LISTA_ESTATICA,"IBAMA, MAPA"
+ATT_14501,2025-06-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_14501,UF DUIMP,LISTA_ESTATICA,MAPA
+ATT_14520,2025-06-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_14520,CNPJ/CPF Destino final - DUIMP,TEXTO,"ANVISA, MAPA"
+ATT_14545,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14545,Categoria de produto - Catálogo Anvisa,LISTA_ESTATICA,ANVISA
+ATT_14558,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14558,Tipo de preparação Catálogo Anvisa,LISTA_ESTATICA,ANVISA
+ATT_14559,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14559,Tipo de líquido catálogo Anvisa,LISTA_ESTATICA,ANVISA
+ATT_14580,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14580,Espécie vegetal - chá - catálogo Anvisa,BOOLEANO,ANVISA
+ATT_14581,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14581,Alimento processado - catálogo Anvisa,BOOLEANO,ANVISA
+ATT_14620,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14620,Feito com espécie dos apêndices da Cites,BOOLEANO,IBAMA
+ATT_14640,2025-06-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_14640,Protocolo de Montreal (CFC),BOOLEANO,IBAMA
+ATT_14660,2025-06-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_14660,Destaque da NCM 30021400,LISTA_ESTATICA,MAPA
+ATT_14780,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14780,Critério de priorização DUIMP Anvisa,LISTA_ESTATICA,ANVISA
+ATT_14781,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14781,CNPJ destinatário ensaio prof DUIMP,TEXTO,ANVISA
+ATT_14782,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14782,CNPJ provedor ensaio proficiência DUIMP,TEXTO,ANVISA
+ATT_14783,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14783,Finalidade da importação DUIMP Anvisa,LISTA_ESTATICA,ANVISA
+ATT_14784,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14784,Número da AI Duimp Anvisa,TEXTO,ANVISA
+ATT_14785,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14785,Dispositivo médico recondicionado,BOOLEANO,ANVISA
+ATT_14786,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14786,Data de fabricação do bem/produto Anvisa,DATA,ANVISA
+ATT_14800,2025-06-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_14800,"Mate inteiro, fragmentado ou moído Anvis",BOOLEANO,ANVISA
+ATT_14840,2025-06-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_14840,Destino final da carga - DUIMP,TEXTO,MAPA
+ATT_14880,2025-06-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_14880,Para acondicionar alimento de uso humano,BOOLEANO,ANVISA
+ATT_15,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_15,Destaque Exportação NCM 01042010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_15000,2025-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_15000,Destaque 85393132,LISTA_ESTATICA,IBAMA
+ATT_15020,2025-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_15020,Destaque 85393111,LISTA_ESTATICA,IBAMA
+ATT_15040,2025-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_15040,Destaque 85393131,LISTA_ESTATICA,IBAMA
+ATT_15060,2025-08-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_15060,Contém material radioativo,BOOLEANO,CNEN
+ATT_15220,2025-09-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15220,Modelo III,TEXTO,IBAMA
+ATT_1526,2017-12-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_1526,Peixes ornamentais marinhos,LISTA_ESTATICA,IBAMA
+ATT_1530,2017-12-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_1530,Peixes ornamentais continentais,LISTA_ESTATICA,IBAMA
+ATT_15420,2025-11-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_15420,Detalhamento exportação 8411,LISTA_ESTATICA,MCT
+ATT_15700,2026-01-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_15700,Destaque subitem 84796000,LISTA_ESTATICA,INMETRO
+ATT_15701,2026-01-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_15701,Destaque subitem 95030021,LISTA_ESTATICA,INMETRO
+ATT_15702,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15702,Destaque subitem 95030039,LISTA_ESTATICA,INMETRO
+ATT_15703,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15703,Destaque subitem 95030060,LISTA_ESTATICA,INMETRO
+ATT_15704,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15704,Destaque subitem 95030080,LISTA_ESTATICA,INMETRO
+ATT_15720,2026-01-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_15720,Destaque subitem 85362000,LISTA_ESTATICA,INMETRO
+ATT_15721,2026-01-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_15721,Destaque subitem 95030022,LISTA_ESTATICA,INMETRO
+ATT_15740,2026-01-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_15740,Destaque subitem 95030050,LISTA_ESTATICA,INMETRO
+ATT_15760,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15760,Destaque subitem 95030029,LISTA_ESTATICA,INMETRO
+ATT_15761,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15761,Destaque subitem 95030031,LISTA_ESTATICA,INMETRO
+ATT_15780,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15780,Destaque subitem 95030070,LISTA_ESTATICA,INMETRO
+ATT_15781,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15781,Destaque subitem 95030091,LISTA_ESTATICA,INMETRO
+ATT_15782,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15782,Destaque subitem 95030097,LISTA_ESTATICA,INMETRO
+ATT_15783,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15783,Destaque subitem 95030099.,LISTA_ESTATICA,INMETRO
+ATT_15784,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15784,Destaque subitem 8402200,LISTA_ESTATICA,INMETRO
+ATT_15785,2026-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_15785,Destaque subitem 84143019,LISTA_ESTATICA,INMETRO
+ATT_15840,2026-02-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_15840,Aplicação da roda/pneu,LISTA_ESTATICA,INMETRO
+ATT_15900,2026-03-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_15900,Produto controlado pelo Exército,BOOLEANO,DFPC
+ATT_15920,2026-03-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_15920,Destaque subitem 84145110,LISTA_ESTATICA,INMETRO
+ATT_15940,2026-03-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_15940,Destaque subitem 84145120,LISTA_ESTATICA,INMETRO
+ATT_16,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16,Destaque Exportação NCM 01042090,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_160,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_160,Destaque Exportação NCM 12115000,LISTA_ESTATICA,ANVISA
+ATT_16040,2026-03-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_16040,Possui CII de bebidas MAPA?,BOOLEANO,MAPA
+ATT_161,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_161,Destaque Exportação NCM 12119090,LISTA_ESTATICA,"ANVISA, IBAMA"
+ATT_16100,2026-04-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_16100,Espécie ameaçada,BOOLEANO,IBAMA
+ATT_16120,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16120,Detalhamento 84183000 e 84184000,LISTA_ESTATICA,INMETRO
+ATT_16121,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16121,Máquina elétrica refresco/dispens. sucos,LISTA_ESTATICA,INMETRO
+ATT_16122,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16122,Detalhamento 84198190,LISTA_ESTATICA,INMETRO
+ATT_16123,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16123,Detalhamento 84198930,LISTA_ESTATICA,INMETRO
+ATT_16124,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16124,Detalhamento 84243010,LISTA_ESTATICA,INMETRO
+ATT_16125,2026-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_16125,Detalhamento 84385000,LISTA_ESTATICA,INMETRO
+ATT_16140,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16140,Detalhamento 84185090,LISTA_ESTATICA,INMETRO
+ATT_16141,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16141,Detalhamento 84186931,LISTA_ESTATICA,INMETRO
+ATT_1615,2018-01-19,,,2026-12-19,,siscomex-atributos-duimp,ATT_1615,Tipo de partes ou peças,LISTA_ESTATICA,MCT
+ATT_16160,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16160,Detalhamento 84186940,LISTA_ESTATICA,INMETRO
+ATT_16161,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16161,Detalhamento 84221100,LISTA_ESTATICA,INMETRO
+ATT_16162,2026-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_16162,Detalhamento 84243090,LISTA_ESTATICA,INMETRO
+ATT_16180,2026-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_16180,Detalhamento 84331100,LISTA_ESTATICA,INMETRO
+ATT_16181,2026-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_16181,Detalhamento 84351000,LISTA_ESTATICA,INMETRO
+ATT_16182,2026-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_16182,Detalhamento 84762100,LISTA_ESTATICA,INMETRO
+ATT_162,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_162,Destaque Exportação NCM 13019090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_16200,2026-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_16200,Detalhamento 84331900,LISTA_ESTATICA,INMETRO
+ATT_16220,2026-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_16220,Detalhamento 85081100,LISTA_ESTATICA,INMETRO
+ATT_163,2011-08-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_163,Destaque Exportação NCM 13021190,LISTA_ESTATICA,ANVISA
+ATT_1635,2018-01-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_1635,Destaque Exportação NCM 36030060,LISTA_ESTATICA,"DFPC, MCT"
+ATT_164,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_164,Destaque Exportação NCM 13021400,LISTA_ESTATICA,"ANVISA, IBAMA"
+ATT_165,2010-12-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_165,Destaque Exportação NCM 13021999,LISTA_ESTATICA,"ANVISA, IBAMA"
+ATT_16500,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16500,Detalhamento 85081900,LISTA_ESTATICA,INMETRO
+ATT_16520,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16520,Detalhamento 85094010,LISTA_ESTATICA,INMETRO
+ATT_16521,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16521,DEtalhamento 85094020,LISTA_ESTATICA,INMETRO
+ATT_16540,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16540,Detalhamento 85094030,LISTA_ESTATICA,INMETRO
+ATT_16560,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16560,Detalhamento 85094040,LISTA_ESTATICA,INMETRO
+ATT_16561,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16561,DEtalhamento 85094090,LISTA_ESTATICA,INMETRO
+ATT_16580,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16580,Detalhamento 85094050,LISTA_ESTATICA,INMETRO
+ATT_16581,2026-05-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_16581,Detalhamento 85098010,LISTA_ESTATICA,INMETRO
+ATT_16600,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16600,Correntes de motocicleta Inmetro,LISTA_ESTATICA,INMETRO
+ATT_16620,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16620,Detalhamento 85098090,LISTA_ESTATICA,INMETRO
+ATT_16621,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16621,Detalhamento 85103000,LISTA_ESTATICA,INMETRO
+ATT_16622,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16622,Detalhamento 85151100,LISTA_ESTATICA,INMETRO
+ATT_16623,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16623,Detalhamento 85158090,LISTA_ESTATICA,INMETRO
+ATT_16624,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16624,Detalhamento 85163200,LISTA_ESTATICA,INMETRO
+ATT_16625,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16625,Detalhamento 85164000,LISTA_ESTATICA,INMETRO
+ATT_16640,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16640,Detalhamento 85101000,LISTA_ESTATICA,INMETRO
+ATT_16641,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16641,Detalhamento 85161000,LISTA_ESTATICA,INMETRO
+ATT_16660,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16660,Detalhamento 85102000,LISTA_ESTATICA,INMETRO
+ATT_16661,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16661,Detalhamento 85162100,LISTA_ESTATICA,INMETRO
+ATT_16662,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16662,Detalhamento 85162900,LISTA_ESTATICA,INMETRO
+ATT_16663,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16663,DEtalhamento 85163100,LISTA_ESTATICA,INMETRO
+ATT_16664,2026-05-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_16664,Detalhamento 85163300,LISTA_ESTATICA,INMETRO
+ATT_16680,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16680,Detalhamento 85165000,LISTA_ESTATICA,INMETRO
+ATT_16681,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16681,Detalhamento 85437092,LISTA_ESTATICA,INMETRO
+ATT_16682,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16682,Detalhamento 91021220,LISTA_ESTATICA,INMETRO
+ATT_167,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_167,Destaque Exportação NCM 15159090,LISTA_ESTATICA,"ANVISA, SECEX"
+ATT_16700,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16700,Detalhamento 85166000,LISTA_ESTATICA,INMETRO
+ATT_16701,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16701,DEtalhamento 85167200,LISTA_ESTATICA,INMETRO
+ATT_16702,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16702,Detalhamento 85167920,LISTA_ESTATICA,INMETRO
+ATT_16720,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16720,Detalhamento 85167910,LISTA_ESTATICA,INMETRO
+ATT_16721,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16721,Detalhamento 85167990,LISTA_ESTATICA,INMETRO
+ATT_16722,2026-05-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_16722,Detalhamento 96138000,LISTA_ESTATICA,INMETRO
+ATT_16740,2026-05-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_16740,Detalhamento 84378010,LISTA_ESTATICA,INMETRO
+ATT_16760,2026-05-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_16760,Detalhamento 84181000,LISTA_ESTATICA,INMETRO
+ATT_16780,2026-05-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_16780,Organismo aquático vivo p/ aquicultura,BOOLEANO,IBAMA
+ATT_168,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_168,Destaque Exportação NCM 15211000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_16800,2026-05-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_16800,Detalhamento substâncias animais/humanas,LISTA_ESTATICA,IBAMA
+ATT_16840,2026-05-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_16840,Destaque da NCM 70111090,LISTA_ESTATICA,INMETRO
+ATT_16860,2026-05-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_16860,Destaque da NCM 85393120,LISTA_ESTATICA,INMETRO
+ATT_169,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_169,Destaque Exportação NCM 16023100,LISTA_ESTATICA,DECEX
+ATT_16900,2026-05-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_16900,Detalhamento 84193900_Inmetro,LISTA_ESTATICA,INMETRO
+ATT_1695,2018-02-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_1695,Destaque Exportação NCM 39219013,LISTA_ESTATICA,DFPC
+ATT_1698,2018-02-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_1698,Grade de pó de alumínio nodular,LISTA_ESTATICA,MCT
+ATT_17,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_17,Destaque Exportação NCM 01051300,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_170,2013-01-25,,,2026-12-19,,siscomex-atributos-duimp,ATT_170,Destaque Exportação NCM 16023210,LISTA_ESTATICA,DECEX
+ATT_17080,2026-07-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_17080,Detalhamento exp 85393111,BOOLEANO,IBAMA
+ATT_17081,2026-07-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_17081,Detalhamento exp 85393132,BOOLEANO,IBAMA
+ATT_171,2011-10-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_171,Destaque Exportação NCM 16023220,LISTA_ESTATICA,DECEX
+ATT_17100,2026-07-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_17100,Detalhamento exp 85393119,BOOLEANO,IBAMA
+ATT_17101,2026-07-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_17101,Detalhamento exp 85393131,BOOLEANO,IBAMA
+ATT_17102,2026-07-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_17102,Detalhamento exp 85393990,BOOLEANO,IBAMA
+ATT_172,2013-01-25,,,2026-12-19,,siscomex-atributos-duimp,ATT_172,Destaque Exportação NCM 16023230,LISTA_ESTATICA,DECEX
+ATT_17200,2026-07-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_17200,Detalhamento 86090000,LISTA_ESTATICA,INMETRO
+ATT_17220,2026-08-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_17220,Destaque da NCM 84151090,LISTA_ESTATICA,INMETRO
+ATT_17280,2026-08-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_17280,Destaque da NCM 84186920,LISTA_ESTATICA,INMETRO
+ATT_173,2013-01-25,,,2026-12-19,,siscomex-atributos-duimp,ATT_173,Destaque Exportação NCM 16023290,LISTA_ESTATICA,DECEX
+ATT_17300,2026-08-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_17300,Destaque subitem 84186991,LISTA_ESTATICA,INMETRO
+ATT_17301,2026-08-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_17301,Destaque subitem 84362100 e 84362900,LISTA_ESTATICA,INMETRO
+ATT_17420,2026-09-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_17420,Destaque subitem 84289090,LISTA_ESTATICA,INMETRO
+ATT_175,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_175,Destaque Exportação NCM 16041900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_176,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_176,Destaque Exportação NCM 16042090,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_17960,2026-10-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_17960,Designação e codificação de produtos,LISTA_ESTATICA,"ANVISA, DFPC, IBAMA, INMETRO, MAPA"
+ATT_18,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_18,Destaque Exportação NCM 01051400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_180,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_180,Destaque Exportação NCM 25309030,LISTA_ESTATICA,CNEN
+ATT_182,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_182,Destaque Exportação NCM 26140090,LISTA_ESTATICA,"CNEN, SECEX"
+ATT_183,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_183,Destaque Exportação NCM 26151090,LISTA_ESTATICA,"CNEN, SECEX"
+ATT_184,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_184,Destaque Exportação NCM 26159000,LISTA_ESTATICA,"CNEN, SECEX"
+ATT_185,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_185,Destaque Exportação NCM 26179000,LISTA_ESTATICA,"CNEN, SECEX"
+ATT_186,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_186,Destaque Exportação NCM 27101249,LISTA_ESTATICA,"ANP, DPF, SECEX"
+ATT_187,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_187,Destaque Exportação NCM 27101290,LISTA_ESTATICA,"ANP, DPF"
+ATT_188,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_188,Destaque Exportação NCM 27101919,LISTA_ESTATICA,"ANP, DPF"
+ATT_19,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_19,Destaque Exportação NCM 01059900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_191,2010-12-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_191,Destaque Exportação NCM 28042910,LISTA_ESTATICA,"MCT, SECEX"
+ATT_192,2010-12-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_192,Destaque Exportação NCM 28045000,LISTA_ESTATICA,MCT
+ATT_193,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_193,Destaque Exportação NCM 28051990,LISTA_ESTATICA,"ANVISA, CNEN, DPF, SECEX"
+ATT_194,2010-12-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_194,Destaque Exportação NCM 28100090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_195,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_195,Destaque Exportação NCM 28111990,LISTA_ESTATICA,DPF
+ATT_196,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_196,Destaque Exportação NCM 28112990,LISTA_ESTATICA,"DFPC, MCT"
+ATT_197,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_197,Destaque Exportação NCM 28121919,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_198,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_198,Destaque Exportação NCM 28121920,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_199,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_199,Destaque Exportação NCM 28129000,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_2,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_2,Destaque Exportação NCM 01012900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_20,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_20,Destaque Exportação NCM 01061400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_200,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_200,Destaque Exportação NCM 28139090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_201,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_201,Destaque Exportação NCM 28251010,LISTA_ESTATICA,DFPC
+ATT_202,2010-12-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_202,Destaque Exportação NCM 28256020,LISTA_ESTATICA,"MCT, SECEX"
+ATT_203,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_203,Destaque Exportação NCM 28259090,LISTA_ESTATICA,"DPF, MCT, SECEX"
+ATT_204,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_204,Destaque Exportação NCM 28261990,LISTA_ESTATICA,"ANVISA, DFPC"
+ATT_2057,2018-06-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2057,Espécie de origem do carvão,LISTA_ESTATICA,IBAMA
+ATT_206,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_206,Destaque Exportação NCM 28275900,LISTA_ESTATICA,"ANVISA, SECEX"
+ATT_207,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_207,Destaque Exportação NCM 28276019,LISTA_ESTATICA,"ANVISA, SECEX"
+ATT_208,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_208,Destaque Exportação NCM 28299050,LISTA_ESTATICA,"DFPC, MCT"
+ATT_209,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_209,Destaque Exportação NCM 28332990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_2095,2018-07-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_2095,Destaques de Exportação NCM 021099,LISTA_ESTATICA,"DECEX, IBAMA"
+ATT_21,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_21,Destaque Exportação NCM 01061900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_210,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_210,Destaque Exportação NCM 28334090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_211,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_211,Destaque Exportação NCM 28341090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_212,2013-07-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_212,Destaque Exportação NCM 28342940,LISTA_ESTATICA,"ANVISA, SECEX"
+ATT_213,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_213,Destaque Exportação NCM 28342990,LISTA_ESTATICA,"CNEN, DFPC, MCT, SECEX"
+ATT_2135,2018-07-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_2135,Destaque Exportação NCM 85322120,LISTA_ESTATICA,MCT
+ATT_2136,2018-07-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_2136,Destaque Exportação NCM 85322420,LISTA_ESTATICA,MCT
+ATT_215,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_215,Destaque Exportação NCM 28369912,LISTA_ESTATICA,"MCT, SECEX"
+ATT_216,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_216,Destaque Exportação NCM 28369919,LISTA_ESTATICA,"ANVISA, MCT, SECEX"
+ATT_217,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_217,Destaque Exportação NCM 28369920,LISTA_ESTATICA,"MCT, SECEX"
+ATT_218,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_218,Destaque Exportação NCM 28399030,LISTA_ESTATICA,MCT
+ATT_219,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_219,Destaque Exportação NCM 28402000,LISTA_ESTATICA,"ANVISA, SECEX"
+ATT_22,2014-11-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_22,Destaque Exportação NCM 01063200,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_220,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_220,Destaque Exportação NCM 28444090,LISTA_ESTATICA,"CNEN, MCT"
+ATT_221,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_221,Destaque Exportação NCM 28499090,LISTA_ESTATICA,"MCT, SECEX"
+ATT_222,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_222,Destaque Exportação NCM 28500090,LISTA_ESTATICA,"DFPC, DPF, MCT, MIN.DEFESA"
+ATT_224,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_224,Destaque Exportação NCM 28521019,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_225,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_225,Destaque Exportação NCM 28521029,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2256,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2256,Destaque subitem 34070010,LISTA_ESTATICA,INMETRO
+ATT_2257,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2257,Destaque subitem 34070090,LISTA_ESTATICA,INMETRO
+ATT_226,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_226,Destaque Exportação NCM 28539090,LISTA_ESTATICA,DFPC
+ATT_2264,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2264,Destaque subitem 90189092,LISTA_ESTATICA,INMETRO
+ATT_2265,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2265,Destaque subitens 84099190 e 84099999,LISTA_ESTATICA,INMETRO
+ATT_2266,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2266,Destaque isolado Anguilla Anguilla,LISTA_ESTATICA,IBAMA
+ATT_2267,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2267,Destaque subitens 84833021 e 84833029,LISTA_ESTATICA,INMETRO
+ATT_2269,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2269,Destaque subitem 28259090,LISTA_ESTATICA,CNEN
+ATT_227,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_227,Destaque Exportação NCM 29011000,LISTA_ESTATICA,"ANP, DPF"
+ATT_2270,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2270,Destaque subitem 28342990,LISTA_ESTATICA,CNEN
+ATT_2276,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2276,Destaque subitem 81099000,LISTA_ESTATICA,CNEN
+ATT_2277,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2277,Destaque subitem 81129200,LISTA_ESTATICA,"CNEN, IBAMA"
+ATT_2278,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2278,Destaque subitem 85439090,LISTA_ESTATICA,CNEN
+ATT_2279,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2279,Destaque subitem 90221490,LISTA_ESTATICA,CNEN
+ATT_228,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_228,Destaque Exportação NCM 29029090,LISTA_ESTATICA,"ANP, DPF, SECEX"
+ATT_2280,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2280,Destaque subitem 90223000,LISTA_ESTATICA,CNEN
+ATT_2281,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2281,Destaque subitem 90261029,LISTA_ESTATICA,CNEN
+ATT_2282,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2282,Destaque subitem 90278099,LISTA_ESTATICA,"CNEN, INMETRO"
+ATT_2283,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2283,Destaque subitem 84732990,LISTA_ESTATICA,ECT
+ATT_2289,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2289,Destaque subitem 29241929,LISTA_ESTATICA,DPF
+ATT_2291,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2291,Destaque subitem 29396911,LISTA_ESTATICA,DPF
+ATT_2292,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2292,Destaque subitem 29221700,LISTA_ESTATICA,MCT
+ATT_2293,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2293,Destaque subitem 94017100,LISTA_ESTATICA,INMETRO
+ATT_2294,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2294,Destaque subitem 94017900,LISTA_ESTATICA,INMETRO
+ATT_2295,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2295,Destaque subitem 94018000,LISTA_ESTATICA,INMETRO
+ATT_2296,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2296,Destaque subitem 94019090,LISTA_ESTATICA,INMETRO
+ATT_2297,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2297,Destaque subitem 94037000,LISTA_ESTATICA,INMETRO
+ATT_2298,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2298,Destaque subitem 94032000,LISTA_ESTATICA,INMETRO
+ATT_23,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_23,Destaque Exportação NCM 01063390,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_2301,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2301,Destaque subitem 87079090,LISTA_ESTATICA,INMETRO
+ATT_2303,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2303,Destaque subitens 73071910 e 73071990,LISTA_ESTATICA,INMETRO
+ATT_2306,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2306,Destaque subitens 73269090 e 76169900,LISTA_ESTATICA,INMETRO
+ATT_2307,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2307,Destaque subitens 39269090 e 90200000,LISTA_ESTATICA,MIN.DEFESA
+ATT_2308,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2308,Destaque subitens 85014011 e 85015120,LISTA_ESTATICA,INMETRO
+ATT_231,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_231,Destaque Exportação NCM 29033919,LISTA_ESTATICA,"ANVISA, IBAMA"
+ATT_2310,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2310,Destaque subitem 85392200,LISTA_ESTATICA,INMETRO
+ATT_2311,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2311,Destaque subitem 85392990,LISTA_ESTATICA,INMETRO
+ATT_2312,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2312,Destaque subitem 85392910,LISTA_ESTATICA,INMETRO
+ATT_2314,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2314,Destaque subitens 84433221 e 84433229,LISTA_ESTATICA,INMETRO
+ATT_2317,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2317,Destaque subitens 90178010 e 90178090,LISTA_ESTATICA,INMETRO
+ATT_2319,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2319,"Destaque 85181010, 85181090 e 85198190",LISTA_ESTATICA,INMETRO
+ATT_2320,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2320,Destaque subitens 73239300 e 76151000,LISTA_ESTATICA,INMETRO
+ATT_2322,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2322,Destaque subitens 84145990 e 84146000,LISTA_ESTATICA,INMETRO
+ATT_2323,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2323,"Destaque 34021300, 34021900 e 34029029",LISTA_ESTATICA,MAPA
+ATT_2325,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2325,Destaque subitem 48209000,LISTA_ESTATICA,INMETRO
+ATT_2326,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2326,Destaque subitem 42021210,LISTA_ESTATICA,INMETRO
+ATT_2327,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2327,"Destaque 84099120, 84099921 e 84099929",LISTA_ESTATICA,INMETRO
+ATT_2328,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2328,Destaque subitens 22071010 e 22071090,LISTA_ESTATICA,ANP
+ATT_2329,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2329,Destaque subitens 87087090 e 87169090,LISTA_ESTATICA,INMETRO
+ATT_2331,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2331,Destaque subitens 90291010 e 90291090,LISTA_ESTATICA,INMETRO
+ATT_2332,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2332,Destaque subitens 32091010 e 32131000,LISTA_ESTATICA,INMETRO
+ATT_2333,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2333,"Destaque 84158110, 84158210 e 84158300",LISTA_ESTATICA,INMETRO
+ATT_234,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_234,Destaque Exportação NCM 29039929,LISTA_ESTATICA,DFPC
+ATT_2340,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2340,Destaque subitem 49089000,LISTA_ESTATICA,INMETRO
+ATT_2342,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2342,Destaque subitem 87088000,LISTA_ESTATICA,INMETRO
+ATT_2343,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2343,Destaque subitem 84145190,LISTA_ESTATICA,INMETRO
+ATT_2344,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2344,Destaque subitem 84212100,LISTA_ESTATICA,INMETRO
+ATT_2345,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2345,Destaque subitem 82141000,LISTA_ESTATICA,INMETRO
+ATT_2348,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2348,Destaque subitem 84368000,LISTA_ESTATICA,IBAMA
+ATT_2349,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2349,Destaque subitem 95069900,LISTA_ESTATICA,INMETRO
+ATT_235,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_235,Destaque Exportação NCM 29039990,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2352,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2352,Destaque subitem 85071090,LISTA_ESTATICA,INMETRO
+ATT_2353,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2353,Destaque subitem 87120010,LISTA_ESTATICA,INMETRO
+ATT_2355,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2355,Destaque subitem 84133010,LISTA_ESTATICA,INMETRO
+ATT_2356,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2356,Destaque subitem 84186100,LISTA_ESTATICA,INMETRO
+ATT_2357,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2357,Destaque subitem 90281019,LISTA_ESTATICA,INMETRO
+ATT_2358,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2358,Destaque subitem 90282020,LISTA_ESTATICA,INMETRO
+ATT_236,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_236,Destaque Exportação NCM 29042059,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2362,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2362,Destaque subitem 85123000,LISTA_ESTATICA,INMETRO
+ATT_2363,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2363,Destaque subitem 73129000,LISTA_ESTATICA,INMETRO
+ATT_2364,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2364,Destaque subitem 85444900,LISTA_ESTATICA,INMETRO
+ATT_2366,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2366,Destaque subitem 72287000,LISTA_ESTATICA,INMETRO
+ATT_2367,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2367,Destaque subitem 65061000,LISTA_ESTATICA,"INMETRO, MIN.DEFESA"
+ATT_2369,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2369,Destaque subitem 84241000,LISTA_ESTATICA,IBAMA
+ATT_237,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_237,Destaque Exportação NCM 29042060,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2370,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2370,Destaque subitem 96110000,LISTA_ESTATICA,INMETRO
+ATT_2371,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2371,Destaque subitem 87150000,LISTA_ESTATICA,INMETRO
+ATT_2372,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2372,Destaque subitem 95044000,LISTA_ESTATICA,INMETRO
+ATT_2373,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2373,Destaque subitem 29336929,LISTA_ESTATICA,MCT
+ATT_2374,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2374,Destaque subitem 73110000,LISTA_ESTATICA,INMETRO
+ATT_238,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_238,Destaque Exportação NCM 29042070,LISTA_ESTATICA,"DFPC, DPF"
+ATT_2382,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2382,Destaque subitem 35061090,LISTA_ESTATICA,INMETRO
+ATT_2383,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2383,Destaque subitem 25309090,LISTA_ESTATICA,CNEN
+ATT_2384,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2384,Destaque subitem 63079090,LISTA_ESTATICA,MIN.DEFESA
+ATT_2385,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2385,Destaque subitem 84191990,LISTA_ESTATICA,INMETRO
+ATT_2386,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2386,Destaque subitem 97060000,LISTA_ESTATICA,IBAMA
+ATT_2387,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2387,Destaque subitem 70111010,LISTA_ESTATICA,INMETRO
+ATT_2388,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2388,Destaque subitem 38140090,LISTA_ESTATICA,"DPF, IBAMA"
+ATT_239,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_239,Destaque Exportação NCM 29042090,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_2392,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2392,Destaque subitem 05079000,LISTA_ESTATICA,IBAMA
+ATT_2393,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2393,Destaque subitem 96084000,LISTA_ESTATICA,INMETRO
+ATT_2396,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2396,Destaque subitem 84143091,LISTA_ESTATICA,INMETRO
+ATT_2397,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2397,Destaque subitem 40169200,LISTA_ESTATICA,INMETRO
+ATT_2398,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2398,Destaque subitem 90258000,LISTA_ESTATICA,INMETRO
+ATT_2399,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2399,Destaque subitem 81130090,LISTA_ESTATICA,IBAMA
+ATT_24,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_24,Destaque Exportação NCM 01063900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_240,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_240,Destaque Exportação NCM 29049919,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2404,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2404,Destaque subitem 87085099,LISTA_ESTATICA,INMETRO
+ATT_2405,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2405,Destaque subitem 84272090,LISTA_ESTATICA,INMETRO
+ATT_2406,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2406,Destaque subitem 35079049,LISTA_ESTATICA,IBAMA
+ATT_2409,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2409,Destaque subitem 84272010,LISTA_ESTATICA,INMETRO
+ATT_2414,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2414,Destaque subitem 90328921,LISTA_ESTATICA,INMETRO
+ATT_2415,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2415,Destaque subitem 90328919,LISTA_ESTATICA,INMETRO
+ATT_2417,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2417,Destaque subitem 03039990,LISTA_ESTATICA,IBAMA
+ATT_2419,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2419,Destaque subitem 95066200,LISTA_ESTATICA,INMETRO
+ATT_242,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_242,Destaque Exportação NCM 29055990,LISTA_ESTATICA,"ANVISA, DFPC, MCT"
+ATT_2420,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2420,Destaque subitem 84231000,LISTA_ESTATICA,INMETRO
+ATT_2422,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2422,Destaque subitem 96019000,LISTA_ESTATICA,IBAMA
+ATT_2423,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2423,Destaque subitem 06029021,LISTA_ESTATICA,IBAMA
+ATT_2426,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2426,Destaque subitem 84151011,LISTA_ESTATICA,INMETRO
+ATT_2428,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2428,Destaque subitem 85015110,LISTA_ESTATICA,INMETRO
+ATT_2429,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2429,Destaque subitem 01063310,LISTA_ESTATICA,IBAMA
+ATT_2432,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2432,Destaque subitem 90191000,LISTA_ESTATICA,INMETRO
+ATT_2434,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2434,Destaque subitem 87163900,LISTA_ESTATICA,INMETRO
+ATT_2435,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2435,Destaque subitem 31021090,LISTA_ESTATICA,INMETRO
+ATT_2437,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2437,Destaque subitem 38190000,LISTA_ESTATICA,INMETRO
+ATT_244,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_244,Destaque Exportação NCM 29071200,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2440,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2440,Destaque subitem 84333000,LISTA_ESTATICA,IBAMA
+ATT_2443,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2443,Destaque subitem 96099000,LISTA_ESTATICA,INMETRO
+ATT_2448,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2448,Destaque subitem 29309039,LISTA_ESTATICA,MCT
+ATT_245,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_245,Destaque Exportação NCM 29071990,LISTA_ESTATICA,ANVISA
+ATT_2450,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2450,Destaque subitem 90282010,LISTA_ESTATICA,INMETRO
+ATT_2452,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2452,Destaque subitem 90271000,LISTA_ESTATICA,INMETRO
+ATT_2453,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2453,Destaque subitem 85365090,LISTA_ESTATICA,INMETRO
+ATT_2456,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2456,Destaque subitem 96091000,LISTA_ESTATICA,INMETRO
+ATT_2457,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2457,Destaque subitem 85198110,LISTA_ESTATICA,INMETRO
+ATT_2462,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2462,Destaque subitem 39172300,LISTA_ESTATICA,INMETRO
+ATT_2464,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2464,Destaque subitem 96082000,LISTA_ESTATICA,INMETRO
+ATT_2466,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2466,Destaque subitem 90281090,LISTA_ESTATICA,INMETRO
+ATT_2467,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2467,Destaque subitem 90283029,LISTA_ESTATICA,INMETRO
+ATT_2468,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2468,Destaque subitem 90283019,LISTA_ESTATICA,INMETRO
+ATT_2469,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2469,Destaque subitem 90283039,LISTA_ESTATICA,INMETRO
+ATT_247,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_247,Destaque Exportação NCM 29089919,LISTA_ESTATICA,DFPC
+ATT_2470,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2470,Destaque subitem 90292010,LISTA_ESTATICA,INMETRO
+ATT_2474,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2474,Destaque subitem 84121000,LISTA_ESTATICA,MIN.DEFESA
+ATT_248,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_248,Destaque Exportação NCM 29091990,LISTA_ESTATICA,"ANVISA, DFPC"
+ATT_2486,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2486,Destaque subitem 29037990,LISTA_ESTATICA,IBAMA
+ATT_2487,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2487,Destaque subitem 84189900,LISTA_ESTATICA,INMETRO
+ATT_249,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_249,Destaque Exportação NCM 29093029,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2490,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2490,Destaque subitem 96100000,LISTA_ESTATICA,INMETRO
+ATT_25,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_25,Destaque Exportação NCM 01064100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_2500,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2500,Destaque subitem 85299030,LISTA_ESTATICA,INMETRO
+ATT_2501,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2501,Destaque subitem 90299010,LISTA_ESTATICA,INMETRO
+ATT_2506,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2506,Destaque subitem 38130090,LISTA_ESTATICA,INMETRO
+ATT_251,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_251,Destaque Exportação NCM 29109090,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_2514,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2514,Destaque subitem 84818099,LISTA_ESTATICA,INMETRO
+ATT_2516,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2516,Destaque subitem 73101090,LISTA_ESTATICA,INMETRO
+ATT_2517,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2517,Destaque subitem 73090010,LISTA_ESTATICA,INMETRO
+ATT_2518,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2518,Destaque subitem 76110000,LISTA_ESTATICA,INMETRO
+ATT_2519,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2519,Destaque subitem 76129090,LISTA_ESTATICA,INMETRO
+ATT_252,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_252,Destaque Exportação NCM 29121919,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2520,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2520,Destaque subitem 74199990,LISTA_ESTATICA,INMETRO
+ATT_2526,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2526,Destaque subitem 87164000,LISTA_ESTATICA,INMETRO
+ATT_2527,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2527,Destaque subitem 90281011,LISTA_ESTATICA,INMETRO
+ATT_2529,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2529,Destaque subitem 73211100,LISTA_ESTATICA,INMETRO
+ATT_253,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_253,Destaque Exportação NCM 29143990,LISTA_ESTATICA,"ANVISA, DPF"
+ATT_2532,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2532,Destaque subitem 84791090,LISTA_ESTATICA,IBAMA
+ATT_2533,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2533,Destaque subitem 84244900,LISTA_ESTATICA,IBAMA
+ATT_2536,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2536,Destaque subitem 87089990,LISTA_ESTATICA,INMETRO
+ATT_2537,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2537,Destaque subitem 90251190,LISTA_ESTATICA,INMETRO
+ATT_2538,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2538,Destaque subitem 25120000,LISTA_ESTATICA,MAPA
+ATT_2539,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2539,Destaque subitem 82130000,LISTA_ESTATICA,INMETRO
+ATT_2542,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2542,Destaque subitem 29042070,LISTA_ESTATICA,DPF
+ATT_2544,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2544,Destaque subitem 38249929,LISTA_ESTATICA,INMETRO
+ATT_2545,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2545,Destaque subitem 84186999,LISTA_ESTATICA,INMETRO
+ATT_2546,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2546,Destaque subitem 84151019,LISTA_ESTATICA,INMETRO
+ATT_2547,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2547,Destaque subitem 73082000,LISTA_ESTATICA,INMETRO
+ATT_2548,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2548,Destaque subitem 85042100,LISTA_ESTATICA,INMETRO
+ATT_2552,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2552,Uso agropecuária / qdo obtido de animais,LISTA_ESTATICA,MAPA
+ATT_2555,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2555,Destaque subitem 85171211,LISTA_ESTATICA,INMETRO
+ATT_256,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_256,Destaque Exportação NCM 29146200,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2570,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2570,Destaque 001 IBAMA Capítulos 64 e 65,LISTA_ESTATICA,IBAMA
+ATT_2571,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2571,Espécies dos apêndices da CITES,LISTA_ESTATICA,IBAMA
+ATT_2573,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2573,De espécies dos apêndices da CITES,LISTA_ESTATICA,IBAMA
+ATT_2574,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2574,Destaque IBAMA Capítulo 42,LISTA_ESTATICA,IBAMA
+ATT_2575,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2575,Destaque Imp 85158090,LISTA_ESTATICA,INMETRO
+ATT_2583,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2583,Uso na agropecuária ou ind. alimentícia,LISTA_ESTATICA,MAPA
+ATT_2587,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2587,Rotor gaiola de esquilo Exc. Oxig. Líq.,LISTA_ESTATICA,INMETRO
+ATT_2588,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2588,Destaque subitem 84137080,LISTA_ESTATICA,INMETRO
+ATT_2589,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2589,Destaque subitem 84137090,LISTA_ESTATICA,INMETRO
+ATT_259,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_259,Destaque Exportação NCM 29151290,LISTA_ESTATICA,DPF
+ATT_2592,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2592,"Dest 03045100,03049300,03053100,03054400",LISTA_ESTATICA,IBAMA
+ATT_2594,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2594,"Dest 03027290,03032490,03043290,03046290",LISTA_ESTATICA,IBAMA
+ATT_26,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_26,Destaque Exportação 178 NCM,LISTA_ESTATICA,IBAMA
+ATT_260,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_260,Destaque Exportação NCM 29153939,LISTA_ESTATICA,DPF
+ATT_2602,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2602,Destaque subitem 38249989,LISTA_ESTATICA,"ANP, MAPA"
+ATT_2605,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2605,Destaque INMETRO rotor gaiola de esquilo,LISTA_ESTATICA,INMETRO
+ATT_2606,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2606,"Dest 94035000,94038200,94038300,94038900",LISTA_ESTATICA,INMETRO
+ATT_2609,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2609,Destaque subitens 73063000 e 73069090,LISTA_ESTATICA,INMETRO
+ATT_2610,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2610,Destaque subitem 73043910 e 73043990,LISTA_ESTATICA,INMETRO
+ATT_2616,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2616,Destaque subitens 94016100 e 94016900,LISTA_ESTATICA,INMETRO
+ATT_2622,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2622,Destaque contém material radioativo,LISTA_ESTATICA,CNEN
+ATT_2629,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2629,"Dest 84381000,84382011,84382019,84382090",LISTA_ESTATICA,INMETRO
+ATT_2632,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2632,"Destaque 84238110, 84238190 e 84238900",LISTA_ESTATICA,INMETRO
+ATT_2633,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2633,Destaque subitem 84238200,LISTA_ESTATICA,INMETRO
+ATT_264,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_264,Destaque Exportação NCM 29159090,LISTA_ESTATICA,"ANVISA, DFPC, DPF"
+ATT_2641,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2641,"Destaque 84099116, 84099971 e 84099979",LISTA_ESTATICA,INMETRO
+ATT_2643,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2643,Destaque 90229090,LISTA_ESTATICA,CNEN
+ATT_2647,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2647,"Destaque 72162100, 72164010 e 72164090",LISTA_ESTATICA,INMETRO
+ATT_2648,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2648,"Destaque 39261000, 42023100 e 44209000",LISTA_ESTATICA,INMETRO
+ATT_2652,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2652,"Destaque 85393100, 85393900 e 85394900",LISTA_ESTATICA,"IBAMA, INMETRO"
+ATT_2657,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2657,Destaque subitem 29333999,LISTA_ESTATICA,DPF
+ATT_2664,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2664,Destaque subitem 29221999,LISTA_ESTATICA,"DPF, MCT"
+ATT_2665,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2665,Destaque subitem 29221600,LISTA_ESTATICA,"DPF, MCT"
+ATT_267,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_267,Destaque Exportação NCM 29171110,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2674,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2674,Destaque subitem 29159090,LISTA_ESTATICA,DPF
+ATT_2679,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2679,Destaque subitem 84294000,LISTA_ESTATICA,IBAMA
+ATT_2681,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2681,Destaque subitem 29224990,LISTA_ESTATICA,IBAMA
+ATT_2692,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2692,Destaque subitem 84798999,LISTA_ESTATICA,MIN.DEFESA
+ATT_2698,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2698,Destaque subitem 28500090,LISTA_ESTATICA,MIN.DEFESA
+ATT_27,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_27,Destaque Exportação NCM 01069000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_2703,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2703,Destaque subitem 29394900,LISTA_ESTATICA,DPF
+ATT_2708,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2708,Destaque subitem 90318091,LISTA_ESTATICA,CNEN
+ATT_271,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_271,Destaque Exportação NCM 29181943,LISTA_ESTATICA,DFPC
+ATT_2719,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2719,Destaque subitem 29329200,LISTA_ESTATICA,DPF
+ATT_2720,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2720,Destaque subitem 03056400,LISTA_ESTATICA,IBAMA
+ATT_2724,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2724,Destaque subitem 40149090,LISTA_ESTATICA,INMETRO
+ATT_2725,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2725,Destaque subitem 85041000,LISTA_ESTATICA,INMETRO
+ATT_2726,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2726,Destaque subitem 87059090,LISTA_ESTATICA,CNEN
+ATT_2731,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2731,Destaque subitem 29042090,LISTA_ESTATICA,MIN.DEFESA
+ATT_275,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_275,Destaque Exportação NCM 29189919,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2782,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2782,Destaque subitem 73121090,LISTA_ESTATICA,INMETRO
+ATT_279,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_279,Destaque Exportação NCM 29202990,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_280,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_280,Destaque Exportação NCM 29209049,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2808,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2808,Destaque subitem 96081000,LISTA_ESTATICA,INMETRO
+ATT_281,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_281,Destaque Exportação NCM 29209090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_282,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_282,Destaque Exportação NCM 29211129,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_283,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_283,Destaque Exportação NCM 29211919,LISTA_ESTATICA,"DPF, MCT, SECEX"
+ATT_284,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_284,Destaque Exportação NCM 29211939,LISTA_ESTATICA,DPF
+ATT_285,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_285,Destaque Exportação NCM 29211999,LISTA_ESTATICA,"ANVISA, MCT"
+ATT_2854,2018-09-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_2854,Destaque subitem 29322000,LISTA_ESTATICA,"DPF, MCT"
+ATT_286,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_286,Destaque Exportação NCM 29212990,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_288,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_288,Destaque Exportação NCM 29214290,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_290,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_290,Destaque Exportação NCM 29214429,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_2938,2018-11-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_2938,Código CAS,LISTA_ESTATICA,MCT
+ATT_294,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_294,Destaque Exportação NCM 29221600,LISTA_ESTATICA,"ANVISA, MCT"
+ATT_295,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_295,Destaque Exportação NCM 29221700,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_2958,2019-01-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_2958,CNEN NCM 26090000,LISTA_ESTATICA,CNEN
+ATT_2959,2019-01-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_2959,CNEN NCM 27109900,LISTA_ESTATICA,CNEN
+ATT_296,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_296,Destaque Exportação NCM 29221800,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_298,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_298,Destaque Exportação NCM 29221959,LISTA_ESTATICA,"DFPC, MCT"
+ATT_299,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_299,Destaque Exportação NCM 29221999,LISTA_ESTATICA,"ANVISA, DFPC, DPF, MCT"
+ATT_3,2014-10-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_3,Destaque Exportação NCM 01013000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_30,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_30,Destaque Exportação NCM 02081000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_300,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_300,Destaque Exportação NCM 29222990,LISTA_ESTATICA,"DFPC, DPF, SECEX"
+ATT_302,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_302,Destaque Exportação NCM 29224990,LISTA_ESTATICA,"ANVISA, DPF"
+ATT_3038,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3038,Padrão de qualidade do café,LISTA_ESTATICA,SPC-MA
+ATT_3039,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3039,Café embarcado em,LISTA_ESTATICA,SPC-MA
+ATT_3040,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3040,Tipo de café,LISTA_ESTATICA,SPC-MA
+ATT_3041,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3041,Método de Processamento em café verde,LISTA_ESTATICA,SPC-MA
+ATT_305,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_305,Destaque Exportação NCM 29241929,LISTA_ESTATICA,DPF
+ATT_3058,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3058,Método de Processamento em café solúvel,LISTA_ESTATICA,SPC-MA
+ATT_3059,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3059,Embalagem final do café,BOOLEANO,SPC-MA
+ATT_3060,2019-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_3060,Característica Especial do café,LISTA_ESTATICA,SPC-MA
+ATT_307,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_307,Destaque Exportação NCM 29242919,LISTA_ESTATICA,DPF
+ATT_315,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_315,Destaque Exportação NCM 29264000,LISTA_ESTATICA,"ANVISA, DFPC, DPF"
+ATT_317,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_317,Destaque Exportação NCM 29269099,LISTA_ESTATICA,"ANVISA, DFPC, DPF"
+ATT_318,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_318,Destaque Exportação NCM 29270010,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_319,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_319,Destaque Exportação NCM 29270029,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_3198,2019-08-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_3198,Destaque exportação 25232990,LISTA_ESTATICA,DPF
+ATT_3199,2019-08-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_3199,Destaque exportação 27101259,LISTA_ESTATICA,DPF
+ATT_320,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_320,Destaque Exportação NCM 29280090,LISTA_ESTATICA,"ANVISA, DFPC, MCT"
+ATT_3200,2019-08-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_3200,Destaque exportação 28321090,LISTA_ESTATICA,DPF
+ATT_3201,2019-08-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_3201,Destaque exportação 29331119,LISTA_ESTATICA,DPF
+ATT_3202,2019-08-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_3202,Destaque exportação 29322000,LISTA_ESTATICA,DPF
+ATT_321,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_321,Destaque Exportação NCM 29291090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_3218,2019-08-26,,,2026-12-19,,siscomex-atributos-duimp,ATT_3218,Destaque exportação 29091100,LISTA_ESTATICA,DPF
+ATT_322,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_322,Destaque Exportação NCM 29299022,LISTA_ESTATICA,"DFPC, MCT"
+ATT_323,2015-08-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_323,Destaque Exportação NCM 29299090,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_325,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_325,Destaque Exportação NCM 29306000,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_3258,2019-08-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_3258,Destaque exportação 22071090,LISTA_ESTATICA,DPF
+ATT_326,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_326,Destaque Exportação NCM 29309013,LISTA_ESTATICA,"DFPC, MCT"
+ATT_327,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_327,Destaque Exportação NCM 29309039,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_330,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_330,Destaque Exportação NCM 29309099,LISTA_ESTATICA,"ANVISA, MCT"
+ATT_331,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_331,Destaque Exportação NCM 29311000,LISTA_ESTATICA,"DFPC, DPF, MCT, SECEX"
+ATT_332,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_332,Destaque Exportação NCM 29313100,LISTA_ESTATICA,"DFPC, MCT"
+ATT_343,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_343,Destaque Exportação NCM 29319059,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_344,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_344,Destaque Exportação NCM 29319090,LISTA_ESTATICA,"DFPC, DPF, MCT, SECEX"
+ATT_346,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_346,Destaque Exportação NCM 29329999,LISTA_ESTATICA,"ANVISA, DFPC"
+ATT_3545,2020-03-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_3545,Destaque da NCM 90049090,LISTA_ESTATICA,DFPC
+ATT_360,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_360,Destaque Exportação NCM 29333989,LISTA_ESTATICA,"ANVISA, DFPC"
+ATT_361,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_361,Destaque Exportação NCM 29333999,LISTA_ESTATICA,"ANVISA, DFPC, DPF, MCT"
+ATT_362,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_362,Destaque Exportação NCM 29334990,LISTA_ESTATICA,ANVISA
+ATT_3638,2020-03-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_3638,Destaque Azitromicina,LISTA_ESTATICA,ANVISA
+ATT_364,2011-08-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_364,Destaque Exportação NCM 29335919,LISTA_ESTATICA,"ANVISA, DPF"
+ATT_366,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_366,Destaque Exportação NCM 29335939,LISTA_ESTATICA,"MCT, SECEX"
+ATT_367,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_367,Destaque Exportação NCM 29335949,LISTA_ESTATICA,"ANVISA, MCT, SECEX"
+ATT_370,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_370,Destaque Exportação NCM 29336929,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_372,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_372,Destaque Exportação NCM 29337990,LISTA_ESTATICA,ANVISA
+ATT_3741,2020-04-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_3741,Dest exp 29239020,LISTA_ESTATICA,ANVISA
+ATT_3759,2020-04-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_3759,Dest exp 29322000 30039069 30049059,LISTA_ESTATICA,ANVISA
+ATT_3760,2020-04-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_3760,Dest exp 29251990 30039059 30049049,LISTA_ESTATICA,ANVISA
+ATT_3778,2020-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_3778,Dest exp 90131010,LISTA_ESTATICA,DFPC
+ATT_3798,2020-04-24,,,2026-12-19,,siscomex-atributos-duimp,ATT_3798,Dest exp 90200010,LISTA_ESTATICA,DFPC
+ATT_38,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_38,Destaque Exportação NCM 03024990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_381,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_381,Destaque Exportação NCM 29339200,LISTA_ESTATICA,"ANVISA, DFPC"
+ATT_385,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_385,Destaque Exportação NCM 29339949,LISTA_ESTATICA,"ANVISA, DFPC"
+ATT_386,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_386,Destaque Exportação NCM 29339999,LISTA_ESTATICA,"ANVISA, DFPC, MCT"
+ATT_387,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_387,Destaque Exportação NCM 29341090,LISTA_ESTATICA,ANVISA
+ATT_3879,2020-05-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_3879,Dest exp 30019090,LISTA_ESTATICA,ANVISA
+ATT_39,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_39,Destaque Exportação NCM 03027300,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_3918,2020-06-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_3918,Dest exp 30019010,LISTA_ESTATICA,ANVISA
+ATT_396,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_396,Destaque Exportação NCM 29349999,LISTA_ESTATICA,"ANVISA, DFPC, DPF"
+ATT_3998,2020-07-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_3998,Lista Portaria SVS/MS 344/1998 Exp,LISTA_ESTATICA,ANVISA
+ATT_4,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_4,Destaque Exportação NCM 01023110,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_40,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_40,Destaque Exportação NCM 03028100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_4058,2020-07-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_4058,Detalhamento NCM 93039010,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4059,2020-07-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_4059,Detalhamento NCM 93039090,LISTA_ESTATICA,DFPC
+ATT_4060,2020-07-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_4060,Detalhamento NCM 93040090,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4061,2020-07-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_4061,Detalhamento NCM 9305,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4062,2020-07-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_4062,Detalhamento NCM 9306,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4078,2020-07-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_4078,Detalhamento NCM 93062120,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4079,2020-07-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_4079,Detalhamento NCM 93062190,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4080,2020-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_4080,Detalhamento NCM 29242999,LISTA_ESTATICA,DPF
+ATT_4081,2020-07-31,,,2026-12-19,,siscomex-atributos-duimp,ATT_4081,Detalhamento NCM 29349949,LISTA_ESTATICA,DPF
+ATT_41,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_41,Destaque Exportação NCM 03028200,LISTA_ESTATICA,IBAMA
+ATT_4100,2020-08-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_4100,Detalhamento 36030050,LISTA_ESTATICA,MIN.DEFESA
+ATT_4101,2020-08-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_4101,Detalhamento 36049090,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_4102,2020-08-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_4102,Detalhamento 87100000,LISTA_ESTATICA,MIN.DEFESA
+ATT_4103,2020-08-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_4103,Detalhamento 93011000,LISTA_ESTATICA,MIN.DEFESA
+ATT_4104,2020-08-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_4104,Detalhamento 93012000,LISTA_ESTATICA,MIN.DEFESA
+ATT_4105,2020-08-13,,,2026-12-19,,siscomex-atributos-duimp,ATT_4105,Tipo de aeronave,LISTA_ESTATICA,MIN.DEFESA
+ATT_411,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_411,Destaque Exportação NCM 29394900,LISTA_ESTATICA,"ANVISA, DPF"
+ATT_4120,2020-08-21,,,2026-12-19,,siscomex-atributos-duimp,ATT_4120,Detalhamento 84211990,LISTA_ESTATICA,MCT
+ATT_4121,2020-08-21,,,2026-12-19,,siscomex-atributos-duimp,ATT_4121,Detalhamento 84193900,LISTA_ESTATICA,MCT
+ATT_414,2010-12-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_414,Destaque Exportação NCM 29396911,LISTA_ESTATICA,DPF
+ATT_4140,2020-09-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_4140,Classe do produto (exp),LISTA_ESTATICA,ANVISA
+ATT_4180,2020-11-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_4180,Detalhamento peixes Cites e não Cites,LISTA_ESTATICA,IBAMA
+ATT_4183,2020-11-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_4183,Detalhamento NCM 35079049,LISTA_ESTATICA,IBAMA
+ATT_4184,2020-11-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_4184,Com ou sem parte de espécie da fauna,LISTA_ESTATICA,IBAMA
+ATT_42,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_42,Destaque Exportação NCM 03028990,LISTA_ESTATICA,IBAMA
+ATT_4260,2021-01-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_4260,Detalhamento da NCM 84212990,LISTA_ESTATICA,MCT
+ATT_4261,2021-01-07,,,2026-12-19,,siscomex-atributos-duimp,ATT_4261,Detalhamento da NCM 84219999,LISTA_ESTATICA,MCT
+ATT_43,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_43,Destaque Exportação NCM 03029100,LISTA_ESTATICA,IBAMA
+ATT_430,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_430,Destaque Exportação NCM 30029099,LISTA_ESTATICA,MCT
+ATT_45,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_45,Destaque Exportação NCM 03029900,LISTA_ESTATICA,IBAMA
+ATT_4522,2021-04-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_4522,Número da Portaria Aprovação de Modelo,TEXTO,INMETRO
+ATT_46,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_46,Destaque Exportação NCM 03032500,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_4680,2021-06-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_4680,Utilização Pos. 1504 - gorduras e óleos,LISTA_ESTATICA,MAPA
+ATT_4700,2021-06-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_4700,Produtos Lácteos,LISTA_ESTATICA,"ANVISA, MAPA"
+ATT_48,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_48,Destaque Exportação NCM 03035990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_4842,2021-07-08,,,2026-12-19,,siscomex-atributos-duimp,ATT_4842,Destaque do subitem 190111020,LISTA_ESTATICA,"ANVISA, MAPA"
+ATT_4900,2021-07-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_4900,Destaque do subitem 39031120,LISTA_ESTATICA,IBAMA
+ATT_5,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_5,Destaque Exportação NCM 01023190,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_50,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_50,Destaque Exportação NCM 03038200,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_5000,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5000,Detalhamento exp 29209033,LISTA_ESTATICA,MIN.DEFESA
+ATT_5002,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5002,Detalhamento exp 85176299,LISTA_ESTATICA,MIN.DEFESA
+ATT_5003,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5003,Detalhamento exp 85183000,LISTA_ESTATICA,MIN.DEFESA
+ATT_5004,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5004,Detalhamento exp 930690,LISTA_ESTATICA,MIN.DEFESA
+ATT_501,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_501,Destaque Exportação NCM 30036000,LISTA_ESTATICA,ANVISA
+ATT_5020,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5020,Detalhamento exp 29215990,LISTA_ESTATICA,MIN.DEFESA
+ATT_5022,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5022,Detalhamento exp 89079000,LISTA_ESTATICA,MIN.DEFESA
+ATT_5023,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5023,Detalhamento exp 93019000,LISTA_ESTATICA,MIN.DEFESA
+ATT_5024,2021-07-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_5024,Detalhamento exp 93020000,LISTA_ESTATICA,MIN.DEFESA
+ATT_51,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_51,Destaque Exportação NCM 03038990,LISTA_ESTATICA,IBAMA
+ATT_5120,2021-08-09,,,2026-12-19,,siscomex-atributos-duimp,ATT_5120,Veículo militar,BOOLEANO,MIN.DEFESA
+ATT_5142,2021-08-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_5142,Destaque NCM 9305,LISTA_ESTATICA,MIN.DEFESA
+ATT_5161,2021-08-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_5161,Destaque Imp DFPC e MD 93040090,LISTA_ESTATICA,MIN.DEFESA
+ATT_5180,2021-08-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_5180,Destaque DFPC e MD 93062130,LISTA_ESTATICA,MIN.DEFESA
+ATT_5181,2021-08-10,,,2026-12-19,,siscomex-atributos-duimp,ATT_5181,Destaque DFPC 93062190,LISTA_ESTATICA,MIN.DEFESA
+ATT_52,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_52,Destaque Exportação NCM 03039100,LISTA_ESTATICA,IBAMA
+ATT_5220,2021-08-18,,,2026-12-19,,siscomex-atributos-duimp,ATT_5220,Detalhamento 36049090 importação,LISTA_ESTATICA,MIN.DEFESA
+ATT_5260,2021-08-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_5260,Espécies madeireiras,LISTA_ESTATICA,IBAMA
+ATT_537,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_537,Destaque Exportação NCM 30039059,LISTA_ESTATICA,ANVISA
+ATT_54,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_54,Destaque Exportação NCM 03039990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_5420,2021-12-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_5420,Detalhamento exp NCM 8525 e 88021100,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_544,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_544,Destaque Exportação NCM 30039069,LISTA_ESTATICA,ANVISA
+ATT_55,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_55,Destaque Exportação NCM 03043900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_552,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_552,Destaque Exportação NCM 30039079,LISTA_ESTATICA,ANVISA
+ATT_5601,2021-12-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_5601,Detalhamento NCM exp 33019040,LISTA_ESTATICA,DFPC
+ATT_561,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_561,Destaque Exportação NCM 30039089,LISTA_ESTATICA,ANVISA
+ATT_566,2008-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_566,Destaque Exportação NCM 30039095,LISTA_ESTATICA,ANVISA
+ATT_568,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_568,Destaque Exportação NCM 30039099,LISTA_ESTATICA,ANVISA
+ATT_57,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_57,Destaque Exportação NCM 03044800,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_5740,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5740,Detalhamento exp DFPC1,LISTA_ESTATICA,"DFPC, MCT"
+ATT_5741,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5741,Detalhamento exp DFPC3,LISTA_ESTATICA,DFPC
+ATT_5742,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5742,Detalhamento exp DFPC4,LISTA_ESTATICA,"DFPC, MCT"
+ATT_5743,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5743,Detalhamento exp DFPC5,LISTA_ESTATICA,"DFPC, MCT"
+ATT_5744,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5744,Detalhamento exp DFPC6,LISTA_ESTATICA,DFPC
+ATT_5745,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5745,Detalhamento exp DFPC10,LISTA_ESTATICA,DFPC
+ATT_5760,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5760,Detalhamento exp DFPC2,LISTA_ESTATICA,"DFPC, MCT"
+ATT_5780,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5780,Detalhamento exp DFPC7,LISTA_ESTATICA,DFPC
+ATT_5781,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5781,Detalhamento exp DFPC8,LISTA_ESTATICA,DFPC
+ATT_5782,2022-03-11,,,2026-12-19,,siscomex-atributos-duimp,ATT_5782,Detalhamento exp DFPC9,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_58,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_58,Destaque Exportação NCM 03044990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_5804,2022-03-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_5804,Característica exportação MCTI1,LISTA_ESTATICA,MCT
+ATT_5805,2022-03-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_5805,Característica exportação MCTI3,LISTA_ESTATICA,MCT
+ATT_5820,2022-03-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_5820,Característica exportação MCTI2,LISTA_ESTATICA,MCT
+ATT_5842,2022-03-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_5842,Destaque da NCM 29315991,LISTA_ESTATICA,MCT
+ATT_5862,2022-03-17,,,2026-12-19,,siscomex-atributos-duimp,ATT_5862,Destaque da NCM IBAMA,LISTA_ESTATICA,IBAMA
+ATT_59,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_59,Destaque Exportação NCM 03045100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_5960,2022-03-23,,,2026-12-19,,siscomex-atributos-duimp,ATT_5960,Destaque da importação da NCM 88073000,LISTA_ESTATICA,MIN.DEFESA
+ATT_6,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_6,Destaque Exportação NCM 01023911,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_61,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_61,Destaque Exportação NCM 03045700,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_6140,2022-06-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_6140,Detalhamento exp 31023000,LISTA_ESTATICA,DFPC
+ATT_62,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_62,Destaque Exportação NCM 03045900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_63,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_63,Destaque Exportação NCM 03046900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_6320,2022-06-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_6320,Especificação do óleo diesel - Exp,LISTA_ESTATICA,ANP
+ATT_6321,2022-06-29,,,2026-12-19,,siscomex-atributos-duimp,ATT_6321,Especificação do óleo diesel - Imp,LISTA_ESTATICA,ANP
+ATT_6480,2022-08-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_6480,Detalhamento Nitrocelulose 32089021 exp,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_6481,2022-08-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_6481,Detalhamento Nitrocelulose 32089039 exp,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_649,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_649,Destaque Exportação NCM 30046000,LISTA_ESTATICA,ANVISA
+ATT_65,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_65,Destaque Exportação NCM 03048990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_6500,2022-08-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_6500,Destaque importação 32089021,LISTA_ESTATICA,MIN.DEFESA
+ATT_66,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_66,Destaque Exportação NCM 03049300,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_6700,2022-09-16,,,2026-12-19,,siscomex-atributos-duimp,ATT_6700,Blindagem Balística 69149000 - EXP -DFPC,LISTA_ESTATICA,DFPC
+ATT_6720,2022-09-21,,,2026-12-19,,siscomex-atributos-duimp,ATT_6720,Detalhamento Exp 85141100,LISTA_ESTATICA,MCT
+ATT_68,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_68,Destaque Exportação NCM 03049700,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_685,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_685,Destaque Exportação NCM 30049059,LISTA_ESTATICA,ANVISA
+ATT_69,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_69,Destaque Exportação NCM 03049900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_6900,2022-12-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_6900,Destaque LI NCM 94054200,LISTA_ESTATICA,INMETRO
+ATT_693,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_693,Destaque Exportação NCM 30049069,LISTA_ESTATICA,ANVISA
+ATT_7,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_7,Destaque Exportação NCM 01023919,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_702,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_702,Destaque Exportação NCM 30049079,LISTA_ESTATICA,ANVISA
+ATT_7021,2023-02-28,,,2026-12-19,,siscomex-atributos-duimp,ATT_7021,Acessório de arma,LISTA_ESTATICA,DFPC
+ATT_707,2008-07-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_707,Destaque Exportação NCM 30049095,LISTA_ESTATICA,ANVISA
+ATT_709,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_709,Destaque Exportação NCM 30049099,LISTA_ESTATICA,ANVISA
+ATT_71,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_71,Destaque Exportação NCM 03052000,LISTA_ESTATICA,IBAMA
+ATT_710,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_710,Destaque Exportação NCM 31051000,LISTA_ESTATICA,DFPC
+ATT_711,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_711,Destaque Exportação NCM 31059090,LISTA_ESTATICA,DFPC
+ATT_714,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_714,Destaque Exportação NCM 33012912,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_715,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_715,Destaque Exportação NCM 33012913,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_717,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_717,Destaque Exportação NCM 33012916,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_72,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_72,Destaque Exportação NCM 03053100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_723,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_723,Destaque Exportação NCM 33012990,LISTA_ESTATICA,"ANVISA, DPF, IBAMA"
+ATT_724,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_724,Destaque Exportação NCM 34049029,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_725,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_725,Destaque Exportação NCM 35051000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_726,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_726,Destaque Exportação NCM 36010000,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_727,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_727,Destaque Exportação NCM 36020000,LISTA_ESTATICA,"DFPC, MCT, MIN.DEFESA"
+ATT_729,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_729,Destaque Exportação NCM 36069000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_73,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_73,Destaque Exportação NCM 03053900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_730,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_730,Destaque Exportação NCM 38011000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_731,2008-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_731,Destaque Exportação NCM 38140010,LISTA_ESTATICA,"ANP, SECEX"
+ATT_732,2008-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_732,Destaque Exportação NCM 38140020,LISTA_ESTATICA,"ANP, SECEX"
+ATT_733,2008-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_733,Destaque Exportação NCM 38140030,LISTA_ESTATICA,"ANP, SECEX"
+ATT_734,2008-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_734,Destaque Exportação NCM 38140090,LISTA_ESTATICA,"ANP, DFPC, DPF"
+ATT_735,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_735,Destaque Exportação NCM 38151220,LISTA_ESTATICA,"MCT, SECEX"
+ATT_736,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_736,Destaque Exportação NCM 38151290,LISTA_ESTATICA,"MCT, SECEX"
+ATT_737,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_737,Destaque Exportação NCM 38248400,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_738,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_738,Destaque Exportação NCM 38248500,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_739,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_739,Destaque Exportação NCM 38248600,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_74,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_74,Destaque Exportação NCM 03054400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_740,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_740,Destaque Exportação NCM 38248700,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_741,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_741,Destaque Exportação NCM 382488,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_742,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_742,Destaque Exportação NCM 38249100,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_744,2017-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_744,Destaque Exportação NCM 38249989,LISTA_ESTATICA,"DFPC, MCT"
+ATT_745,2012-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_745,Destaque Exportação NCM 38260000,LISTA_ESTATICA,"ANP, SECEX"
+ATT_746,2012-04-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_746,Destaque Exportação NCM 39029000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_747,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_747,Destaque Exportação NCM 39219012,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_748,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_748,Destaque Exportação NCM 39219019,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_749,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_749,Destaque Exportação NCM 39269090,LISTA_ESTATICA,"DFPC, MIN.DEFESA"
+ATT_75,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_75,Destaque Exportação NCM 03054990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_750,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_750,Destaque Exportação NCM 40025100,LISTA_ESTATICA,"DFPC, MCT, SECEX"
+ATT_751,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_751,Destaque Exportação NCM 40025900,LISTA_ESTATICA,"DFPC, MCT"
+ATT_7540,2023-04-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_7540,Destaque 29034900 e 29035990,LISTA_ESTATICA,IBAMA
+ATT_757,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_757,Destaque Exportação NCM 41069200,LISTA_ESTATICA,IBAMA
+ATT_759,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_759,Destaque Exportação NCM 41139000,LISTA_ESTATICA,IBAMA
+ATT_76,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_76,Destaque Exportação NCM 03055200,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_762,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_762,Destaque Exportação NCM 41142020,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_7620,2023-05-09,,,2026-12-19,,siscomex-atributos-duimp,ATT_7620,Detalhamento NCM Exp 29209039,LISTA_ESTATICA,DFPC
+ATT_7660,2023-05-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_7660,Produtos Lácteos (exp),LISTA_ESTATICA,MAPA
+ATT_77,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_77,Destaque Exportação NCM 03055390,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_78,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_78,Destaque Exportação NCM 03055400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_7840,2023-06-25,,,2026-12-19,,siscomex-atributos-duimp,ATT_7840,Destaque Inmetro 68138110 e 68138190,LISTA_ESTATICA,INMETRO
+ATT_79,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_79,Destaque Exportação NCM 03055900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_7900,2023-07-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_7900,Detalhamento NCM Exp 8424,LISTA_ESTATICA,MCT
+ATT_7920,2023-07-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_7920,Detalhamento NCM exp 90200090,LISTA_ESTATICA,MCT
+ATT_7921,2023-07-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_7921,Detalhamento NCM exp 84147000,LISTA_ESTATICA,MCT
+ATT_7922,2023-07-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_7922,Detalhamento NCM exp 84148090,LISTA_ESTATICA,MCT
+ATT_7923,2023-07-03,,,2026-12-19,,siscomex-atributos-duimp,ATT_7923,Detalhamento NCM exp 84249090,LISTA_ESTATICA,MCT
+ATT_8,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_8,Destaque Exportação NCM 01023990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_80,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_80,Destaque Exportação NCM 03056400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_8040,2023-08-04,,,2026-12-19,,siscomex-atributos-duimp,ATT_8040,Detalhamento NCM exp 87082200,LISTA_ESTATICA,DFPC
+ATT_81,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_81,Destaque Exportação NCM 03056990,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_82,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_82,Destaque Exportação NCM 03057100,LISTA_ESTATICA,IBAMA
+ATT_83,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_83,Destaque Exportação NCM 03057200,LISTA_ESTATICA,IBAMA
+ATT_84,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_84,Destaque Exportação NCM 03057900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_8507,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8507,Tipo de produto V,LISTA_ESTATICA,DPF
+ATT_854,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_854,Destaque Exportação NCM 44081099,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_8543,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8543,Substâncias constitutivas I,LISTA_ESTATICA,IBAMA
+ATT_8548,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8548,Registro na ANP?,BOOLEANO,ANP
+ATT_8560,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8560,Reciclada?,BOOLEANO,IBAMA
+ATT_8571,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8571,Número CAS,TEXTO,"ANVISA, MCT, RECEITA"
+ATT_8583,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8583,Coco sem casca e não ralado?,BOOLEANO,MAPA
+ATT_8596,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8596,Potência no volante,NUMERO_REAL,"IBAMA, RECEITA"
+ATT_8623,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8623,Tipo de produto XI,LISTA_ESTATICA,DPF
+ATT_863,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_863,Destaque Exportação NCM 44123100,LISTA_ESTATICA,IBAMA
+ATT_864,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_864,Destaque Exportação NCM 44123300,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_8648,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8648,Registro do produto no IBAMA,NUMERO_INTEIRO,IBAMA
+ATT_865,2017-01-02,,,2026-12-19,,siscomex-atributos-duimp,ATT_865,Destaque Exportação NCM 44123400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_866,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_866,Destaque Exportação NCM 44123900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_8664,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8664,Compostos da tabela 2 da OPAQ 29299022,LISTA_ESTATICA,MCT
+ATT_8667,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8667,Acondicionamento IV,TEXTO,RECEITA
+ATT_870,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_870,Destaque Exportação NCM 44129900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_8718,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8718,Nome comum 38274000,LISTA_ESTATICA,IBAMA
+ATT_8730,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8730,Acondicionamento VIII,TEXTO,RECEITA
+ATT_8750,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8750,Substâncias constitutivas II,LISTA_ESTATICA,IBAMA
+ATT_8767,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8767,Nome comum 290376,LISTA_ESTATICA,IBAMA
+ATT_8791,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8791,Acondicionamento 5508,TEXTO,RECEITA
+ATT_8807,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8807,Tipo de ácido 29151290,LISTA_ESTATICA,DPF
+ATT_8822,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8822,Regularização junto ao Ibama LCM,LISTA_ESTATICA,IBAMA
+ATT_8850,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8850,"Suco de aloe vera, noni ou derivados?",BOOLEANO,MAPA
+ATT_8856,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8856,Produto agrotóxico?,BOOLEANO,IBAMA
+ATT_8857,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8857,Densidade - Produto,NUMERO_REAL,"DPF, RECEITA"
+ATT_8866,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8866,Nome comum 290374,LISTA_ESTATICA,IBAMA
+ATT_8874,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8874,Versão,TEXTO,IBAMA
+ATT_8878,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8878,Preparado líquido para chá?,BOOLEANO,"ANVISA, MAPA"
+ATT_8882,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8882,Acondicionamento VII,TEXTO,RECEITA
+ATT_8906,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8906,Forma de apresentação 5203 5204,LISTA_ESTATICA,RECEITA
+ATT_8914,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8914,Nome comum 290377,LISTA_ESTATICA,IBAMA
+ATT_8941,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8941,Origem animal?,BOOLEANO,MAPA
+ATT_8949,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8949,Compostos da tabela 2 da OPAQ 29309099,LISTA_ESTATICA,MCT
+ATT_8973,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8973,Remediador ambiental?,BOOLEANO,IBAMA
+ATT_8976,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8976,Marca II,TEXTO,IBAMA
+ATT_8978,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_8978,Nome comum 2903,LISTA_ESTATICA,IBAMA
+ATT_9,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_9,Destaque Exportação NCM 01029000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9020,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9020,Fórmula química V,LISTA_ESTATICA,IBAMA
+ATT_9024,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9024,Tipo 3923,LISTA_ESTATICA,ANVISA
+ATT_9055,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9055,Produto com motor?,BOOLEANO,RECEITA
+ATT_9098,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9098,Utilização,LISTA_ESTATICA,ANP
+ATT_9110,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9110,Nome comum 290372,LISTA_ESTATICA,IBAMA
+ATT_9127,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9127,Compostos da tabela 2 da OPAQ 29319090,LISTA_ESTATICA,MCT
+ATT_9131,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9131,Nome comum 290373,LISTA_ESTATICA,IBAMA
+ATT_9142,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9142,Para diagnóstico de doenças de animais?,BOOLEANO,MAPA
+ATT_9151,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9151,Fórmula química IX,LISTA_ESTATICA,IBAMA
+ATT_9152,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9152,Cardado ou penteado?,BOOLEANO,MAPA
+ATT_9180,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9180,Tipo de lançador,LISTA_ESTATICA,MIN.DEFESA
+ATT_9187,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9187,Terras siliciosas não calcinadas?,BOOLEANO,MAPA
+ATT_9195,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9195,Compostos da tabela 1 da OPAQ 2844,LISTA_ESTATICA,MCT
+ATT_9212,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9212,Nome comum 38271400,LISTA_ESTATICA,IBAMA
+ATT_9213,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9213,Compostos da tabela 2 da OPAQ 29221959,LISTA_ESTATICA,MCT
+ATT_9232,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9232,Modelo do veículo,TEXTO,IBAMA
+ATT_9241,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9241,Modelo (RFB e Anvisa),TEXTO,CNEN
+ATT_9258,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9258,Finalidade 2903,LISTA_ESTATICA,IBAMA
+ATT_931,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_931,Destaque Exportação NCM 54021100,LISTA_ESTATICA,MCT
+ATT_9314,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9314,Tipo de composto I,LISTA_ESTATICA,DPF
+ATT_932,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_932,Destaque Exportação NCM 54041990,LISTA_ESTATICA,"MCT, SECEX"
+ATT_933,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_933,Destaque Exportação NCM 54049000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9332,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9332,Número do lote II,TEXTO,"ANVISA, MAPA"
+ATT_9337,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9337,Fórmula química III,LISTA_ESTATICA,IBAMA
+ATT_9345,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9345,Forma de apresentação cap. 08,LISTA_ESTATICA,"ANVISA, RECEITA"
+ATT_937,2012-04-05,,,2026-12-19,,siscomex-atributos-duimp,ATT_937,Destaque Exportação NCM 55013000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9374,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9374,Regularização junto ao Ibama LCVM,LISTA_ESTATICA,IBAMA
+ATT_938,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_938,Destaque Exportação NCM 55031100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9381,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9381,Acondicionamento (embalagem primária),TEXTO,IBAMA
+ATT_939,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_939,Destaque Exportação NCM 55061000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_940,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_940,Destaque Exportação NCM 55091100,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9405,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9405,Compostos da tabela 1 da OPAQ 29211919,LISTA_ESTATICA,MCT
+ATT_941,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_941,Destaque Exportação NCM 55091210,LISTA_ESTATICA,"MCT, SECEX"
+ATT_944,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_944,Destaque Exportação NCM 56031310,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_9446,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9446,Fórmula química VIII,LISTA_ESTATICA,IBAMA
+ATT_9454,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9454,Para biodiesel?,BOOLEANO,ANP
+ATT_947,2012-01-27,,,2026-12-19,,siscomex-atributos-duimp,ATT_947,Destaque Exportação NCM 56075019,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9477,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9477,Para elaboração de bebidas?,BOOLEANO,"ANVISA, MAPA"
+ATT_948,2015-01-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_948,Destaque Exportação NCM 57011011,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9489,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9489,Nome comum 3827 outros,LISTA_ESTATICA,IBAMA
+ATT_949,2015-01-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_949,Destaque Exportação NCM 57011012,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9496,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9496,Estado de apresentação cap. 02,TEXTO,RECEITA
+ATT_950,2015-01-15,,,2026-12-19,,siscomex-atributos-duimp,ATT_950,Destaque Exportação NCM 57011020,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_951,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_951,Destaque Exportação NCM 57023100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9514,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9514,Tipo de armamento pesado,LISTA_ESTATICA,MIN.DEFESA
+ATT_952,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_952,Destaque Exportação NCM 57024100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_953,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_953,Destaque Exportação NCM 57025010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9534,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9534,Acondicionamento DUIMP,TEXTO,RECEITA
+ATT_954,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_954,Destaque Exportação NCM 57029100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9545,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9545,Acondicionamento IX,TEXTO,RECEITA
+ATT_955,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_955,Destaque Exportação NCM 57031000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_956,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_956,Destaque Exportação NCM 58063200,LISTA_ESTATICA,"MCT, SECEX"
+ATT_957,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_957,Destaque Exportação NCM 58064000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9573,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9573,Concentração - produto,TEXTO,"DPF, IBAMA"
+ATT_958,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_958,Destaque Exportação NCM 59031000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9580,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9580,Nome comum 290371,LISTA_ESTATICA,IBAMA
+ATT_959,2010-12-30,,,2026-12-19,,siscomex-atributos-duimp,ATT_959,Destaque Exportação NCM 59032000,LISTA_ESTATICA,"MCT, SECEX"
+ATT_9595,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9595,Compostos da tabela 1 da OPAQ 38249100,LISTA_ESTATICA,MCT
+ATT_960,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_960,Destaque Exportação NCM 59039000,LISTA_ESTATICA,MCT
+ATT_961,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_961,Destaque Exportação NCM 59111000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_9622,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9622,Frescos ou secos naturalmente?,BOOLEANO,MAPA
+ATT_963,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_963,Destaque Exportação NCM 59119000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_9634,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9634,Acondicionamento X,TEXTO,RECEITA
+ATT_964,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_964,Destaque Exportação NCM 60031000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_965,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_965,Destaque Exportação NCM 60059010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_966,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_966,Destaque Exportação NCM 60061000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_967,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_967,Destaque Exportação NCM 61019010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_968,2014-10-22,,,2026-12-19,,siscomex-atributos-duimp,ATT_968,Destaque Exportação NCM 61021000,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_969,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_969,Destaque Exportação NCM 61031010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_970,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_970,Destaque Exportação NCM 61032910,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9701,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9701,Nome comum 290319,LISTA_ESTATICA,IBAMA
+ATT_9705,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9705,Forma de Apresentação cap. 03,LISTA_ESTATICA,IBAMA
+ATT_9709,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9709,Fórmula química XI,LISTA_ESTATICA,IBAMA
+ATT_971,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_971,Destaque Exportação NCM 61033100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_972,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_972,Destaque Exportação NCM 61034100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_973,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_973,Destaque Exportação NCM 61041910,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_974,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_974,Destaque Exportação NCM 61042910,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_975,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_975,Destaque Exportação NCM 61043100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_976,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_976,Destaque Exportação NCM 61044100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_977,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_977,Destaque Exportação NCM 61045100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_978,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_978,Destaque Exportação NCM 61046100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_979,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_979,Destaque Exportação NCM 61101100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_980,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_980,Destaque Exportação NCM 61101900,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_981,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_981,Destaque Exportação NCM 61119010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9811,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9811,Acondicionamento V,TEXTO,RECEITA
+ATT_9813,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9813,Tipo de produto X,LISTA_ESTATICA,DPF
+ATT_9819,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9819,Forma de apresentação Ibama,LISTA_ESTATICA,"DPF, IBAMA, RECEITA"
+ATT_982,2007-01-01,,,2026-12-19,,siscomex-atributos-duimp,ATT_982,Destaque Exportação NCM 61130000,LISTA_ESTATICA,"DFPC, SECEX"
+ATT_983,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_983,Destaque Exportação NCM 61149010,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9834,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9834,Para fabricação de bebidas?,BOOLEANO,MAPA
+ATT_9835,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9835,Compostos da tabela 2 da OPAQ 29333999,LISTA_ESTATICA,MCT
+ATT_984,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_984,Destaque Exportação NCM 61151013,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9847,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9847,Tipo de produto III,LISTA_ESTATICA,DPF
+ATT_985,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_985,Destaque Exportação NCM 61151091,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9851,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9851,Processamento cap. 08,TEXTO,RECEITA
+ATT_986,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_986,Destaque Exportação NCM 61152910,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9865,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9865,Nome comum 38272000,LISTA_ESTATICA,IBAMA
+ATT_987,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_987,Destaque Exportação NCM 61159400,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_9877,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9877,Nome comum 38273,LISTA_ESTATICA,IBAMA
+ATT_988,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_988,Destaque Exportação NCM 61169100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_989,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_989,Destaque Exportação NCM 62011100,LISTA_ESTATICA,IBAMA
+ATT_9895,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9895,Motorização do veículo,LISTA_ESTATICA,IBAMA
+ATT_9898,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9898,Substâncias constitutivas IV,LISTA_ESTATICA,IBAMA
+ATT_9901,2023-11-06,,,2026-12-19,,siscomex-atributos-duimp,ATT_9901,Composição cap. 09,TEXTO,RECEITA
+ATT_991,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_991,Destaque Exportação NCM 62021100,LISTA_ESTATICA,IBAMA
+ATT_993,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_993,Destaque Exportação NCM 62031100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_994,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_994,Destaque Exportação NCM 62032910,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_995,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_995,Destaque Exportação NCM 62033100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_996,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_996,Destaque Exportação NCM 62034100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_997,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_997,Destaque Exportação NCM 62041100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_998,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_998,Destaque Exportação NCM 62042100,LISTA_ESTATICA,"IBAMA, SECEX"
+ATT_999,2014-10-20,,,2026-12-19,,siscomex-atributos-duimp,ATT_999,Destaque Exportação NCM 62043100,LISTA_ESTATICA,"IBAMA, SECEX"

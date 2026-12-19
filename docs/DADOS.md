@@ -16,6 +16,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `_fontes.json`: `ultima_coleta` = último download bem-sucedido; `ultima_mudanca` = última rodada que alterou dado; `registros` = versões abertas depois da última gravação.
 - Tabelas particionadas (`arquivo` que depende do registro): o orquestrador só lê e regrava as partições que aparecem na coleta. Uma partição que some inteira da fonte não é fechada. Nenhuma tabela do plano 1 é particionada; rever no plano 3 (ISS por UF).
 
+- `ato` só recebe ato legal citado pela fonte (resolução, convênio, decreto). Cadastro, tabela técnica ou nome de arquivo não é ato: o campo fica vazio e a origem está em `fonte`.
+
 ## Regras específicas por tabela
 
 - (vazio)

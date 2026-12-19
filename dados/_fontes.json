@@ -59,6 +59,18 @@
     "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
   },
+  "siscomex-atributos-duimp": {
+    "formato": "zip",
+    "id": "siscomex-atributos-duimp",
+    "nome": "Atributos da Duimp por NCM (CADATRIBUTOS)",
+    "orgao": "Portal Único Siscomex",
+    "registros": 64052,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "ec6ab380603cc39a7b5f128bce14ccf472b56acef00f8bed2bf5e3021aa09648",
+    "url": "https://portalunico.siscomex.gov.br/cadatributos/api/atributo-ncm/download/json"
+  },
   "siscomex-ncm": {
     "formato": "json",
     "id": "siscomex-ncm",

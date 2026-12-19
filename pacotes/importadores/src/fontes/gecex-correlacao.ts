@@ -5,7 +5,6 @@ import type { Importador, Rejeicao } from '../tipos.ts';
 import { lerXlsx, limpar, linhas, soDigitos } from '../util.ts';
 
 export const URL_CORRELACAO = 'https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/tarifas/arquivos-e-imagens/tabela-de-correlacao-ncm-2022-2017.xlsx';
-const ATO = 'Tabela de correlação NCM 2022 × NCM 2017 (Camex)';
 /** Início de vigência da NCM 2022 (Res. Gecex 272/2021), igual ao Data_Inicio da siscomex-ncm. */
 const INICIO_NCM_2022 = '2022-04-01';
 const CODIGO = /^(ex\s+)?(\d{4}\.\d{2}\.\d{2})$/i;
@@ -41,7 +40,7 @@ export const importadorGecexCorrelacao: Importador = {
         continue;
       }
       chaves.add(chave);
-      coletados.push({ dados, ato: ATO, vigencia_inicio: INICIO_NCM_2022 });
+      coletados.push({ dados, vigencia_inicio: INICIO_NCM_2022 });
     }
     return { tabelas: { correlacao_ncm: coletados }, rejeitados };
   },

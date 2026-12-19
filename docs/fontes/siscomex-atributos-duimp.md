@@ -12,3 +12,4 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Vigência/ato:** `dataInicioVigencia` por atributo e por vínculo NCM↔atributo; não traz ato.
 - **Mapeamento:** `atributo_duimp` (chave `codigo`: codigo, nome, forma_preenchimento, orgaos) e `atributo_duimp_ncm` (chave `ncm+codigo+modalidade`: ncm, codigo, modalidade, obrigatorio; `vigencia_inicio` = dataInicioVigencia).
 - **Fixture:** `bruto.zip` com JSON reduzido (NCMs 2202.xx e 2203.xx e os atributos que eles citam).
+- **Importação real (19/12/2026):** 1.308 atributos e 62.744 vínculos NCM × atributo × modalidade (CSV de 7,4 MB). Sem `ato` (o cadastro não cita ato legal); vigência por atributo e por vínculo.

@@ -11,4 +11,4 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Vigência/ato:** vigência da tabela no nome da aba/arquivo (01/10/2026); vigência da NCM por linha (não é a da uTrib).
 - **Mapeamento → `utrib`** (chave `ncm`): `ncm`, `unidade`, `descricao_unidade`; `vigencia_inicio` = vigência da tabela.
 - **Fixture:** `bruto.xlsx`, recorte real (cabeçalho + 119 linhas iniciais + as linhas do 2203).
-- **Importação real (19/12/2026):** `pnpm importar --fonte nfe-utrib` (cookie de sessão + primeiro link "Tabela de NCM e respectiva uTrib") → 10.516 NCMs, vigência da tabela 01/10/2026 (lida do nome da aba). Sem rejeição.
+- **Importação real (19/12/2026):** `pnpm importar --fonte nfe-utrib` (cookie de sessão + primeiro link "Tabela de NCM e respectiva uTrib") → 10.516 NCMs, vigência da tabela 01/10/2026 (lida do nome da aba). Sem rejeição. Sem `ato` (a tabela não cita ato legal).
