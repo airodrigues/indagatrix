@@ -22,7 +22,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 11 | Demais páginas do Grupo 1 | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 36 verdes (um exemplo por tipo de página + índices); build real → 46.237 páginas em 11 min 10 s, sem erro. Fichas 4,7–6,7 KB gzip, 119–498 nós. **Exceção:** `/regime-tarifario/VI` (LEBITBK, 1.411 linhas) tem 42 KB gzip e 12.801 nós — paginar na Tarefa 15 |
 | 12 | Páginas gerais e SEO | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 42 verdes (favoritos com recarga, atualizações com filtro, fonte "falhou" com mensagem, 404, JSON-LD, sitemaps, `_headers`, 10 combinações de aparência na capa e na ficha reais); `pnpm test` → 64; `pnpm verificar` → exit 0. Build real: ver registro de sessões |
 | 13 | Busca | testado | Codex, 19/12/2026 | 46.009 destinos, 1.999 JSON. Primeira busca por `2203` no Edge com base real transferiu 3.375 bytes. |
-| 14 | Verificação de cobertura | pendente | | |
+| 14 | Verificação de cobertura | testado | Codex, 19/12/2026 | `pnpm cobertura` → exit 1, 496 ausências sem justificativa. Ver resultado abaixo. |
 | 15 | Orçamentos e CI | pendente | | |
 | 16 | Robô, publicação e prévia privada | pendente | | |
 | 17 | Fechamento do plano | pendente | | |
@@ -46,9 +46,18 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-**Tarefa 14 (verificação de cobertura)**, na branch `plano-1`. Começar pelos dois sitemaps e dist de fixture do plano. Para conferir a cobertura real, atualizar `site/dist` com `pnpm base` e `pnpm site:build` antes de rodar `pnpm cobertura`. Do espelho, ler apenas as URLs dos sitemaps.
+**Tarefa 15 (orçamentos e CI)**, na branch `plano-1`. O build real já inclui a busca, com 2.000 arquivos em `site/dist/busca/` contando o HTML. A cobertura roda só localmente e precisa estar verde na Tarefa 17.
 
 Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". Ajustes de orçamento anotados para a Tarefa 15: paginar `/regime-tarifario/VI` (12.801 nós) e capítulos grandes (cap. 84).
+
+## Cobertura real da Tarefa 14
+
+Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O relatório local `saida/cobertura.md` registra 15.704 cobertas, 496 ausentes e 1.142 extras. Nenhuma ausência em NCM de oito dígitos, CEST, capítulos ou produção nacional. Não há exclusões cadastradas.
+
+- DIRBI (212) e alíquotas TIPI (44) aguardam dados estruturados.
+- LESSIN (191) — conferência no SQLite da rodada encontrou 4 com vigência encerrada, 9 com início futuro e 178 sem registro em `lessin`. Reavaliar na próxima importação.
+- Antidumping (42) — há 97 identificadores de cada lado, 55 idênticos. Os 42 ausentes e 42 extras precisam de conferência. A diferença de slug não comprova ausência de medida.
+- TEC (7) — os sete valores não aparecem em `tec_vigente.aliquota_ii`. Conferir o escopo da comparação com o Anexo I antes de propor exclusões.
 
 ## Para decisão do usuário
 
@@ -86,3 +95,4 @@ Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), 
 | 2026-12-19 | Claude Code (sessão lateral) | Tarefas 1–7 testadas/implementadas e commitadas; Tarefa 8 em andamento: 10 fontes importadas de verdade (NCM, TEC + seções, CEST, uTrib, LESSIN, correlação, atributos Duimp, regimes tarifários, CMED) e 5 planilhas manuais registradas. Caminho estatístico removido (plano revisto). | `pnpm test` → 18 arquivos/57 testes verdes; `pnpm verificar` → exit 0; importações reais conferidas contra o arquivo da fonte (contagens nas fichas). Não validado: `sondar-fontes.yml` (sem GitHub), upload R2 |
 | 2026-12-19 | Claude Code (sessão lateral) | Esboços aprovados pelo usuário; Tarefas 10, 11 e 12 testadas e commitadas. | Build real: 46.246 páginas em 10 min 45 s, 46.278 arquivos, 13 sitemaps (o de medicamentos tem 2 MB), sem erro; e2e 42 verdes; `pnpm test` 64 verdes; `pnpm verificar` exit 0 |
 | 2026-12-19 | Codex | Tarefa 13, índice e busca no navegador. Astro dev + Playwright com SQLite real, todos os destinos conferidos contra o dist da Tarefa 12. Build estático apenas com fixture. Sem publicação. | `pnpm test` 68 verdes, `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` exit 0, `pnpm --filter @indagatrix/site e2e` 45 verdes. Edge a 390 px, consultas frias “50” 6.926 bytes, “cervejas” 176.032 e “chocolate” 164.545. Simulação local dos 98.887 radicais isolados com gzip + 300 bytes por requisição, máximo 190.830 bytes. Sem compressão algumas consultas de texto passam de 300 KB. Combinações arbitrárias e transferência na Cloudflare não validadas. |
+| 2026-12-19 | Codex | Tarefa 14, verificador local e relatório real. Comparação por rota, sem validar equivalência fiscal entre identificadores diferentes. | `pnpm test` 72 verdes, incluindo 4 de cobertura. `pnpm verificar` exit 0. `pnpm base` e `pnpm site:build` exit 0, 46.247 páginas em 13 min 25 s. `pnpm cobertura` exit 1 pelas ausências acima. |

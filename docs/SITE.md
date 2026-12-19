@@ -25,6 +25,13 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 - Testes: Vitest (`site/test/`, projeto `site`) e Playwright (`site/tests/`), este sobre uma base de fixture gerada por `site/test/base-teste.ts` e construída em `site/dist-teste/`.
 - Tokens em `styles/tokens.css`, gerados dos valores de `mirror/orbita/paletas.js` (`--line` e `--soft` pelas misturas de `aparencia.css`). Fontes DM Sans e Space Grotesk (OFL) e licença Lucide em `public/fontes/`.
 
+## Cobertura das rotas
+
+`pnpm cobertura` compara as URLs de `sitemap*.xml` com as pastas que contêm `index.html` no build estático. Aceita `--espelho` e `--dist`. O relatório local fica em `saida/cobertura.md`. A execução retorna 1 se houver ausências sem justificativa.
+
+- A tabela em `ferramentas/verificar-cobertura.ts` define os nove padrões da Tarefa 14. Capítulos usam `ncm/capitulo`, TEC usa `tec/aliquota` e as alíquotas de IPI usam `tipi/aliquota`. O identificador `nt` corresponde a `NT`. Slugs de medidas mantêm a grafia exata para evitar associar produtos ou origens por semelhança.
+- Cada entrada de `ferramentas/cobertura-exclusoes.json` precisa de `secao` (nome no sitemap), `codigo` como texto e `motivo`. A ausência justificada continua na contagem. Grupos futuros e rotas fora dos nove padrões ficam separados do total.
+
 ## Medições de orçamento (últimas)
 
 - 19/12/2026, build real: 10.635 páginas (10.640 arquivos). Fichas NCM mais pesadas (11010010, 19019090, 30049068): ~37 KB de HTML, **7,6 KB gzip**, **478 nós**. Build leva ~10 min na máquina do usuário.
