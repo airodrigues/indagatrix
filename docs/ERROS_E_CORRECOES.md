@@ -12,6 +12,8 @@ Só aprendizados reutilizáveis. Formato: **problema** · causa raiz · correç�
 
 ## Deste projeto
 
+- **Wrangler instala, mas pnpm retorna ERR_PNPM_IGNORED_BUILDS** (19/12/2026) · Dependências nativas `esbuild` e `workerd` precisam de scripts de instalação para validar os binários. Aprovadas explicitamente em `pnpm-workspace.yaml` e conferidas com `pnpm install --frozen-lockfile`.
+
 - **Modo offline marcava planilhas manuais ausentes como falhas** (19/12/2026) · O substituto de download exigia fixture de todas as fontes, inclusive manuais sem dado, e o CLI retornava 0 mesmo com erro capturado. A ausência de fixture manual agora usa `ErroSemFonte` e falhas reais retornam 1 em modo offline; o teste usa pasta temporária.
 - **Constante local indefinida em `getStaticPaths`** (19/12/2026) · Astro executa a função isolada das demais variáveis da página. Os limites das listas foram movidos para um módulo importado e testados no build da fixture.
 - **LCP local influenciado por script injetado pelo antivírus** (19/12/2026) · O Chrome mediu 2.106 ms na capa e o relatório mostrou cerca de 1.350 ms de bloqueio por um script do Kaspersky ausente do HTML gerado. Uma auditoria diagnóstica com bloqueio dessa requisição somente no navegador de teste mediu até 1.383 ms nas 25 URLs. Conferir recursos externos no relatório antes de alterar o site. Manter a auditoria normal no CI e não alterar a configuração do antivírus.

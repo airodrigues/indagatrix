@@ -2,3 +2,7 @@ packages:
   - pacotes/*
   - site
   - ferramentas
+
+allowBuilds:
+  esbuild: true
+  workerd: true

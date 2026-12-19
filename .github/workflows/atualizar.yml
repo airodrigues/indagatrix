@@ -1,0 +1,129 @@
+name: Atualizar dados oficiais
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      fonte:
+        description: IDs das fontes separados por vírgula (vazio para todas)
+        type: string
+        default: ''
+      forcar:
+        description: Extrair também quando o hash não mudou
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: atualizar-indagatrix
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Preparar branch da rodada
+        id: rodada
+        shell: bash
+        run: |
+          hoje=$(TZ=America/Sao_Paulo date +%F)
+          branch="atualizacao/$hoje"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git show-ref --quiet --verify "refs/remotes/origin/$branch"; then
+            git switch -c "$branch" --track "origin/$branch"
+            git merge --no-edit origin/main
+          else
+            git switch -c "$branch"
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+      - name: Importar fontes do runner hospedado
+        id: coleta
+        env:
+          BRANCH: ${{ steps.rodada.outputs.branch }}
+          FONTE: ${{ inputs.fonte }}
+          FORCAR: ${{ inputs.forcar }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        shell: bash
+        run: |
+          if [[ -z "$R2_BUCKET" || -z "$R2_ENDPOINT" || -z "$R2_ACCESS_KEY_ID" || -z "$R2_SECRET_ACCESS_KEY" ]]; then
+            echo "Configure os quatro segredos do R2 antes da primeira coleta." >&2
+            exit 1
+          fi
+          args=()
+          if [[ -n "$FONTE" ]]; then args+=(--fonte "$FONTE"); fi
+          if [[ "$FORCAR" == true ]]; then args+=(--forcar); fi
+          pnpm importar "${args[@]}"
+          if [[ -f saida/resumo.md ]]; then
+            echo "resumo=true" >> "$GITHUB_OUTPUT"
+            echo "gravar-dados=true" >> "$GITHUB_OUTPUT"
+          elif ! git diff --quiet origin/main...HEAD -- dados && [[ -z "$(gh pr list --head "$BRANCH" --base main --state all --json number --jq '.[0].number // empty')" ]]; then
+            # Recupera um envio anterior cuja criação do PR não terminou.
+            mkdir -p saida
+            printf '# Atualização %s\n\nRecuperação de uma branch já enviada. Diferenças registradas:\n\n' "${BRANCH#atualizacao/}" > saida/resumo.md
+            git diff --stat origin/main...HEAD -- dados >> saida/resumo.md
+            echo "resumo=true" >> "$GITHUB_OUTPUT"
+            echo "gravar-dados=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "resumo=false" >> "$GITHUB_OUTPUT"
+            echo "Sem alteração relevante nem problema novo."
+          fi
+      - name: Verificar atualização e anexar resultados
+        id: checks
+        if: steps.coleta.outputs.resumo == 'true'
+        continue-on-error: true
+        run: node ferramentas/robo.ts verificar
+      - name: Abrir ou atualizar pull request
+        if: steps.coleta.outputs.resumo == 'true'
+        env:
+          BRANCH: ${{ steps.rodada.outputs.branch }}
+          GRAVAR_DADOS: ${{ steps.coleta.outputs.gravar-dados }}
+        shell: bash
+        run: |
+          if [[ "$GRAVAR_DADOS" == true ]]; then
+            git add -- dados
+            if ! git diff --cached --quiet; then
+              git commit -m "dados: atualização ${BRANCH#atualizacao/}"
+            fi
+          fi
+          if git diff --quiet origin/main...HEAD -- dados; then
+            echo "Sem diferença em dados para propor."
+            exit 0
+          fi
+          git push origin "HEAD:refs/heads/$BRANCH"
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$pr" ]]; then
+            gh pr view "$pr" --json body --jq .body > saida/resumo-anterior.md
+            { cat saida/resumo-anterior.md; printf '\n---\n\n'; cat saida/resumo.md; } > saida/corpo-pr.md
+            gh pr edit "$pr" --body-file saida/corpo-pr.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "Atualização ${BRANCH#atualizacao/}" --body-file saida/resumo.md
+          fi
+      - name: Guardar resumo e logs
+        if: always() && steps.coleta.outputs.resumo == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: resumo-atualizacao
+          path: |
+            saida/resumo.md
+            saida/check-*.log
+      - name: Sinalizar verificações reprovadas
+        if: steps.checks.outcome == 'failure'
+        run: exit 1

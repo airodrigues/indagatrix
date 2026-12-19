@@ -6,11 +6,12 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 
 | Item | Estado |
 |---|---|
-| Repositório GitHub privado | não criado |
+| Repositório GitHub privado | criado (19/12/2026): `airodrigues/indagatrix` |
 | Cloudflare Workers Paid | assinado (informado pelo usuário em 19/12/2026) |
-| Bucket R2 `indagatrix-brutos` | não criado |
+| Bucket R2 `indagatrix-brutos` | criado (19/12/2026); acesso r2.dev desativado e sem domínios personalizados, conferidos pela API |
 | Segredos no GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`) | não cadastrados |
-| Cloudflare Access na prévia | não configurado |
+| Worker `indagatrix` | criado com placeholder (19/12/2026); `workers.dev` e URLs de versão desativadas, conferidos pela API |
+| Cloudflare Access na prévia | aguarda política do usuário |
 | Domínios | `indagatrix.com.br` e `indagatrix.com` são do usuário; ligar só no lançamento (plano 6) |
 | Runner self-hosted (só se alguma fonte bloquear a nuvem) | não necessário até agora |
 
@@ -25,6 +26,31 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 - Todo dia útil, se houver PR `atualizacao/AAAA-MM-DD`: ler o resumo e fazer o merge, ou comentar o problema.
 - Fonte com a situação "falhou", "suspeita" ou "extracao-falhou" na página Fontes: abrir uma tarefa para um agente investigar.
 
-## Passos de configuração (detalhar na Tarefa 16)
+## Robô e publicação (Tarefa 16)
 
-- (preencher)
+- `atualizar.yml` roda na `main` às 06h de Brasília e pode ser disparado manualmente com `fonte` e `forcar`. Usa a branch da data de Brasília, reaproveitando a existente e integrando a `main` atual. A cada rodada relevante executa testes, base, build e orçamentos, anexa o resultado ao resumo e abre ou atualiza o PR. Um check reprovado permanece registrado no PR e no job. Se a fonte for igual e não houver problema novo, a rodada não cria PR.
+- Permissão para o `GITHUB_TOKEN` abrir PRs habilitada no repositório, com permissões padrão de leitura. As permissões de escrita estão limitadas ao workflow de atualização. Os checks internos continuam necessários porque PRs gerados com esse token podem aguardar aprovação para disparar o CI normal ([documentação do GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)).
+- Nenhuma fonte registrada tem `ondeRoda: 'local'`; o job self-hosted fica desabilitado até a necessidade ser constatada. Os quatro segredos R2 são exigidos para iniciar a coleta hospedada.
+- `publicar.yml` roda apenas na `main`, após push, manualmente ou às 00h30 de Brasília. Usa somente os dados aprovados; testa, gera a base e o site, verifica orçamentos e executa `pnpm exec wrangler deploy`. A variável `PREVIA_URL` habilita o job, que exige o desafio de autenticação do Access na capa e ficha antes e depois do deploy.
+
+## Ativação da prévia privada
+
+O repositório e os dois recursos Cloudflare já foram criados com autorização do usuário. O Worker tem apenas um placeholder e ainda não tem endereço público.
+
+1. No [painel Cloudflare](https://dash.cloudflare.com/), abra Workers & Pages → indagatrix → Access. Se necessário, habilite Zero Trust. Proteja todo o tráfego do Worker, com política Allow restrita ao seu e-mail e método de autenticação de sua escolha (por exemplo, código de uso único). Confira que não há regras Bypass ou Allow para todos.
+2. No Worker, aba Domains, habilite o endereço `workers.dev` mantendo URLs de versão desabilitadas. Use janela anônima para verificar que a capa e a ficha `/ncm/22030000/` pedem autenticação. A URL prevista é `https://indagatrix.alexandre-iglesias.workers.dev`. Veja [Cloudflare Access para Workers](https://developers.cloudflare.com/workers/configuration/cloudflare-access/).
+3. Gere o token de deploy do Worker no painel de API tokens da conta, usando o modelo de edição de Workers e escopo restrito à sua conta. Copie o ID da conta conforme indicado no painel. O R2 tem credenciais S3 próprias. No bucket `indagatrix-brutos`, crie credenciais R2 de leitura e gravação de objetos limitadas a esse bucket. Veja [autenticação para CI](https://developers.cloudflare.com/workers/ci-cd/external-cicd/gitlab-cicd/) e [R2 S3](https://developers.cloudflare.com/r2/get-started/s3/).
+4. Em [GitHub → Settings → Secrets and variables → Actions](https://github.com/airodrigues/indagatrix/settings/secrets/actions), cadastre os seis nomes abaixo em Repository secrets. Cole os valores diretamente do painel Cloudflare, sem enviá-los por chat ou gravá-los no repositório.
+
+   | Nome | Origem |
+   |---|---|
+   | `CLOUDFLARE_ACCOUNT_ID` | ID da conta Cloudflare |
+   | `CLOUDFLARE_API_TOKEN` | token de edição de Workers |
+   | `R2_BUCKET` | nome do bucket criado |
+   | `R2_ENDPOINT` | endpoint S3 indicado no painel R2 (sem o nome do bucket no final) |
+   | `R2_ACCESS_KEY_ID` | Access Key ID do token R2 |
+   | `R2_SECRET_ACCESS_KEY` | Secret Access Key do token R2 |
+
+5. Depois de verificar a proteção, em Repository variables cadastre `PREVIA_URL` com a URL HTTPS da raiz do Worker. A publicação fica desabilitada enquanto a variável estiver ausente. Nunca coloque as URLs de versão ou domínios públicos nesta variável.
+6. Na aba [Actions](https://github.com/airodrigues/indagatrix/actions), execute **Publicar prévia privada** na `main` para publicar a base inicial. Abra a URL em janela anônima e confirme o login antes de abrir a ficha NCM 22030000. Após login, confira os cabeçalhos CSP, HSTS, nosniff, Referrer-Policy e Permissions-Policy na resposta da ficha.
+7. Dispare **Atualizar dados oficiais** na `main` com uma fonte oficial (por exemplo, `siscomex-ncm`) e `forcar=true`. Confira os brutos no bucket e o resumo e checks no PR se houver mudança ou problema novo. Forçar a extração pode produzir zero diferenças. Nesse caso, aguarde a próxima rodada com alteração real. Faça merge somente depois da sua aprovação. A publicação seguinte deve rodar automaticamente.
