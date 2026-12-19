@@ -65,6 +65,7 @@ Tarefa 8, na branch `plano-1`, nesta ordem (cada uma: teste de fixture → impor
    - **DIRBI**: só PDF; extração com `pdfjs-dist`, risco alto de erro.
    - **Seções do SH**: vêm do Anexo I da Res. Gecex 272/2021 (ruling da Tarefa 7), mas **a fonte não traz a Seção III** e, por isso, o último capítulo da Seção II fica indeterminado. Decidir: esperar correção da fonte, achar outro documento oficial com as seções ou aceitar uma planilha manual só para a Seção III.
    - **Produção nacional — coluna "Fabricante Nacional"**: a fonte traz nome, e-mail e telefone de pessoa de contato. Guardamos só "há fabricante nacional: sim". Decidir se a página deve mostrar o nome da empresa (exige separar empresa de contato, sem dado pessoal).
+   - **Registro de medicamentos (Anvisa)**: o CSV repete cada registro por apresentação/classe; 2.393 pares registro+processo aparecem ao mesmo tempo como "Ativo" e "Inativo", e 117 linhas não têm número de registro. Decidir o que a página deve mostrar (ex.: registro ativo se houver ao menos uma apresentação ativa) antes de importar.
    - **Planilhas manuais já registradas** (Tarefa 8): `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm`. Modelos em `modelos-manuais/`; preenchidas em `dados/manuais/<tabela>.xlsx`, entram na próxima rodada. Até lá a fonte aparece como `sem-fonte` e as fichas mostram falta de dado.
 
 ## Passos que só o usuário pode fazer (necessários na Tarefa 16)
