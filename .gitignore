@@ -4,6 +4,7 @@ saida/
 site/dist/
 site/.astro/
 .wrangler/
+.lighthouseci/
 .env*
 .superpowers/
 test-results/

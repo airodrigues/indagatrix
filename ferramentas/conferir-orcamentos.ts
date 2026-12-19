@@ -1,0 +1,99 @@
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { parseArgs } from 'node:util';
+import { load } from 'cheerio';
+
+const LIMITES = { arquivos: 70_000, busca: 2_000, gzip: 60_000, nos: 1500 };
+const FIXAS = ['/', '/ncm/22030000', '/cest/0302100', '/tipi', '/atualizacoes'];
+const FICHA = /^\/(?:ncm\/\d{8}|cest\/\d{7}|(?:lessin|producao-nacional|regime-tarifario|duimp|correlacao-ncm|antidumping|medicamentos|nesh|dirbi)\/[^/]+)$/;
+
+function arquivosDo(dist: string) {
+  return readdirSync(dist, { withFileTypes: true, recursive: true })
+    .filter(item => item.isFile())
+    .map(item => relative(dist, join(item.parentPath, item.name)).replaceAll('\\', '/'));
+}
+
+function selecionar(arquivos: string[]) {
+  const fichas = arquivos.filter(a => a.endsWith('/index.html'))
+    .map(a => '/' + a.slice(0, -'/index.html'.length))
+    .filter(a => FICHA.test(a) && !FIXAS.includes(a))
+    .map(rota => ({ rota, ordem: createHash('sha256').update('indagatrix-15:' + rota).digest('hex') }))
+    .sort((a, b) => a.ordem.localeCompare(b.ordem))
+    .slice(0, 20).map(x => x.rota);
+  return [...FIXAS, ...fichas];
+}
+
+export function amostra(dist: string) {
+  return selecionar(arquivosDo(dist));
+}
+
+function temImport(css: string) {
+  return /@import\b/i.test(css.replace(/\/\*[\s\S]*?\*\//g, ''));
+}
+
+export function conferir(dist: string, rotas?: string[], limites = LIMITES) {
+  const arquivos = arquivosDo(dist);
+  const erros: string[] = [];
+  const medidas: { rota: string; gzip: number; nos: number }[] = [];
+  const busca = arquivos.filter(a => a.startsWith('busca/')).length;
+  if (arquivos.length > limites.arquivos) erros.push('Limite de arquivos do site: ' + arquivos.length + ' > ' + limites.arquivos);
+  if (busca > limites.busca) erros.push('Limite de arquivos da busca: ' + busca + ' > ' + limites.busca);
+
+  const paginas = rotas ?? selecionar(arquivos);
+  // Casos conhecidos de páginas muito grandes também entram na verificação.
+  for (const rota of ['/regime-tarifario/VI', '/ncm/capitulo/84']) {
+    if (!rotas && existsSync(join(dist, rota, 'index.html')) && !paginas.includes(rota)) paginas.push(rota);
+  }
+
+  for (const rota of paginas) {
+    const caminho = join(dist, rota, 'index.html');
+    if (!existsSync(caminho)) {
+      erros.push('Página ausente: ' + rota);
+      continue;
+    }
+    const html = readFileSync(caminho, 'utf8');
+    const gzip = gzipSync(html).length;
+    const $ = load(html);
+    const nos = $('*').length;
+    medidas.push({ rota, gzip, nos });
+    if (gzip >= limites.gzip) erros.push(rota + ': HTML gzip ' + gzip + ' >= ' + limites.gzip + ' bytes');
+    if (nos >= limites.nos) erros.push(rota + ': nós no DOM ' + nos + ' >= ' + limites.nos);
+  }
+
+  for (const arquivo of arquivos) {
+    if (arquivo.endsWith('.css')) {
+      if (temImport(readFileSync(join(dist, arquivo), 'utf8'))) erros.push(arquivo + ': @import em CSS');
+    } else if (arquivo.endsWith('.html')) {
+      const html = readFileSync(join(dist, arquivo), 'utf8');
+      for (const [, css] of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+        if (temImport(css!)) {
+          erros.push(arquivo + ': @import em CSS inline');
+          break;
+        }
+      }
+    }
+  }
+  return { codigo: erros.length ? 1 : 0, erros, medidas, arquivos: arquivos.length, busca };
+}
+
+if (import.meta.main) {
+  const { values } = parseArgs({ options: {
+    dist: { type: 'string', default: 'site/dist' },
+    lighthouse: { type: 'boolean', default: false },
+  } });
+  if (values.lighthouse) {
+    const config = JSON.parse(readFileSync('lighthouserc.json', 'utf8'));
+    config.ci.collect.staticDistDir = values.dist;
+    config.ci.collect.url = amostra(values.dist).map(rota => 'http://localhost' + rota + (rota === '/' ? '' : '/'));
+    mkdirSync('saida', { recursive: true });
+    writeFileSync('saida/lighthouserc.json', JSON.stringify(config, null, 2) + '\n', 'utf8');
+  } else {
+    const resultado = conferir(values.dist);
+    console.log('Arquivos do site:', resultado.arquivos, '· busca:', resultado.busca);
+    console.table(resultado.medidas);
+    for (const erro of resultado.erros) console.error(erro);
+    process.exitCode = resultado.codigo;
+  }
+}

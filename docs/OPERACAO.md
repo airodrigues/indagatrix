@@ -14,6 +14,12 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 | Domínios | `indagatrix.com.br` e `indagatrix.com` são do usuário; ligar só no lançamento (plano 6) |
 | Runner self-hosted (só se alguma fonte bloquear a nuvem) | não necessário até agora |
 
+## CI (Tarefa 15)
+
+- `.github/workflows/ci.yml` roda em push e pull request no Ubuntu com Node 26 e pnpm do projeto. Instalação congelada, tipos, testes, importação offline em pasta temporária, base versionada, build, orçamentos, Playwright (Chromium + axe) e Lighthouse mobile.
+- A cobertura dos sitemaps continua sendo local. O workflow guarda relatórios do Playwright e do Lighthouse como artefatos.
+- Dependabot semanal para npm e actions. A execução remota aguarda o repositório GitHub da Tarefa 16.
+
 ## Rotina do usuário
 
 - Todo dia útil, se houver PR `atualizacao/AAAA-MM-DD`: ler o resumo e fazer o merge, ou comentar o problema.

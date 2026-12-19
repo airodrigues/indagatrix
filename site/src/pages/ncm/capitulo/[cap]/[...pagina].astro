@@ -1,0 +1,32 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Hierarquia from '../../../../components/Hierarquia.astro';
+import Paginacao from '../../../../components/Paginacao.astro';
+import { pt } from '../../../../i18n/pt.ts';
+import { consultar, vigente } from '../../../../lib/dados.ts';
+import { secaoDoCapitulo } from '../../../../lib/ficha-ncm.ts';
+import { ncm as fmt } from '../../../../lib/formato.ts';
+import { LINHAS_LISTA as POR_PAGINA } from '../../../../lib/paginacao.ts';
+export function getStaticPaths() {
+  return consultar<{ codigo: string }>('SELECT DISTINCT codigo FROM ncm WHERE length(codigo) = 2').flatMap(r => {
+    const itens = consultar<{ codigo: string; descricao: string }>("SELECT codigo, descricao FROM ncm_vigente WHERE codigo LIKE ? || '%' AND length(codigo) IN (4, 8) ORDER BY codigo", r.codigo);
+    const paginas = Math.max(1, Math.ceil(itens.length / POR_PAGINA));
+    return Array.from({ length: paginas }, (_, i) => ({
+      params: { cap: r.codigo, pagina: i ? `pagina/${i + 1}` : undefined },
+      props: { itens: itens.slice(i * POR_PAGINA, (i + 1) * POR_PAGINA), pagina: i + 1, paginas },
+    }));
+  });
+}
+const { cap } = Astro.params as { cap: string };
+const c = vigente<{ descricao: string; codigo: string }>('ncm', cap);
+const { itens, pagina, paginas } = Astro.props;
+---
+<Base titulo={`${pt.ncm.capitulo} ${cap} — ${c?.descricao ?? ''}`}>
+  <Hierarquia secao={secaoDoCapitulo(cap) as any} atual={`${pt.ncm.capitulo} ${cap}`} />
+  <h1>{pt.ncm.capitulo} {cap} — {c?.descricao}</h1>
+  <table><tbody>{itens.map((i) => i.codigo.length === 4
+    ? <tr class="pos"><th scope="row" colspan="2">{fmt(i.codigo)} {i.descricao}</th></tr>
+    : <tr><td><a class="codigo" href={`/ncm/${i.codigo}`}>{fmt(i.codigo)}</a></td><td>{i.descricao}</td></tr>)}</tbody></table>
+  <Paginacao base={`/ncm/capitulo/${cap}`} pagina={pagina} paginas={paginas} />
+</Base>
+<style>.pos th { color: var(--ink); padding-top: 0.9rem; }</style>

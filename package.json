@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.18.0",
-  "engines": { "node": ">=26" },
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "test": "vitest run",
     "verificar": "tsc -b --noEmit",
@@ -17,6 +19,7 @@
     "modelos": "node ferramentas/modelos-manuais.ts"
   },
   "devDependencies": {
+    "@lhci/cli": "0.18.0",
     "@types/node": "26.6.12",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

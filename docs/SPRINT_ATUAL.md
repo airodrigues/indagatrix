@@ -23,7 +23,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 12 | Páginas gerais e SEO | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 42 verdes (favoritos com recarga, atualizações com filtro, fonte "falhou" com mensagem, 404, JSON-LD, sitemaps, `_headers`, 10 combinações de aparência na capa e na ficha reais); `pnpm test` → 64; `pnpm verificar` → exit 0. Build real: ver registro de sessões |
 | 13 | Busca | testado | Codex, 19/12/2026 | 46.009 destinos, 1.999 JSON. Primeira busca por `2203` no Edge com base real transferiu 3.375 bytes. |
 | 14 | Verificação de cobertura | testado | Codex, 19/12/2026 | `pnpm cobertura` → exit 1, 496 ausências sem justificativa. Ver resultado abaixo. |
-| 15 | Orçamentos e CI | pendente | | |
+| 15 | Orçamentos e CI | testado | Codex, 19/12/2026 | 76 Vitest, 51 Playwright, orçamentos verdes. CI remoto pendente. Lighthouse local normal falhou por injeção do Kaspersky; diagnóstico das 25 URLs passou. |
 | 16 | Robô, publicação e prévia privada | pendente | | |
 | 17 | Fechamento do plano | pendente | | |
 
@@ -46,9 +46,9 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-**Tarefa 15 (orçamentos e CI)**, na branch `plano-1`. O build real já inclui a busca, com 2.000 arquivos em `site/dist/busca/` contando o HTML. A cobertura roda só localmente e precisa estar verde na Tarefa 17.
+**Tarefa 16 (robô, publicação e prévia privada)**, na branch `plano-1`. Criar os workflows e realizar os passos de infraestrutura em `OPERACAO.md`. O CI da Tarefa 15 está versionado e precisa ser executado no GitHub quando o repositório estiver disponível. O build real passou nos orçamentos.
 
-Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". Ajustes de orçamento anotados para a Tarefa 15: paginar `/regime-tarifario/VI` (12.801 nós) e capítulos grandes (cap. 84).
+Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". A cobertura continua com 496 ausências sem justificativa e precisa estar verde na Tarefa 17.
 
 ## Cobertura real da Tarefa 14
 
@@ -96,3 +96,4 @@ Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O
 | 2026-12-19 | Claude Code (sessão lateral) | Esboços aprovados pelo usuário; Tarefas 10, 11 e 12 testadas e commitadas. | Build real: 46.246 páginas em 10 min 45 s, 46.278 arquivos, 13 sitemaps (o de medicamentos tem 2 MB), sem erro; e2e 42 verdes; `pnpm test` 64 verdes; `pnpm verificar` exit 0 |
 | 2026-12-19 | Codex | Tarefa 13, índice e busca no navegador. Astro dev + Playwright com SQLite real, todos os destinos conferidos contra o dist da Tarefa 12. Build estático apenas com fixture. Sem publicação. | `pnpm test` 68 verdes, `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` exit 0, `pnpm --filter @indagatrix/site e2e` 45 verdes. Edge a 390 px, consultas frias “50” 6.926 bytes, “cervejas” 176.032 e “chocolate” 164.545. Simulação local dos 98.887 radicais isolados com gzip + 300 bytes por requisição, máximo 190.830 bytes. Sem compressão algumas consultas de texto passam de 300 KB. Combinações arbitrárias e transferência na Cloudflare não validadas. |
 | 2026-12-19 | Codex | Tarefa 14, verificador local e relatório real. Comparação por rota, sem validar equivalência fiscal entre identificadores diferentes. | `pnpm test` 72 verdes, incluindo 4 de cobertura. `pnpm verificar` exit 0. `pnpm base` e `pnpm site:build` exit 0, 46.247 páginas em 13 min 25 s. `pnpm cobertura` exit 1 pelas ausências acima. |
+| 2026-12-19 | Codex | Tarefa 15, orçamentos, paginação, CI e Dependabot. Conferência de todas as linhas paginadas de seis casos grandes contra SQLite. | `pnpm install --frozen-lockfile`, `pnpm verificar` e tsc do site exit 0; `pnpm test` 76 verdes, Playwright 51 verdes; importação offline temporária → 11 ok, 5 sem-fonte, exit 0. `pnpm site:build` 47.144 páginas em 11 min 34 s, `pnpm orcamentos` exit 0 (49.176 arquivos, busca 2.000, máximo 9.236 bytes gzip e 1.028 elementos em 27 páginas). Cobertura permaneceu com 496 ausências. Lighthouse mobile normal da capa real: 2.106 ms, exit 1, script do Kaspersky injetado no HTTP local. Auditoria diagnóstica de 25 URLs bloqueando apenas essa requisição no navegador do teste: máximo 1.383 ms, exit 0 (`saida/lighthouse-local/manifest.json`). Configuração normal do CI permanece sem bloqueio. GitHub CI ainda não executado (sem remoto); astro check pendente de compatibilidade com TS 7.1. |

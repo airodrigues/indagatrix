@@ -3,11 +3,11 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { getCACertificates, setDefaultCACertificates } from 'node:tls';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { hojeBrasilia } from '@indagatrix/nucleo';
+import { hojeBrasilia, SITUACOES_PROBLEMA } from '@indagatrix/nucleo';
 import { rodar } from './orquestrador.ts';
 import { importadores } from './registro.ts';
 import { resumoMarkdown } from './resumo.ts';
-import type { Importador } from './tipos.ts';
+import { ErroSemFonte, type Importador } from './tipos.ts';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const fixtures = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'test', 'fixtures');
@@ -29,6 +29,7 @@ function offline(imp: Importador): Importador {
     baixar: async () => {
       const dir = join(fixtures, imp.id);
       const nome = existsSync(dir) ? readdirSync(dir).sort().find((n) => n.startsWith('bruto')) : undefined;
+      if (!nome && imp.id.startsWith('manual-')) throw new ErroSemFonte('planilha manual sem fixture offline');
       if (!nome) throw new Error(`sem fixture bruto* em ${dir}`);
       return { bytes: new Uint8Array(readFileSync(join(dir, nome))), url: `fixture:${imp.id}/${nome}`, extensao: extname(nome).slice(1) || 'bin' };
     },
@@ -68,3 +69,4 @@ const r = await rodar(lista, {
   log: (m) => console.error(m),
 });
 console.log(resumoMarkdown(r));
+if (values.offline && Object.values(r.fontes).some(f => SITUACOES_PROBLEMA.includes(f.situacao))) process.exitCode = 1;

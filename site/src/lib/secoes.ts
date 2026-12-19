@@ -11,7 +11,7 @@ export interface Ficha {
   rotulo: string;
   titulo: string;
   campos?: [string, Celula][];
-  tabela?: { cabecalho: string[]; linhas: Celula[][]; total?: number };
+  tabela?: { cabecalho: string[]; linhas: Celula[][] };
   ato?: string;
   desde?: string;
 }
@@ -29,7 +29,6 @@ export interface Secao {
 type L = Record<string, string>;
 const q = (t: string, ...p: string[]) => consultar<L>(t, ...p);
 const ncmLink = (n: string): Celula => ({ href: `/ncm/${n}`, texto: fmtNcm(n), codigo: true });
-const LIMITE_TABELA = 200;
 const agrupar = (linhas: L[], campo: string) => {
   const m = new Map<string, L[]>();
   for (const l of linhas) m.set(l[campo]!, [...(m.get(l[campo]!) ?? []), l]);
@@ -70,7 +69,7 @@ export const SECOES: Secao[] = [
       return [...agrupar(q('SELECT * FROM producao_nacional_vigente ORDER BY ncm, consulta_publica, modelo'), 'ncm')].map(([ncm, ls]) => ({
         codigo: ncm, rotulo: 'Produção nacional', titulo: `${fmtNcm(ncm)} — ${d.get(ncm) ?? ''}`,
         campos: [['NCM', ncmLink(ncm)]],
-        tabela: { cabecalho: ['Consulta pública', 'Mercadoria', 'Fabricante', 'Marca', 'Modelo', 'Há fabricante nacional'], linhas: ls.slice(0, LIMITE_TABELA).map((l) => [l.consulta_publica!, l.descricao!.length > 240 ? `${l.descricao!.slice(0, 240)}…` : l.descricao!, l.fabricante!, l.marca!, l.modelo!, l.fabricante_nacional === 'sim' ? 'sim' : '']), total: ls.length },
+        tabela: { cabecalho: ['Consulta pública', 'Mercadoria', 'Fabricante', 'Marca', 'Modelo', 'Há fabricante nacional'], linhas: ls.map((l) => [l.consulta_publica!, l.descricao!.length > 240 ? `${l.descricao!.slice(0, 240)}…` : l.descricao!, l.fabricante!, l.marca!, l.modelo!, l.fabricante_nacional === 'sim' ? 'sim' : '']) },
       }));
     },
   },
@@ -98,7 +97,7 @@ export const SECOES: Secao[] = [
         return {
           codigo: a.codigo!, rotulo: 'Atributo da Duimp', titulo: `${a.codigo} — ${a.nome}`, desde: a.efetivo_inicio,
           campos: [['Forma de preenchimento', a.forma_preenchimento!], ['Órgãos', a.orgaos!], ['NCMs que usam', String(u.length)]],
-          tabela: { cabecalho: ['NCM', 'Modalidade', 'Obrigatório'], linhas: u.slice(0, LIMITE_TABELA).map((l) => [ncmLink(l.ncm!), l.modalidade!, l.obrigatorio === 'sim' ? 'sim' : 'não']), total: u.length },
+          tabela: { cabecalho: ['NCM', 'Modalidade', 'Obrigatório'], linhas: u.map((l) => [ncmLink(l.ncm!), l.modalidade!, l.obrigatorio === 'sim' ? 'sim' : 'não']) },
         };
       });
     },

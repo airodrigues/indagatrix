@@ -12,6 +12,10 @@ Só aprendizados reutilizáveis. Formato: **problema** · causa raiz · correç�
 
 ## Deste projeto
 
+- **Modo offline marcava planilhas manuais ausentes como falhas** (19/12/2026) · O substituto de download exigia fixture de todas as fontes, inclusive manuais sem dado, e o CLI retornava 0 mesmo com erro capturado. A ausência de fixture manual agora usa `ErroSemFonte` e falhas reais retornam 1 em modo offline; o teste usa pasta temporária.
+- **Constante local indefinida em `getStaticPaths`** (19/12/2026) · Astro executa a função isolada das demais variáveis da página. Os limites das listas foram movidos para um módulo importado e testados no build da fixture.
+- **LCP local influenciado por script injetado pelo antivírus** (19/12/2026) · O Chrome mediu 2.106 ms na capa e o relatório mostrou cerca de 1.350 ms de bloqueio por um script do Kaspersky ausente do HTML gerado. Uma auditoria diagnóstica com bloqueio dessa requisição somente no navegador de teste mediu até 1.383 ms nas 25 URLs. Conferir recursos externos no relatório antes de alterar o site. Manter a auditoria normal no CI e não alterar a configuração do antivírus.
+
 - **Busca acima de 300 KB mesmo com 50 resultados** (19/12/2026) · As fichas de “chocolate” ocupavam vários lotes de 2.000 e exigiam 318 KB com gzip. O prefixo GGREM 50 sozinho passava de 1 MB sem compressão. O cliente passou a ler partes de 100 fichas quando os resultados atravessam lotes e a seguir os dígitos adicionais das fatias grandes. Medir também termos dispersos e códigos concentrados na base real, pois a fixture pequena não reproduz esses casos.
 
 1. **Cobertura de fonte afirmada sem abrir o arquivo** (19/12/2026) · Afirmei que a NFS-e Nacional "só cobre quem aderiu" sem conferir a página de alíquotas de ISSQN. Depois quase repeti o erro no sentido oposto, ao aceitar o texto da página ("todos os 5.571 municípios") sem medir · Abri o zip e medi: 5.341 municípios (sem DF), 333 serviços e vigência declarada · Nunca descreva cobertura, formato ou campos de uma fonte sem abrir o arquivo real. Registre a medição em `fontes/<id>.md`.

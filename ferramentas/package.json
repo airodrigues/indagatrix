@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@indagatrix/importadores": "workspace:*",
-    "@indagatrix/nucleo": "workspace:*"
+    "@indagatrix/nucleo": "workspace:*",
+    "cheerio": "1.2.0"
   }
 }

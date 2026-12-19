@@ -1,0 +1,22 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+for (const rota of ['/cest/0302100', '/tipi/', '/atualizacoes/', '/regime-tarifario/VI', '/busca?q=cerveja']) {
+  test(`WCAG 2.2 AA em ${rota}`, async ({ page }) => {
+    await page.goto(rota);
+    if (rota.startsWith('/busca')) await expect(page.locator('[data-resultados] a').first()).toBeVisible();
+    const resultado = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(resultado.violations.map(v => ({ id: v.id, alvos: v.nodes.map(n => n.target) }))).toEqual([]);
+  });
+}
+
+test('anexo grande mantém todos os itens acessíveis por páginas', async ({ page }) => {
+  await page.goto('/regime-tarifario/VI');
+  await expect(page.locator('.bloco table').first().locator('tbody tr')).toHaveCount(100);
+  expect(await page.locator('body *').count()).toBeLessThan(1500);
+  await page.getByRole('link', { name: /próxima/i }).click();
+  await expect(page.locator('.bloco table').first().locator('tbody tr')).toHaveCount(1);
+  await expect(page.getByText('Item 101')).toBeVisible();
+  await page.getByRole('link', { name: /anterior/i }).click();
+  await expect(page).toHaveURL(/\/regime-tarifario\/VI\/?$/);
+});

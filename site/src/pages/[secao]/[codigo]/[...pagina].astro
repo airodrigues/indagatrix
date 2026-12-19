@@ -1,15 +1,24 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Celula from '../../components/Celula.astro';
-import Origem from '../../components/Origem.astro';
-import Transparencia from '../../components/Transparencia.astro';
-import { fonteOu } from '../../lib/ficha-ncm.ts';
-import { data } from '../../lib/formato.ts';
-import { SECOES, type Ficha, type Secao } from '../../lib/secoes.ts';
+import Base from '../../../layouts/Base.astro';
+import Celula from '../../../components/Celula.astro';
+import Origem from '../../../components/Origem.astro';
+import Transparencia from '../../../components/Transparencia.astro';
+import Paginacao from '../../../components/Paginacao.astro';
+import { fonteOu } from '../../../lib/ficha-ncm.ts';
+import { data } from '../../../lib/formato.ts';
+import { SECOES, type Ficha, type Secao } from '../../../lib/secoes.ts';
+import { LINHAS_FICHA as POR_PAGINA } from '../../../lib/paginacao.ts';
 export function getStaticPaths() {
-  return SECOES.flatMap((s) => s.fichas().map((f) => ({ params: { secao: s.id, codigo: f.codigo }, props: { s, f } })));
+  return SECOES.flatMap(s => s.fichas().flatMap(f => {
+    const paginas = Math.max(1, Math.ceil((f.tabela?.linhas.length ?? 0) / POR_PAGINA));
+    return Array.from({ length: paginas }, (_, i) => ({
+      params: { secao: s.id, codigo: f.codigo, pagina: i ? `pagina/${i + 1}` : undefined },
+      props: { s, f, pagina: i + 1, paginas },
+    }));
+  }));
 }
-const { s, f } = Astro.props as { s: Secao; f: Ficha };
+const { s, f, pagina, paginas } = Astro.props as { s: Secao; f: Ficha; pagina: number; paginas: number };
+const linhas = f.tabela?.linhas.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA) ?? [];
 const fontes = s.fontes.map(fonteOu).filter((x) => x !== undefined);
 const principal = fontes[0];
 ---
@@ -23,9 +32,10 @@ const principal = fontes[0];
     <section class="cartao bloco">
       <table>
         <thead><tr>{f.tabela.cabecalho.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-        <tbody>{f.tabela.linhas.map((l) => <tr>{l.map((c) => <td><Celula c={c} /></td>)}</tr>)}</tbody>
+        <tbody>{linhas.map((l) => <tr>{l.map((c) => <td><Celula c={c} /></td>)}</tr>)}</tbody>
       </table>
-      {f.tabela.total && f.tabela.total > f.tabela.linhas.length && <p class="mudo">Mostrando {f.tabela.linhas.length} de {f.tabela.total}.</p>}
+      {paginas > 1 && <p class="mudo">Mostrando {(pagina - 1) * POR_PAGINA + 1}–{(pagina - 1) * POR_PAGINA + linhas.length} de {f.tabela.linhas.length}.</p>}
+      <Paginacao base={`/${s.id}/${f.codigo}`} pagina={pagina} paginas={paginas} />
     </section>
   )}
   <Transparencia fontes={fontes} inicio={fontes.reduce((m, x) => (x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m), '')} />

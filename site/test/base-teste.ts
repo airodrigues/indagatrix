@@ -57,6 +57,10 @@ export function gerarBaseTeste(): string {
   ]);
   csv('regime_tarifario', ['anexo', 'ncm', 'ex', 'descricao', 'aliquota', 'quota', 'unidade_quota', 'inicio'], [
     { ...ctl('IV+22030000++2026-01-21+x', { fonte: 'gecex-regime-tarifario', ato: 'Resolução Gecex nº 846', vigencia_inicio: '2026-01-21', vigencia_fim: '2027-01-20' }), anexo: 'IV', ncm: '22030000', ex: '', descricao: 'Teste', aliquota: '0', quota: '100', unidade_quota: 'Toneladas', inicio: '2026-01-21' },
+    ...Array.from({ length: 101 }, (_, i) => {
+      const ex = String(i + 1).padStart(3, '0');
+      return { ...ctl('VI+22030000+' + ex, { fonte: 'gecex-regime-tarifario' }), anexo: 'VI', ncm: '22030000', ex, descricao: 'Item ' + ex, aliquota: '0', quota: '', unidade_quota: '', inicio: '' };
+    }),
   ]);
   csv('atributo_duimp', ['codigo', 'nome', 'forma_preenchimento', 'orgaos'], [{ ...ctl('ATT_1', { fonte: 'siscomex-atributos-duimp', vigencia_inicio: '2023-11-06' }), codigo: 'ATT_1', nome: 'Atributo de teste', forma_preenchimento: 'TEXTO', orgaos: 'MAPA' }]);
   csv('atributo_duimp_ncm', ['ncm', 'codigo', 'modalidade', 'obrigatorio'], [{ ...ctl('22030000+ATT_1+Importação', { fonte: 'siscomex-atributos-duimp' }), ncm: '22030000', codigo: 'ATT_1', modalidade: 'Importação', obrigatorio: 'sim' }]);
