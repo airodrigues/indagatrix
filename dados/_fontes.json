@@ -231,5 +231,17 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "cfd056f40a0c9b8c0af4cc12bcf3792f89c3a06914b4fb12a6f592baf0e4b495",
     "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json"
+  },
+  "svrs-cclasstrib": {
+    "formato": "html",
+    "id": "svrs-cclasstrib",
+    "nome": "CST IBS/CBS e cClassTrib — SVRS",
+    "orgao": "SVRS",
+    "registros": 209,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "ec25840e74f1b220d2b4f5c4a1bcd20a53cca4c225186a07ceba3b91feffbd6e",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Cff/ClassificacaoTributaria"
   }
 }

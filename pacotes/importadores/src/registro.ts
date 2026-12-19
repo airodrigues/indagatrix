@@ -4,6 +4,7 @@ import { importadorConfazCest } from './fontes/confaz-cest.ts';
 import { importadorConfazCfop } from './fontes/confaz-cfop.ts';
 import { importadorConfazCst } from './fontes/confaz-cst.ts';
 import { importadorRfbCst, manualCstFederal } from './fontes/rfb-cst.ts';
+import { importadorSvrsCclassTrib } from './fontes/svrs-cclasstrib.ts';
 import { importadorGecexCorrelacao } from './fontes/gecex-correlacao.ts';
 import { importadorSecexProducaoNacional } from './fontes/secex-producao-nacional.ts';
 import { importadorAtributosDuimp } from './fontes/siscomex-atributos-duimp.ts';
@@ -20,4 +21,4 @@ import type { Importador } from './tipos.ts';
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal];
 
 /** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
-export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst];
+export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib];

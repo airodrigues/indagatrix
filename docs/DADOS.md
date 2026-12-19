@@ -23,7 +23,9 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `producao_nacional` | `producao_nacional.csv` | ncm+modelo+consulta | secex-producao-nacional | 36272 | importado em 19/12/2026 |
 | `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |
 | `cfop` | `cfop.csv` | codigo+inicio | confaz-cfop | 696 | importado em 19/12/2026 |
-| `cst` | `cst-<sistema>.csv` | sistema+tabela+codigo+inicio | confaz-cst, rfb-cst-manual | 467 | importado em 19/12/2026 |
+| `cst` | `cst-<sistema>.csv` | sistema+tabela+codigo+inicio | confaz-cst, rfb-cst-manual, svrs-cclasstrib | 485 | importado em 19/12/2026 |
+| `cst_ibs_cbs` | `cst_ibs_cbs.csv` | codigo+inicio | svrs-cclasstrib | 18 | importado em 19/12/2026 |
+| `cclasstrib` | `cclasstrib.csv` | codigo+inicio | svrs-cclasstrib | 173 | importado em 19/12/2026 |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -42,4 +44,5 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `producao_nacional`: a presença de contato na coluna Fabricante Nacional é armazenada apenas como indicativo. O recorte de teste foi sanitizado para remover contato e metadados pessoais.
 - `antidumping`: identificadores mantidos da fonte oficial. A correspondência entre slugs de inventários distintos permanece pendente de conferência.
 - `cfop`: 6 grupos, 70 subgrupos, 619 códigos de operação e uma redação de operação encerrada; a chave inclui o início declarado da redação. Consultar as versões por `codigo`, usando a vigência efetiva, e distinguir os agrupamentos das operações pelo `nivel`. Detalhes em [fontes/confaz-cfop.md](fontes/confaz-cfop.md).
-- `cst`: 249 redações vigentes e 218 encerradas. ICMS distingue `origem`, `tributacao` (componentes A e B) e `composto` (ABB, vigência na interseção das versões); CSOSN, IPI, PIS e COFINS usam `situacao`. As páginas devem consultar por sistema, tabela e código, com o intervalo efetivo da redação. A partição `ibs-cbs` fica disponível para a Tarefa 4. Ver [CONFAZ](fontes/confaz-cst.md) e [RFB](fontes/rfb-cst-manual.md).
+- `cst`: 267 redações vigentes e 218 encerradas. ICMS distingue `origem`, `tributacao` (componentes A e B) e `composto` (ABB, vigência na interseção das versões); CSOSN, IPI, PIS, COFINS e IBS/CBS usam `situacao`. As páginas devem consultar por sistema, tabela e código, com o intervalo efetivo da redação. Ver [CONFAZ](fontes/confaz-cst.md), [RFB](fontes/rfb-cst-manual.md) e [SVRS](fontes/svrs-cclasstrib.md).
+- `cst_ibs_cbs` complementa somente os CST do sistema `ibs-cbs`, com os oito indicadores e datas originais da SVRS (vínculo por código e início). `cclasstrib` tem 170 classificações vigentes e três encerradas; vincula-se ao CST do sistema `ibs-cbs` pelo campo `cst`. Buscar a redação pelo código e intervalo efetivo; indicadores `sim`/`nao`/vazio, percentuais em texto (`0` preservado). `nro_anexo` é o identificador original, cuja relação detalhada será importada na Tarefa 7. Ver [ficha SVRS](fontes/svrs-cclasstrib.md).

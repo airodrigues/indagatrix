@@ -36,7 +36,7 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| — | cClassTrib + CST IBS/CBS | — | — | **[eu]**. JSON encontrado no HTML oficial SVRS F004 |
+| — | cClassTrib + CST IBS/CBS | — | — | SVRS F004 importado e validado; ver [ficha](fontes/svrs-cclasstrib.md) |
 | 🔴 | Anexos da LC 214 | Texto legal atualizado e confirmação das relações | anexo, item, NCM/NBS, classificação e condições/restrições | Relações presentes em F004; API F186 retornou 403; conferir com F115 e atos oficiais |
 | — | cCredPres | — | — | **[eu]**. Tabela HTML F058 reconhecida |
 | — | cIndOp | — | — | **[eu]**. XLSX do Anexo VII NFS-e (F050) baixado |

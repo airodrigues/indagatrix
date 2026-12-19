@@ -88,6 +88,40 @@ export const cst = {
   arquivos: sistemasCst.options.map(arquivoCst),
 };
 
+const indicadorCst = z.enum(['sim', 'nao', '']);
+const indicadoresCstIbsCbs = ['ind_exige_trib', 'ind_monofasica', 'ind_reducao_aliq', 'ind_diferimento', 'ind_reducao_bc', 'ind_transferencia_cred', 'ind_cred_pres_ibs_zfm', 'ind_ajuste_compet'] as const;
+
+/** Detalhes específicos do IBS/CBS vinculados ao catálogo CST por código e início. */
+export const cstIbsCbs = definir({
+  nome: 'cst_ibs_cbs',
+  campos: ['codigo', 'inicio', 'inicio_fonte', 'fim_fonte', 'publicacao_fonte', 'inclusao_fonte', ...indicadoresCstIbsCbs] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: { codigo: digitos(3, 3), inicio: z.iso.date(), ...Object.fromEntries(indicadoresCstIbsCbs.map((c) => [c, indicadorCst])) },
+});
+
+const indicadoresClassTrib = [
+  'ind_trib_regular', 'ind_permite_cred_pres', 'ind_mono_retem', 'ind_mono_ret', 'ind_mono_dif', 'ind_mono_val',
+  'ind_estorno_cred', 'ind_pbio_diferenca', 'possui_ind_dfe', 'ind_nfe', 'ind_nfce', 'ind_cte', 'ind_cte_os',
+  'ind_bpe', 'ind_nf3e', 'ind_nfcom', 'ind_nfse', 'ind_bpe_tm', 'ind_bpe_ta', 'ind_nfag', 'ind_nfse_via',
+  'ind_nfe_abi', 'ind_nfgas', 'ind_dere', 'ind_dir', 'ind_duimp',
+] as const;
+
+export const cclasstrib = definir({
+  nome: 'cclasstrib',
+  campos: [
+    'codigo', 'cst', 'inicio', 'descricao', 'descricao_reduzida', 'reducao_ibs', 'reducao_cbs', 'tipo_aliquota',
+    'tipo_receita_bruta_sn', 'tipo_doacao', 'nro_anexo', 'url_legislacao', 'texto_reg_ibs', 'texto_reg_cbs',
+    'inicio_fonte', 'fim_fonte', 'publicacao_fonte', 'inclusao_fonte', ...indicadoresClassTrib,
+  ] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: {
+    codigo: digitos(6, 6), cst: digitos(3, 3), inicio: z.iso.date(), reducao_ibs: aliquota, reducao_cbs: aliquota,
+    tipo_aliquota: z.enum(['1', '2', '3', '4', '5', '']), tipo_receita_bruta_sn: z.enum(['0', '1', '2', '3', '4', '5', '9', '']),
+    tipo_doacao: z.enum(['0', '1', '2', '']), nro_anexo: z.string().regex(/^\d*$/),
+    ...Object.fromEntries(indicadoresClassTrib.map((c) => [c, indicadorCst])),
+  },
+});
+
 export const monofasicoNcm = definir({
   nome: 'monofasico_ncm',
   campos: ['ncm_prefixo', 'regime', 'lei', 'artigo'] as const,
@@ -200,5 +234,5 @@ export const registroMedicamento = definir({
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
-  medicamento, registroMedicamento, cfop, cst,
+  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib,
 ];

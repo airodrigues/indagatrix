@@ -10,6 +10,7 @@ import { resumoMarkdown } from '../src/resumo.ts';
 import { ErroSemFonte, type Importador } from '../src/tipos.ts';
 import { importadorConfazCst } from '../src/fontes/confaz-cst.ts';
 import { importadorRfbCst } from '../src/fontes/rfb-cst.ts';
+import { importadorSvrsCclassTrib } from '../src/fontes/svrs-cclasstrib.ts';
 
 type Ncm = { codigo: string; descricao: string };
 const tabelaNcm: DefinicaoTabela<Ncm> = {
@@ -69,6 +70,27 @@ const dois = json([
 ]);
 
 describe('rodar', () => {
+  test('SVRS grava CST, detalhes e cClassTrib sem alterar os cinco sistemas anteriores', async () => {
+    const confaz = readFileSync(new URL('./fixtures/confaz-cst/bruto.html', import.meta.url), 'utf8');
+    const svrs = readFileSync(new URL('./fixtures/svrs-cclasstrib/bruto.html', import.meta.url), 'utf8');
+    const bytes = readFileSync(new URL('./fixtures/rfb-cst-manual/bruto.xlsx', import.meta.url));
+    const federal = { ...importadorRfbCst, baixar: async () => ({ bytes, url: 'fixture:rfb-cst', extensao: 'xlsx' }) };
+    const o = opcoes(fetchFalso([confaz, svrs]), { local: true });
+    await rodar([federal, importadorConfazCst], o);
+    const arquivos = ['icms', 'csosn', 'ipi', 'pis', 'cofins'].map((s) => join(o.dadosDir, `cst-${s}.csv`));
+    const antes = arquivos.map((a) => readFileSync(a));
+    const r = await rodar([importadorSvrsCclassTrib], o);
+    expect(r.fontes['svrs-cclasstrib']).toMatchObject({ situacao: 'ok', registros: 19 });
+    expect(arquivos.map((a) => readFileSync(a))).toEqual(antes);
+    const novos = ['cst-ibs-cbs.csv', 'cst_ibs_cbs.csv', 'cclasstrib.csv'].map((a) => join(o.dadosDir, a));
+    expect(novos.map((a) => lerCsv(a).length)).toEqual([5, 5, 9]);
+    const originais = novos.map((a) => readFileSync(a));
+    const falha = await rodar([importadorSvrsCclassTrib], { ...o, hoje: '2026-12-20', fetch: fetchFalso([svrs.replace('"IndNfe": true', '"IndNfe": 1')]) });
+    expect(falha.fontes['svrs-cclasstrib']?.situacao).toBe('extracao-falhou');
+    expect(novos.map((a) => readFileSync(a))).toEqual(originais);
+    expect(arquivos.map((a) => readFileSync(a))).toEqual(antes);
+  });
+
   test('fontes CST independentes preservam as partições dos outros sistemas em nova coleta', async () => {
     const html = readFileSync(new URL('./fixtures/confaz-cst/bruto.html', import.meta.url), 'utf8');
     const bytes = readFileSync(new URL('./fixtures/rfb-cst-manual/bruto.xlsx', import.meta.url));

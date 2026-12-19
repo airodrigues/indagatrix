@@ -15,7 +15,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 19/12/2026 | Inventário e formatos oficiais conferidos localmente; validação detalhada por fonte nas próximas tarefas. |
 | 2 | CFOP | validado | Codex, 19/12/2026 | 696 linhas importadas (619 operações vigentes, 76 agrupamentos e uma redação encerrada); 5 testes novos. Código 3217 pendente de fonte oficial. |
 | 3 | CST/CSOSN ICMS, IPI, PIS e COFINS | validado | Codex, 19/12/2026 | 467 redações importadas, 249 vigentes (225 códigos de situação/compostos e 24 componentes ICMS); 8 testes novos. |
-| 4 | CST IBS/CBS e cClassTrib | pendente | — | JSON estruturado em F004. |
+| 4 | CST IBS/CBS e cClassTrib | validado | Codex, 19/12/2026 | 18 CST, 18 detalhes e 173 classificações importadas (170 vigentes); 7 testes novos. |
 | 5 | cIndOp | pendente | — | XLSX oficial baixado. |
 | 6 | cCredPres | pendente | — | HTML F058 disponível. |
 | 7 | Anexos da LC 214 | pendente | — | Relações F004; texto legal e chaves a conferir. |
@@ -27,7 +27,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 
 ## Próximo passo
 
-Tarefa 4 (CST IBS/CBS e cClassTrib): reconhecer o JSON F004 e a versão oficial, usar a partição `cst-ibs-cbs.csv` para integrar os CST sem afetar os sistemas anteriores e importar as classificações. O roteiro inicial está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
+Tarefa 5 (cIndOp): reconhecer e importar o XLSX oficial do Anexo VII da NFS-e F050 (versão 1.03.00 NT009), baixado no reconhecimento inicial. Preservar códigos de seis dígitos, campos da operação e indicadores por documento. Ver [reconhecimento inicial](fontes/reconhecimento-plano-2.md).
 
 ## Pendências do Plano 2
 
@@ -64,6 +64,13 @@ Tarefa 4 (CST IBS/CBS e cClassTrib): reconhecer o JSON F004 e a versão oficial,
 - TDD: testes dirigidos falharam antes da implementação; partições separadas por sistema e leitura unificada no SQLite. `pnpm test` → 28 arquivos/96 testes (8 novos), exit 0; `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `pnpm importar --fonte 'confaz-cst,rfb-cst-manual' --local` → 387 + 80 inclusões, nenhuma rejeição; o mesmo comando com `--forcar` → sem mudança nas duas fontes. `pnpm base` → exit 0. Confronto do SQLite com os brutos: 153 registros diretos conferidos em códigos e textos, todos os 314 compostos com componentes válidos nos respectivos intervalos. Total 467, 249 vigentes e zero futuras ou chaves simultâneas duplicadas. Dos 230 destinos de situação tributária do inventário desta tarefa, 225 têm correspondente oficial no sistema esperado; as cinco diferenças seguem pendentes.
 - Atualizados dados, modelo manual, fontes, arquitetura da leitura das partições em `DADOS.md`, registro de erros e sprint. Nenhuma publicação ou execução remota. Próximo passo Tarefa 4.
+
+### 19/12/2026 — Codex — Tarefa 4
+
+- Reconhecido o literal JSON `dadosOriginais` em F004, corroborado pelo IT 2025.002 v1.71, de 30/10/2026 (indicadores DIR de 410003 e 410999). Extração com `JSON.parse`, validação de formato e vínculo CST/cClassTrib, sem executar scripts. Indicadores, percentuais, textos e referências legais preservados com datas originais. O campo legado `IndMonoDif` e os identificadores de anexo permanecem como observados no bruto; conferir regras atuais e relações de anexos nas tarefas correspondentes.
+- TDD: teste dirigido falhou na ausência do importador; depois 6 testes da SVRS e 1 teste de integração aprovados. `pnpm test` → exit 0, 29 arquivos/103 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte svrs-cclasstrib --local` → exit 0, 18 CST, 18 detalhes (`cst_ibs_cbs`) e 173 classificações (`cclasstrib`), sem rejeições. Mesmo comando com `--forcar` → sem mudança. `pnpm base` → exit 0. Confronto independente do JSON com o SQLite: 7.918 comparações de campos nos 209 registros, nenhuma diferença ou vínculo órfão, 170 classificações vigentes, três encerradas (`220001`, `220002`, `220003`), nenhuma futura. Normalizados os espaços finais das linhas de texto antes do commit; 865 textos/URLs reconferidos na base final. Os cinco CSVs CST anteriores ficaram idênticos; a cobertura de dados desta tarefa coincide integralmente com os inventários (18 e 173 códigos, incluindo histórico).
+- Atualizados os três CSVs, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha SVRS](fontes/svrs-cclasstrib.md) e sprint. A materialização de 4.728 relações de anexos fica na Tarefa 7 e as fichas estão previstas na Tarefa 10. Próximo passo Tarefa 5. Toda a execução foi local.
 
 ## Recomendações
 
