@@ -1,0 +1,19 @@
+{
+  "contagens": { "cest": 195, "cest_ncm": 247 },
+  "registros": {
+    "cest": [
+      { "dados": { "codigo": "0100100", "segmento": "01", "item": "1.0", "descricao": "Catalisadores em colmeia cerâmica ou metálica para conversão catalítica de gases de escape de veículos e outros catalisadores", "anexo": "II" }, "ato": "Convênio ICMS 142/2018" },
+      { "dados": { "codigo": "0104200", "segmento": "01", "item": "42.0", "descricao": "Depuradores por conversão catalítica de gases de escape", "anexo": "II" }, "ato": "Convênio ICMS 142/2018, alterado pelo Conv. ICMS 66/22", "vigencia_inicio": "2022-05-02" },
+      { "dados": { "codigo": "0301001", "segmento": "03", "item": "10.1", "descricao": "Refrigerante em embalagem pet", "anexo": "IV" }, "ato": "Convênio ICMS 142/2018, alterado pelo Conv. ICMS 150/20", "vigencia_inicio": "2021-06-01" },
+      { "dados": { "codigo": "0301101", "segmento": "03", "item": "11.1", "descricao": "Espumantes sem álcool", "anexo": "IV" }, "ato": "Convênio ICMS 142/2018" },
+      { "dados": { "codigo": "0302300", "segmento": "03", "item": "23.0", "descricao": "Chope", "anexo": "IV" }, "ato": "Convênio ICMS 142/2018" }
+    ],
+    "cest_ncm": [
+      { "dados": { "cest": "0100100", "ncm_prefixo": "38151210" }, "ato": "Convênio ICMS 142/2018" },
+      { "dados": { "cest": "0100100", "ncm_prefixo": "38151290" }, "ato": "Convênio ICMS 142/2018" },
+      { "dados": { "cest": "0301001", "ncm_prefixo": "22021000" }, "ato": "Convênio ICMS 142/2018, alterado pelo Conv. ICMS 150/20", "vigencia_inicio": "2021-06-01" },
+      { "dados": { "cest": "0301001", "ncm_prefixo": "22029900" }, "ato": "Convênio ICMS 142/2018, alterado pelo Conv. ICMS 150/20", "vigencia_inicio": "2021-06-01" },
+      { "dados": { "cest": "0301101", "ncm_prefixo": "2202" }, "ato": "Convênio ICMS 142/2018" }
+    ]
+  }
+}
