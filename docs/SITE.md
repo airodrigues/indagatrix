@@ -18,7 +18,9 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 
 ## Componentes existentes
 
-- `layouts/Base.astro` (aparência aplicada por script inline no `<head>`, chave `indagatrix:aparencia`), `Cabecalho`, `Rodape`, `Busca` (formulário GET para `/busca`; a busca real é a Tarefa 13), `SeletorAparencia`, `Icone` (Lucide inline), `FaltaDeDado`, `Origem` (fonte, ato, vigência, conferência).
+- `layouts/Base.astro` (aparência aplicada por script inline no `<head>`, chave `indagatrix:aparencia`), `Cabecalho`, `Rodape`, `Busca`, `SeletorAparencia`, `Icone` (Lucide inline), `FaltaDeDado`, `Origem` (fonte, ato, vigência, conferência).
+- Tarefa 13 · A capa, o cabeçalho e `/busca?q=...` (`noindex`) consultam o índice vigente no navegador. Códigos aceitam pontos e prefixos. Texto cruza os radicais dos termos sem acentos. A lista traz até 50 destinos, com NCM primeiro, depois CEST e as demais tabelas, por código crescente.
+- As fatias de código começam com dois dígitos e ganham subdivisões acima de 250 KB. Um dígito retorna os 50 primeiros. Em `texto/`, o catálogo de prefixos mantém arquivos próprios de três caracteres para os termos mais frequentes e agrupa os demais pela inicial, inclusive nomes reservados pelo Windows. O cálculo reserva um arquivo para `busca/index.html` no limite de 2.000.
 - `lib/dados.ts` (consultas à base, singleton `node:sqlite` somente leitura, `INDAGATRIX_DB`), `lib/ficha-ncm.ts` (monta os blocos da ficha), `lib/formato.ts`; componentes `ValorVigente` (valor + vigência futura + origem), `Hierarquia`, `Historico`, `Transparencia`.
 - Testes: Vitest (`site/test/`, projeto `site`) e Playwright (`site/tests/`), este sobre uma base de fixture gerada por `site/test/base-teste.ts` e construída em `site/dist-teste/`.
 - Tokens em `styles/tokens.css`, gerados dos valores de `mirror/orbita/paletas.js` (`--line` e `--soft` pelas misturas de `aparencia.css`). Fontes DM Sans e Space Grotesk (OFL) e licença Lucide em `public/fontes/`.

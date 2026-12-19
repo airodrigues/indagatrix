@@ -1,0 +1,114 @@
+import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { DatabaseSync } from 'node:sqlite';
+import { LIMITE, LOTE, PARTE, termos, type Resultado } from '@indagatrix/nucleo/busca';
+export { normalizar, radical } from '@indagatrix/nucleo/busca';
+
+// Uma entrada por destino. Nas fichas com vários itens, todas as descrições participam da busca.
+const fontes = [
+  ['NCM', 'ncm', 'SELECT codigo c, descricao d FROM ncm_vigente WHERE length(codigo) = 8'],
+  ['CEST', 'cest', 'SELECT codigo c, descricao d FROM cest_vigente'],
+  ['Seção', 'secao', 'SELECT numero c, descricao d FROM secao_vigente'],
+  ['Capítulo', 'ncm/capitulo', 'SELECT codigo c, descricao d FROM ncm_vigente WHERE length(codigo) = 2'],
+  ['LESSIN', 'lessin', 'SELECT ncm c, descricao d FROM lessin_vigente'],
+  ['Produção nacional', 'producao-nacional', 'SELECT ncm c, descricao d FROM producao_nacional_vigente'],
+  ['Regime tarifário', 'regime-tarifario', 'SELECT anexo c, descricao d FROM regime_tarifario_vigente'],
+  ['Duimp', 'duimp', 'SELECT codigo c, nome d FROM atributo_duimp_vigente'],
+  ['Correlação NCM', 'correlacao-ncm', "SELECT ncm_novo c, observacao d FROM correlacao_ncm_vigente WHERE ncm_novo <> ''"],
+  ['Antidumping', 'antidumping', 'SELECT id c, produto d FROM antidumping_vigente'],
+  ['Medicamento', 'medicamentos', "SELECT ggrem c, produto || ' — ' || apresentacao d FROM medicamento_vigente"],
+  ['NESH', 'nesh', 'SELECT posicao c, texto d FROM nesh_vigente'],
+] as const;
+
+export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: number; bytes: number } {
+  const fichas = new Map<string, Resultado & { palavras: Set<string> }>();
+  for (const [t, rota, sql] of fontes) {
+    for (const { c, d } of db.prepare(sql + ' ORDER BY c, d').iterate() as Iterable<{ c: string; d: string }>) {
+      const u = `/${rota}/${c}`;
+      const ficha = fichas.get(u) ?? { c, t, d: d.length > 90 ? d.slice(0, 89) + '…' : d, u, palavras: new Set<string>() };
+      for (const termo of termos(d)) ficha.palavras.add(termo);
+      if (!/^\d+$/.test(c)) for (const termo of termos(c)) ficha.palavras.add(termo);
+      fichas.set(u, ficha);
+    }
+  }
+  const prioridade = (t: string) => t === 'NCM' ? 0 : t === 'CEST' ? 1 : 2;
+  const ordenadas = [...fichas.values()].sort((a, b) =>
+    prioridade(a.t) - prioridade(b.t) || a.c.localeCompare(b.c, 'pt-BR', { numeric: true }));
+  const docs: Resultado[] = [];
+  const codigos = new Map<string, Resultado[]>();
+  const texto = new Map<string, Map<string, number[]>>();
+  for (const { palavras, ...doc } of ordenadas) {
+    const id = docs.push(doc) - 1;
+    if (/^\d+$/.test(doc.c)) {
+      const inicial = doc.c.charAt(0);
+      const primeiros = codigos.get(inicial) ?? [];
+      if (primeiros.length < LIMITE) primeiros.push(doc);
+      codigos.set(inicial, primeiros);
+      const prefixo = doc.c.slice(0, 2);
+      const lista = codigos.get(prefixo) ?? [];
+      lista.push(doc);
+      codigos.set(prefixo, lista);
+    }
+    for (const palavra of palavras) {
+      const prefixo = palavra.slice(0, 3);
+      const fatia = texto.get(prefixo) ?? new Map<string, number[]>();
+      const ids = fatia.get(palavra) ?? [];
+      ids.push(id);
+      fatia.set(palavra, ids);
+      texto.set(prefixo, fatia);
+    }
+  }
+
+  let arquivos = 0, bytes = 0;
+  for (const pasta of ['docs', 'codigo', 'texto']) {
+    const dir = join(destino, pasta);
+    mkdirSync(dir, { recursive: true });
+    for (const nome of readdirSync(dir)) if (nome.endsWith('.json')) unlinkSync(join(dir, nome));
+  }
+  function salvar(nome: string, dados: unknown) {
+    const json = JSON.stringify(dados);
+    writeFileSync(join(destino, nome + '.json'), json, 'utf8');
+    arquivos++;
+    bytes += Buffer.byteLength(json);
+  }
+  for (let i = 0; i < docs.length; i += LOTE) salvar('docs/' + i / LOTE, docs.slice(i, i + LOTE));
+  // Consultas esparsas podem atingir quase todos os lotes, mesmo com só 50 resultados.
+  if (docs.length > LOTE) {
+    for (let i = 0; i < docs.length; i += PARTE) salvar('docs/p' + i / PARTE, docs.slice(i, i + PARTE));
+  }
+  function salvarCodigos(prefixo: string, lista: Resultado[]) {
+    const arquivo = 'codigo/' + prefixo;
+    // Reserva espaço para as fatias anteriores e os cabeçalhos mesmo sem compressão.
+    if (Buffer.byteLength(JSON.stringify(lista)) <= 250_000) {
+      salvar(arquivo, lista);
+      return;
+    }
+    const resumo = lista.slice(0, LIMITE);
+    salvar(arquivo, [{ ...resumo[0], subdividido: true }, ...resumo.slice(1)]);
+    const grupos = Map.groupBy(lista, doc => doc.c.slice(0, prefixo.length + 1));
+    for (const [p, itens] of grupos) if (p !== prefixo) salvarCodigos(p, itens);
+  }
+  for (const [prefixo, lista] of codigos) salvarCodigos(prefixo, lista);
+
+  // Um arquivo para o catálogo, um para a página e até 36 iniciais para prefixos raros.
+  // Nomes de dispositivos do Windows não podem virar arquivos, mesmo com extensão.
+  const peso = (fatia: Map<string, number[]>) => [...fatia.values()].reduce((n, ids) => n + ids.length, 0);
+  const prefixos = [...texto].map(([p, f]) => ({ p, peso: peso(f) })).sort((a, b) => b.peso - a.peso);
+  const vagas = 2000 - arquivos - 2 - 36;
+  if (vagas < 0) throw new Error('Índice de busca excede o orçamento de arquivos');
+  const proprios = prefixos.filter(({ p }) => !/^(con|prn|aux|nul)$/.test(p)).slice(0, vagas).map(({ p }) => p);
+  const individuais = new Set(proprios);
+  const raros = new Map<string, Map<string, number[]>>();
+  for (const [p, fatia] of texto) {
+    if (individuais.has(p)) salvar('texto/' + p, Object.fromEntries(fatia));
+    else {
+      const grupo = p.charAt(0);
+      const termosGrupo = raros.get(grupo) ?? new Map<string, number[]>();
+      for (const [termo, ids] of fatia) termosGrupo.set(termo, ids);
+      raros.set(grupo, termosGrupo);
+    }
+  }
+  for (const [grupo, fatia] of raros) salvar('texto/_' + grupo, Object.fromEntries(fatia));
+  salvar('texto/prefixos', proprios);
+  return { arquivos, bytes };
+}

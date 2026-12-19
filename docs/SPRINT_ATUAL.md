@@ -21,7 +21,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 10 | Módulo de dados do site + fichas NCM | testado | Claude Code, 19/12/2026 | `pnpm test --project site` → 5 testes de `dados.ts`; `pnpm --filter @indagatrix/site e2e` → 25 verdes (fichas sobre base de fixture com vigência futura); build real (`pnpm base` + `astro build`) → 10.635 páginas em 9 min 40 s, 10.516 fichas NCM; maiores fichas 7,6 KB gzip e 478 nós |
 | 11 | Demais páginas do Grupo 1 | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 36 verdes (um exemplo por tipo de página + índices); build real → 46.237 páginas em 11 min 10 s, sem erro. Fichas 4,7–6,7 KB gzip, 119–498 nós. **Exceção:** `/regime-tarifario/VI` (LEBITBK, 1.411 linhas) tem 42 KB gzip e 12.801 nós — paginar na Tarefa 15 |
 | 12 | Páginas gerais e SEO | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 42 verdes (favoritos com recarga, atualizações com filtro, fonte "falhou" com mensagem, 404, JSON-LD, sitemaps, `_headers`, 10 combinações de aparência na capa e na ficha reais); `pnpm test` → 64; `pnpm verificar` → exit 0. Build real: ver registro de sessões |
-| 13 | Busca | pendente | | próxima |
+| 13 | Busca | testado | Codex, 19/12/2026 | 46.009 destinos, 1.999 JSON. Primeira busca por `2203` no Edge com base real transferiu 3.375 bytes. |
 | 14 | Verificação de cobertura | pendente | | |
 | 15 | Orçamentos e CI | pendente | | |
 | 16 | Robô, publicação e prévia privada | pendente | | |
@@ -46,13 +46,9 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-**Tarefa 13 (busca)**, na branch `plano-1`. Ler o plano (Tarefa 13) e a spec 5.6. Contexto útil:
-- Site Astro em `site/`; dados por `site/src/lib/dados.ts` (node:sqlite, variável `INDAGATRIX_DB`); seções genéricas em `site/src/lib/secoes.ts`; o formulário `site/src/components/Busca.astro` já envia GET para `/busca` e vira ilha com JS próprio.
-- Testes: `pnpm test` (64 verdes), `pnpm verificar` (exit 0), `pnpm --filter @indagatrix/site e2e` (42 verdes; Playwright sobre base de fixture `site/test/base-teste.ts`, servida por `site/test/preparar-e2e.ts` em `dist-teste`; usa o Edge instalado, `channel: 'msedge'`, fora do CI).
-- Build real: `pnpm base` e, dentro de `site/`, `pnpm exec astro build` (~11 min, 46 mil páginas).
-- Decidir onde o índice é gerado (antes do build do Astro) e registrar em `ARQUITETURA.md`.
+**Tarefa 14 (verificação de cobertura)**, na branch `plano-1`. Começar pelos dois sitemaps e dist de fixture do plano. Para conferir a cobertura real, atualizar `site/dist` com `pnpm base` e `pnpm site:build` antes de rodar `pnpm cobertura`. Do espelho, ler apenas as URLs dos sitemaps.
 
-Pendências que esperam o usuário (não bloqueiam a 13): `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". Ajustes de orçamento anotados para a Tarefa 15: paginar `/regime-tarifario/VI` (12.801 nós) e capítulos grandes (cap. 84).
+Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". Ajustes de orçamento anotados para a Tarefa 15: paginar `/regime-tarifario/VI` (12.801 nós) e capítulos grandes (cap. 84).
 
 ## Para decisão do usuário
 
@@ -89,3 +85,4 @@ Pendências que esperam o usuário (não bloqueiam a 13): `anvisa-medicamentos` 
 | 2026-12-19 | Claude Code | Brainstorming com o usuário. Spec escrita, revisada por leitor independente e aprovada pelo usuário. A linha do ISS foi corrigida depois da aprovação, com medição da fonte oficial. Plano 1 escrito, revisado contra a spec e **aprovado pelo usuário**. Documentação inicial e AGENTS.md criados. Nenhum código. | Medição do zip de ISS e do cadastro de adesão; nenhum teste (não há código) |
 | 2026-12-19 | Claude Code (sessão lateral) | Tarefas 1–7 testadas/implementadas e commitadas; Tarefa 8 em andamento: 10 fontes importadas de verdade (NCM, TEC + seções, CEST, uTrib, LESSIN, correlação, atributos Duimp, regimes tarifários, CMED) e 5 planilhas manuais registradas. Caminho estatístico removido (plano revisto). | `pnpm test` → 18 arquivos/57 testes verdes; `pnpm verificar` → exit 0; importações reais conferidas contra o arquivo da fonte (contagens nas fichas). Não validado: `sondar-fontes.yml` (sem GitHub), upload R2 |
 | 2026-12-19 | Claude Code (sessão lateral) | Esboços aprovados pelo usuário; Tarefas 10, 11 e 12 testadas e commitadas. | Build real: 46.246 páginas em 10 min 45 s, 46.278 arquivos, 13 sitemaps (o de medicamentos tem 2 MB), sem erro; e2e 42 verdes; `pnpm test` 64 verdes; `pnpm verificar` exit 0 |
+| 2026-12-19 | Codex | Tarefa 13, índice e busca no navegador. Astro dev + Playwright com SQLite real, todos os destinos conferidos contra o dist da Tarefa 12. Build estático apenas com fixture. Sem publicação. | `pnpm test` 68 verdes, `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` exit 0, `pnpm --filter @indagatrix/site e2e` 45 verdes. Edge a 390 px, consultas frias “50” 6.926 bytes, “cervejas” 176.032 e “chocolate” 164.545. Simulação local dos 98.887 radicais isolados com gzip + 300 bytes por requisição, máximo 190.830 bytes. Sem compressão algumas consultas de texto passam de 300 KB. Combinações arbitrárias e transferência na Cloudflare não validadas. |

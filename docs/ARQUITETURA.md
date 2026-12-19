@@ -35,3 +35,4 @@ Formato: data · decisão · justificativa.
 - 2026-12-19 · `pnpm verificar` ainda não cobre o `site/` (Astro tem o próprio `astro check`, que fica para a Tarefa 15) · Escopo da Tarefa 9.
 - 2026-12-19 · Contato sem endereço: nenhum dado pessoal do usuário entra no site; o canal fica "a definir" com aviso de provisório · Regra de privacidade.
 - 2026-12-19 · Fixtures em `pacotes/importadores/test/fixtures/**` marcadas `-text` no `.gitattributes` · O bruto oficial precisa chegar ao teste com os bytes originais (CRLF, BOM, Latin-1).
+- 2026-12-19 · A integração `indice-busca` roda em `astro:config:setup` no build e no dev para gerar `site/public/busca/` antes da cópia dos arquivos estáticos. O Playwright usa `INDAGATRIX_PUBLIC` em `.teste/public` para isolar a fixture. Gerador e navegador compartilham `@indagatrix/nucleo/busca` sem importar SQLite no cliente.

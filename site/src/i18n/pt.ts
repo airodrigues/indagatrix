@@ -2,7 +2,12 @@
 export const pt = {
   site: { nome: 'Indagatrix', descricao: 'Consulta fiscal com fonte oficial e vigência em cada valor.' },
   nav: { inicio: 'Início', tabelas: 'Tabelas', atualizacoes: 'Atualizações', fontes: 'Fontes', favoritos: 'Favoritos', pular: 'Pular para o conteúdo' },
-  busca: { rotulo: 'Buscar código ou descrição', placeholder: 'NCM, CEST, descrição… (ex.: 2203.00.00 ou cerveja)', botao: 'Buscar' },
+  busca: {
+    titulo: 'Busca', rotulo: 'Buscar código ou descrição', placeholder: 'NCM, CEST, descrição… (ex.: 2203.00.00 ou cerveja)', botao: 'Buscar',
+    semJS: 'Ative o JavaScript para consultar o índice.', vazio: 'Nenhum resultado.',
+    erro: 'Não foi possível carregar a busca. Tente novamente.', carregando: 'Buscando…',
+    total: (n: number) => n === 1 ? '1 resultado' : `${n} resultados exibidos`,
+  },
   aparencia: { titulo: 'Aparência', paleta: 'Paleta', modo: 'Modo', sistema: 'Sistema', claro: 'Claro', escuro: 'Escuro', paletas: { atlantico: 'Atlântico', jade: 'Jade', ambar: 'Âmbar', hibisco: 'Hibisco', carbono: 'Carbono' } },
   rodape: { aviso: 'Dados de fontes oficiais. Cada valor mostra a fonte, o ato e a vigência. Confira sempre a publicação oficial.', fontes: 'Fontes e situação', licencas: 'Licenças das fontes tipográficas e ícones' },
   ficha: {

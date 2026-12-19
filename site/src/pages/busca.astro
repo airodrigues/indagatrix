@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Busca from '../components/Busca.astro';
+import { pt } from '../i18n/pt.ts';
+---
+<Base titulo={pt.busca.titulo} buscaNoTopo={false} indexar={false}>
+  <h1>{pt.busca.titulo}</h1>
+  <Busca destaque />
+  <noscript>{pt.busca.semJS}</noscript>
+</Base>
