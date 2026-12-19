@@ -1,9 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const rota of ['/cest/0302100', '/tipi/', '/atualizacoes/', '/regime-tarifario/VI', '/busca?q=cerveja']) {
+for (const rota of ['/cest/0302100', '/tipi/', '/atualizacoes/', '/regime-tarifario/VI', '/busca?q=cerveja',
+  '/cfop/5102', '/cst/ibs-cbs/000', '/cclasstrib/000001', '/cindop/010101', '/ccredpres/1',
+  '/reforma/anexo/i', '/imposto-seletivo/ncm/22030000', '/cbenef/rj/']) {
   test(`WCAG 2.2 AA em ${rota}`, async ({ page }) => {
-    await page.goto(rota);
+    const resposta = await page.goto(rota);
+    expect(resposta?.status()).toBe(200);
     if (rota.startsWith('/busca')) await expect(page.locator('[data-resultados] a').first()).toBeVisible();
     const resultado = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(resultado.violations.map(v => ({ id: v.id, alvos: v.nodes.map(n => n.target) }))).toEqual([]);

@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { load } from 'cheerio';
+import { operacoes } from './verificar-cobertura.ts';
 
 const LIMITES = { arquivos: 70_000, busca: 2_000, gzip: 60_000, nos: 1500 };
 const FIXAS = ['/', '/ncm/22030000', '/cest/0302100', '/tipi', '/atualizacoes'];
@@ -18,11 +19,16 @@ function arquivosDo(dist: string) {
 function selecionar(arquivos: string[]) {
   const fichas = arquivos.filter(a => a.endsWith('/index.html'))
     .map(a => '/' + a.slice(0, -'/index.html'.length))
-    .filter(a => FICHA.test(a) && !FIXAS.includes(a))
+    .filter(a => !FIXAS.includes(a))
     .map(rota => ({ rota, ordem: createHash('sha256').update('indagatrix-15:' + rota).digest('hex') }))
-    .sort((a, b) => a.ordem.localeCompare(b.ordem))
-    .slice(0, 20).map(x => x.rota);
-  return [...FIXAS, ...fichas];
+    .sort((a, b) => a.ordem.localeCompare(b.ordem));
+  const mercadorias = fichas.filter(f => FICHA.test(f.rota)).slice(0, 20).map(f => f.rota);
+  const tributarias = operacoes.flatMap(([, pasta, padrao]) => {
+    const prefixo = '/' + pasta + '/';
+    const ficha = fichas.find(f => f.rota.startsWith(prefixo) && padrao.test(f.rota.slice(prefixo.length)));
+    return ficha ? [ficha.rota] : [];
+  });
+  return [...FIXAS, ...mercadorias, ...tributarias];
 }
 
 export function amostra(dist: string) {
@@ -43,7 +49,7 @@ export function conferir(dist: string, rotas?: string[], limites = LIMITES) {
 
   const paginas = rotas ?? selecionar(arquivos);
   // Casos conhecidos de páginas muito grandes também entram na verificação.
-  for (const rota of ['/regime-tarifario/VI', '/ncm/capitulo/84']) {
+  for (const rota of ['/regime-tarifario/VI', '/ncm/capitulo/84', '/reforma/anexo/iv', '/cbenef/sc/situacao/vigentes/pagina/3']) {
     if (!rotas && existsSync(join(dist, rota, 'index.html')) && !paginas.includes(rota)) paginas.push(rota);
   }
 

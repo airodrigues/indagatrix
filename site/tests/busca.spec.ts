@@ -13,6 +13,17 @@ test('primeira busca por prefixo na capa transfere menos de 300 KB', async ({ pa
   expect(bytes).toBeLessThan(300_000);
 });
 
+test('primeira busca por código estadual alfanumérico transfere menos de 300 KB', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => performance.clearResourceTimings());
+  await page.getByRole('searchbox').fill('SP0100');
+  await expect(page.locator('[data-resultados] a[href="/cbenef/sp/sp010010"]')).toBeVisible();
+  const bytes = await page.evaluate(() => (performance.getEntriesByType('resource') as PerformanceResourceTiming[])
+    .filter(r => new URL(r.name).pathname.startsWith('/busca/')).reduce((s, r) => s + r.transferSize, 0));
+  expect(bytes).toBeGreaterThan(0);
+  expect(bytes).toBeLessThan(300_000);
+});
+
 test('GET, intersecção, ausência de resultados e limpeza', async ({ page }) => {
   await page.goto('/busca?q=CERVEJA+malte');
   const campo = page.getByRole('searchbox');

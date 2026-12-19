@@ -54,7 +54,7 @@ test('dois sitemaps, um coberto e um ausente que só passa com motivo específic
 test('mapeia rotas, preserva zeros e decimais, separa extras e grupos futuros', () => {
   mapa(1, ['/capitulo/01', '/tec/10.8', '/aliquota/nt', '/aliquota/3.9', '/cest/0302100',
     '/lessin/01012100', '/producao-nacional/01012100', '/dirbi/item-a', '/antidumping/item-2']);
-  mapa(2, ['/cfop/5102', '/iss/sp/sao-paulo', '/dctfweb/mit', '/ncm/0101', '/capitulo/01/ii-0', '/lessin/teb', '/blog/artigo']);
+  mapa(2, ['/iss/sp/sao-paulo', '/dctfweb/mit', '/ncm/0101', '/capitulo/01/ii-0', '/lessin/teb', '/blog/artigo']);
   for (const rota of ['ncm/capitulo/01', 'tec/aliquota/10.8', 'tipi/aliquota/NT', 'tipi/aliquota/3.9',
     'cest/0302100', 'lessin/01012100', 'producao-nacional/01012100', 'dirbi/item-a', 'antidumping/item-2',
     'ncm/22030000', 'lessin/pagina/2']) pagina(rota);
@@ -66,10 +66,36 @@ test('mapeia rotas, preserva zeros e decimais, separa extras e grupos futuros', 
   expect(md).toContain('| aliquota | 2 | 0 | 0 |');
   expect(md).toContain('| ncm | 0 | 0 | 1 |');
   expect(md).toContain('22030000');
-  expect(md).toMatch(/cfop.*grupo futuro/);
   expect(md).toMatch(/iss.*grupo futuro/);
   expect(md).toMatch(/dctfweb.*grupo futuro/);
   expect(md).not.toContain('artigo');
+});
+
+test('normaliza fichas do Grupo 2 sem misturar índices, sistemas, UFs e rotas editoriais', () => {
+  mapa(1, ['/cfop', '/cfop/5102', '/cfop/3217', '/cst/icms', '/cst/icms/000', '/cst/icms/101',
+    '/cst/csosn/101', '/cst/ipi/00', '/cst/ibs-cbs/000', '/cclasstrib/000001',
+    '/reforma/cindop', '/reforma/cindop/010101', '/cindop/010101/?a=1', '/reforma/cindop/030103',
+    '/cbenef/SP/SP010010', '/cbenef/sp/sp010010/', '/cbenef/rj', '/cbenef/rj/RJ800000',
+    '/cbenef/sp/rj800000', '/reforma/calculadora', '/reforma/tags-xml/tag', '/reforma/erros-calculadora/cal-001',
+    '/operacao/exemplo', '/reforma/anexo/IV']);
+  for (const rota of ['cfop/5102', 'cfop/5000', 'cst/icms', 'cst/icms/000', 'cst/csosn/101', 'cst/ipi/00',
+    'cst/ibs-cbs/000', 'cclasstrib/000001', 'cindop/010101', 'cbenef/sp/sp010010', 'cbenef/rj',
+    'reforma/anexo/iv', 'reforma/relacao/90111', 'ccredpres/1', 'imposto-seletivo/ncm/22030000',
+    'imposto-seletivo/cst/000', 'imposto-seletivo/cclass/000001', 'imposto-seletivo/anexo/i', 'cfop/pagina/2']) pagina(rota);
+  expect(executar().status).toBe(1);
+  const md = relatorio();
+  for (const linha of ['cfop | 1 | 1 | 1', 'cst/icms | 1 | 1 | 0', 'cst/csosn | 1 | 0 | 0',
+    'cst/ipi | 1 | 0 | 0', 'cst/ibs-cbs | 1 | 0 | 0', 'cclasstrib | 1 | 0 | 0', 'cindop | 1 | 1 | 0',
+    'cbenef/sp | 1 | 0 | 0', 'cbenef/rj | 0 | 1 | 0', 'reforma/anexo | 1 | 0 | 0', 'reforma/relacao | 0 | 0 | 1',
+    'ccredpres | 0 | 0 | 1', 'imposto-seletivo/ncm | 0 | 0 | 1', 'imposto-seletivo/cst | 0 | 0 | 1',
+    'imposto-seletivo/cclass | 0 | 0 | 1', 'imposto-seletivo/anexo | 0 | 0 | 1']) expect(md).toContain('| ' + linha + ' |');
+  expect(md).toContain('| **Total** | 9 | 4 | 7 | 0 | 4 |');
+  expect(md).toContain('- rj800000');
+  expect(md).toContain('Índices');
+  expect(md).toMatch(/reforma.*fora dos padrões/);
+  expect(md).toMatch(/operacao.*fora dos padrões/);
+  expect(md).toMatch(/reforma\/tags-xml.*grupo futuro/);
+  expect(md).toMatch(/reforma\/erros-calculadora.*grupo futuro/);
 });
 
 test('não dá cobertura verde com inventário vazio', () => {

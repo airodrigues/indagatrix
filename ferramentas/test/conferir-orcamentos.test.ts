@@ -40,3 +40,13 @@ test('amostra tem as cinco rotas fixas e até 20 fichas distintas, reproduzívei
   expect(new Set(rotas).size).toBe(25);
   expect(amostra(dist)).toEqual(rotas);
 });
+
+test('mantém a amostra de mercadorias e inclui uma ficha por coleção do Grupo 2 disponível', () => {
+  for (let i = 0; i < 30; i++) arquivo('ncm/' + String(i).padStart(8, '0') + '/index.html');
+  const anterior = amostra(dist);
+  const fichas = ['cfop/5102', 'cst/icms/000', 'cst/csosn/101', 'cclasstrib/000001', 'cindop/010101',
+    'ccredpres/1', 'cbenef/sp/sp010010', 'reforma/anexo/i', 'reforma/relacao/90111', 'imposto-seletivo/ncm/22030000'];
+  for (const rota of [...fichas, 'cbenef/rj', 'cfop/pagina/2', 'cst/icms/situacao']) arquivo(rota + '/index.html');
+  expect(amostra(dist).slice(0, anterior.length)).toEqual(anterior);
+  expect(amostra(dist).slice(anterior.length).sort()).toEqual(fichas.map(r => '/' + r).sort());
+});
