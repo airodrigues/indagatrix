@@ -27,6 +27,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | rfb-cst-manual | cst (IPI, PIS, COFINS) | V (transcrição XLSX da IN RFB 1.009/2010, 80 registros) | qualquer | [ficha](fontes/rfb-cst-manual.md) |
 | svrs-cclasstrib | cst (IBS/CBS), cst_ibs_cbs, cclasstrib | V (HTML com JSON; 18 CST, 18 detalhes e 173 classificações) | qualquer | [ficha](fontes/svrs-cclasstrib.md) |
 | nfse-cindop | cindop | V (XLSX Anexo VII v1.03.00; 40 códigos) | qualquer | [ficha](fontes/nfse-cindop.md) |
+| svrs-ccredpres | ccredpres, ccredpres_tributo | V (HTML; 13 códigos e 26 pares por tributo) | qualquer | [ficha](fontes/svrs-ccredpres.md) |
 
 Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
@@ -68,7 +69,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 2 | CST ICMS e CSOSN | F158 | V. Anexos I e III-A do CONFAZ importados; regra ABB e redações documentadas |
 | 2 | CST IPI/PIS/COFINS | F046; IN RFB 1.009/2010 e tabelas SPED 4.3.3/4.3.4 localizadas | V. 80 códigos federais transcritos do ato, tabelas PIS/COFINS conferidas com os downloads oficiais |
 | 2 | cBenef | F048 | V para SP (XLSX aberto localmente); P para as outras 7 UFs |
-| 2 | cCredPres | F058 | V (HTML SVRS, 13 códigos reconhecidos); importador pendente |
+| 2 | cCredPres | F058 | V (13 códigos e 26 pares por tributo importados e validados) |
 | 2 | Imposto Seletivo 2027 | F045 | P. Ato aplicável e vigência a confirmar; timeout anterior no Planalto |
 | 3 | LC 116 | F084 | ✗ Planalto |
 | 3 | NBS | F167 | P |

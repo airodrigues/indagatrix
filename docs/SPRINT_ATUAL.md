@@ -17,7 +17,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | 3 | CST/CSOSN ICMS, IPI, PIS e COFINS | validado | Codex, 19/12/2026 | 467 redações importadas, 249 vigentes (225 códigos de situação/compostos e 24 componentes ICMS); 8 testes novos. |
 | 4 | CST IBS/CBS e cClassTrib | validado | Codex, 19/12/2026 | 18 CST, 18 detalhes e 173 classificações importadas (170 vigentes); 7 testes novos. |
 | 5 | cIndOp | validado | Codex, 19/12/2026 | 40 códigos da v1.03.00 importados; quatro códigos históricos do inventário pendentes; 5 testes novos. |
-| 6 | cCredPres | pendente | — | HTML F058 disponível. |
+| 6 | cCredPres | validado | Codex, 19/12/2026 | 13 códigos e 26 pares por tributo (16 futuros, 1 aplicável com início não informado, 9 não aplicáveis); 5 testes novos. |
 | 7 | Anexos da LC 214 | pendente | — | Relações F004; texto legal e chaves a conferir. |
 | 8 | Imposto Seletivo 2027 | pendente | — | Atos aplicáveis e vigência a confirmar. |
 | 9 | cBenef | pendente | — | XLSX SP baixado; DF, ES, GO, PR, RJ, RS e SC a localizar. |
@@ -27,7 +27,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 
 ## Próximo passo
 
-Tarefa 6 (cCredPres): reconhecer, conferir e importar a tabela oficial SVRS F058. Ver [reconhecimento inicial](fontes/reconhecimento-plano-2.md).
+Tarefa 7 (Anexos da LC 214): conferir a legislação e as relações F004 de classificação tributária com NCM/NBS. Ver [reconhecimento inicial](fontes/reconhecimento-plano-2.md).
 
 ## Pendências do Plano 2
 
@@ -79,6 +79,13 @@ Tarefa 6 (cCredPres): reconhecer, conferir e importar a tabela oficial SVRS F058
 - TDD: teste dirigido falhou na ausência do importador; depois cinco testes passaram. `pnpm test` → exit 0, 30 arquivos/108 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
 - `pnpm importar --fonte nfse-cindop --local` → exit 0, 40 inclusões, nenhuma rejeição. Mesmo comando com `--forcar` → exit 0, sem mudança. `pnpm base` → exit 0. Conferência do XLSX com SQLite: 640 campos de dado e controle comparados, sem diferenças, 40 códigos únicos na visão vigente por observação, zero futuros. A comparação das quatro versões documenta a diferença de quatro códigos do inventário.
 - Atualizados o CSV, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, `ERROS_E_CORRECOES.md`, [ficha NFS-e](fontes/nfse-cindop.md) e sprint. Fichas públicas estão na Tarefa 10. Próximo passo Tarefa 6; toda a execução e os commits são locais.
+
+### 19/12/2026 — Codex — Tarefa 6
+
+- Reconhecido o HTML F058 da SVRS, idêntico ao bruto inicial. O cadastro tem 13 códigos e detalhes por IBS/CBS, sem percentuais ou valores e sem data global por código. Preservados os indicadores, dispositivos citados e datas efetivamente informadas em duas tabelas vinculadas pelo código.
+- TDD: teste dirigido falhou na ausência do importador; depois os cinco testes passaram. `pnpm test` → exit 0, 31 arquivos/113 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte svrs-ccredpres --local` → exit 0, 13 códigos e 26 pares por tributo, sem rejeição. Mesmo comando com `--forcar` → exit 0, sem mudança. `pnpm base` → exit 0. Confronto do HTML com SQLite: 351 comparações, nenhuma divergência, nenhum código/ par duplicado ou órfão. Há 16 pares futuros (13 em 2027 e 3 em 2029), nove não aplicáveis e um aplicável com início não informado (código 8, IBS). O inventário não tem raiz dedicada a cCredPres; as fichas estão previstas na Tarefa 10.
+- Atualizados os dois CSVs, `_fontes.json`, diff do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, [ficha SVRS](fontes/svrs-ccredpres.md) e sprint. Próximo passo Tarefa 7. Toda a execução foi local.
 
 ## Recomendações
 

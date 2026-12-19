@@ -255,5 +255,17 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "ec25840e74f1b220d2b4f5c4a1bcd20a53cca4c225186a07ceba3b91feffbd6e",
     "url": "https://dfe-portal.svrs.rs.gov.br/Cff/ClassificacaoTributaria"
+  },
+  "svrs-ccredpres": {
+    "formato": "html",
+    "id": "svrs-ccredpres",
+    "nome": "cCredPres — tabela de crédito presumido da SVRS",
+    "orgao": "SVRS",
+    "registros": 39,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "1a3d2ded994d76fa985a44ad23a3c21b9817cd2c5bd6518e70cb7f33955a89bf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/CFF/TabelaCreditoPresumido"
   }
 }

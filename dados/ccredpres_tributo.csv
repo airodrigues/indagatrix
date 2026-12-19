@@ -1,0 +1,27 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,codigo,tributo,aplicavel,inicio_fonte,fim_fonte
+1+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 168",2026-12-19,,svrs-ccredpres,1,cbs,sim,01/01/2027,Indeterminado
+1+ibs,2027-01-01,,"Lei Complementar nº 214/2025, art. 168",2026-12-19,,svrs-ccredpres,1,ibs,sim,01/01/2027,Indeterminado
+10+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 450",2026-12-19,,svrs-ccredpres,10,cbs,sim,01/01/2027,Indeterminado
+10+ibs,,,"Lei Complementar nº 214/2025, art. 450",2026-12-19,,svrs-ccredpres,10,ibs,nao,,
+11+cbs,,,"Lei Complementar nº 214/2025, art. 462",2026-12-19,,svrs-ccredpres,11,cbs,nao,,
+11+ibs,2027-01-01,,"Lei Complementar nº 214/2025, art. 462",2026-12-19,,svrs-ccredpres,11,ibs,sim,01/01/2027,Indeterminado
+12+cbs,,,"Lei Complementar nº 214/2025, art. 465",2026-12-19,,svrs-ccredpres,12,cbs,nao,,
+12+ibs,2029-01-01,,"Lei Complementar nº 214/2025, art. 465",2026-12-19,,svrs-ccredpres,12,ibs,sim,01/01/2029,Indeterminado
+13+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 467",2026-12-19,,svrs-ccredpres,13,cbs,sim,01/01/2027,Indeterminado
+13+ibs,,,"Lei Complementar nº 214/2025, art. 467",2026-12-19,,svrs-ccredpres,13,ibs,nao,,
+2+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 169",2026-12-19,,svrs-ccredpres,2,cbs,sim,01/01/2027,Indeterminado
+2+ibs,2027-01-01,,"Lei Complementar nº 214/2025, art. 169",2026-12-19,,svrs-ccredpres,2,ibs,sim,01/01/2027,Indeterminado
+3+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 170",2026-12-19,,svrs-ccredpres,3,cbs,sim,01/01/2027,Indeterminado
+3+ibs,2029-01-01,,"Lei Complementar nº 214/2025, art. 170",2026-12-19,,svrs-ccredpres,3,ibs,sim,01/01/2029,Indeterminado
+4+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 171",2026-12-19,,svrs-ccredpres,4,cbs,sim,01/01/2027,Indeterminado
+4+ibs,2027-01-01,,"Lei Complementar nº 214/2025, art. 171",2026-12-19,,svrs-ccredpres,4,ibs,sim,01/01/2027,Indeterminado
+5+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 311",2026-12-19,,svrs-ccredpres,5,cbs,sim,01/01/2027,Indeterminado
+5+ibs,,,"Lei Complementar nº 214/2025, art. 311",2026-12-19,,svrs-ccredpres,5,ibs,nao,,
+6+cbs,2027-01-01,,"Lei Complementar nº 214/2025, art. 312",2026-12-19,,svrs-ccredpres,6,cbs,sim,01/01/2027,Indeterminado
+6+ibs,,,"Lei Complementar nº 214/2025, art. 312",2026-12-19,,svrs-ccredpres,6,ibs,nao,,
+7+cbs,,,"Lei Complementar nº 214/2025, art. 444",2026-12-19,,svrs-ccredpres,7,cbs,nao,,
+7+ibs,2027-01-01,,"Lei Complementar nº 214/2025, art. 444",2026-12-19,,svrs-ccredpres,7,ibs,sim,01/01/2027,Indeterminado
+8+cbs,,,"Lei Complementar nº 214/2025, art. 447",2026-12-19,,svrs-ccredpres,8,cbs,nao,,
+8+ibs,,,"Lei Complementar nº 214/2025, art. 447",2026-12-19,,svrs-ccredpres,8,ibs,sim,Não informado,Indeterminado
+9+cbs,,,"Lei Complementar nº 214/2025, art. 449",2026-12-19,,svrs-ccredpres,9,cbs,nao,,
+9+ibs,2029-01-01,,"Lei Complementar nº 214/2025, art. 449",2026-12-19,,svrs-ccredpres,9,ibs,sim,01/01/2029,Indeterminado

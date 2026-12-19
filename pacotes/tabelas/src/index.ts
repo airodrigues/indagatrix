@@ -138,6 +138,22 @@ export const cindop = definir({
   },
 });
 
+const codigoCredPres = z.string().regex(/^\d+$/);
+const indicadoresCredPres = ['apropria_dfe', 'apropria_evento', 'deduz_cred_pres', 'declaracao_pagamento', 'ind_nfe', 'ind_nfce', 'ind_cte', 'ind_nfse'] as const;
+export const ccredpres = definir({
+  nome: 'ccredpres',
+  campos: ['codigo', 'descricao', ...indicadoresCredPres] as const,
+  chave: (r) => r.codigo,
+  formas: { codigo: codigoCredPres, descricao: z.string().min(1), ...Object.fromEntries(indicadoresCredPres.map((c) => [c, indicadorCst])) },
+});
+
+export const ccredpresTributo = definir({
+  nome: 'ccredpres_tributo',
+  campos: ['codigo', 'tributo', 'aplicavel', 'inicio_fonte', 'fim_fonte'] as const,
+  chave: (r) => `${r.codigo}+${r.tributo}`,
+  formas: { codigo: codigoCredPres, tributo: z.enum(['ibs', 'cbs']), aplicavel: indicadorCst },
+});
+
 export const monofasicoNcm = definir({
   nome: 'monofasico_ncm',
   campos: ['ncm_prefixo', 'regime', 'lei', 'artigo'] as const,
@@ -250,5 +266,5 @@ export const registroMedicamento = definir({
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
-  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop,
+  medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo,
 ];
