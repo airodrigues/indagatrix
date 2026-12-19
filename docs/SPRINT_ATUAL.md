@@ -17,7 +17,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 6 | Base SQLite | testado | Claude Code, 19/12/2026 | `pnpm test` → 41 passaram (5 da base); `pnpm base` gera `saida/indagatrix.sqlite` (vazio até a Tarefa 8) |
 | 7 | Reconhecimento das fontes do Grupo 1 | implementado | Claude Code, 19/12/2026 | 18 fichas em `docs/fontes/`: 11 fontes V, 3 P, 3 sem fonte, 1 substituída; 12 fixtures `bruto.*` (≤ 200 KB, recortes reais). `sondar-fontes.yml` escrito, **não rodado** (sem repositório no GitHub) |
 | 8 | Tabelas e importadores do Grupo 1 | em andamento (testado em 10 fontes + 5 planilhas manuais) | Claude Code, 19/12/2026 | ver "Tarefa 8 por fonte"; falta `anvisa-medicamentos` (e `rfb-dirbi`, pendente de decisão) |
-| 9 | Órbita + esboços — **ponto de controle com o usuário** | pendente | | |
+| 9 | Órbita + esboços — **ponto de controle com o usuário** | testado; **aguardando aprovação do usuário** | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site build` → 2 páginas; `pnpm --filter @indagatrix/site e2e` → 21 testes verdes (10 combinações paleta × modo nas duas páginas, axe WCAG 2.2 AA sem violações, < 1.500 nós). Esboços: `/esboco/capa/` e `/esboco/ncm/` |
 | 10 | Módulo de dados do site + fichas NCM | pendente | | |
 | 11 | Demais páginas do Grupo 1 | pendente | | |
 | 12 | Páginas gerais e SEO | pendente | | |

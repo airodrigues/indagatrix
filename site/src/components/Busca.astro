@@ -1,0 +1,20 @@
+---
+import { pt } from '../i18n/pt.ts';
+import Icone from './Icone.astro';
+interface Props { destaque?: boolean }
+const { destaque = false } = Astro.props;
+---
+<form class:list={['busca', { destaque }]} action="/busca" method="get" role="search">
+  <label for={destaque ? 'busca-destaque' : 'busca-topo'} class="visualmente-oculto">{pt.busca.rotulo}</label>
+  <input id={destaque ? 'busca-destaque' : 'busca-topo'} name="q" type="search" autocomplete="off" placeholder={pt.busca.placeholder} />
+  <button type="submit"><Icone nome="busca" /><span class="visualmente-oculto">{pt.busca.botao}</span></button>
+</form>
+<style>
+  .busca { display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; min-width: 0; }
+  .busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 0.45rem 0.9rem; }
+  .busca input::placeholder { color: var(--muted); opacity: 1; }
+  .busca button { border: 0; background: var(--accent); color: var(--card); padding: 0 0.95rem; cursor: pointer; font-size: 1.05rem; }
+  .destaque { border-radius: var(--raio); box-shadow: 0 0 0 6px var(--soft); }
+  .destaque input { padding: 0.9rem 1.1rem; font-size: 1.1rem; }
+  .destaque button { padding: 0 1.3rem; font-size: 1.3rem; }
+</style>

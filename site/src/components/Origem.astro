@@ -1,0 +1,14 @@
+---
+import { pt } from '../i18n/pt.ts';
+interface Props { fonte: string; url: string; ato?: string; desde?: string; conferido: string }
+const { fonte, url, ato, desde, conferido } = Astro.props;
+---
+<p class="origem">
+  <span>{pt.ficha.fonte}: <a href={url} rel="external">{fonte}</a></span>
+  {ato && <span>{pt.ficha.ato}: {ato}</span>}
+  {desde && <span>{pt.ficha.vigenteDesde} {desde}</span>}
+  <span>{pt.ficha.conferidoEm} {conferido}</span>
+</p>
+<style>
+  .origem { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+</style>

@@ -1,0 +1,131 @@
+/* Tokens da Órbita (obra do usuário), reescritos a partir dos valores de paletas.js e aparencia.css do FiscalWeb.
+ * Só valores; nenhum seletor ou marcação do original. Paleta × modo via html[data-paleta][data-tema]. */
+:root {
+  --fonte-texto: 'DM Sans', system-ui, sans-serif;
+  --fonte-titulo: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --raio: 0.75rem;
+  --raio-pequeno: 0.4rem;
+  --espaco: 1rem;
+  --largura: 72rem;
+}
+
+html[data-paleta="atlantico"][data-tema="claro"] {
+  --bg: #f5f9ff;
+  --card: #ffffff;
+  --ink: #0c2045;
+  --muted: #475e7d;
+  --accent: #164ed5;
+  --second: #006d88;
+  --aura: #cdeaff;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: light;
+}
+html[data-paleta="atlantico"][data-tema="escuro"] {
+  --bg: #060f20;
+  --card: #0e1c34;
+  --ink: #eff6ff;
+  --muted: #a7bdd8;
+  --accent: #73a6ff;
+  --second: #56dfed;
+  --aura: #0c3159;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: dark;
+}
+html[data-paleta="jade"][data-tema="claro"] {
+  --bg: #f3faf6;
+  --card: #ffffff;
+  --ink: #092f2a;
+  --muted: #425f58;
+  --accent: #006954;
+  --second: #27702d;
+  --aura: #ccf2dd;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: light;
+}
+html[data-paleta="jade"][data-tema="escuro"] {
+  --bg: #061713;
+  --card: #0e2520;
+  --ink: #effff8;
+  --muted: #a1c4b6;
+  --accent: #55e3b5;
+  --second: #a8ed8e;
+  --aura: #0b4031;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: dark;
+}
+:root, html[data-paleta="ambar"][data-tema="claro"] {
+  --bg: #fff9f0;
+  --card: #fffefa;
+  --ink: #392419;
+  --muted: #705342;
+  --accent: #b04217;
+  --second: #8c5606;
+  --aura: #fde5bc;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: light;
+}
+html[data-paleta="ambar"][data-tema="escuro"] {
+  --bg: #1b120e;
+  --card: #2a1d16;
+  --ink: #fff5e6;
+  --muted: #d6b9a2;
+  --accent: #ff985f;
+  --second: #ffd27b;
+  --aura: #51290e;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: dark;
+}
+html[data-paleta="hibisco"][data-tema="claro"] {
+  --bg: #fff7fa;
+  --card: #ffffff;
+  --ink: #3f112e;
+  --muted: #754c62;
+  --accent: #ae1455;
+  --second: #b1393b;
+  --aura: #ffd6e2;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: light;
+}
+html[data-paleta="hibisco"][data-tema="escuro"] {
+  --bg: #1c0a19;
+  --card: #2d1426;
+  --ink: #fff1f6;
+  --muted: #deb3ca;
+  --accent: #ff83b3;
+  --second: #ffaa90;
+  --aura: #551331;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: dark;
+}
+html[data-paleta="carbono"][data-tema="claro"] {
+  --bg: #f6f7f3;
+  --card: #ffffff;
+  --ink: #171a17;
+  --muted: #50584e;
+  --accent: #272d25;
+  --second: #486700;
+  --aura: #e5f0c5;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: light;
+}
+html[data-paleta="carbono"][data-tema="escuro"] {
+  --bg: #10120f;
+  --card: #1b1f1a;
+  --ink: #f6f8ef;
+  --muted: #b9c0b3;
+  --accent: #c1f361;
+  --second: #e5eadf;
+  --aura: #303c1c;
+  --line: color-mix(in srgb, var(--ink) 15%, var(--card));
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color-scheme: dark;
+}

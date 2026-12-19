@@ -1,0 +1,25 @@
+@font-face { font-family: 'DM Sans'; src: url('/fontes/dm-sans.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/fontes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); font-family: var(--fonte-texto); line-height: 1.55; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: var(--largura); margin: 0 auto; padding: calc(var(--espaco) * 1.5) var(--espaco) calc(var(--espaco) * 3); }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(1.6rem, 3vw + 1rem, 2.4rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--second); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.pular { position: absolute; left: -999px; top: 0; background: var(--card); padding: 0.5rem 1rem; z-index: 10; }
+.pular:focus { left: 0.5rem; top: 0.5rem; }
+.cartao { background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); padding: var(--espaco); }
+.rotulo { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0; }
+.mudo { color: var(--muted); }
+.codigo { font-family: var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+.grade { display: grid; gap: var(--espaco); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.selo { display: inline-block; font-size: 0.78rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--soft); color: var(--ink); }
+.aviso { border-left: 4px solid var(--accent); background: var(--soft); padding: 0.6rem 0.9rem; border-radius: var(--raio-pequeno); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.82rem; }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,28 @@
+---
+import { pt } from '../i18n/pt.ts';
+import Busca from './Busca.astro';
+import SeletorAparencia from './SeletorAparencia.astro';
+interface Props { busca?: boolean }
+const { busca = true } = Astro.props;
+---
+<header class="cabecalho">
+  <div class="faixa">
+    <a class="marca" href="/">{pt.site.nome}</a>
+    {busca && <div class="busca-topo"><Busca /></div>}
+    <nav aria-label="Principal">
+      <a href="/tabelas">{pt.nav.tabelas}</a>
+      <a href="/atualizacoes/">{pt.nav.atualizacoes}</a>
+      <a href="/fontes">{pt.nav.fontes}</a>
+    </nav>
+    <SeletorAparencia />
+  </div>
+</header>
+<style>
+  .cabecalho { border-bottom: 1px solid var(--line); background: var(--card); }
+  .faixa { max-width: var(--largura); margin: 0 auto; padding: 0.6rem var(--espaco); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .marca { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .busca-topo { flex: 1 1 16rem; min-width: 12rem; }
+  nav { display: flex; gap: 0.9rem; font-size: 0.95rem; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+</style>

@@ -1,0 +1,36 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { pt } from '../i18n/pt.ts';
+interface Props { titulo: string; descricao?: string; buscaNoTopo?: boolean; indexar?: boolean }
+const { titulo, descricao = pt.site.descricao, buscaNoTopo = true, indexar = true } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR" data-paleta="ambar" data-tema="claro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} · {pt.site.nome}</title>
+    <meta name="description" content={descricao} />
+    {!indexar && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" href="/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var e = {};
+        try { e = JSON.parse(localStorage.getItem('indagatrix:aparencia') || '{}'); } catch (_) {}
+        var t = e.tema || 'sistema';
+        var escuro = t === 'escuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.paleta = e.paleta || 'ambar';
+        document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{pt.nav.pular}</a>
+    <Cabecalho busca={buscaNoTopo} />
+    <main id="conteudo"><slot /></main>
+    <Rodape />
+  </body>
+</html>

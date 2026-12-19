@@ -1,0 +1,25 @@
+/** Textos de interface (spec 5.5): nenhum texto de interface fica embutido nos componentes. */
+export const pt = {
+  site: { nome: 'Indagatrix', descricao: 'Consulta fiscal com fonte oficial e vigência em cada valor.' },
+  nav: { inicio: 'Início', tabelas: 'Tabelas', atualizacoes: 'Atualizações', fontes: 'Fontes', favoritos: 'Favoritos', pular: 'Pular para o conteúdo' },
+  busca: { rotulo: 'Buscar código ou descrição', placeholder: 'NCM, CEST, descrição… (ex.: 2203.00.00 ou cerveja)', botao: 'Buscar' },
+  aparencia: { titulo: 'Aparência', paleta: 'Paleta', modo: 'Modo', sistema: 'Sistema', claro: 'Claro', escuro: 'Escuro', paletas: { atlantico: 'Atlântico', jade: 'Jade', ambar: 'Âmbar', hibisco: 'Hibisco', carbono: 'Carbono' } },
+  rodape: { aviso: 'Dados de fontes oficiais. Cada valor mostra a fonte, o ato e a vigência. Confira sempre a publicação oficial.', fontes: 'Fontes e situação', licencas: 'Licenças das fontes tipográficas e ícones' },
+  ficha: {
+    hierarquia: 'Hierarquia',
+    secao: 'Seção',
+    capitulo: 'Capítulo',
+    posicao: 'Posição',
+    fonte: 'Fonte',
+    ato: 'Ato',
+    vigenteDesde: 'Vigente desde',
+    conferidoEm: 'Conferido em',
+    aPartirDe: 'a partir de',
+    historico: 'Histórico',
+    historicoInicio: 'O histórico começa na primeira importação do Indagatrix',
+    transparencia: 'De onde vem esta ficha',
+    semDado: 'Sem dado',
+    relacoes: 'Relações declaradas em ato oficial',
+  },
+  esboco: { aviso: 'Esboço para aprovação de layout. Dados reais de dados/ em 19/12/2026, exceto onde marcado como exemplo.', exemplo: 'Exemplo ilustrativo — não é dado real' },
+} as const;

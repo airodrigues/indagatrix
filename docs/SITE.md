@@ -6,15 +6,16 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 
 | Data | O que | Resultado |
 |---|---|---|
-| (pendente) | Esboços da capa e da ficha NCM (plano 1, Tarefa 9) | |
+| 19/12/2026 | Esboços da capa e da ficha NCM (plano 1, Tarefa 9): pedido de aprovação enviado | aguardando resposta |
 
 ## Rotas existentes
 
-- (nenhuma ainda)
+- `/esboco/capa/` e `/esboco/ncm/`: esboços da Tarefa 9, com `noindex`. Saem do site quando a Tarefa 10 criar as páginas reais (não entram no sitemap).
 
 ## Componentes existentes
 
-- (nenhum ainda)
+- `layouts/Base.astro` (aparência aplicada por script inline no `<head>`, chave `indagatrix:aparencia`), `Cabecalho`, `Rodape`, `Busca` (formulário GET para `/busca`; a busca real é a Tarefa 13), `SeletorAparencia`, `Icone` (Lucide inline), `FaltaDeDado`, `Origem` (fonte, ato, vigência, conferência).
+- Tokens em `styles/tokens.css`, gerados dos valores de `mirror/orbita/paletas.js` (`--line` e `--soft` pelas misturas de `aparencia.css`). Fontes DM Sans e Space Grotesk (OFL) e licença Lucide em `public/fontes/`.
 
 ## Medições de orçamento (últimas)
 

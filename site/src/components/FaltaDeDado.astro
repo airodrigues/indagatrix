@@ -1,0 +1,14 @@
+---
+import { pt } from '../i18n/pt.ts';
+import Icone from './Icone.astro';
+interface Props { motivo: string; regra?: string }
+const { motivo, regra } = Astro.props;
+---
+<div class="falta" role="note">
+  <p><Icone nome="info" /> <strong>{pt.ficha.semDado}.</strong> {motivo}</p>
+  {regra && <p class="mudo">{regra}</p>}
+</div>
+<style>
+  .falta { border: 1px dashed var(--line); border-radius: var(--raio-pequeno); padding: 0.6rem 0.8rem; }
+  .falta p { margin: 0.2rem 0; }
+</style>

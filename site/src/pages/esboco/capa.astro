@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Busca from '../../components/Busca.astro';
+import { pt } from '../../i18n/pt.ts';
+// Esboço (Tarefa 9): contagens reais de dados/ em 19/12/2026; seções sem fonte aparecem como tal.
+const secoes = [
+  { nome: 'NCM', href: '/ncm/', info: '10.516 códigos de 8 dígitos', ok: true },
+  { nome: 'TEC (Imposto de Importação)', href: '/tec/', info: '10.516 alíquotas', ok: true },
+  { nome: 'CEST', href: '/cest/', info: '1.043 códigos em 25 segmentos', ok: true },
+  { nome: 'Unidade tributável (uTrib)', href: '/ncm/', info: 'vigência 01/10/2026', ok: true },
+  { nome: 'LESSIN', href: '/lessin/', info: '23.007 itens', ok: true },
+  { nome: 'Produção nacional', href: '/producao-nacional/', info: '36.272 apurações', ok: true },
+  { nome: 'Regimes e exceções à TEC', href: '/regime-tarifario/', info: '3.093 linhas, com períodos futuros', ok: true },
+  { nome: 'Atributos da Duimp', href: '/duimp/', info: '1.308 atributos', ok: true },
+  { nome: 'Antidumping', href: '/antidumping/', info: '97 medidas em vigor', ok: true },
+  { nome: 'Medicamentos (CMED)', href: '/medicamentos/', info: '27.076 apresentações', ok: true },
+  { nome: 'TIPI (IPI)', href: '/tipi/', info: 'fonte oficial não localizada', ok: false },
+  { nome: 'NESH', href: '/nesh/', info: 'fonte oficial não localizada', ok: false },
+];
+const atualizacoes = [
+  { tabela: 'ncm', texto: '15.157 incluídos' },
+  { tabela: 'tec', texto: '10.516 incluídos' },
+  { tabela: 'cest', texto: '1.043 incluídos' },
+  { tabela: 'regime_tarifario', texto: '3.093 incluídos' },
+];
+---
+<Base titulo="Esboço da capa" buscaNoTopo={false} indexar={false}>
+  <p class="aviso">{pt.esboco.aviso}</p>
+  <section class="heroi">
+    <h1>Consulta fiscal com a fonte oficial ao lado de cada valor</h1>
+    <p class="mudo">NCM, CEST, TEC e as demais tabelas de mercadorias, com vigência e data da última conferência.</p>
+    <Busca destaque />
+  </section>
+  <section aria-labelledby="t-secoes">
+    <h2 id="t-secoes">Mercadorias</h2>
+    <ul class="grade lista">
+      {secoes.map((s) => (
+        <li class="cartao">
+          <a href={s.href}>{s.nome}</a>
+          <p class:list={['mudo', { 'sem-fonte': !s.ok }]}>{s.ok ? s.info : <span class="selo">{s.info}</span>}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section aria-labelledby="t-atual" class="cartao atual">
+    <h2 id="t-atual">Última atualização aprovada · 19/12/2026</h2>
+    <ul>{atualizacoes.map((a) => <li><span class="codigo">{a.tabela}</span>: {a.texto}</li>)}</ul>
+    <a href="/atualizacoes/">Todas as atualizações</a>
+  </section>
+</Base>
+<style>
+  .heroi { padding: 2.5rem 0 2rem; max-width: 48rem; }
+  .heroi p { font-size: 1.1rem; margin: 0 0 1.4rem; }
+  .lista { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .lista a { font-weight: 600; font-family: var(--fonte-titulo); }
+  .lista p { margin: 0.3rem 0 0; font-size: 0.9rem; }
+  .atual ul { margin: 0.3rem 0 0.8rem; padding-left: 1.1rem; }
+</style>

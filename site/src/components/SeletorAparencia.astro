@@ -1,0 +1,47 @@
+---
+import { pt } from '../i18n/pt.ts';
+import Icone from './Icone.astro';
+const paletas = Object.entries(pt.aparencia.paletas);
+---
+<details class="aparencia">
+  <summary><Icone nome="paleta" /><span class="visualmente-oculto">{pt.aparencia.titulo}</span></summary>
+  <div class="painel cartao">
+    <fieldset>
+      <legend>{pt.aparencia.paleta}</legend>
+      {paletas.map(([id, nome]) => (
+        <label><input type="radio" name="paleta" value={id} /> {nome}</label>
+      ))}
+    </fieldset>
+    <fieldset>
+      <legend>{pt.aparencia.modo}</legend>
+      <label><input type="radio" name="tema" value="sistema" /> {pt.aparencia.sistema}</label>
+      <label><input type="radio" name="tema" value="claro" /> {pt.aparencia.claro}</label>
+      <label><input type="radio" name="tema" value="escuro" /> {pt.aparencia.escuro}</label>
+    </fieldset>
+  </div>
+</details>
+<script>
+  const CHAVE = 'indagatrix:aparencia';
+  const raiz = document.documentElement;
+  const lido = (() => { try { return JSON.parse(localStorage.getItem(CHAVE) ?? '{}'); } catch { return {}; } })();
+  const estado = { paleta: lido.paleta ?? 'ambar', tema: lido.tema ?? 'sistema' };
+  for (const el of document.querySelectorAll<HTMLInputElement>('.aparencia input')) {
+    el.checked = estado[el.name as 'paleta' | 'tema'] === el.value;
+    el.addEventListener('change', () => {
+      estado[el.name as 'paleta' | 'tema'] = el.value;
+      localStorage.setItem(CHAVE, JSON.stringify(estado));
+      const escuro = estado.tema === 'escuro' || (estado.tema === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+      raiz.dataset.paleta = estado.paleta;
+      raiz.dataset.tema = escuro ? 'escuro' : 'claro';
+    });
+  }
+</script>
+<style>
+  .aparencia { position: relative; }
+  .aparencia summary { list-style: none; cursor: pointer; font-size: 1.25rem; padding: 0.35rem; border-radius: 999px; color: var(--ink); display: flex; }
+  .aparencia summary::-webkit-details-marker { display: none; }
+  .painel { position: absolute; right: 0; top: 2.4rem; z-index: 5; display: flex; gap: 1rem; min-width: 18rem; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+  legend { font-weight: 600; margin-bottom: 0.3rem; }
+  label { white-space: nowrap; }
+</style>
