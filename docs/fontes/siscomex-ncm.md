@@ -13,3 +13,4 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Frequência observada:** acompanha as resoluções Gecex (o campo de atualização traz a data do dia).
 - **Mapeamento → `ncm`:** `codigo` = dígitos de `Codigo`; `descricao` = `Descricao` sem os hífens iniciais; `nivel` pelo tamanho (2 capitulo, 4 posicao, 5 subposicao1, 6 subposicao2, 7 item, 8 subitem). `Data_Fim` ≠ 31/12/9999 → `vigencia_fim`.
 - **Fixture:** `bruto.json`, recorte real (cabeçalho + capítulos 01 e 22 completos).
+- **Importação real (19/12/2026):** `pnpm importar --fonte siscomex-ncm` → 15.157 registros: 96 capítulos, 957 posições, 1.024 subposições de 1º nível, 1.661 de 2º, 903 itens, **10.516 subitens (8 dígitos)**, igual ao espelho. Hash igual ao do inventário (cfd056f4…). O `ato` usa a abreviação da fonte ("Res Gecex 272/2021"); a descrição mantém o texto oficial, sem os hífens de nível (inclui espaços não separáveis do original).

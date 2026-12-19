@@ -10,5 +10,17 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "6a5daff40d9082c6cf17cbc1b492d17303ee420fb846762a3f6fc9cb36f55ced",
     "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes"
+  },
+  "siscomex-ncm": {
+    "formato": "json",
+    "id": "siscomex-ncm",
+    "nome": "Nomenclatura Comum do Mercosul (Portal Único Siscomex)",
+    "orgao": "Secretaria-Executiva da Camex / Portal Único Siscomex",
+    "registros": 15157,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "cfd056f40a0c9b8c0af4cc12bcf3792f89c3a06914b4fb12a6f592baf0e4b495",
+    "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json"
   }
 }

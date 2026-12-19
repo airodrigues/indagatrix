@@ -31,6 +31,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 | Fonte | Tabelas | Estado | Verificado como |
 |---|---|---|---|
+| siscomex-ncm | ncm | testado + importado | teste de fixture; importação real → 15.157 nós, 10.516 de 8 dígitos |
 | camex-tec (inclui as seções; substitui `manual-secoes`) | secao, tec | testado + importado | teste de fixture; `pnpm importar --fonte camex-tec` → 20 seções (a fonte não traz a III), 10.516 TEC |
 
 ## Próximo passo

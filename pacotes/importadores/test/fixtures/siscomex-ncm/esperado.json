@@ -1,0 +1,12 @@
+{
+  "contagens": { "ncm": 124 },
+  "registros": {
+    "ncm": [
+      { "dados": { "codigo": "01", "descricao": "Animais vivos.", "nivel": "capitulo" }, "vigencia_inicio": "2022-04-01", "ato": "Res Gecex 272/2021" },
+      { "dados": { "codigo": "0101", "descricao": "Cavalos, asininos e muares, vivos.", "nivel": "posicao" }, "vigencia_inicio": "2022-04-01", "ato": "Res Gecex 272/2021" },
+      { "dados": { "codigo": "01012", "descricao": "Cavalos:", "nivel": "subposicao1" }, "vigencia_inicio": "2022-04-01", "ato": "Res Gecex 272/2021" },
+      { "dados": { "codigo": "01012100", "descricao": "Reprodutores de raça pura", "nivel": "subitem" }, "vigencia_inicio": "2022-04-01", "ato": "Res Gecex 272/2021" },
+      { "dados": { "codigo": "22030000", "descricao": "Cervejas de malte.", "nivel": "subitem" }, "vigencia_inicio": "2022-04-01", "ato": "Res Gecex 272/2021" }
+    ]
+  }
+}
