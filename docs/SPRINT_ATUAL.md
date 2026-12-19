@@ -33,6 +33,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 |---|---|---|---|
 | siscomex-ncm | ncm | testado + importado | teste de fixture; importação real → 15.157 nós, 10.516 de 8 dígitos |
 | confaz-cest | cest, cest_ncm | testado + importado | 3 testes (fixture, prefixos, anexos fora); importação real → 1.043 CESTs, 1.341 relações |
+| nfe-utrib | utrib | testado + importado | 2 testes (fixture, cookie de sessão); importação real → 10.516 |
 | camex-tec (inclui as seções; substitui `manual-secoes`) | secao, tec | testado + importado | teste de fixture; `pnpm importar --fonte camex-tec` → 20 seções (a fonte não traz a III), 10.516 TEC |
 
 ## Próximo passo

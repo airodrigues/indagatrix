@@ -23,6 +23,18 @@
     "ultimo_hash": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18"
   },
+  "nfe-utrib": {
+    "formato": "xlsx",
+    "id": "nfe-utrib",
+    "nome": "Tabela de NCM e respectiva uTrib (comércio exterior)",
+    "orgao": "Portal Nacional da NF-e",
+    "registros": 10516,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
+  },
   "siscomex-ncm": {
     "formato": "json",
     "id": "siscomex-ncm",

@@ -1,0 +1,12 @@
+{
+  "contagens": { "utrib": 145 },
+  "registros": {
+    "utrib": [
+      { "dados": { "ncm": "01012100", "unidade": "UN", "descricao_unidade": "Unidade" }, "vigencia_inicio": "2026-10-01", "ato": "Tabela NCM × uTrib do Portal NF-e, vigência 01/10/2026" },
+      { "dados": { "ncm": "02084000", "unidade": "KG", "descricao_unidade": "Quilograma" }, "vigencia_inicio": "2026-10-01", "ato": "Tabela NCM × uTrib do Portal NF-e, vigência 01/10/2026" },
+      { "dados": { "ncm": "21069090", "unidade": "KG", "descricao_unidade": "Quilograma" }, "vigencia_inicio": "2026-10-01", "ato": "Tabela NCM × uTrib do Portal NF-e, vigência 01/10/2026" },
+      { "dados": { "ncm": "22043000", "unidade": "LT", "descricao_unidade": "Litro" }, "vigencia_inicio": "2026-10-01", "ato": "Tabela NCM × uTrib do Portal NF-e, vigência 01/10/2026" },
+      { "dados": { "ncm": "22071090", "unidade": "LT", "descricao_unidade": "Litro" }, "vigencia_inicio": "2026-10-01", "ato": "Tabela NCM × uTrib do Portal NF-e, vigência 01/10/2026" }
+    ]
+  }
+}
