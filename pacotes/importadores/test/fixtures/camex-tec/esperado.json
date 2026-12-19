@@ -1,0 +1,130 @@
+{
+  "contagens": {
+    "secao": 20,
+    "tec": 48
+  },
+  "registros": {
+    "secao": [
+      {
+        "dados": {
+          "numero": "I",
+          "descricao": "ANIMAIS VIVOS E PRODUTOS DO REINO ANIMAL",
+          "capitulo_inicio": "01",
+          "capitulo_fim": "05"
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "numero": "II",
+          "descricao": "PRODUTOS DO REINO VEGETAL",
+          "capitulo_inicio": "06",
+          "capitulo_fim": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "numero": "XIX",
+          "descricao": "ARMAS E MUNIÇÕES; SUAS PARTES E ACESSÓRIOS",
+          "capitulo_inicio": "93",
+          "capitulo_fim": "93"
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "numero": "XX",
+          "descricao": "MERCADORIAS E PRODUTOS DIVERSOS",
+          "capitulo_inicio": "94",
+          "capitulo_fim": "96"
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "numero": "XXI",
+          "descricao": "OBJETOS DE ARTE, DE COLEÇÃO E ANTIGUIDADES",
+          "capitulo_inicio": "97",
+          "capitulo_fim": "97"
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      }
+    ],
+    "tec": [
+      {
+        "dados": {
+          "ncm": "01012100",
+          "aliquota_ii": "0",
+          "bit_bk": "",
+          "aliquota_aplicada": "0",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021; 391/2022"
+      },
+      {
+        "dados": {
+          "ncm": "01013000",
+          "aliquota_ii": "3.6",
+          "bit_bk": "",
+          "aliquota_aplicada": "3.6",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 391/2022"
+      },
+      {
+        "dados": {
+          "ncm": "22011000",
+          "aliquota_ii": "20",
+          "bit_bk": "",
+          "aliquota_aplicada": "",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "ncm": "22030000",
+          "aliquota_ii": "20",
+          "bit_bk": "",
+          "aliquota_aplicada": "",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "ncm": "22083010",
+          "aliquota_ii": "10.8",
+          "bit_bk": "",
+          "aliquota_aplicada": "",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "ncm": "37050010",
+          "aliquota_ii": "0",
+          "bit_bk": "BIT",
+          "aliquota_aplicada": "",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      },
+      {
+        "dados": {
+          "ncm": "84014000",
+          "aliquota_ii": "12.6",
+          "bit_bk": "BK",
+          "aliquota_aplicada": "",
+          "fundamento": ""
+        },
+        "ato": "Resolução Gecex nº 272/2021, Anexo I"
+      }
+    ]
+  },
+  "rejeitados": [
+    "a fonte não traz a Seção III"
+  ]
+}

@@ -1,0 +1,158 @@
+import { z } from 'zod';
+import { aliquota, definir, digitos, ncm8 } from './definir.ts';
+
+export { definir, ncm8, digitos, aliquota };
+
+const ROMANO = z.string().regex(/^[IVX]+$/, 'número romano');
+
+export const secao = definir({
+  nome: 'secao',
+  campos: ['numero', 'descricao', 'capitulo_inicio', 'capitulo_fim'] as const,
+  chave: (r) => r.numero,
+  // capitulo_fim vazio = a fonte não permite determinar (ver docs/fontes/camex-tec.md)
+  formas: { numero: ROMANO, capitulo_inicio: digitos(2, 2), capitulo_fim: z.union([digitos(2, 2), z.literal('')]) },
+});
+
+export const NIVEIS = { 2: 'capitulo', 4: 'posicao', 5: 'subposicao1', 6: 'subposicao2', 7: 'item', 8: 'subitem' } as const;
+export const ncm = definir({
+  nome: 'ncm',
+  campos: ['codigo', 'descricao', 'nivel'] as const,
+  chave: (r) => r.codigo,
+  formas: { codigo: z.string().regex(/^(\d{2}|\d{4,8})$/), nivel: z.enum(Object.values(NIVEIS)) },
+});
+
+export const tipi = definir({
+  nome: 'tipi',
+  campos: ['ncm', 'ex', 'aliquota', 'descricao_ex'] as const,
+  chave: (r) => `${r.ncm}+${r.ex}`,
+  formas: { ncm: ncm8, aliquota: z.union([z.literal('NT'), aliquota]) },
+});
+
+export const tec = definir({
+  nome: 'tec',
+  campos: ['ncm', 'aliquota_ii', 'bit_bk', 'aliquota_aplicada', 'fundamento'] as const,
+  chave: (r) => r.ncm,
+  formas: { ncm: ncm8, aliquota_ii: aliquota, aliquota_aplicada: aliquota, bit_bk: z.enum(['BIT', 'BK', '']) },
+});
+
+export const cest = definir({
+  nome: 'cest',
+  campos: ['codigo', 'segmento', 'item', 'descricao', 'anexo'] as const,
+  chave: (r) => r.codigo,
+  formas: { codigo: digitos(7, 7), segmento: digitos(2, 2) },
+});
+
+export const cestNcm = definir({
+  nome: 'cest_ncm',
+  campos: ['cest', 'ncm_prefixo'] as const,
+  chave: (r) => `${r.cest}+${r.ncm_prefixo}`,
+  formas: { cest: digitos(7, 7), ncm_prefixo: digitos(2, 8) },
+});
+
+export const monofasicoNcm = definir({
+  nome: 'monofasico_ncm',
+  campos: ['ncm_prefixo', 'regime', 'lei', 'artigo'] as const,
+  chave: (r) => `${r.ncm_prefixo}+${r.regime}`,
+  formas: { ncm_prefixo: digitos(2, 8) },
+});
+
+export const antidumping = definir({
+  nome: 'antidumping',
+  campos: ['id', 'produto', 'paises', 'direito', 'resolucao'] as const,
+  chave: (r) => r.id,
+});
+
+export const antidumpingNcm = definir({
+  nome: 'antidumping_ncm',
+  campos: ['id', 'ncm'] as const,
+  chave: (r) => `${r.id}+${r.ncm}`,
+  formas: { ncm: ncm8 },
+});
+
+export const utrib = definir({
+  nome: 'utrib',
+  campos: ['ncm', 'unidade', 'descricao_unidade'] as const,
+  chave: (r) => r.ncm,
+  formas: { ncm: ncm8 },
+});
+
+export const nesh = definir({
+  nome: 'nesh',
+  campos: ['posicao', 'texto'] as const,
+  chave: (r) => r.posicao,
+  formas: { posicao: digitos(4, 4) },
+});
+
+export const lessin = definir({
+  nome: 'lessin',
+  campos: ['ncm', 'ex', 'descricao', 'codigo_lessin', 'aliquota_ii', 'fundamento'] as const,
+  chave: (r) => `${r.ncm}+${r.ex}+${r.codigo_lessin}`,
+  formas: { ncm: ncm8, aliquota_ii: aliquota },
+});
+
+export const producaoNacional = definir({
+  nome: 'producao_nacional',
+  campos: ['ncm', 'descricao', 'fabricante', 'marca', 'modelo', 'fabricante_nacional', 'consulta_publica'] as const,
+  chave: (r) => `${r.ncm}+${r.modelo}+${r.consulta_publica}`,
+  formas: { ncm: ncm8 },
+});
+
+export const regimeTarifario = definir({
+  nome: 'regime_tarifario',
+  campos: ['anexo', 'ncm', 'ex', 'descricao', 'aliquota', 'quota', 'unidade_quota'] as const,
+  chave: (r) => `${r.anexo}+${r.ncm}+${r.ex}`,
+  formas: { ncm: digitos(4, 8), aliquota },
+});
+
+export const dirbi = definir({
+  nome: 'dirbi',
+  campos: ['numero', 'nome', 'dispositivos', 'tributos', 'pa_inicio', 'pa_fim'] as const,
+  chave: (r) => r.numero,
+});
+
+export const atributoDuimp = definir({
+  nome: 'atributo_duimp',
+  campos: ['codigo', 'nome', 'forma_preenchimento', 'orgaos'] as const,
+  chave: (r) => r.codigo,
+});
+
+export const atributoDuimpNcm = definir({
+  nome: 'atributo_duimp_ncm',
+  campos: ['ncm', 'codigo', 'modalidade', 'obrigatorio'] as const,
+  chave: (r) => `${r.ncm}+${r.codigo}+${r.modalidade}`,
+  formas: { ncm: ncm8 },
+});
+
+export const correlacaoNcm = definir({
+  nome: 'correlacao_ncm',
+  campos: ['ncm_novo', 'ncm_antigo', 'parcial'] as const,
+  chave: (r) => `${r.ncm_novo}+${r.ncm_antigo}`,
+  formas: { ncm_novo: ncm8, ncm_antigo: ncm8, parcial: z.enum(['sim', 'nao']) },
+});
+
+export const zfm = definir({
+  nome: 'zfm',
+  campos: ['ncm', 'tratamento'] as const,
+  chave: (r) => r.ncm,
+  formas: { ncm: ncm8 },
+});
+
+export const medicamento = definir({
+  nome: 'medicamento',
+  campos: ['ggrem', 'ean', 'registro', 'produto', 'apresentacao', 'substancia', 'laboratorio', 'tipo', 'regime_preco', 'pmc_0', 'pmc_17', 'pmc_18', 'pmc_20', 'lista_pis_cofins', 'tarja'] as const,
+  chave: (r) => r.ggrem,
+  formas: { ggrem: digitos(15, 15), pmc_0: aliquota, pmc_17: aliquota, pmc_18: aliquota, pmc_20: aliquota },
+});
+
+export const registroMedicamento = definir({
+  nome: 'registro_medicamento',
+  campos: ['registro', 'produto', 'categoria', 'situacao', 'vencimento', 'empresa', 'principio_ativo'] as const,
+  chave: (r) => r.registro,
+});
+
+/** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
+export const todas = [
+  secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
+  lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
+  medicamento, registroMedicamento,
+];

@@ -2,7 +2,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { hojeBrasilia } from '@indagatrix/nucleo';
-import { importadores } from '@indagatrix/importadores';
+import { todas } from '@indagatrix/tabelas';
 import { gerarBase } from './gerar.ts';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -13,7 +13,7 @@ gerarBase({
   dadosDir: resolve(values.dados ?? join(raiz, 'dados')),
   saida,
   hoje,
-  tabelas: importadores.flatMap((i) => i.tabelas),
+  tabelas: todas,
   estatisticaDir: join(raiz, 'saida', 'estatistica'),
 });
 console.log(`base gerada: ${saida} (hoje = ${hoje})`);

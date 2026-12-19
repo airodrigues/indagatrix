@@ -13,3 +13,6 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Mapeamento → `tec`:** de Anexo II: `ncm`, `aliquota_ii` = TEC (%), `bit_bk` = BIT/BK; acrescenta `aliquota_aplicada` e `fundamento` (colunas que a fonte traz). `ato` = "Resolução Gecex nº 272/2021, atualizada até <ato da linha 2>".
 - **Mapeamento → `secao`** (substitui a planilha `manual-secoes`, ver ruling em SPRINT_ATUAL): do Anexo I, cada "Seção N" (romano) + título; `capitulo_inicio`/`capitulo_fim` = primeiro e último "Capítulo" sob a seção. 21 seções.
 - **Fixture:** `bruto.xlsx`, recorte real das abas I e II (início, capítulo 22 e fim).
+- **Defeito da fonte (medido em 19/12/2026):** o Anexo I **não tem a linha "Seção III"**; o Capítulo 15 vem logo depois do 14, sem título de seção. O importador não inventa a seção: registra a rejeição "a fonte não traz a Seção III" e deixa `capitulo_fim` da Seção II vazio, porque o limite entre II e IV não pode ser determinado pela fonte. Resultado: 20 seções.
+- **Célula da TEC com marca colada:** no Anexo I, parte das alíquotas vem como `0BIT` ou `12,6BK`; o importador separa a alíquota (com ponto) e a marca BIT/BK.
+- **Importação real (19/12/2026):** `pnpm importar --fonte camex-tec` → `secao` 20 registros; `tec` 10.516 (igual ao número de NCMs de 8 dígitos da `siscomex-ncm`). Rejeição: só a da Seção III.

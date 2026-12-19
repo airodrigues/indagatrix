@@ -1,0 +1,14 @@
+{
+  "camex-tec": {
+    "formato": "xlsx",
+    "id": "camex-tec",
+    "nome": "Tarifa Externa Comum (Anexos I e II da Res. Gecex 272/2021)",
+    "orgao": "Secretaria-Executiva da Camex (MDIC)",
+    "registros": 10536,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "6a5daff40d9082c6cf17cbc1b492d17303ee420fb846762a3f6fc9cb36f55ced",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes"
+  }
+}

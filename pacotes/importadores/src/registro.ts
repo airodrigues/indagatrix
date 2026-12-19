@@ -1,8 +1,9 @@
+import { importadorCamexTec } from './fontes/camex-tec.ts';
 import { importadorManual, type DefinicaoManual } from './manual.ts';
 import type { Importador } from './tipos.ts';
 
-/** Planilhas manuais registradas (Tarefa 8). `pnpm modelos` gera um modelo para cada. */
+/** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [];
 
-/** Importadores registrados (fontes oficiais + manuais). */
-export const importadores: Importador[] = [...manuais.map(importadorManual)];
+/** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
+export const importadores: Importador[] = [importadorCamexTec, ...manuais.map(importadorManual)];

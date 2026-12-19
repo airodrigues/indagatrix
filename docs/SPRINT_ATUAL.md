@@ -27,6 +27,12 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 16 | Robô, publicação e prévia privada | pendente | | |
 | 17 | Fechamento do plano | pendente | | |
 
+## Tarefa 8 por fonte
+
+| Fonte | Tabelas | Estado | Verificado como |
+|---|---|---|---|
+| camex-tec (inclui as seções; substitui `manual-secoes`) | secao, tec | testado + importado | teste de fixture; `pnpm importar --fonte camex-tec` → 20 seções (a fonte não traz a III), 10.516 TEC |
+
 ## Próximo passo
 
 Tarefa 8, na branch `plano-1`.
