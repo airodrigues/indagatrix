@@ -28,3 +28,15 @@ test('anexos XXVII em diante (escala industrial não relevante etc.) não define
   expect(r.tabelas.cest!.map((c) => c.dados.codigo)).toEqual(['0300300']);
   expect(r.rejeitados).toEqual([]);
 });
+
+test('item revogado seguido de redação original sem marca "verde" não volta como vigente', async () => {
+  const linha = (item: string, cod: string, desc: string) =>
+    `<tr><td><p class="A7-2Tabelajustificado">${item}</p></td><td><p class="A7-2Tabelajustificado">${cod}</p></td><td><p class="A7-2Tabelajustificado">2201.10.00</p></td><td><p class="A7-2Tabelajustificado">${desc}</p></td></tr>`;
+  const nota = (t: string) => `<tr><td colspan="4"><p class="A8-1Remissao">${t}</p></td></tr>`;
+  const html = `<html><body><p class="A6-1Subtitulo">ANEXO IV</p><table>
+    ${nota('Revogado o item 4 do Anexo IV pelo Conv. ICMS 150/20, efeitos a partir de 01.06.21.')}${linha('4.0', '03.004.00', 'REVOGADO')}
+    ${nota('Redação original, efeitos até 31.05.21')}${linha('4.0', '03.004.00', 'Água mineral em garrafa plástica')}
+    ${linha('5.0', '03.005.00', 'Água em copo')}</table></body></html>`;
+  const r = await importadorConfazCest.extrair({ bytes: new TextEncoder().encode(html), url: 'x', extensao: 'html' }, { hoje: '2026-12-19', dadosDir: '' });
+  expect(r.tabelas.cest!.map((c) => c.dados.codigo)).toEqual(['0300500']);
+});

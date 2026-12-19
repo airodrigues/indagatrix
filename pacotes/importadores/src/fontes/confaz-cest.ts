@@ -76,7 +76,10 @@ export const importadorConfazCest: Importador = {
       const cel = $el.children('td').map((_, td) => limpar($(td).text())).get();
       if (cel.length < 4 || !/^\d{2}\.\d{3}\.\d{2}$/.test(cel[1] ?? '')) return;
       const [item = '', codigoPt = '', ncms = '', descricao = ''] = cel;
-      if (/^revogad/i.test(descricao)) return;
+      if (/^revogad/i.test(descricao)) {
+        vistos.add(soDigitos(codigoPt)); // versões antigas que vierem depois não voltam como vigentes
+        return;
+      }
       const codigo = soDigitos(codigoPt);
       if (antiga && vistos.has(codigo)) return;
       antiga = false;

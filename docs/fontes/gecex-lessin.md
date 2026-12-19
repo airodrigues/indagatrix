@@ -10,4 +10,4 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Vigência/ato:** por linha (início, término e até 3 resoluções).
 - **Mapeamento → `lessin`** (chave `ncm+ex+codigo+resumo(fundamento)+resumo(descricao)`: a mesma NCM aparece por fundamentos diferentes, ex.: TEB e desabastecimento, e a fonte repete o nº de Ex para produtos diferentes; `resumo` = 8 hex do SHA-1): `ncm`, `ex`, `descricao`, `codigo_lessin`, `aliquota_ii`, `quota`, `unidade_quota`, `fundamento`; `ato` = resoluções da linha; vigência da linha.
 - **Fixture:** `bruto.xlsx`, recorte real (cabeçalho + ~150 linhas).
-- **Importação real (19/12/2026):** 23.017 linhas de dados; 10 repetem outra linha com a mesma chave (rejeitadas como "linha repetida"; 9 são cópias exatas, 1 difere só em espaços); 23.007 registros.
+- **Importação real (19/12/2026):** 23.017 linhas de dados; 10 repetem outra linha com a mesma chave e são rejeitadas como "linha repetida": 9 são cópias exatas; 1 (NCM 9027.20.12, Ex 001) difere no início de vigência (30/03 × 13/05/2026) e nas resoluções (928 × 887 e 928/2026). Fica a primeira; a segunda aparece no resumo para conferência. 23.007 registros.
