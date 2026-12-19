@@ -1,0 +1,14 @@
+{
+  "name": "@indagatrix/importadores",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@indagatrix/nucleo": "workspace:*",
+    "aws4fetch": "1.0.20",
+    "zod": "4.6.7"
+  }
+}

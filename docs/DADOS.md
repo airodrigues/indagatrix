@@ -13,6 +13,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - Campos comparados para decidir se houve mudança: as colunas de dado da tabela, `ato`, `vigencia_inicio` e `vigencia_fim`. A `fonte` não conta.
 - Chave repetida numa mesma coleta é erro (o importador deve consolidar antes).
 - No mesmo `visto_em`, a versão fechada é ordenada antes da aberta.
+- `_fontes.json`: `ultima_coleta` = último download bem-sucedido; `ultima_mudanca` = última rodada que alterou dado; `registros` = versões abertas depois da última gravação.
+- Tabelas particionadas (`arquivo` que depende do registro): o orquestrador só lê e regrava as partições que aparecem na coleta. Uma partição que some inteira da fonte não é fechada. Nenhuma tabela do plano 1 é particionada; rever no plano 3 (ISS por UF).
 
 ## Regras específicas por tabela
 

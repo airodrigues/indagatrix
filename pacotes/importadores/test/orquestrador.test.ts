@@ -1,0 +1,205 @@
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, test } from 'vitest';
+import { z } from 'zod';
+import { lerCsv, lerFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
+import { baixarUrl } from '../src/bruto.ts';
+import { rodar, type OpcoesRodada } from '../src/orquestrador.ts';
+import { resumoMarkdown } from '../src/resumo.ts';
+import type { Importador } from '../src/tipos.ts';
+
+type Ncm = { codigo: string; descricao: string };
+const tabelaNcm: DefinicaoTabela<Ncm> = {
+  nome: 'ncm',
+  arquivo: () => 'ncm.csv',
+  campos: ['codigo', 'descricao'],
+  esquema: z.object({ codigo: z.string().regex(/^\d+$/), descricao: z.string().min(1) }),
+  chave: (r) => r.codigo,
+};
+
+/** fetch simulado: devolve o corpo da vez (string) ou lança (Error). */
+function fetchFalso(respostas: (string | Error)[]): typeof fetch & { chamadas: number } {
+  const f = (async () => {
+    const r = respostas[Math.min(f.chamadas, respostas.length - 1)];
+    f.chamadas++;
+    if (r instanceof Error) throw r;
+    return new Response(r, { status: 200 });
+  }) as unknown as typeof fetch & { chamadas: number };
+  f.chamadas = 0;
+  return f;
+}
+
+function importadorFalso(id = 'falso', formato = 'json'): Importador {
+  return {
+    id,
+    nome: `Fonte ${id}`,
+    orgao: 'Órgão de teste',
+    url: `https://exemplo.gov.br/${id}.json`,
+    formato,
+    ondeRoda: 'qualquer',
+    tabelas: [tabelaNcm],
+    baixar: async (ctx) => baixarUrl(ctx.fetch, `https://exemplo.gov.br/${id}.json`, { esperaBaseMs: 1 }),
+    extrair: async (b) => {
+      const linhas = JSON.parse(new TextDecoder().decode(b.bytes)) as Ncm[];
+      return { tabelas: { ncm: linhas.map((dados) => ({ dados })) }, rejeitados: [] };
+    },
+  };
+}
+
+function opcoes(f: typeof fetch, extra: Partial<OpcoesRodada> = {}): OpcoesRodada {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-orq-'));
+  return {
+    dadosDir: join(raiz, 'dados'),
+    brutosDir: join(raiz, '.brutos'),
+    saidaDir: join(raiz, 'saida'),
+    hoje: '2026-12-19',
+    fetch: f,
+    local: false,
+    ...extra,
+  };
+}
+
+const json = (linhas: Ncm[]) => JSON.stringify(linhas);
+const dois = json([
+  { codigo: '22030000', descricao: 'Cervejas' },
+  { codigo: '22041000', descricao: 'Espumantes' },
+]);
+
+describe('rodar', () => {
+  test('rodada nova grava CSV, bruto e _fontes.json com situação ok', async () => {
+    const o = opcoes(fetchFalso([dois]));
+    const r = await rodar([importadorFalso()], o);
+    expect(lerCsv(join(o.dadosDir, 'ncm.csv'))).toHaveLength(2);
+    const fontes = lerFontes(o.dadosDir);
+    expect(fontes.falso).toMatchObject({ situacao: 'ok', registros: 2, ultima_coleta: '2026-12-19', ultima_mudanca: '2026-12-19' });
+    expect(fontes.falso?.ultimo_hash).toMatch(/^[0-9a-f]{64}$/);
+    expect(existsSync(join(o.brutosDir, 'falso', `${fontes.falso?.ultimo_hash}.json`))).toBe(true);
+    expect(r.mudou).toBe(true);
+    expect(existsSync(join(o.dadosDir, '_atualizacoes', '2026-12-19.json'))).toBe(true);
+    expect(existsSync(join(o.saidaDir!, 'resumo.md'))).toBe(true);
+  });
+
+  test('segunda rodada com o mesmo bruto → sem-mudanca, CSV intacto, sem _atualizacoes', async () => {
+    const o = opcoes(fetchFalso([dois]));
+    await rodar([importadorFalso()], o);
+    const antes = readFileSync(join(o.dadosDir, 'ncm.csv'));
+    const o2 = { ...o, hoje: '2026-12-20' };
+    const r = await rodar([importadorFalso()], o2);
+    expect(lerFontes(o.dadosDir).falso?.situacao).toBe('sem-mudanca');
+    expect(readFileSync(join(o.dadosDir, 'ncm.csv'))).toEqual(antes);
+    expect(r.mudou).toBe(false);
+    expect(existsSync(join(o.dadosDir, '_atualizacoes', '2026-12-20.json'))).toBe(false);
+  });
+
+  test('sem mudança nenhuma → não cria _atualizacoes/', async () => {
+    const o = opcoes(fetchFalso([json([])]));
+    const r = await rodar([importadorFalso()], o);
+    expect(r.mudou).toBe(false);
+    expect(existsSync(join(o.dadosDir, '_atualizacoes'))).toBe(false);
+  });
+
+  test('fetch que rejeita → falhou, CSV intacto, outras fontes seguem', async () => {
+    const o = opcoes(fetchFalso([dois]));
+    await rodar([importadorFalso()], o);
+    const antes = readFileSync(join(o.dadosDir, 'ncm.csv'));
+    const quebrado = importadorFalso();
+    quebrado.baixar = async () => {
+      throw new Error('conexão recusada');
+    };
+    const outro = importadorFalso('outra');
+    outro.tabelas = [{ ...tabelaNcm, nome: 'outra', arquivo: () => 'outra.csv' }];
+    outro.extrair = async () => ({ tabelas: { outra: [{ dados: { codigo: '01', descricao: 'x' } }] }, rejeitados: [] });
+    const r = await rodar([quebrado, outro], { ...o, hoje: '2026-12-20' });
+    expect(r.fontes.falso).toMatchObject({ situacao: 'falhou', mensagem: expect.stringContaining('conexão recusada') });
+    expect(readFileSync(join(o.dadosDir, 'ncm.csv'))).toEqual(antes);
+    expect(r.fontes.outra?.situacao).toBe('ok');
+    expect(lerCsv(join(o.dadosDir, 'outra.csv'))).toHaveLength(1);
+  });
+
+  test('fetch falha 2 vezes e acerta na 3ª → grava normalmente', async () => {
+    const f = fetchFalso([new Error('timeout'), new Error('timeout'), dois]);
+    const o = opcoes(f);
+    const r = await rodar([importadorFalso()], o);
+    expect(f.chamadas).toBe(3);
+    expect(r.fontes.falso?.situacao).toBe('ok');
+    expect(lerCsv(join(o.dadosDir, 'ncm.csv'))).toHaveLength(2);
+  });
+
+  test('página de erro HTML para formato json → falhou', async () => {
+    const o = opcoes(fetchFalso(['\n<!DOCTYPE html><html><body>Erro</body></html>']));
+    const r = await rodar([importadorFalso()], o);
+    expect(r.fontes.falso).toMatchObject({ situacao: 'falhou', mensagem: expect.stringContaining('página de erro') });
+    expect(existsSync(join(o.dadosDir, 'ncm.csv'))).toBe(false);
+  });
+
+  test('arquivo vazio → falhou', async () => {
+    const o = opcoes(fetchFalso(['']));
+    const r = await rodar([importadorFalso()], o);
+    expect(r.fontes.falso?.situacao).toBe('falhou');
+  });
+
+  test('exceção em extrair → extracao-falhou, CSV intacto', async () => {
+    const o = opcoes(fetchFalso(['não é json']));
+    const r = await rodar([importadorFalso()], o);
+    expect(r.fontes.falso?.situacao).toBe('extracao-falhou');
+    expect(existsSync(join(o.dadosDir, 'ncm.csv'))).toBe(false);
+  });
+
+  test('encolhimento de 50% → suspeita, CSV intacto', async () => {
+    const o = opcoes(fetchFalso([dois]));
+    await rodar([importadorFalso()], o);
+    const antes = readFileSync(join(o.dadosDir, 'ncm.csv'));
+    const o2 = { ...o, hoje: '2026-12-20', fetch: fetchFalso([json([{ codigo: '22030000', descricao: 'Cervejas' }])]) };
+    const r = await rodar([importadorFalso()], o2);
+    expect(r.fontes.falso?.situacao).toBe('suspeita');
+    expect(readFileSync(join(o.dadosDir, 'ncm.csv'))).toEqual(antes);
+  });
+
+  test('linha que não passa no esquema vira rejeição', async () => {
+    const o = opcoes(fetchFalso([json([{ codigo: '22030000', descricao: 'Cervejas' }, { codigo: 'abc', descricao: 'x' }])]));
+    const r = await rodar([importadorFalso()], o);
+    expect(lerCsv(join(o.dadosDir, 'ncm.csv'))).toHaveLength(1);
+    expect(r.rejeitados.falso).toHaveLength(1);
+  });
+
+  test('somente e ondeRoda filtram importadores', async () => {
+    const local = importadorFalso('local');
+    local.ondeRoda = 'local';
+    const o = opcoes(fetchFalso([dois]), { somente: ['falso', 'local'] });
+    const r = await rodar([importadorFalso(), local, importadorFalso('fora')], o);
+    expect(Object.keys(r.fontes).sort()).toEqual(['falso']);
+  });
+
+  test('tabela estatística grava em saida/estatistica, não em dados/', async () => {
+    const est = importadorFalso();
+    est.tabelas = [{ ...tabelaNcm, estatistica: true }];
+    const o = opcoes(fetchFalso([dois]));
+    await rodar([est], o);
+    expect(existsSync(join(o.dadosDir, 'ncm.csv'))).toBe(false);
+    const j = JSON.parse(readFileSync(join(o.saidaDir!, 'estatistica', 'ncm.json'), 'utf8'));
+    expect(j.registros).toHaveLength(2);
+  });
+});
+
+describe('resumoMarkdown', () => {
+  test('lista tabela alterada e fontes com problema', async () => {
+    const o = opcoes(fetchFalso([json([{ codigo: '22030000', descricao: 'Cervejas' }])]));
+    const quebrado = importadorFalso('quebrada');
+    quebrado.baixar = async () => {
+      throw new Error('HTTP 503');
+    };
+    const r = await rodar([importadorFalso(), quebrado], o);
+    const md = resumoMarkdown(r);
+    expect(md).toContain('# Atualização 2026-12-19');
+    expect(md).toContain('**ncm**: 1 incluídos');
+    expect(md).toContain('Fontes com problema');
+    expect(md).toContain('HTTP 503');
+  });
+
+  test('lista até 20 chaves e resume o resto', async () => {
+    const linhas = Array.from({ length: 25 }, (_, i) => ({ codigo: String(i).padStart(8, '0'), descricao: `d${i}` }));
+    const r = await rodar([importadorFalso()], opcoes(fetchFalso([json(linhas)])));
+    expect(resumoMarkdown(r)).toContain('…e mais 5');
+  });
+});
