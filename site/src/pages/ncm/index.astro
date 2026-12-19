@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pt } from '../../i18n/pt.ts';
+import { consultar } from '../../lib/dados.ts';
+import { secaoDoCapitulo } from '../../lib/ficha-ncm.ts';
+const caps = consultar<{ codigo: string; descricao: string }>("SELECT codigo, descricao FROM ncm_vigente WHERE length(codigo) = 2 ORDER BY codigo");
+---
+<Base titulo={pt.ncm.indice}>
+  <h1>{pt.ncm.indice}</h1>
+  <table>
+    <tbody>{caps.map((c) => { const s = secaoDoCapitulo(c.codigo); return <tr><td>{s && <a href={`/secao/${s.numero}`}>{pt.ficha.secao} {s.numero}</a>}</td><td><a class="codigo" href={`/ncm/capitulo/${c.codigo}`}>{c.codigo}</a></td><td>{c.descricao}</td></tr>; })}</tbody>
+  </table>
+</Base>

@@ -10,10 +10,13 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@indagatrix/nucleo": "workspace:*",
     "astro": "7.5.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@indagatrix/base": "workspace:*",
+    "@indagatrix/tabelas": "workspace:*",
     "@playwright/test": "1.66.1"
   }
 }

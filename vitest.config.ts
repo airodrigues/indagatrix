@@ -6,6 +6,7 @@ export default defineConfig({
     projects: [
       { test: { name: 'nucleo', root: './pacotes/nucleo', include: ['test/**/*.test.ts'] } },
       { test: { name: 'base', root: './pacotes/base', include: ['test/**/*.test.ts'] } },
+      { test: { name: 'site', root: './site', include: ['test/**/*.test.ts'] } },
       { test: { name: 'importadores', root: './pacotes/importadores', include: ['test/**/*.test.ts'], testTimeout: 30000 } },
     ],
   },

@@ -1,0 +1,13 @@
+---
+import { pt } from '../i18n/pt.ts';
+import { ncm as fmt } from '../lib/formato.ts';
+interface Props { secao?: { numero: string }; capitulo?: { codigo: string; descricao: string }; posicao?: { codigo: string; descricao: string }; atual: string }
+const { secao, capitulo, posicao, atual } = Astro.props;
+---
+<nav aria-label={pt.ficha.hierarquia} class="migalhas">
+  {secao && <><a href={`/secao/${secao.numero}`}>{pt.ficha.secao} {secao.numero}</a> › </>}
+  {capitulo && <><a href={`/ncm/capitulo/${capitulo.codigo}`}>{pt.ficha.capitulo} {capitulo.codigo} — {capitulo.descricao.replace(/\.$/, '')}</a> › </>}
+  {posicao && <><span>{pt.ficha.posicao} {fmt(posicao.codigo)}</span> › </>}
+  <span aria-current="page">{atual}</span>
+</nav>
+<style>.migalhas { font-size: 0.9rem; margin: 0.8rem 0; }</style>

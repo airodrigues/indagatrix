@@ -1,0 +1,14 @@
+---
+import { pt } from '../i18n/pt.ts';
+import { data } from '../lib/formato.ts';
+interface Props { versoes: { valor: string; efetivo_inicio: string; efetivo_fim: string; ato: string; visto_em: string }[] }
+const { versoes } = Astro.props;
+---
+<details class="historico">
+  <summary>{pt.ficha.historico} ({versoes.length})</summary>
+  <table>
+    <thead><tr><th scope="col">{pt.tabela.valor}</th><th scope="col">{pt.tabela.inicio}</th><th scope="col">{pt.tabela.fim}</th><th scope="col">{pt.tabela.ato}</th><th scope="col">{pt.tabela.vistoEm}</th></tr></thead>
+    <tbody>{versoes.map((v) => <tr><td>{v.valor}</td><td>{data(v.efetivo_inicio)}</td><td>{v.efetivo_fim ? data(v.efetivo_fim) : pt.tabela.atual}</td><td>{v.ato}</td><td>{data(v.visto_em)}</td></tr>)}</tbody>
+  </table>
+</details>
+<style>.historico { margin-top: 0.6rem; font-size: 0.9rem; } summary { cursor: pointer; color: var(--muted); }</style>

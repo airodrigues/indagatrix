@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import Hierarquia from '../../components/Hierarquia.astro';
+import Historico from '../../components/Historico.astro';
+import Origem from '../../components/Origem.astro';
+import Transparencia from '../../components/Transparencia.astro';
+import ValorVigente from '../../components/ValorVigente.astro';
+import { pt } from '../../i18n/pt.ts';
+import { consultar, irmaosMesmaAliquota } from '../../lib/dados.ts';
+import { dadosDaFicha, FONTES_DA_FICHA, fonteOu } from '../../lib/ficha-ncm.ts';
+import { aliquota, cest as fmtCest, data, ncm as fmtNcm } from '../../lib/formato.ts';
+
+export function getStaticPaths() {
+  return consultar<{ chave: string }>('SELECT DISTINCT chave FROM ncm WHERE length(chave) = 8 ORDER BY chave').map((r) => ({ params: { codigo: r.chave } }));
+}
+const { codigo } = Astro.params as { codigo: string };
+const d = dadosDaFicha(codigo);
+const f = (id: string) => fonteOu(id) ?? { id, nome: id, url: '', ultima_coleta: '', orgao: '', situacao: 'sem-fonte' };
+const fontes = FONTES_DA_FICHA.map(fonteOu).filter((x) => x !== undefined);
+const inicio = fontes.reduce((m, x) => (x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m), '');
+const irmaos = d.tec ? irmaosMesmaAliquota(codigo, 8) : [];
+const titulo = `${fmtNcm(codigo)} — ${d.ultima?.descricao ?? ''}`;
+---
+<Base titulo={`NCM ${titulo}`} descricao={`NCM ${fmtNcm(codigo)}: ${d.ultima?.descricao ?? ''} Fonte oficial, vigência, TEC, CEST e atributos.`}>
+  <Hierarquia secao={d.secao as any} capitulo={d.capitulo as any} posicao={d.posicao as any} atual={fmtNcm(codigo)} />
+  <header class="topo">
+    <p class="rotulo">{pt.ncm.rotulo}</p>
+    <h1><span class="codigo">{fmtNcm(codigo)}</span> — {d.ultima?.descricao}</h1>
+    {!d.atual && d.ultima && <p class="aviso">{pt.ncm.extinto(data(d.ultima.efetivo_fim))}</p>}
+    {d.ultima && <Origem fonte={f('siscomex-ncm').nome} url={f('siscomex-ncm').url} ato={d.ultima.ato || undefined} desde={data(d.ultima.efetivo_inicio)} conferido={data(f('siscomex-ncm').ultima_coleta)} />}
+    {!d.secao && <p class="mudo nota">{pt.ncm.semSecao}</p>}
+  </header>
+
+  <div class="grade">
+    <section class="cartao" aria-labelledby="t-ipi">
+      <h2 id="t-ipi">{pt.blocos.ipi}</h2>
+      {d.tipi.length ? (
+        <ValorVigente valor={aliquota(d.tipi[0]!.aliquota!)} futuro={d.tipiFuturo ? { valor: aliquota(d.tipiFuturo.aliquota!), inicio: d.tipiFuturo.vigencia_inicio!, ato: d.tipiFuturo.ato } : undefined} fonte={f('manual-tipi')} ato={d.tipi[0]!.ato} desde={d.tipi[0]!.efetivo_inicio}>
+          {d.tipi.slice(1).map((t) => <p>Ex {t.ex}: <strong>{aliquota(t.aliquota!)}</strong> {t.descricao_ex}</p>)}
+        </ValorVigente>
+      ) : <FaltaDeDado motivo={pt.falta.ipi} regra={pt.falta.ipiRegra} />}
+    </section>
+
+    <section class="cartao" aria-labelledby="t-ii">
+      <h2 id="t-ii">{pt.blocos.ii}</h2>
+      {d.tec ? (
+        <ValorVigente valor={aliquota(d.tec.aliquota_ii!)} detalhe={d.tec.bit_bk || 'TEC'} futuro={d.tecFuturo ? { valor: aliquota(d.tecFuturo.aliquota_ii!), inicio: d.tecFuturo.vigencia_inicio!, ato: d.tecFuturo.ato } : undefined} fonte={f('camex-tec')} ato={d.tec.ato} desde={d.tec.vigencia_inicio}>
+          {d.tec.aliquota_aplicada && <p>{pt.blocos.aplicada}: <strong class="codigo">{aliquota(d.tec.aliquota_aplicada)}</strong> {d.tec.fundamento && <span class="mudo">({d.tec.fundamento})</span>}</p>}
+        </ValorVigente>
+      ) : <FaltaDeDado motivo={pt.falta.ii} />}
+      {d.tecHistorico.length > 1 && <Historico versoes={d.tecHistorico.map((v) => ({ valor: aliquota(v.aliquota_ii!), efetivo_inicio: v.efetivo_inicio!, efetivo_fim: v.efetivo_fim!, ato: v.ato, visto_em: v.visto_em }))} />}
+    </section>
+
+    <section class="cartao" aria-labelledby="t-utrib">
+      <h2 id="t-utrib">{pt.blocos.utrib}</h2>
+      {d.utrib ? <ValorVigente valor={d.utrib.unidade!} detalhe={d.utrib.descricao_unidade} fonte={f('nfe-utrib')} desde={d.utrib.vigencia_inicio} /> : <FaltaDeDado motivo={pt.falta.utrib} />}
+    </section>
+
+    <section class="cartao" aria-labelledby="t-mono">
+      <h2 id="t-mono">{pt.blocos.monofasico}</h2>
+      {d.monofasico.length ? <ul class="limpa">{d.monofasico.map((m) => <li>{m.regime} — {m.lei} {m.artigo}</li>)}</ul> : <FaltaDeDado motivo={pt.falta.monofasico} />}
+    </section>
+  </div>
+
+  <section class="cartao bloco" aria-labelledby="t-cest">
+    <h2 id="t-cest">{pt.blocos.cest} ({d.cests.length})</h2>
+    {d.cests.length ? (
+      <>
+        <p class="mudo">{pt.ficha.relacoes}: Convênio ICMS 142/2018.</p>
+        <table><tbody>{d.cests.map((c) => <tr><td><a class="codigo" href={`/cest/${c.codigo}`}>{fmtCest(c.codigo)}</a></td><td>{c.descricao}</td></tr>)}</tbody></table>
+        <Origem fonte={f('confaz-cest').nome} url={f('confaz-cest').url} conferido={data(f('confaz-cest').ultima_coleta)} />
+      </>
+    ) : <FaltaDeDado motivo={pt.falta.cest} />}
+  </section>
+
+  <section class="cartao bloco" aria-labelledby="t-duimp">
+    <h2 id="t-duimp">{pt.blocos.duimp} ({d.duimp.length})</h2>
+    {d.duimp.length ? (
+      <>
+        <table>
+          <thead><tr><th scope="col">Atributo</th><th scope="col">Órgão</th><th scope="col">Obrigatório</th><th scope="col">{pt.ficha.vigenteDesde}</th></tr></thead>
+          <tbody>{d.duimp.map((a) => <tr><td>{a.nome} <span class="mudo codigo">{a.codigo}</span></td><td>{a.orgaos}</td><td>{a.obrigatorio === 'sim' ? 'sim' : 'não'}</td><td>{data(a.efetivo_inicio!)}</td></tr>)}</tbody>
+        </table>
+        <Origem fonte={f('siscomex-atributos-duimp').nome} url={f('siscomex-atributos-duimp').url} conferido={data(f('siscomex-atributos-duimp').ultima_coleta)} />
+      </>
+    ) : <FaltaDeDado motivo={pt.falta.duimp} />}
+  </section>
+
+  <div class="grade">
+    <section class="cartao" aria-labelledby="t-listas">
+      <h2 id="t-listas">{pt.blocos.listas}</h2>
+      <ul class="limpa">
+        <li>{d.lessin.length ? <a href={`/lessin/${codigo}`}>{pt.blocos.lessin}: {d.lessin.length}</a> : pt.blocos.nenhum(pt.blocos.lessin)}</li>
+        <li>{d.producao ? <a href={`/producao-nacional/${codigo}`}>{pt.blocos.producao}: {d.producao}</a> : pt.blocos.nenhum(pt.blocos.producao)}</li>
+        <li>{d.regime.length ? `${pt.blocos.regime}: ${d.regime.map((r) => `Anexo ${r.anexo}${r.aliquota ? ` (${aliquota(r.aliquota)})` : ''}`).join(', ')}` : pt.blocos.nenhum(pt.blocos.regime)}</li>
+        {d.regimeFuturo.map((r) => <li>{pt.ficha.aPartirDe} {data(r.efetivo_inicio!)}: Anexo {r.anexo} {r.aliquota && aliquota(r.aliquota)}</li>)}
+        {d.zfm && <li>{pt.blocos.zfm}: {d.zfm.tratamento}</li>}
+      </ul>
+    </section>
+    <section class="cartao" aria-labelledby="t-ad">
+      <h2 id="t-ad">{pt.blocos.antidumping}</h2>
+      {d.antidumping.length ? <ul class="limpa">{d.antidumping.map((a) => <li><a href={`/antidumping/${a.id}`}>{a.produto}</a> — {a.paises}</li>)}</ul> : <FaltaDeDado motivo={pt.falta.antidumping} />}
+    </section>
+    <section class="cartao" aria-labelledby="t-nesh">
+      <h2 id="t-nesh">{pt.blocos.nesh}</h2>
+      {d.nesh ? <p><a href={`/nesh/${codigo.slice(0, 4)}`}>{fmtNcm(codigo.slice(0, 4))}</a>: {d.nesh.texto!.split(/(?<=\.)\s/)[0]}</p> : <FaltaDeDado motivo={pt.falta.nesh} />}
+    </section>
+  </div>
+
+  {irmaos.length > 0 && (
+    <section class="cartao bloco" aria-labelledby="t-irmaos">
+      <h2 id="t-irmaos">{pt.ncm.irmaos}</h2>
+      <p>{irmaos.map((i, k) => <>{k > 0 && ', '}<a class="codigo" href={`/ncm/${i}`}>{fmtNcm(i)}</a></>)}</p>
+    </section>
+  )}
+
+  {d.versoes.length > 0 && <Historico versoes={d.versoes.map((v) => ({ valor: v.descricao!, efetivo_inicio: (v as any).efetivo_inicio, efetivo_fim: (v as any).efetivo_fim, ato: v.ato, visto_em: v.visto_em }))} />}
+  <Transparencia fontes={fontes} inicio={inicio} />
+</Base>
+<style>
+  .topo { margin-bottom: 1.2rem; }
+  .nota { font-size: 0.85rem; }
+  .bloco { margin-top: var(--espaco); overflow-x: auto; }
+  .grade { margin-top: var(--espaco); }
+  .limpa { padding-left: 1.1rem; margin: 0.3rem 0; }
+</style>

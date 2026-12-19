@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Origem from '../../components/Origem.astro';
+import { pt } from '../../i18n/pt.ts';
+import { consultar } from '../../lib/dados.ts';
+import { fonteOu } from '../../lib/ficha-ncm.ts';
+import { data } from '../../lib/formato.ts';
+export function getStaticPaths() {
+  return consultar<Record<string, string>>('SELECT * FROM secao_vigente ORDER BY capitulo_inicio').map((s) => ({ params: { numero: s.numero! }, props: { s } }));
+}
+const { s } = Astro.props as { s: Record<string, string> };
+const caps = consultar<{ codigo: string; descricao: string }>(
+  "SELECT codigo, descricao FROM ncm_vigente WHERE length(codigo) = 2 AND codigo >= ? AND (? = '' OR codigo <= ?) ORDER BY codigo", s.capitulo_inicio!, s.capitulo_fim!, s.capitulo_fim!);
+const f = fonteOu('camex-tec');
+---
+<Base titulo={`${pt.ficha.secao} ${s.numero} — ${s.descricao}`}>
+  <p class="rotulo">{pt.ficha.secao} {s.numero}</p>
+  <h1>{s.descricao}</h1>
+  {!s.capitulo_fim && <p class="aviso">{pt.ncm.semSecao}</p>}
+  <ul>{caps.filter((c) => s.capitulo_fim || c.codigo === s.capitulo_inicio).map((c) => <li><a href={`/ncm/capitulo/${c.codigo}`}>{pt.ncm.capitulo} {c.codigo}</a> — {c.descricao}</li>)}</ul>
+  {f && <Origem fonte={f.nome} url={f.url} ato={s.ato} conferido={data(f.ultima_coleta)} />}
+</Base>

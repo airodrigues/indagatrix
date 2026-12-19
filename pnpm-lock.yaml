@@ -244,6 +244,9 @@ importers:
 
   site:
     dependencies:
+      '@indagatrix/nucleo':
+        specifier: workspace:*
+        version: link:../pacotes/nucleo
       astro:
         specifier: 7.5.2
         version: 7.5.2(@types/node@26.6.12)(aws4fetch@1.0.20)(yaml@2.9.1)
@@ -251,6 +254,12 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.66.1)
+      '@indagatrix/base':
+        specifier: workspace:*
+        version: link:../pacotes/base
+      '@indagatrix/tabelas':
+        specifier: workspace:*
+        version: link:../pacotes/tabelas
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
