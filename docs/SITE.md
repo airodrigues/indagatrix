@@ -6,7 +6,7 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 
 | Data | O que | Resultado |
 |---|---|---|
-| 19/12/2026 | Esboços da capa e da ficha NCM (plano 1, Tarefa 9): pedido de aprovação enviado | aguardando resposta |
+| 19/12/2026 | Esboços da capa e da ficha NCM (plano 1, Tarefa 9) | **aprovados pelo usuário** (19/12/2026), sem ajustes; viram o padrão das demais páginas |
 
 ## Rotas existentes
 
