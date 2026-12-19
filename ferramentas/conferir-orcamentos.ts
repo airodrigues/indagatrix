@@ -7,7 +7,7 @@ import { load } from 'cheerio';
 
 const LIMITES = { arquivos: 70_000, busca: 2_000, gzip: 60_000, nos: 1500 };
 const FIXAS = ['/', '/ncm/22030000', '/cest/0302100', '/tipi', '/atualizacoes'];
-const FICHA = /^\/(?:ncm\/\d{8}|cest\/\d{7}|(?:lessin|producao-nacional|regime-tarifario|duimp|correlacao-ncm|antidumping|medicamentos|nesh|dirbi)\/[^/]+)$/;
+const FICHA = /^\/(?:ncm\/\d{8}|cest\/\d{7}|(?:lessin|producao-nacional|regime-tarifario|duimp|correlacao-ncm|antidumping|medicamentos|nesh|dirbi|monofasico|zona-franca)\/[^/]+)$/;
 
 function arquivosDo(dist: string) {
   return readdirSync(dist, { withFileTypes: true, recursive: true })

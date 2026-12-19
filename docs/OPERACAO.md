@@ -2,6 +2,8 @@
 
 O fluxo (robô diário, PR, merge e publicação, build diário de vigência) está na spec, seção 5.4, e no plano, Tarefa 16. Este arquivo guarda os **passos operacionais** e o **estado da infraestrutura**. Nunca registre valores de segredos aqui.
 
+**Decisão do usuário (19/12/2026):** desenvolvimento e testes inteiramente no PC até nova autorização de publicação. GitHub Actions foi desativado no repositório e o CI que ainda rodava foi cancelado. O Worker mantém os endereços desativados. Os passos de ativação abaixo ficam reservados à etapa de publicação.
+
 ## Estado da infraestrutura
 
 | Item | Estado |
@@ -17,11 +19,20 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 
 ## CI (Tarefa 15)
 
-- `.github/workflows/ci.yml` roda em push e pull request no Ubuntu com Node 26 e pnpm do projeto. Instalação congelada, tipos, testes, importação offline em pasta temporária, base versionada, build, orçamentos, Playwright (Chromium + axe) e Lighthouse mobile.
+- `.github/workflows/ci.yml` está preparado para push e pull request no Ubuntu com Node 26 e pnpm do projeto. Instalação congelada, tipos, testes, importação offline em pasta temporária, base versionada, build, orçamentos, Playwright (Chromium + axe) e Lighthouse mobile.
 - A cobertura dos sitemaps continua sendo local. O workflow guarda relatórios do Playwright e do Lighthouse como artefatos.
 - Dependabot semanal para npm e actions. As primeiras execuções remotas passaram integralmente na [main](https://github.com/airodrigues/indagatrix/actions/runs/50531134471) e na [plano-1](https://github.com/airodrigues/indagatrix/actions/runs/50531135613) em 19/12/2026.
 
-## Rotina do usuário
+## Desenvolvimento local
+
+Na raiz do repositório, com Node e pnpm do projeto:
+
+- `pnpm base` gera o SQLite com os CSVs locais.
+- `pnpm site:dev` serve o site no próprio PC para navegar e desenvolver.
+- `pnpm test`, `pnpm verificar` e `pnpm --filter @indagatrix/site e2e` verificam a implementação.
+- `pnpm site:build`, `pnpm orcamentos` e `pnpm cobertura` conferem a versão estática. A cobertura pode falhar pelas ausências ainda pendentes de aprovação.
+
+## Rotina futura do usuário
 
 - Todo dia útil, se houver PR `atualizacao/AAAA-MM-DD`: ler o resumo e fazer o merge, ou comentar o problema.
 - Fonte com a situação "falhou", "suspeita" ou "extracao-falhou" na página Fontes: abrir uma tarefa para um agente investigar.
@@ -52,5 +63,5 @@ O repositório e os dois recursos Cloudflare já foram criados com autorização
    | `R2_SECRET_ACCESS_KEY` | Secret Access Key do token R2 |
 
 5. Depois de verificar a proteção, em Repository variables cadastre `PREVIA_URL` com a URL HTTPS da raiz do Worker. A publicação fica desabilitada enquanto a variável estiver ausente. Nunca coloque as URLs de versão ou domínios públicos nesta variável.
-6. Na aba [Actions](https://github.com/airodrigues/indagatrix/actions), execute **Publicar prévia privada** na `main` para publicar a base inicial. Abra a URL em janela anônima e confirme o login antes de abrir a ficha NCM 22030000. Após login, confira os cabeçalhos CSP, HSTS, nosniff, Referrer-Policy e Permissions-Policy na resposta da ficha.
+6. Somente após autorização para publicar, reabilite o GitHub Actions nas configurações do repositório. Na aba [Actions](https://github.com/airodrigues/indagatrix/actions), execute **Publicar prévia privada** na `main` para publicar a base inicial. Abra a URL em janela anônima e confirme o login antes de abrir a ficha NCM 22030000. Após login, confira os cabeçalhos CSP, HSTS, nosniff, Referrer-Policy e Permissions-Policy na resposta da ficha.
 7. Dispare **Atualizar dados oficiais** na `main` com uma fonte oficial (por exemplo, `siscomex-ncm`) e `forcar=true`. Confira os brutos no bucket e o resumo e checks no PR se houver mudança ou problema novo. Forçar a extração pode produzir zero diferenças. Nesse caso, aguarde a próxima rodada com alteração real. Faça merge somente depois da sua aprovação. A publicação seguinte deve rodar automaticamente.

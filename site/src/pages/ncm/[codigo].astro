@@ -7,7 +7,7 @@ import Origem from '../../components/Origem.astro';
 import Transparencia from '../../components/Transparencia.astro';
 import ValorVigente from '../../components/ValorVigente.astro';
 import { pt } from '../../i18n/pt.ts';
-import { consultar, irmaosMesmaAliquota } from '../../lib/dados.ts';
+import { consultar, irmaosMesmaAliquota, temFichaNcm } from '../../lib/dados.ts';
 import { dadosDaFicha, FONTES_DA_FICHA, fonteOu } from '../../lib/ficha-ncm.ts';
 import { aliquota, cest as fmtCest, data, ncm as fmtNcm } from '../../lib/formato.ts';
 
@@ -34,16 +34,16 @@ const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunt
   <header class="topo">
     <p class="rotulo">{pt.ncm.rotulo}</p>
     <h1><span class="codigo">{fmtNcm(codigo)}</span> — {d.ultima?.descricao}</h1>
-    {!d.atual && d.ultima && <p class="aviso">{pt.ncm.extinto(data(d.ultima.efetivo_fim))}</p>}
-    {d.ultima && <Origem fonte={f('siscomex-ncm').nome} url={f('siscomex-ncm').url} ato={d.ultima.ato || undefined} desde={data(d.ultima.efetivo_inicio)} conferido={data(f('siscomex-ncm').ultima_coleta)} />}
+    {!d.atual && <p class="aviso">{d.proximo ? pt.ficha.vigenciaFutura(data(d.proximo.efetivo_inicio)) : d.ultima?.efetivo_fim && d.ultima.efetivo_fim >= d.ultima.efetivo_inicio ? pt.ncm.extinto(data(d.ultima.efetivo_fim)) : pt.ficha.semVigencia}</p>}
+    {d.ultima && <Origem fonte={f('siscomex-ncm').nome} url={f('siscomex-ncm').url} ato={d.ultima.ato || undefined} desde={d.atual ? data(d.atual.efetivo_inicio) : undefined} conferido={data(f('siscomex-ncm').ultima_coleta)} />}
     {!d.secao && <p class="mudo nota">{pt.ncm.semSecao}</p>}
   </header>
 
   <div class="grade">
     <section class="cartao" aria-labelledby="t-ipi">
       <h2 id="t-ipi">{pt.blocos.ipi}</h2>
-      {d.tipi.length ? (
-        <ValorVigente valor={aliquota(d.tipi[0]!.aliquota!)} futuro={d.tipiFuturo ? { valor: aliquota(d.tipiFuturo.aliquota!), inicio: d.tipiFuturo.vigencia_inicio!, ato: d.tipiFuturo.ato } : undefined} fonte={f('manual-tipi')} ato={d.tipi[0]!.ato} desde={d.tipi[0]!.efetivo_inicio}>
+      {d.tipi.length || d.tipiFuturo ? (
+        <ValorVigente valor={d.tipi[0] ? aliquota(d.tipi[0].aliquota!) : undefined} futuro={d.tipiFuturo ? { valor: aliquota(d.tipiFuturo.aliquota!), inicio: d.tipiFuturo.efetivo_inicio, ato: d.tipiFuturo.ato } : undefined} fonte={f('manual-tipi')} ato={d.tipi[0]?.ato} desde={d.tipi[0]?.efetivo_inicio}>
           {d.tipi.slice(1).map((t) => <p>Ex {t.ex}: <strong>{aliquota(t.aliquota!)}</strong> {t.descricao_ex}</p>)}
         </ValorVigente>
       ) : <FaltaDeDado motivo={pt.falta.ipi} regra={pt.falta.ipiRegra} />}
@@ -51,9 +51,9 @@ const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunt
 
     <section class="cartao" aria-labelledby="t-ii">
       <h2 id="t-ii">{pt.blocos.ii}</h2>
-      {d.tec ? (
-        <ValorVigente valor={aliquota(d.tec.aliquota_ii!)} detalhe={d.tec.bit_bk || 'TEC'} futuro={d.tecFuturo ? { valor: aliquota(d.tecFuturo.aliquota_ii!), inicio: d.tecFuturo.vigencia_inicio!, ato: d.tecFuturo.ato } : undefined} fonte={f('camex-tec')} ato={d.tec.ato} desde={d.tec.vigencia_inicio}>
-          {d.tec.aliquota_aplicada && <p>{pt.blocos.aplicada}: <strong class="codigo">{aliquota(d.tec.aliquota_aplicada)}</strong> {d.tec.fundamento && <span class="mudo">({d.tec.fundamento})</span>}</p>}
+      {d.tec || d.tecFuturo ? (
+        <ValorVigente valor={d.tec ? aliquota(d.tec.aliquota_ii!) : undefined} detalhe={d.tec?.bit_bk || 'TEC'} futuro={d.tecFuturo ? { valor: aliquota(d.tecFuturo.aliquota_ii!), inicio: d.tecFuturo.efetivo_inicio, ato: d.tecFuturo.ato } : undefined} fonte={f('camex-tec')} ato={d.tec?.ato} desde={d.tec?.efetivo_inicio}>
+          {d.tec?.aliquota_aplicada && <p>{pt.blocos.aplicada}: <strong class="codigo">{aliquota(d.tec.aliquota_aplicada)}</strong> {d.tec.fundamento && <span class="mudo">({d.tec.fundamento})</span>}</p>}
         </ValorVigente>
       ) : <FaltaDeDado motivo={pt.falta.ii} />}
       {d.tecHistorico.length > 1 && <Historico versoes={d.tecHistorico.map((v) => ({ valor: aliquota(v.aliquota_ii!), efetivo_inicio: v.efetivo_inicio!, efetivo_fim: v.efetivo_fim!, ato: v.ato, visto_em: v.visto_em }))} />}
@@ -118,7 +118,7 @@ const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunt
   {irmaos.length > 0 && (
     <section class="cartao bloco" aria-labelledby="t-irmaos">
       <h2 id="t-irmaos">{pt.ncm.irmaos}</h2>
-      <p>{irmaos.map((i, k) => <>{k > 0 && ', '}<a class="codigo" href={`/ncm/${i}`}>{fmtNcm(i)}</a></>)}</p>
+      <p>{irmaos.map((i, k) => <>{k > 0 && ', '}{temFichaNcm(i) ? <a class="codigo" href={`/ncm/${i}`}>{fmtNcm(i)}</a> : <span class="codigo">{fmtNcm(i)}</span>}</>)}</p>
     </section>
   )}
 

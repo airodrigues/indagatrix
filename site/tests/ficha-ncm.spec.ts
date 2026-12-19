@@ -26,6 +26,13 @@ test('código extinto tem ficha que diz "extinto em"', async ({ page }) => {
   await expect(page.getByText(pt.ncm.extinto('09/12/2026'))).toBeVisible();
 });
 
+test('NCM futura sem versão vigente anuncia a data e a TEC prevista', async ({ page }) => {
+  await page.goto('/ncm/22050000/');
+  await expect(page.getByText('Vigência prevista a partir de 01/01/2027.')).toBeVisible();
+  await expect(page.getByText('a partir de 01/01/2027: 12%')).toBeVisible();
+  await expect(page.getByText(/Código extinto em/)).toHaveCount(0);
+});
+
 test('capítulo e seção ligam até a ficha', async ({ page }) => {
   await page.goto('/secao/IV/');
   await page.getByRole('link', { name: 'Capítulo 22' }).click();

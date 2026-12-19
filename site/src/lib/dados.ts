@@ -41,13 +41,18 @@ export function vigente<T = Linha>(tabela: string, chave: string): Versao<T> | u
   return sql(`SELECT * FROM ${nome(tabela)}_vigente WHERE chave = ? ORDER BY efetivo_inicio DESC LIMIT 1`).get(chave) as Versao<T> | undefined;
 }
 
-export function futuro<T = Linha>(tabela: string, chave: string): (T & Controle) | undefined {
-  return sql(`SELECT * FROM ${nome(tabela)}_futuro WHERE chave = ? ORDER BY efetivo_inicio LIMIT 1`).get(chave) as (T & Controle) | undefined;
+export function futuro<T = Linha>(tabela: string, chave: string): Versao<T> | undefined {
+  return sql(`SELECT * FROM ${nome(tabela)}_futuro WHERE chave = ? ORDER BY efetivo_inicio LIMIT 1`).get(chave) as Versao<T> | undefined;
 }
 
 /** Todas as versões de uma chave, em ordem cronológica. */
-export function historico(tabela: string, chave: string): (Controle & Linha)[] {
-  return sql(`SELECT * FROM ${nome(tabela)} WHERE chave = ? ORDER BY efetivo_inicio, visto_em`).all(chave) as (Controle & Linha)[];
+export function historico(tabela: string, chave: string): Versao<Linha>[] {
+  return sql(`SELECT * FROM ${nome(tabela)} WHERE chave = ? ORDER BY efetivo_inicio, visto_em`).all(chave) as Versao<Linha>[];
+}
+
+/** A ficha NCM existe para um código de oito dígitos com registro no histórico. */
+export function temFichaNcm(codigo: string): boolean {
+  return /^\d{8}$/.test(codigo) && !!sql('SELECT 1 FROM ncm WHERE chave = ? LIMIT 1').get(codigo);
 }
 
 export function fonte(id: string): EstadoFonte {

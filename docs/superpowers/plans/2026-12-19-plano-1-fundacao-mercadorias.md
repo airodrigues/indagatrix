@@ -312,6 +312,8 @@ Regras: consulta só com dígitos/pontos → índice de código por prefixo; sen
 
 ### Tarefa 16: Robô de atualização, publicação e prévia privada
 
+> Decisão posterior do usuário (19/12/2026): validação e desenvolvimento inteiramente locais. Os workflows estão preparados, mas a ativação do Access, a coleta hospedada e a publicação ficam adiadas. GitHub Actions foi desativado.
+
 **Arquivos:** `.github/workflows/atualizar.yml`, `.github/workflows/publicar.yml`, `wrangler.jsonc`; modificar `docs/OPERACAO.md` (passos do usuário e estado da infraestrutura).
 
 - `wrangler.jsonc`: Worker `indagatrix`, só assets: `"assets": { "directory": "./site/dist", "not_found_handling": "404-page" }`, `compatibility_date` do dia.
@@ -324,6 +326,8 @@ Regras: consulta só com dígitos/pontos → índice de código por prefixo; sen
 - [ ] **Passo 3:** commit `ci: robô de atualização e publicação`.
 
 ### Tarefa 17: Fechamento do plano
+
+> Decisão posterior do usuário (19/12/2026): manter as ausências de cobertura como pendências até a conferência das fontes e aprovação de exclusões justificadas. Registrar o resultado real em vez de declarar cobertura verde.
 
 - [ ] **Passo 1:** `pnpm test`, `pnpm verificar`, `pnpm orcamentos`, `pnpm cobertura` verdes; registrar saídas em `docs/SPRINT_ATUAL.md`.
 - [ ] **Passo 2:** atualizar `docs/` (INDEX, ARQUITETURA, DADOS, FONTES, SITE, ERROS_E_CORRECOES) com o estado real; listar em "Para decisão do usuário" as seções sem fonte oficial e as exclusões de cobertura propostas.

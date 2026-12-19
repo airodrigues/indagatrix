@@ -1,6 +1,6 @@
 # Sprint atual — Plano 1: Fundação + Mercadorias
 
-**Escopo fechado:** as Tarefas 1 a 17 do [plano 1](superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md). Nada além disso. Grupos 2 a 5, lançamento, calculadoras e inglês ficam fora.
+**Escopo fechado:** as Tarefas 1 a 17 do [plano 1](superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md). Grupos 2 a 5, lançamento, calculadoras e inglês ficam fora. Por decisão do usuário de 19/12/2026, desenvolvimento e testes são inteiramente locais e a publicação fica adiada.
 **Branch:** `plano-1` · **Estado do repositório:** ver a tabela abaixo e o registro de sessões.
 
 ## Tarefas
@@ -15,7 +15,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 4 | Importadores: orquestrador, bruto, resumo, CLI | testado | Claude Code, 19/12/2026 | `pnpm test` → 32 passaram (15 do orquestrador/resumo/_fontes); `pnpm importar --offline --dados <tmp>` roda com registro vazio. Upload ao R2 não testado (sem credenciais) |
 | 5 | Fonte manual (.xlsx) | testado | Claude Code, 19/12/2026 | `pnpm test` → 36 passaram; `pnpm modelos` roda (0 modelos até a Tarefa 8 registrar `manual-secoes`) |
 | 6 | Base SQLite | testado | Claude Code, 19/12/2026 | `pnpm test` → 41 passaram (5 da base); `pnpm base` gera `saida/indagatrix.sqlite` (vazio até a Tarefa 8) |
-| 7 | Reconhecimento das fontes do Grupo 1 | implementado | Claude Code, 19/12/2026 | 18 fichas em `docs/fontes/`: 11 fontes V, 3 P, 3 sem fonte, 1 substituída; 12 fixtures `bruto.*` (≤ 200 KB, recortes reais). `sondar-fontes.yml` escrito, **não rodado** (sem repositório no GitHub) |
+| 7 | Reconhecimento das fontes do Grupo 1 | implementado | Claude Code, 19/12/2026 | 18 fichas em `docs/fontes/`: 11 fontes V, 3 P, 3 sem fonte, 1 substituída; 12 fixtures `bruto.*` (≤ 200 KB, recortes reais). `sondar-fontes.yml` escrito, execução hospedada adiada pelo usuário. |
 | 8 | Tabelas e importadores do Grupo 1 | em andamento (testado em 10 fontes + 5 planilhas manuais) | Claude Code, 19/12/2026 | ver "Tarefa 8 por fonte"; falta `anvisa-medicamentos` (e `rfb-dirbi`, pendente de decisão) |
 | 9 | Órbita + esboços — **ponto de controle com o usuário** | validado (esboços aprovados pelo usuário em 19/12/2026) | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site build` → 2 páginas; `pnpm --filter @indagatrix/site e2e` → 21 testes verdes (10 combinações paleta × modo nas duas páginas, axe WCAG 2.2 AA sem violações, < 1.500 nós). Esboços: `/esboco/capa/` e `/esboco/ncm/` |
 | 10 | Módulo de dados do site + fichas NCM | testado | Claude Code, 19/12/2026 | `pnpm test --project site` → 5 testes de `dados.ts`; `pnpm --filter @indagatrix/site e2e` → 25 verdes (fichas sobre base de fixture com vigência futura); build real (`pnpm base` + `astro build`) → 10.635 páginas em 9 min 40 s, 10.516 fichas NCM; maiores fichas 7,6 KB gzip e 478 nós |
@@ -24,8 +24,8 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 13 | Busca | testado | Codex, 19/12/2026 | 46.009 destinos, 1.999 JSON. Primeira busca por `2203` no Edge com base real transferiu 3.375 bytes. |
 | 14 | Verificação de cobertura | testado | Codex, 19/12/2026 | `pnpm cobertura` → exit 1, 496 ausências sem justificativa. Ver resultado abaixo. |
 | 15 | Orçamentos e CI | testado | Codex, 19/12/2026 | 76 Vitest, 51 Playwright, orçamentos verdes. CI remoto aprovado após criação do GitHub na Tarefa 16, inclusive Lighthouse normal (25 URLs). |
-| 16 | Robô, publicação e prévia privada | testado | Codex, 19/12/2026 | Workflows e Wrangler testados localmente. GitHub privado, bucket e Worker placeholder criados. CI remoto verde nas duas branches. PR real e publicação aguardam três credenciais e Access. |
-| 17 | Fechamento do plano | pendente | | |
+| 16 | Robô, publicação e prévia privada | testado | Codex, 19/12/2026 | Workflows e Wrangler testados; GitHub privado, bucket e Worker placeholder criados. CI remoto verde nas duas branches. Por decisão posterior do usuário, Actions desativado e coleta hospedada, Access e publicação adiados. |
+| 17 | Fechamento do plano | testado | Codex, 19/12/2026 | Revisão independente única aplicada. 83 Vitest, 55 Playwright, build e orçamentos verdes; 496 ausências de cobertura mantidas pendentes por decisão do usuário. Publicação adiada. |
 
 ## Tarefa 8 por fonte
 
@@ -46,7 +46,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-**Tarefa 16 (validação remota)**, na branch `plano-1`. Workflows enviados ao repositório privado, `main` padrão. Ativar a proteção e cadastrar as três credenciais restantes e a variável de prévia conforme `OPERACAO.md`. Validar PR de atualização real, publicação e login antes do fechamento da Tarefa 17.
+**Plano 2 (Operações e tributação)**, em sessão nova e desenvolvimento local, quando o usuário decidir avançar. A revisão e o fechamento técnico da fundação foram testados no PC. Permanecem a cobertura sem exclusões aprovadas, os importadores/fontes da Tarefa 8 aguardando decisão e a ativação futura da Tarefa 16. GitHub Actions desativado e publicação reservada à autorização explícita do usuário.
 
 Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". A cobertura continua com 496 ausências sem justificativa e precisa estar verde na Tarefa 17.
 
@@ -55,11 +55,24 @@ Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), 
 Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O relatório local `saida/cobertura.md` registra 15.704 cobertas, 496 ausentes e 1.142 extras. Nenhuma ausência em NCM de oito dígitos, CEST, capítulos ou produção nacional. Não há exclusões cadastradas.
 
 - DIRBI (212) e alíquotas TIPI (44) aguardam dados estruturados.
-- LESSIN (191) — conferência no SQLite da rodada encontrou 4 com vigência encerrada, 9 com início futuro e 178 sem registro em `lessin`. Reavaliar na próxima importação.
-- Antidumping (42) — há 97 identificadores de cada lado, 55 idênticos. Os 42 ausentes e 42 extras precisam de conferência. A diferença de slug não comprova ausência de medida.
-- TEC (7) — os sete valores não aparecem em `tec_vigente.aliquota_ii`. Conferir o escopo da comparação com o Anexo I antes de propor exclusões.
+- LESSIN (191) — conferência em 19/12/2026 contra o arquivo oficial local (SHA-256 conferido com `_fontes.json`) e SQLite: 178 códigos não constam no bruto; 4 com vigência encerrada e 9 com começo futuro. Reavaliar na próxima importação.
+- Antidumping (42) — 97 identificadores de cada lado, 55 idênticos. Reextração do bruto oficial confirmou ausência dos 42 IDs exatos. A diferença de slug não comprova ausência de medida.
+- TEC (7) — reextração do Anexo I do XLSX oficial confirmou que as taxas `1`, `14.4`, `15`, `16.2`, `25`, `28` e `7` não aparecem nos 10.516 registros da rodada.
 
 ## Para decisão do usuário
+
+**Cobertura:** em 19/12/2026 o usuário decidiu manter todas as 496 ausências pendentes até confirmar as fontes e aprovar as justificativas. A lista `ferramentas/cobertura-exclusoes.json` permanece vazia. Propostas para apreciação futura:
+
+| Seção | Quantidade | Justificativa candidata |
+|---|---:|---|
+| LESSIN | 4 | Vigência encerrada no arquivo oficial (`28321010`, `39072992`, `39072999`, `72254090`). |
+| LESSIN | 9 | Vigência futura, rever quando começar (`84253110`, `84261200`, `84541000`, `84596900`, `84623900`, `84762100`, `84771091`, `84781010`, `84818094`). |
+| LESSIN | 178 | Ausentes na versão do bruto oficial disponível; confirmar nova edição e eventual alteração da lista. |
+| TEC | 7 | Alíquotas ausentes do Anexo I conferido; decidir se diferenças pertencem a regime distinto. |
+| Antidumping | 42 | Identificadores oficiais diferentes; conferir equivalência das medidas antes de aceitar exclusão. |
+| TIPI / DIRBI | 256 | Fontes estruturadas ainda ausentes; completar os importadores ou aprovar justificativa provisória. |
+
+O relatório local `saida/cobertura.md` contém todos os códigos e identificadores. Nenhuma proposta acima é tratada como exclusão aprovada.
 
 1. Fontes candidatas fora do catálogo, listadas em `FONTES.md`. A recomendação é incluir as tabelas de códigos nos grupos. Já decidido: **os medicamentos (CMED/Anvisa) entram no Grupo 1** (usuário, 19/12/2026). As estatísticas de emprego (CAGED/RAIS: salário e contratações por CBO e CNAE) e os demais microdados estão **fora do escopo do produto** (usuário, 19/12/2026).
 2. O usuário está buscando os arquivos oficiais de `BUSCA-DE-FONTES.md`. Prioridade: os itens 🔴 do Grupo 1.
@@ -76,7 +89,7 @@ Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O
    - **Registro de medicamentos (Anvisa)**: o CSV repete cada registro por apresentação/classe; 2.393 pares registro+processo aparecem ao mesmo tempo como "Ativo" e "Inativo", e 117 linhas não têm número de registro. Decidir o que a página deve mostrar (ex.: registro ativo se houver ao menos uma apresentação ativa) antes de importar.
    - **Planilhas manuais já registradas** (Tarefa 8): `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm`. Modelos em `modelos-manuais/`; preenchidas em `dados/manuais/<tabela>.xlsx`, entram na próxima rodada. Até lá a fonte aparece como `sem-fonte` e as fichas mostram falta de dado.
 
-## Passos que só o usuário pode fazer (necessários na Tarefa 16)
+## Passos de publicação adiados
 
 - Criar credenciais Workers e R2, cadastrar os segredos, configurar o Cloudflare Access e habilitar a prévia. O detalhe está em `OPERACAO.md`.
 - Antes do lançamento (plano 6): termos e política de privacidade próprios.
@@ -99,3 +112,4 @@ Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O
 | 2026-12-19 | Codex | Tarefa 15, orçamentos, paginação, CI e Dependabot. Conferência de todas as linhas paginadas de seis casos grandes contra SQLite. | `pnpm install --frozen-lockfile`, `pnpm verificar` e tsc do site exit 0; `pnpm test` 76 verdes, Playwright 51 verdes; importação offline temporária → 11 ok, 5 sem-fonte, exit 0. `pnpm site:build` 47.144 páginas em 11 min 34 s, `pnpm orcamentos` exit 0 (49.176 arquivos, busca 2.000, máximo 9.236 bytes gzip e 1.028 elementos em 27 páginas). Cobertura permaneceu com 496 ausências. Lighthouse mobile normal da capa real: 2.106 ms, exit 1, script do Kaspersky injetado no HTTP local. Auditoria diagnóstica de 25 URLs bloqueando apenas essa requisição no navegador do teste: máximo 1.383 ms, exit 0 (`saida/lighthouse-local/manifest.json`). Configuração normal do CI permanece sem bloqueio. GitHub CI ainda não executado (sem remoto); astro check pendente de compatibilidade com TS 7.1. |
 | 2026-12-19 | Codex | Tarefa 16, automação de atualização e publicação, instalação Wrangler 4.176.0, proteção verificada antes/depois do deploy, provisionamento de repositório e recursos privados. | `pnpm install --frozen-lockfile` e `pnpm verificar` exit 0; `pnpm test` 79 verdes; `pnpm exec wrangler deploy --dry-run` exit 0; `wrangler dev --local`: ficha 200, rota inexistente 404, cinco cabeçalhos de segurança em ambas. API confirmou Worker com workers.dev/URLs de versão desativadas e R2 privado. Sem deploy dos dados reais nem PR do robô, aguardando Access e secrets. |
 | 2026-12-19 | Codex | Envio inicial autorizado de `4084b2a` à main e à plano-1; três campos conhecidos cadastrados como secrets com autorização específica. | CI GitHub [main](https://github.com/airodrigues/indagatrix/actions/runs/50531134471) e [plano-1](https://github.com/airodrigues/indagatrix/actions/runs/50531135613) passaram em todas as etapas. LCP máximo real no runner da main de 686,2 ms nas 25 URLs. Workflow de publicação ficou corretamente desabilitado por ausência da variável de prévia. Não há credenciais de upload R2 nem de deploy cadastradas. |
+| 2026-12-19 | Codex | Tarefa 17 e revisão independente única da branch. Corrigidas vigências futuras impossíveis, referências NCM sem ficha, seções de planilha manual vazias, agregação de atualizações no mesmo dia e estados futuro/extinto. Sanitizado recorte ODS de teste com contato pessoal, sem mudar CSVs nem reescrever histórico privado anterior. GitHub Actions desativado e execução 50532357173 cancelada pela decisão de desenvolvimento local. | `pnpm test` 83 verdes, `pnpm verificar` e tsc do site exit 0, Playwright 55 verdes. `pnpm base` e `pnpm site:build` exit 0, 47.144 páginas em 11 min 40 s. `pnpm orcamentos` exit 0 (49.176 arquivos, busca 2.000, máx. 9.237 bytes gzip e 1.028 elementos). Auditoria dos hrefs internos absolutos de todos os HTMLs: 813.376 referências, 174.192 NCM, zero destinos ausentes. `pnpm cobertura` exit 1, 496 ausências. Conferência local dos três arquivos oficiais e SQLite feita, propostas registradas acima, nenhuma exclusão aplicada por decisão do usuário. Sem teste ou publicação remota nesta tarefa. |

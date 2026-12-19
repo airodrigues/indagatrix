@@ -33,6 +33,7 @@ function preparar() {
   escreverCsv(join(dados, 'tipi.csv'), [...CAMPOS_CONTROLE, 'ncm', 'ex', 'aliquota'], [
     { ...ctl('22030000+', { vigencia_fim: '2026-12-31', visto_ate: '2026-12-19' }), ncm: '22030000', ex: '', aliquota: '3.9' },
     { ...ctl('22030000+', { vigencia_inicio: '2027-01-01', visto_em: '2026-12-19' }), ncm: '22030000', ex: '', aliquota: '5' },
+    { ...ctl('22041000+', { vigencia_inicio: '2027-02-01', vigencia_fim: '2027-01-01' }), ncm: '22041000', ex: '', aliquota: '4' },
   ]);
   mkdirSync(join(dados, '_atualizacoes'));
   writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({
@@ -61,6 +62,7 @@ describe('gerarBase', () => {
     expect(um("SELECT aliquota FROM tipi_vigente WHERE chave = '22030000+'")).toBe('3.9');
     expect(um("SELECT aliquota FROM tipi_futuro WHERE chave = '22030000+'")).toBe('5');
     expect(um('SELECT count(*) FROM tipi_futuro')).toBe(1);
+    expect(um("SELECT count(*) FROM tipi WHERE chave = '22041000+'")).toBe(1);
   });
 
   test('colunas efetivas calculadas', () => {

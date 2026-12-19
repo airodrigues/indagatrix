@@ -136,7 +136,8 @@ export function proximaVersao<T>(registros: Registro<T>[], chave: string, d: Dat
   let melhor: Registro<T> | undefined;
   for (const r of registros) {
     if (r.chave !== chave) continue;
-    const inicio = efetivo(r).inicio;
+    const { inicio, fim } = efetivo(r);
+    if (fim && fim < inicio) continue;
     if (inicio > d && (!melhor || inicio < efetivo(melhor).inicio)) melhor = r;
   }
   return melhor;

@@ -92,6 +92,20 @@ describe('rodar', () => {
     expect(existsSync(join(o.dadosDir, '_atualizacoes', '2026-12-20.json'))).toBe(false);
   });
 
+  test('duas rodadas no mesmo dia preservam o diff das duas coletas', async () => {
+    const o = opcoes(fetchFalso([json([{ codigo: '22030000', descricao: 'Cervejas' }])]));
+    await rodar([importadorFalso()], o);
+    await rodar([importadorFalso()], { ...o, fetch: fetchFalso([json([
+      { codigo: '22030000', descricao: 'Cervejas de malte' },
+      { codigo: '22041000', descricao: 'Espumantes' },
+    ])]) });
+    const atualizacao = JSON.parse(readFileSync(join(o.dadosDir, '_atualizacoes', '2026-12-19.json'), 'utf8'));
+    expect(atualizacao.diffs).toEqual([{
+      tabela: 'ncm', incluidos: ['22030000', '22041000'], alterados: [{ chave: '22030000', campos: ['descricao'] }],
+      excluidos: [], reabertos: [],
+    }]);
+  });
+
   test('sem mudança nenhuma → não cria _atualizacoes/', async () => {
     const o = opcoes(fetchFalso([json([])]));
     const r = await rodar([importadorFalso()], o);

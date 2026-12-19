@@ -23,7 +23,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | suframa-zfm | zfm | sem-fonte (só listas de consulta pública) | — | [ficha](fontes/suframa-zfm.md) |
 | manual-secoes | — | substituída por `camex-tec` (Anexo I) | — | [ficha](fontes/manual-secoes.md) |
 
-Onde roda "qualquer" = testado só a partir desta máquina; o `sondar-fontes.yml` (runner do GitHub) ainda **não foi rodado**, porque o repositório no GitHub não existe.
+Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados. As fontes sem arquivo e as propostas de exclusão de cobertura estão em [SPRINT_ATUAL.md](SPRINT_ATUAL.md).
 
 ## Inventário local (pastas `Fontes/` e `inventario/`, não versionadas)
 

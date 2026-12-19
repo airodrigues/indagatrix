@@ -2,6 +2,8 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
+**Etapa atual:** desenvolvimento e validação locais. Consulte a sprint para as pendências de cobertura e o relatório `saida/cobertura.md` para os códigos ausentes.
+
 | Área | Arquivo | Conteúdo |
 |---|---|---|
 | Regras para agentes | [`../AGENTS.md`](../AGENTS.md) | Regras invioláveis, fluxo de trabalho, ambiente Windows |

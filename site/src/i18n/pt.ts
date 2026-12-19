@@ -22,6 +22,8 @@ export const pt = {
     ultimaColeta: 'Última coleta',
     conferidoEm: 'Conferido em',
     aPartirDe: 'a partir de',
+    vigenciaFutura: (d: string) => `Vigência prevista a partir de ${d}.`,
+    semVigencia: 'Sem registro em vigor na data da base.',
     historico: 'Histórico',
     historicoInicio: 'O histórico começa na primeira importação do Indagatrix',
     transparencia: 'De onde vem esta ficha',

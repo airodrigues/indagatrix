@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gerarIndice, normalizar, radical } from '@indagatrix/base';
 import { buscar } from '../src/lib/busca-cliente.ts';
+import { secao } from '../src/lib/secoes.ts';
 import { abrirBase, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
@@ -28,6 +29,15 @@ test('índice da fixture ordena tabelas e cruza radicais', async () => {
   expect((await buscar('2203.00', ler))[0]?.u).toBe('/ncm/22030000');
   expect((await buscar('alimentares', ler))[0]?.u).toBe('/secao/IV');
   expect((await buscar('22', ler)).some(r => r.c === '22049999')).toBe(false);
+  expect((await buscar('regime teste', ler)).some(r => r.u === '/monofasico/2202')).toBe(true);
+  expect((await buscar('tratamento teste', ler)).some(r => r.u === '/zona-franca/22021000')).toBe(true);
+});
+
+test('as seções mostram as planilhas carregadas e mantêm referências sem ficha como texto', () => {
+  expect(secao('monofasico').lista()[0]?.href).toBe('/monofasico/2202');
+  expect(secao('zona-franca').fichas()[0]?.codigo).toBe('22021000');
+  const semFicha = secao('producao-nacional').fichas().find(f => f.codigo === '99999999');
+  expect(semFicha?.campos?.[0]?.[1]).toBe('9999.99.99');
 });
 
 test('desce só pelo prefixo pedido quando a fatia de código é grande', async () => {

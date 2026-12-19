@@ -4,7 +4,7 @@ import FaltaDeDado from './FaltaDeDado.astro';
 import Transparencia from './Transparencia.astro';
 import Paginacao from './Paginacao.astro';
 import { fonteOu } from '../lib/ficha-ncm.ts';
-interface Props { titulo: string; descricao: string; voltar?: { href: string; texto: string }; itens: { href: string; rotulo: string; descricao: string }[]; fontes: string[]; semDado?: string; paginacao?: { base: string; pagina: number; paginas: number } }
+interface Props { titulo: string; descricao: string; voltar?: { href: string; texto: string }; itens: { href?: string; rotulo: string; descricao: string }[]; fontes: string[]; semDado?: string; paginacao?: { base: string; pagina: number; paginas: number } }
 const { titulo, descricao, voltar, itens, fontes: ids, semDado, paginacao } = Astro.props;
 const fontes = ids.map(fonteOu).filter((x) => x !== undefined);
 ---
@@ -12,7 +12,7 @@ const fontes = ids.map(fonteOu).filter((x) => x !== undefined);
   {voltar && <p class="rotulo"><a href={voltar.href}>{voltar.texto}</a></p>}
   <h1>{titulo}</h1>
   <p class="mudo">{descricao}</p>
-  {itens.length ? <table><tbody>{itens.map((i) => <tr><td><a class="codigo" href={i.href}>{i.rotulo}</a></td><td>{i.descricao}</td></tr>)}</tbody></table> : <FaltaDeDado motivo={semDado ?? 'Nenhum dado em vigor.'} />}
+  {itens.length ? <table><tbody>{itens.map((i) => <tr><td>{i.href ? <a class="codigo" href={i.href}>{i.rotulo}</a> : <span class="codigo">{i.rotulo}</span>}</td><td>{i.descricao}</td></tr>)}</tbody></table> : <FaltaDeDado motivo={semDado ?? 'Nenhum dado em vigor.'} />}
   {paginacao && <Paginacao {...paginacao} />}
   <Transparencia fontes={fontes} inicio={fontes.reduce((m, x) => (x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m), '')} />
 </Base>

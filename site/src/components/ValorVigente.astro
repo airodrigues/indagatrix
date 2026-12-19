@@ -3,10 +3,10 @@ import { pt } from '../i18n/pt.ts';
 import { data } from '../lib/formato.ts';
 import Icone from './Icone.astro';
 import Origem from './Origem.astro';
-interface Props { valor: string; detalhe?: string; futuro?: { valor: string; inicio: string; ato?: string }; fonte: { nome: string; url: string; ultima_coleta: string }; ato?: string; desde?: string }
+interface Props { valor?: string; detalhe?: string; futuro?: { valor: string; inicio: string; ato?: string }; fonte: { nome: string; url: string; ultima_coleta: string }; ato?: string; desde?: string }
 const { valor, detalhe, futuro, fonte, ato, desde } = Astro.props;
 ---
-<p class="valor"><span class="codigo">{valor}</span> {detalhe && <span class="mudo">{detalhe}</span>}</p>
+{valor !== undefined ? <p class="valor"><span class="codigo">{valor}</span> {detalhe && <span class="mudo">{detalhe}</span>}</p> : <p class="mudo">{pt.ficha.semVigencia}</p>}
 <slot />
 {futuro && (
   <p class="futuro"><Icone nome="relogio" /> <strong>{pt.ficha.aPartirDe} {data(futuro.inicio)}: {futuro.valor}</strong>{futuro.ato && <span class="mudo"> · {futuro.ato}</span>}</p>

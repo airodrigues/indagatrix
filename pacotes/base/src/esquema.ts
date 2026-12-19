@@ -16,7 +16,7 @@ export function ddlVersionada(def: DefinicaoTabela<any>, hoje: string): string[]
     `CREATE TABLE ${id(t)} (${cols})`,
     `CREATE INDEX ${id(`${t}_chave`)} ON ${id(t)} (chave)`,
     `CREATE VIEW ${id(`${t}_vigente`)} AS SELECT * FROM ${id(t)} WHERE efetivo_inicio <= ${lit(hoje)} AND (efetivo_fim = '' OR efetivo_fim >= ${lit(hoje)})`,
-    `CREATE VIEW ${id(`${t}_futuro`)} AS SELECT * FROM ${id(t)} WHERE efetivo_inicio > ${lit(hoje)}`,
+    `CREATE VIEW ${id(`${t}_futuro`)} AS SELECT * FROM ${id(t)} WHERE efetivo_inicio > ${lit(hoje)} AND (efetivo_fim = '' OR efetivo_fim >= efetivo_inicio)`,
   ];
 }
 

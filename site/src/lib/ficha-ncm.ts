@@ -17,13 +17,15 @@ export function secaoDoCapitulo(cap: string): L | undefined {
 export function dadosDaFicha(codigo: string) {
   const versoes = historico('ncm', codigo);
   const atual = vigente<L>('ncm', codigo);
-  const ultima = (atual ?? versoes.at(-1)) as Versao<L> | undefined;
+  const proximo = futuro<L>('ncm', codigo);
+  const ultima = atual ?? proximo ?? versoes.at(-1);
   const cap = codigo.slice(0, 2);
   const ps = prefixosDe(codigo);
   const emLista = (t: string) => `(${t.split(',').map(() => '?').join(',')})`;
   return {
     codigo,
     atual,
+    proximo,
     ultima,
     versoes,
     secao: secaoDoCapitulo(cap),

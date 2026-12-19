@@ -18,6 +18,8 @@ const fontes = [
   ['Antidumping', 'antidumping', 'SELECT id c, produto d FROM antidumping_vigente'],
   ['Medicamento', 'medicamentos', "SELECT ggrem c, produto || ' — ' || apresentacao d FROM medicamento_vigente"],
   ['NESH', 'nesh', 'SELECT posicao c, texto d FROM nesh_vigente'],
+  ['PIS/COFINS monofásico', 'monofasico', "SELECT ncm_prefixo c, regime || ' ' || lei || ' ' || artigo d FROM monofasico_ncm_vigente"],
+  ['Zona Franca de Manaus', 'zona-franca', 'SELECT ncm c, tratamento d FROM zfm_vigente'],
 ] as const;
 
 export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: number; bytes: number } {

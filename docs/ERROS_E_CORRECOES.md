@@ -12,6 +12,12 @@ Só aprendizados reutilizáveis. Formato: **problema** · causa raiz · correç�
 
 ## Deste projeto
 
+- **Intervalo impossível aparecia como futuro** (19/12/2026) · Seis linhas LESSIN têm fim efetivo anterior ao início. A visão SQLite futura e a consulta do núcleo agora exigem intervalo não invertido. As datas informadas permanecem no histórico.
+- **Links para NCM ausente da base histórica** (19/12/2026) · Códigos citados em tabelas oficiais eram convertidos em URL mesmo sem ficha gerada. O site confere a existência antes de criar o link e conserva o código mostrado. O teste cobre o caso sem ficha.
+- **Páginas de fontes manuais permanentemente vazias** (19/12/2026) · Monofásico e ZFM tinham listas e fichas fixas vazias, apesar de as tabelas já existirem. Agora consultam a base vigente e entram no índice quando há dado.
+- **Segunda coleta do dia perdia atualizações da primeira** (19/12/2026) · O JSON da data substituía o diff inteiro da tabela. A agregação conserva chaves distintas em cada categoria e une os campos alterados por chave.
+- **Recorte de produção nacional continha contato e metadados pessoais** (19/12/2026) · A extração já suprimia a informação, mas a fixture incluía esses dados. O recorte atual foi sanitizado e um teste verifica que não há e-mail ou telefone de contato. Os commits anteriores do repositório privado permanecem no histórico conforme a regra de não reescrita.
+
 - **Wrangler instala, mas pnpm retorna ERR_PNPM_IGNORED_BUILDS** (19/12/2026) · Dependências nativas `esbuild` e `workerd` precisam de scripts de instalação para validar os binários. Aprovadas explicitamente em `pnpm-workspace.yaml` e conferidas com `pnpm install --frozen-lockfile`.
 
 - **Modo offline marcava planilhas manuais ausentes como falhas** (19/12/2026) · O substituto de download exigia fixture de todas as fontes, inclusive manuais sem dado, e o CLI retornava 0 mesmo com erro capturado. A ausência de fixture manual agora usa `ErroSemFonte` e falhas reais retornam 1 em modo offline; o teste usa pasta temporária.

@@ -1,4 +1,4 @@
-import { consultar } from './dados.ts';
+import { consultar, temFichaNcm } from './dados.ts';
 import { aliquota, cest as fmtCest, data, ncm as fmtNcm } from './formato.ts';
 
 /** Célula: texto puro (escapado na página) ou link. */
@@ -28,7 +28,7 @@ export interface Secao {
 
 type L = Record<string, string>;
 const q = (t: string, ...p: string[]) => consultar<L>(t, ...p);
-const ncmLink = (n: string): Celula => ({ href: `/ncm/${n}`, texto: fmtNcm(n), codigo: true });
+const ncmLink = (n: string): Celula => temFichaNcm(n) ? { href: `/ncm/${n}`, texto: fmtNcm(n), codigo: true } : fmtNcm(n);
 const agrupar = (linhas: L[], campo: string) => {
   const m = new Map<string, L[]>();
   for (const l of linhas) m.set(l[campo]!, [...(m.get(l[campo]!) ?? []), l]);
@@ -149,13 +149,44 @@ export const SECOES: Secao[] = [
     lista: () => q('SELECT * FROM nesh_vigente ORDER BY posicao').map((r) => ({ codigo: r.posicao!, rotulo: fmtNcm(r.posicao!), descricao: r.texto!.slice(0, 120), href: `/nesh/${r.posicao}` })),
     fichas: () => q('SELECT * FROM nesh_vigente').map((r) => ({ codigo: r.posicao!, rotulo: 'NESH', titulo: `Posição ${fmtNcm(r.posicao!)}`, campos: [['Texto', r.texto!]], ato: r.ato, desde: r.efetivo_inicio })),
   },
-  ...(
-    [
-      ['monofasico', 'PIS/COFINS monofásico', 'Regimes de PIS/COFINS por NCM (tabelas 4.3.10 a 4.3.17 da EFD-Contribuições).', 'manual-monofasico_ncm', 'As tabelas 4.3.10 a 4.3.17 da EFD-Contribuições só existem em documento Word e ainda não foram carregadas.'],
-      ['zona-franca', 'Zona Franca de Manaus', 'Listas oficiais de produtos da ZFM.', 'manual-zfm', 'As listas oficiais em vigor ainda não foram carregadas; só há listas preliminares de consulta pública.'],
-      ['dirbi', 'DIRBI — benefícios fiscais', 'Anexo Único da DIRBI (DOU de 07/12/2026).', 'manual-dirbi', 'O Anexo Único só existe em PDF e ainda não foi carregado.'],
-    ] as const
-  ).map(([id, titulo, descricao, fonte, semDado]) => ({ id, titulo, descricao, fontes: [fonte], semDado, lista: () => [], fichas: () => [] })),
+  {
+    id: 'monofasico',
+    titulo: 'PIS/COFINS monofásico',
+    descricao: 'Regimes de PIS/COFINS por NCM (tabelas 4.3.10 a 4.3.17 da EFD-Contribuições).',
+    fontes: ['manual-monofasico_ncm'],
+    semDado: 'As tabelas 4.3.10 a 4.3.17 da EFD-Contribuições ainda não foram carregadas.',
+    lista: () => [...agrupar(q('SELECT * FROM monofasico_ncm_vigente ORDER BY ncm_prefixo, regime'), 'ncm_prefixo')].map(([ncm, ls]) => ({
+      codigo: ncm, rotulo: fmtNcm(ncm), descricao: ls.map(l => l.regime).join(', '), href: `/monofasico/${ncm}`,
+    })),
+    fichas: () => [...agrupar(q('SELECT * FROM monofasico_ncm_vigente ORDER BY ncm_prefixo, regime'), 'ncm_prefixo')].map(([ncm, ls]) => ({
+      codigo: ncm, rotulo: 'PIS/COFINS monofásico', titulo: fmtNcm(ncm),
+      campos: [['NCM ou prefixo', ncmLink(ncm)]],
+      tabela: { cabecalho: ['Regime', 'Lei', 'Artigo', 'Ato', 'Vigência'], linhas: ls.map(l => [l.regime!, l.lei!, l.artigo!, l.ato!, `${data(l.efetivo_inicio!)}${l.efetivo_fim ? ` a ${data(l.efetivo_fim)}` : ''}`]) },
+    })),
+  },
+  {
+    id: 'zona-franca',
+    titulo: 'Zona Franca de Manaus',
+    descricao: 'Listas oficiais de produtos da ZFM.',
+    fontes: ['manual-zfm'],
+    semDado: 'As listas oficiais em vigor ainda não foram carregadas.',
+    lista: () => q('SELECT * FROM zfm_vigente ORDER BY ncm').map(r => ({
+      codigo: r.ncm!, rotulo: fmtNcm(r.ncm!), descricao: r.tratamento!, href: `/zona-franca/${r.ncm}`,
+    })),
+    fichas: () => q('SELECT * FROM zfm_vigente ORDER BY ncm').map(r => ({
+      codigo: r.ncm!, rotulo: 'Zona Franca de Manaus', titulo: fmtNcm(r.ncm!),
+      campos: [['NCM', ncmLink(r.ncm!)], ['Tratamento', r.tratamento!]], ato: r.ato, desde: r.efetivo_inicio,
+    })),
+  },
+  {
+    id: 'dirbi',
+    titulo: 'DIRBI — benefícios fiscais',
+    descricao: 'Anexo Único da DIRBI (DOU de 07/12/2026).',
+    fontes: ['manual-dirbi'],
+    semDado: 'O Anexo Único só existe em PDF e ainda não foi carregado.',
+    lista: () => [],
+    fichas: () => [],
+  },
 ];
 
 export const secao = (id: string) => SECOES.find((s) => s.id === id)!;

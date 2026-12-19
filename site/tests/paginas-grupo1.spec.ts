@@ -29,8 +29,32 @@ test('índices de seção existem, inclusive os sem dado', async ({ page }) => {
     const r = await page.goto(u);
     expect(r?.status(), u).toBe(200);
   }
-  await page.goto('/monofasico/');
+  await page.goto('/dirbi/');
   await expect(page.getByText('Sem dado.')).toBeVisible();
   await page.goto('/tipi/');
   await expect(page.getByRole('link', { name: '3,9%' })).toBeVisible();
+});
+
+test('referências oficiais sem ficha NCM não geram link quebrado', async ({ page }) => {
+  await page.goto('/cest/0302100');
+  await expect(page.getByText('9999.99.99')).toBeVisible();
+  await expect(page.getByRole('link', { name: '9999.99.99' })).toHaveCount(0);
+  await page.goto('/producao-nacional/99999999');
+  await expect(page.getByText('9999.99.99').last()).toBeVisible();
+  await expect(page.getByRole('link', { name: '9999.99.99' })).toHaveCount(0);
+});
+
+test('CEST extinto indica a vigência e evita segmento inexistente', async ({ page }) => {
+  await page.goto('/cest/9900001');
+  await expect(page.getByText(pt.ncm.extinto('10/12/2026'))).toBeVisible();
+  await expect(page.locator('a[href="/cest/segmento/99"]')).toHaveCount(0);
+});
+
+test('planilhas manuais alimentam as páginas próprias', async ({ page }) => {
+  await page.goto('/monofasico/');
+  await page.getByRole('link', { name: '22.02' }).click();
+  await expect(page.getByText('Regime de teste')).toBeVisible();
+  await page.goto('/zona-franca/');
+  await page.getByRole('link', { name: '2202.10.00' }).click();
+  await expect(page.getByText('Tratamento de teste')).toBeVisible();
 });

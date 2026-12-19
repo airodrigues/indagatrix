@@ -4,9 +4,9 @@ O desenho está na spec, seção 5, e não é repetido aqui. Este arquivo regist
 
 ## Estado
 
-Monorepo pnpm criado (Tarefa 1). Pacotes existentes: `pacotes/nucleo`, `ferramentas`.
+Monorepo pnpm implementado para Fundação e Mercadorias. SQLite e site estático são gerados no PC, a partir dos dados versionados. Os workflows de automação estão preparados e a execução remota foi suspensa por decisão do usuário (Tarefa 17).
 
-## Mapa dos pacotes (preencher conforme forem criados)
+## Mapa dos pacotes
 
 | Pacote | Responsabilidade | Interfaces públicas |
 |---|---|---|
@@ -14,8 +14,8 @@ Monorepo pnpm criado (Tarefa 1). Pacotes existentes: `pacotes/nucleo`, `ferramen
 | `pacotes/tabelas` | definição de cada tabela | Tarefa 8 |
 | `pacotes/importadores` | contrato `Importador`, orquestrador, resumo, fonte manual, um módulo por fonte | Tarefas 4, 5 e 8 |
 | `pacotes/base` | geração do SQLite e do índice de busca | Tarefas 6 e 13 |
-| `site` | Astro estático | Tarefas 9 a 13 |
-| `ferramentas` | cobertura, orçamentos, modelos manuais | Tarefas 5, 14 e 15 |
+| `site` | Astro estático | Tarefas 9 a 15 |
+| `ferramentas` | cobertura, orçamentos, modelos manuais e verificações do robô | Tarefas 5, 14 a 16 |
 
 ## Decisões tomadas na execução
 
@@ -29,10 +29,11 @@ Formato: data · decisão · justificativa.
 - 2026-12-19 · `saida/resumo.md` é gravado quando há dado novo ou fonte que **entrou** em situação de problema; `dados/_atualizacoes/<data>.json` só quando há dado novo (duas rodadas no mesmo dia se somam) · A página Atualizações lista só mudança de dado.
 - 2026-12-19 · O orquestrador valida cada linha coletada com o esquema zod da tabela; a que falha vira rejeição no resumo · Um só lugar de validação para todas as fontes.
 - 2026-12-19 · Planilha manual: a coluna `artigo` é somada ao `ato` (`"<ato>, <artigo>"`), porque o registro só tem o campo `ato`; datas aceitas como célula de data, `AAAA-MM-DD` ou `DD/MM/AAAA`; planilha ausente lança `ErroSemFonte` e a fonte fica `sem-fonte` (não conta como problema). Caminho relativo é resolvido a partir da raiz do repositório · O CI roda com `--dados <tmp>` e as planilhas continuam sendo lidas de `dados/manuais/`.
-- 2026-12-19 · SQLite: todas as colunas são `TEXT` (o CSV é texto; o site converte); tabela `meta` (`hoje`) acrescentada; `pnpm base` usa as tabelas dos importadores registrados até existir `pacotes/tabelas` (Tarefa 8). Aceita `--dados`, `--saida` e `--hoje` (este último para testar troca de vigência) · Mínimo para o site e os testes.
+- 2026-12-19 · SQLite: todas as colunas são `TEXT` (o CSV é texto; o site converte); tabela `meta` (`hoje`) acrescentada; `pnpm base` usa as definições de `pacotes/tabelas`, inclusive as ainda sem dado. Aceita `--dados`, `--saida` e `--hoje` (este último para testar troca de vigência).
 - 2026-12-19 · Caminho de tabelas estatísticas (`estatistica: true`, `saida/estatistica/`) removido · O plano foi revisto (Comex Stat e estatísticas fora do produto, decisão do usuário).
 - 2026-12-19 · Playwright local usa o Edge instalado (`channel: 'msedge'`), sem baixar navegador; no CI (`CI=1`) usa o Chromium do Playwright · Evita download de ~150 MB na máquina do usuário.
 - 2026-12-19 · CI verifica também `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck`. `@astrojs/check@0.9.12` declara compatibilidade com TypeScript 5/6 e o projeto usa TypeScript 7.1. A checagem específica dos arquivos Astro fica pendente de versão compatível. O build e os testes de navegação verificam as rotas.
 - 2026-12-19 · Contato sem endereço: nenhum dado pessoal do usuário entra no site; o canal fica "a definir" com aviso de provisório · Regra de privacidade.
 - 2026-12-19 · Fixtures em `pacotes/importadores/test/fixtures/**` marcadas `-text` no `.gitattributes` · O bruto oficial precisa chegar ao teste com os bytes originais (CRLF, BOM, Latin-1).
 - 2026-12-19 · A integração `indice-busca` roda em `astro:config:setup` no build e no dev para gerar `site/public/busca/` antes da cópia dos arquivos estáticos. O Playwright usa `INDAGATRIX_PUBLIC` em `.teste/public` para isolar a fixture. Gerador e navegador compartilham `@indagatrix/nucleo/busca` sem importar SQLite no cliente.
+- 2026-12-19 · A revisão da Tarefa 17 fechou a integração das seções manuais com o índice e o registro diário de atualizações acumula as categorias e campos de cada chave durante o dia, preservando todas as rodadas.

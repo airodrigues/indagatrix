@@ -29,6 +29,8 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 
 `pnpm cobertura` compara as URLs de `sitemap*.xml` com as pastas que contêm `index.html` no build estático. Aceita `--espelho` e `--dist`. O relatório local fica em `saida/cobertura.md`. A execução retorna 1 se houver ausências sem justificativa.
 
+A revisão final adicionou links NCM exclusivamente para fichas existentes, mantendo demais referências oficiais como texto. As páginas de NCM e CEST identificam versões futuras ou encerradas. As seções monofásico e Zona Franca passam a listar e indexar as regras vigentes quando os modelos manuais forem preenchidos.
+
 - A tabela em `ferramentas/verificar-cobertura.ts` define os nove padrões da Tarefa 14. Capítulos usam `ncm/capitulo`, TEC usa `tec/aliquota` e as alíquotas de IPI usam `tipi/aliquota`. O identificador `nt` corresponde a `NT`. Slugs de medidas mantêm a grafia exata para evitar associar produtos ou origens por semelhança.
 - Cada entrada de `ferramentas/cobertura-exclusoes.json` precisa de `secao` (nome no sitemap), `codigo` como texto e `motivo`. A ausência justificada continua na contagem. Grupos futuros e rotas fora dos nove padrões ficam separados do total.
 
@@ -40,3 +42,4 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 - `pnpm orcamentos` usa cinco rotas fixas e 20 fichas escolhidas por hash com semente fixa, além do capítulo 84 e do anexo VI como regressões. Conta elementos com Cheerio, mede gzip e verifica `@import` em CSS externo e inline. `pnpm orcamentos --lighthouse` gera a configuração local em `saida/lighthouserc.json` para a mesma amostra principal de 25 URLs.
 - 19/12/2026, build da Tarefa 15: 47.144 páginas, 49.176 arquivos e 2.000 arquivos em `busca/`. Na amostra de 27 páginas o máximo foi 9.236 bytes gzip e 1.028 elementos. Capítulo 84 e Anexo VI passaram de 4.740 e 12.823 elementos para 857 e 1.028 na primeira página.
 - 19/12/2026 · Lighthouse mobile no runner GitHub da main (Tarefa 16) passou nas 25 URLs da amostra. LCP máximo de 686,2 ms, sem ajuste especial de requisições.
+- 19/12/2026 · Build local após revisão da Tarefa 17: 47.144 páginas, 49.176 arquivos, 2.000 arquivos na busca, máximo de 9.237 bytes gzip e 1.028 elementos na amostra. Auditoria dos 813.376 links internos absolutos presentes nos HTMLs gerados (174.192 referências a fichas NCM) encontrou zero destinos inexistentes.

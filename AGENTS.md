@@ -31,6 +31,7 @@ O Indagatrix é um portal público de consulta fiscal com uma página por códig
 6. **Ponto de controle da Tarefa 9:** pare e peça a aprovação do usuário para os esboços da capa e da ficha NCM antes de seguir.
 7. **`Fontes/` e `inventario/` são locais e nunca entram no git.** São o inventário do usuário: endereços oficiais e cópias baixadas. Os textos descritivos ali vêm do cadastro do site original. Use só os endereços e os arquivos oficiais, nunca as descrições. O mapa de uso está em `docs/FONTES.md`.
 8. **Segredos** (tokens Cloudflare, chaves R2) nunca entram em arquivo versionado, documentação, log ou mensagem de commit.
+9. **Etapa local (decisão do usuário em 19/12/2026):** desenvolvimento, testes e commits do plano são feitos no PC. GitHub Actions permanece desativado e a publicação Cloudflare fica adiada até autorização explícita do usuário. Não dispare workflows remotos nem habilite endereços do Worker nesta etapa.
 
 ## 4. Como trabalhar
 

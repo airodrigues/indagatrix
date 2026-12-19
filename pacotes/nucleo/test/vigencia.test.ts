@@ -75,6 +75,15 @@ describe('aplicarColeta', () => {
     expect(proximaVersao(registros, '22030000', '2026-12-19')?.descricao).toBe('Cervejas de malte');
   });
 
+  test('intervalo futuro impossível permanece histórico sem ser anunciado', () => {
+    const { registros } = aplicarColeta(def, [], [
+      col('22030000', 'Versão com datas incompatíveis', { vigencia_inicio: '2027-02-01', vigencia_fim: '2027-01-01' }),
+    ], '2026-12-19', 'f');
+    expect(registros).toHaveLength(1);
+    expect(proximaVersao(registros, '22030000', '2026-12-19')).toBeUndefined();
+    expect(vigenteEm(registros, '2027-02-01')).toEqual([]);
+  });
+
   test('exclusão fecha, não apaga', () => {
     const r1 = aplicarColeta(def, [], [col('22030000', 'Cervejas'), col('22041000', 'Espumantes')], '2026-12-19', 'f').registros;
     const lim = { ...def, limiteEncolhimento: 0.6 };

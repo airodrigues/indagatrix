@@ -49,6 +49,27 @@ type Plano = { def: DefinicaoTabela<any>; registros: Registro<any>[]; arquivos: 
 
 const vazio = (d: Diff) => !d.incluidos.length && !d.alterados.length && !d.excluidos.length && !d.reabertos.length;
 
+/** Únicas chaves afetadas em cada categoria ao longo do mesmo dia. */
+function somarDiffs(diffs: Diff[]): Diff[] {
+  const tabelas = new Map<string, Diff>();
+  const unir = (a: string[], b: string[]) => [...new Set([...a, ...b])].sort();
+  for (const diff of diffs) {
+    const anterior = tabelas.get(diff.tabela) ?? { tabela: diff.tabela, incluidos: [], alterados: [], excluidos: [], reabertos: [] };
+    const alterados = new Map<string, string[]>();
+    for (const a of [...anterior.alterados, ...diff.alterados]) {
+      alterados.set(a.chave, unir(alterados.get(a.chave) ?? [], a.campos));
+    }
+    tabelas.set(diff.tabela, {
+      tabela: diff.tabela,
+      incluidos: unir(anterior.incluidos, diff.incluidos),
+      alterados: [...alterados.keys()].sort().map(chave => ({ chave, campos: alterados.get(chave)! })),
+      excluidos: unir(anterior.excluidos, diff.excluidos),
+      reabertos: unir(anterior.reabertos, diff.reabertos),
+    });
+  }
+  return [...tabelas.values()];
+}
+
 function rodaAqui(imp: Importador, local: boolean): boolean {
   return imp.ondeRoda === 'qualquer' || (imp.ondeRoda === 'local') === local;
 }
@@ -198,10 +219,9 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     const existente = existsSync(caminho)
       ? (JSON.parse(readFileSync(caminho, { encoding: 'utf8' })) as { diffs: Diff[]; fontes: string[] })
       : { diffs: [], fontes: [] };
-    const nomes = new Set(resultado.diffs.map((d) => d.tabela));
     const atualizacao = {
       data: o.hoje,
-      diffs: [...existente.diffs.filter((d) => !nomes.has(d.tabela)), ...resultado.diffs],
+      diffs: somarDiffs([...existente.diffs, ...resultado.diffs]),
       fontes: [...new Set([...existente.fontes, ...alteradas])].sort(),
     };
     mkdirSync(dirname(caminho), { recursive: true });

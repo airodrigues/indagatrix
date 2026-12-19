@@ -29,11 +29,13 @@ export function gerarBaseTeste(): string {
     n('22029900', 'Outras', 'subitem'),
     n('22030000', 'Cervejas de malte.', 'subitem'),
     n('22049999', 'Código de teste extinto', 'subitem', { visto_ate: '2026-12-10' }),
+    n('22050000', 'Código de teste futuro', 'subitem', { vigencia_inicio: '2027-01-01' }),
   ]);
   csv('tec', ['ncm', 'aliquota_ii', 'bit_bk', 'aliquota_aplicada', 'fundamento'], [
     { ...ctl('22021000', { fonte: 'camex-tec', ato: 'Resolução Gecex nº 272/2021, Anexo I' }), ncm: '22021000', aliquota_ii: '20', bit_bk: '', aliquota_aplicada: '', fundamento: '' },
     { ...ctl('22030000', { fonte: 'camex-tec', ato: 'Resolução Gecex nº 272/2021, Anexo I', vigencia_fim: '2026-12-31', visto_ate: '2026-12-19', visto_em: '2026-12-01' }), ncm: '22030000', aliquota_ii: '20', bit_bk: '', aliquota_aplicada: '18', fundamento: '' },
     { ...ctl('22030000', { fonte: 'camex-tec', ato: 'Resolução Gecex nº 999/2026', vigencia_inicio: '2027-01-01' }), ncm: '22030000', aliquota_ii: '16', bit_bk: '', aliquota_aplicada: '', fundamento: '' },
+    { ...ctl('22050000', { fonte: 'camex-tec', vigencia_inicio: '2027-01-01' }), ncm: '22050000', aliquota_ii: '12', bit_bk: '', aliquota_aplicada: '', fundamento: '' },
   ]);
   csv('tipi', ['ncm', 'ex', 'aliquota', 'descricao_ex'], [
     { ...ctl('22030000+', { fonte: 'manual-tipi', vigencia_fim: '2026-12-31', visto_ate: '2026-12-19', visto_em: '2026-12-01' }), ncm: '22030000', ex: '', aliquota: '3.9', descricao_ex: '' },
@@ -42,11 +44,13 @@ export function gerarBaseTeste(): string {
   csv('cest', ['codigo', 'segmento', 'item', 'descricao', 'anexo'], [
     { ...ctl('0301000', { fonte: 'confaz-cest', ato: 'Convênio ICMS 142/2018' }), codigo: '0301000', segmento: '03', item: '10.0', descricao: 'Refrigerante em vidro', anexo: 'IV' },
     { ...ctl('0302100', { fonte: 'confaz-cest', ato: 'Convênio ICMS 142/2018' }), codigo: '0302100', segmento: '03', item: '21.0', descricao: 'Cerveja', anexo: 'IV' },
+    { ...ctl('9900001', { fonte: 'confaz-cest', vigencia_inicio: '2026-01-01', vigencia_fim: '2026-12-10' }), codigo: '9900001', segmento: '99', item: '0.1', descricao: 'CEST de teste extinto', anexo: 'IV' },
   ]);
   csv('cest_ncm', ['cest', 'ncm_prefixo'], [
     { ...ctl('0301000+2202', { fonte: 'confaz-cest' }), cest: '0301000', ncm_prefixo: '2202' },
     { ...ctl('0301000+22021000', { fonte: 'confaz-cest' }), cest: '0301000', ncm_prefixo: '22021000' },
     { ...ctl('0302100+22030000', { fonte: 'confaz-cest' }), cest: '0302100', ncm_prefixo: '22030000' },
+    { ...ctl('0302100+99999999', { fonte: 'confaz-cest' }), cest: '0302100', ncm_prefixo: '99999999' },
   ]);
   csv('utrib', ['ncm', 'unidade', 'descricao_unidade'], [{ ...ctl('22030000', { fonte: 'nfe-utrib', vigencia_inicio: '2026-10-01' }), ncm: '22030000', unidade: 'LT', descricao_unidade: 'Litro' }]);
   csv('lessin', ['ncm', 'ex', 'descricao', 'codigo_lessin', 'aliquota_ii', 'quota', 'unidade_quota', 'fundamento'], [
@@ -54,6 +58,7 @@ export function gerarBaseTeste(): string {
   ]);
   csv('producao_nacional', ['ncm', 'descricao', 'fabricante', 'marca', 'modelo', 'fabricante_nacional', 'consulta_publica'], [
     { ...ctl('22030000+M1+27/20', { fonte: 'secex-producao-nacional' }), ncm: '22030000', descricao: 'Mercadoria de teste', fabricante: 'Fab', marca: 'Marca', modelo: 'M1', fabricante_nacional: 'sim', consulta_publica: '27/20' },
+    { ...ctl('99999999+M2+27/20', { fonte: 'secex-producao-nacional' }), ncm: '99999999', descricao: 'Referência sem ficha NCM', fabricante: 'Fab', marca: 'Marca', modelo: 'M2', fabricante_nacional: 'sim', consulta_publica: '27/20' },
   ]);
   csv('regime_tarifario', ['anexo', 'ncm', 'ex', 'descricao', 'aliquota', 'quota', 'unidade_quota', 'inicio'], [
     { ...ctl('IV+22030000++2026-01-21+x', { fonte: 'gecex-regime-tarifario', ato: 'Resolução Gecex nº 846', vigencia_inicio: '2026-01-21', vigencia_fim: '2027-01-20' }), anexo: 'IV', ncm: '22030000', ex: '', descricao: 'Teste', aliquota: '0', quota: '100', unidade_quota: 'Toneladas', inicio: '2026-01-21' },
@@ -66,6 +71,12 @@ export function gerarBaseTeste(): string {
   csv('atributo_duimp_ncm', ['ncm', 'codigo', 'modalidade', 'obrigatorio'], [{ ...ctl('22030000+ATT_1+Importação', { fonte: 'siscomex-atributos-duimp' }), ncm: '22030000', codigo: 'ATT_1', modalidade: 'Importação', obrigatorio: 'sim' }]);
   csv('correlacao_ncm', ['ncm_novo', 'ncm_antigo', 'parcial', 'observacao'], [{ ...ctl('22030000+22030000', { fonte: 'gecex-correlacao', vigencia_inicio: '2022-04-01' }), ncm_novo: '22030000', ncm_antigo: '22030000', parcial: 'nao', observacao: '' }]);
   csv('antidumping', ['id', 'produto', 'paises', 'direito', 'prazo'], [{ ...ctl('acido-citrico', { fonte: 'mdic-antidumping' }), id: 'acido-citrico', produto: 'Ácido cítrico', paises: 'China', direito: 'Direito Antidumping Definitivo', prazo: '18/10/2028' }]);
+  csv('monofasico_ncm', ['ncm_prefixo', 'regime', 'lei', 'artigo'], [
+    { ...ctl('2202+Regime de teste', { fonte: 'manual-monofasico_ncm', ato: 'Ato de teste' }), ncm_prefixo: '2202', regime: 'Regime de teste', lei: 'Lei de teste', artigo: '1º' },
+  ]);
+  csv('zfm', ['ncm', 'tratamento'], [
+    { ...ctl('22021000', { fonte: 'manual-zfm', ato: 'Ato de teste' }), ncm: '22021000', tratamento: 'Tratamento de teste' },
+  ]);
   csv('medicamento', ['ggrem', 'ean', 'registro', 'produto', 'apresentacao', 'substancia', 'laboratorio', 'tipo', 'regime_preco', 'pmc_0', 'pmc_17', 'pmc_18', 'pmc_20', 'nota_pmc', 'lista_pis_cofins', 'tarja'], [
     { ...ctl('538912020009303', { fonte: 'anvisa-cmed' }), ggrem: '538912020009303', ean: '7891106000956', registro: '1705600230032', produto: 'BAYCUTEN N', apresentacao: '10 MG/G CREM', substancia: 'X', laboratorio: 'L', tipo: 'Novo', regime_preco: 'Regulado', pmc_0: '41.22', pmc_17: '49.66', pmc_18: '50.28', pmc_20: '51.53', nota_pmc: '', lista_pis_cofins: 'Negativa', tarja: '-' },
   ]);
@@ -75,6 +86,7 @@ export function gerarBaseTeste(): string {
     'nfe-utrib': f('nfe-utrib', 'uTrib'), 'manual-tipi': f('manual-tipi', 'Planilha mantida pelo Indagatrix'),
     'gecex-lessin': f('gecex-lessin', 'LESSIN'), 'secex-producao-nacional': f('secex-producao-nacional', 'Produção nacional'), 'gecex-regime-tarifario': f('gecex-regime-tarifario', 'Regimes'),
     'siscomex-atributos-duimp': f('siscomex-atributos-duimp', 'Atributos'), 'gecex-correlacao': f('gecex-correlacao', 'Correlação'), 'mdic-antidumping': { ...f('mdic-antidumping', 'Defesa comercial', 'falhou'), mensagem: 'falha ao baixar: HTTP 503' }, 'anvisa-cmed': f('anvisa-cmed', 'CMED'),
+    'manual-monofasico_ncm': f('manual-monofasico_ncm', 'Planilha manual de teste'), 'manual-zfm': f('manual-zfm', 'Planilha manual de teste'),
   });
   mkdirSync(join(dados, '_atualizacoes'));
   writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }] }));

@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Historico from '../../components/Historico.astro';
 import Origem from '../../components/Origem.astro';
 import Transparencia from '../../components/Transparencia.astro';
-import { consultar, historico, vigente } from '../../lib/dados.ts';
+import { consultar, futuro, historico, temFichaNcm, vigente } from '../../lib/dados.ts';
+import { pt } from '../../i18n/pt.ts';
 import { fonteOu } from '../../lib/ficha-ncm.ts';
 import { cest as fmt, data, ncm as fmtNcm } from '../../lib/formato.ts';
 export function getStaticPaths() {
@@ -11,18 +12,22 @@ export function getStaticPaths() {
 }
 const { codigo } = Astro.params as { codigo: string };
 const versoes = historico('cest', codigo);
-const c = (vigente<Record<string, string>>('cest', codigo) ?? versoes.at(-1)) as Record<string, string>;
-const ncms = consultar<{ ncm_prefixo: string; descricao: string | null }>('SELECT r.ncm_prefixo, n.descricao FROM cest_ncm_vigente r LEFT JOIN ncm_vigente n ON n.codigo = r.ncm_prefixo WHERE r.cest = ? ORDER BY r.ncm_prefixo', codigo);
+const atual = vigente<Record<string, string>>('cest', codigo);
+const proximo = futuro<Record<string, string>>('cest', codigo);
+const c = (atual ?? proximo ?? versoes.at(-1))!;
+const segmentoExiste = consultar('SELECT 1 FROM cest_vigente WHERE segmento = ? LIMIT 1', c.segmento!).length > 0;
+const ncms = atual ? consultar<{ ncm_prefixo: string; descricao: string | null }>('SELECT r.ncm_prefixo, n.descricao FROM cest_ncm_vigente r LEFT JOIN ncm_vigente n ON n.codigo = r.ncm_prefixo WHERE r.cest = ? ORDER BY r.ncm_prefixo', codigo) : [];
 const f = fonteOu('confaz-cest');
 ---
-<Base migalhas={[{ nome: 'CEST', url: '/cest/' }, { nome: `Segmento ${c.segmento}`, url: `/cest/segmento/${c.segmento}` }, { nome: fmt(codigo), url: `/cest/${codigo}` }]} termo={{ codigo: fmt(codigo), nome: c.descricao!, conjunto: 'CEST — Convênio ICMS 142/2018', urlConjunto: '/cest/' }} favorito={{ codigo: fmt(codigo), titulo: `CEST ${fmt(codigo)} — ${c.descricao}` }} titulo={`CEST ${fmt(codigo)} — ${c.descricao}`} descricao={`CEST ${fmt(codigo)}: ${c.descricao}. Segmento ${c.segmento}, Anexo ${c.anexo} do Convênio ICMS 142/2018.`}>
-  <nav aria-label="Hierarquia" class="migalhas"><a href="/cest/">CEST</a> › <a href={`/cest/segmento/${c.segmento}`}>Segmento {c.segmento}</a> › <span aria-current="page">{fmt(codigo)}</span></nav>
+<Base migalhas={[{ nome: 'CEST', url: '/cest/' }, ...(segmentoExiste ? [{ nome: `Segmento ${c.segmento}`, url: `/cest/segmento/${c.segmento}` }] : []), { nome: fmt(codigo), url: `/cest/${codigo}` }]} termo={{ codigo: fmt(codigo), nome: c.descricao!, conjunto: 'CEST — Convênio ICMS 142/2018', urlConjunto: '/cest/' }} favorito={{ codigo: fmt(codigo), titulo: `CEST ${fmt(codigo)} — ${c.descricao}` }} titulo={`CEST ${fmt(codigo)} — ${c.descricao}`} descricao={`CEST ${fmt(codigo)}: ${c.descricao}. Segmento ${c.segmento}, Anexo ${c.anexo} do Convênio ICMS 142/2018.`}>
+  <nav aria-label="Hierarquia" class="migalhas"><a href="/cest/">CEST</a> › {segmentoExiste ? <a href={`/cest/segmento/${c.segmento}`}>Segmento {c.segmento}</a> : <span>Segmento {c.segmento}</span>} › <span aria-current="page">{fmt(codigo)}</span></nav>
   <p class="rotulo">CEST · Anexo {c.anexo} · item {c.item}</p>
   <h1><span class="codigo">{fmt(codigo)}</span> — {c.descricao}</h1>
-  {f && <Origem fonte={f.nome} url={f.url} ato={c.ato} desde={c.vigencia_inicio ? data(c.vigencia_inicio) : undefined} conferido={data(f.ultima_coleta)} />}
+  {!atual && <p class="aviso">{proximo ? pt.ficha.vigenciaFutura(data(proximo.efetivo_inicio)) : c.efetivo_fim && c.efetivo_fim >= c.efetivo_inicio ? pt.ncm.extinto(data(c.efetivo_fim)) : pt.ficha.semVigencia}</p>}
+  {f && <Origem fonte={f.nome} url={f.url} ato={c.ato} desde={atual ? data(atual.efetivo_inicio) : undefined} conferido={data(f.ultima_coleta)} />}
   <section class="cartao bloco">
     <h2>NCMs citadas ({ncms.length})</h2>
-    <table><tbody>{ncms.map((n) => <tr><td>{n.ncm_prefixo.length === 8 ? <a class="codigo" href={`/ncm/${n.ncm_prefixo}`}>{fmtNcm(n.ncm_prefixo)}</a> : <span class="codigo">{fmtNcm(n.ncm_prefixo)}</span>}</td><td>{n.descricao ?? (n.ncm_prefixo.length < 8 ? 'e todas as NCMs que começam com este código' : '')}</td></tr>)}</tbody></table>
+    {atual ? <table><tbody>{ncms.map((n) => <tr><td>{temFichaNcm(n.ncm_prefixo) ? <a class="codigo" href={`/ncm/${n.ncm_prefixo}`}>{fmtNcm(n.ncm_prefixo)}</a> : <span class="codigo">{fmtNcm(n.ncm_prefixo)}</span>}</td><td>{n.descricao ?? (n.ncm_prefixo.length < 8 ? 'e todas as NCMs que começam com este código' : '')}</td></tr>)}</tbody></table> : <p class="mudo">{pt.ficha.semVigencia}</p>}
   </section>
   <Historico versoes={versoes.map((v) => ({ valor: v.descricao!, efetivo_inicio: (v as any).efetivo_inicio, efetivo_fim: (v as any).efetivo_fim, ato: v.ato, visto_em: v.visto_em }))} />
   <Transparencia fontes={f ? [f] : []} inicio={f?.ultima_coleta ?? ''} />
