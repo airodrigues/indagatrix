@@ -185,6 +185,18 @@ importers:
         specifier: workspace:*
         version: link:../pacotes/nucleo
 
+  pacotes/base:
+    dependencies:
+      '@indagatrix/importadores':
+        specifier: workspace:*
+        version: link:../importadores
+      '@indagatrix/nucleo':
+        specifier: workspace:*
+        version: link:../nucleo
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
   pacotes/importadores:
     dependencies:
       '@indagatrix/nucleo':
