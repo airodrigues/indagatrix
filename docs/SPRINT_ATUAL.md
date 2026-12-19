@@ -15,8 +15,8 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 4 | Importadores: orquestrador, bruto, resumo, CLI | testado | Claude Code, 19/12/2026 | `pnpm test` → 32 passaram (15 do orquestrador/resumo/_fontes); `pnpm importar --offline --dados <tmp>` roda com registro vazio. Upload ao R2 não testado (sem credenciais) |
 | 5 | Fonte manual (.xlsx) | testado | Claude Code, 19/12/2026 | `pnpm test` → 36 passaram; `pnpm modelos` roda (0 modelos até a Tarefa 8 registrar `manual-secoes`) |
 | 6 | Base SQLite | testado | Claude Code, 19/12/2026 | `pnpm test` → 41 passaram (5 da base); `pnpm base` gera `saida/indagatrix.sqlite` (vazio até a Tarefa 8) |
-| 7 | Reconhecimento das fontes do Grupo 1 | em andamento | Claude Code, 19/12/2026 | |
-| 8 | Tabelas e importadores do Grupo 1 | pendente | | |
+| 7 | Reconhecimento das fontes do Grupo 1 | implementado | Claude Code, 19/12/2026 | 18 fichas em `docs/fontes/`: 11 fontes V, 3 P, 3 sem fonte, 1 substituída; 12 fixtures `bruto.*` (≤ 200 KB, recortes reais). `sondar-fontes.yml` escrito, **não rodado** (sem repositório no GitHub) |
+| 8 | Tabelas e importadores do Grupo 1 | em andamento | Claude Code, 19/12/2026 | |
 | 9 | Órbita + esboços — **ponto de controle com o usuário** | pendente | | |
 | 10 | Módulo de dados do site + fichas NCM | pendente | | |
 | 11 | Demais páginas do Grupo 1 | pendente | | |
@@ -29,12 +29,21 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-Tarefa 7, na branch `plano-1`.
+Tarefa 8, na branch `plano-1`.
 
 ## Para decisão do usuário
 
 1. Fontes candidatas fora do catálogo, listadas em `FONTES.md`. A recomendação é incluir as tabelas de códigos nos grupos. Já decidido: **os medicamentos (CMED/Anvisa) entram no Grupo 1** (usuário, 19/12/2026). As estatísticas de emprego (CAGED/RAIS: salário e contratações por CBO e CNAE) e os demais microdados estão **fora do escopo do produto** (usuário, 19/12/2026).
 2. O usuário está buscando os arquivos oficiais de `BUSCA-DE-FONTES.md`. Prioridade: os itens 🔴 do Grupo 1.
+3. **Fontes do Grupo 1 sem arquivo oficial estruturado (Tarefa 7, 19/12/2026).** Para cada uma: alimentar com planilha manual, esperar o arquivo da busca ou excluir com justificativa.
+   - **TIPI** (`rfb-tipi`): arquivo da RFB não localizado. Sem ele, nenhuma ficha mostra IPI.
+   - **NESH** (`rfb-nesh`): não localizado.
+   - **Zona Franca** (`suframa-zfm`): só listas preliminares de consulta pública.
+   - **Monofásico** (`monofasico`): as tabelas 4.3.10–4.3.17 do SPED existem, mas em Word (.doc). Opções: achar a versão em texto do PVA, aceitar um leitor de .doc (biblioteca nova) ou planilha manual transcrita.
+   - **Antidumping × NCM** (`antidumping_ncm`): a página de medidas em vigor não traz NCM; exigiria ler cada resolução.
+   - **Medicamentos × NCM**: nem a CMED nem a Anvisa trazem NCM; a página de medicamentos fica própria, sem ligação com as fichas do capítulo 30.
+   - **DIRBI**: só PDF; extração com `pdfjs-dist`, risco alto de erro.
+   - **Seções do SH**: não precisam de planilha manual; vêm do Anexo I da Res. Gecex 272/2021 (ruling da Tarefa 7, ver `docs/fontes/manual-secoes.md`).
 
 ## Passos que só o usuário pode fazer (necessários na Tarefa 16)
 

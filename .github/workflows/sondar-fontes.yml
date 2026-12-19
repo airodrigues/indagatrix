@@ -1,0 +1,39 @@
+# Sonda, a partir do runner hospedado do GitHub, cada endereço oficial do Grupo 1
+# (plano 1, Tarefa 7, passo 2). Disparo manual. Uma requisição por vez.
+name: sondar-fontes
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sondar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sondar endereços
+        shell: bash
+        run: |
+          set -u
+          UA='Indagatrix-coletor/1.0'
+          echo '| fonte | status | tempo (s) | url |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---|---|---|' >> "$GITHUB_STEP_SUMMARY"
+          while read -r id url; do
+            [ -z "$id" ] && continue
+            r=$(curl -sS -o /dev/null -I -L --max-time 60 -A "$UA" -c /tmp/jar -b /tmp/jar \
+                -w '%{http_code} %{time_total}' "$url" 2>&1 || true)
+            echo "| $id | ${r% *} | ${r##* } | $url |" >> "$GITHUB_STEP_SUMMARY"
+            sleep 2
+          done <<'LISTA'
+          siscomex-ncm https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json
+          siscomex-atributos-duimp https://portalunico.siscomex.gov.br/cadatributos/api/atributo-ncm/download/json
+          camex-tec https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes
+          gecex-lessin https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/lista-de-bens-sem-similar-nacional-lessin
+          secex-producao-nacional https://www.gov.br/siscomex/pt-br/informacoes/importacao
+          gecex-correlacao https://www.gov.br/mdic/pt-br/assuntos/camex/estrategia-comercial/tarifas/arquivos-e-imagens/tabela-de-correlacao-ncm-2022-2017.xlsx
+          anvisa-cmed https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos
+          anvisa-medicamentos https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv
+          confaz-cest https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18
+          nfe-utrib https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=
+          mdic-antidumping https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/defesa-comercial-e-interesse-publico/medidas-em-vigor/medidas-em-vigor
+          rfb-dirbi https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=600&pagina=19&data=07/12/2026&captchafield=firstAccess
+          monofasico http://sped.rfb.gov.br/pasta/show/1616
+          LISTA

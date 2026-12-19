@@ -240,21 +240,21 @@ Coluna **Dific.**: 1 = arquivo oficial estruturado; 2 = HTML ou PDF oficial que 
 | Seção | Páginas no espelho | Fonte oficial | Situação | Dific. |
 |---|---|---|---|---|
 | NCM (fichas) + capítulos + seções | ~10.516 + 97 | Tabela NCM do Portal Único Siscomex (`portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json`). Medido em 19/12/2026: 15.157 nós, 10.516 NCMs de 8 dígitos, 957 posições; campos `Codigo, Descricao, Data_Inicio, Data_Fim` (31/12/9999 = em vigor), `Tipo_Ato_Ini, Numero_Ato_Ini, Ano_Ato_Ini`; ato geral "Resolução Gecex nº 948/2026" | V | 1 |
-| TIPI (IPI por NCM, listagens por alíquota) | 44 listagens | Decreto 11.158/2022 e alterações; arquivo da RFB | P | 1–2 |
-| TEC (II por NCM) | 22 | MDIC/Camex, tarifas vigentes e LETEC | P | 2 |
-| CEST | 1.030 | Convênio ICMS 142/18, anexos (CONFAZ, HTML) | P | 2 |
-| PIS/COFINS monofásico por NCM | 1 + nas fichas | Tabelas externas do SPED (EFD-Contribuições: regimes de PIS/COFINS por NCM), conferidas contra as Leis 10.147/00, 10.485/02, 10.833/03 e outras | P | 1–2 |
-| Antidumping | 97 | MDIC, defesa comercial, "medidas em vigor" | P | 2 |
-| LESSIN | 3.836 | Lista da Gecex/Camex (identificar o ato e o arquivo) | C | 2 |
-| Produção nacional (apurações) | 1.435 | Secex, Portaria 249, art. 42 (apurações publicadas) | C | 2 |
-| Regime tarifário e ex-tarifários (LETEC, LEBITBK, DCC, desabastecimento, setor aeronáutico, ACE-14, concessões OMC, ex-tarifários) | 7 + nas fichas | Página "tarifas vigentes" da Camex/MDIC e página de ex-tarifários do MDIC | P | 2 |
-| DIRBI (benefícios por anexo) | 212 | Anexo Único da DIRBI (DOU de 07/12/2026, PDF já baixado) | P | 2 |
+| TIPI (IPI por NCM, listagens por alíquota) | 44 listagens | Decreto 11.158/2022 e alterações; arquivo da RFB (não localizado em 19/12/2026) | sem fonte | 1–2 |
+| TEC (II por NCM) | 22 | MDIC/Camex, xlsx dos Anexos I–XI da Res. Gecex 272/2021 (ver `docs/fontes/camex-tec.md`) | V | 1 |
+| CEST | 1.030 | Convênio ICMS 142/18, anexos (CONFAZ, HTML) | V | 2 |
+| PIS/COFINS monofásico por NCM | 1 + nas fichas | Tabelas 4.3.10–4.3.17 da EFD-Contribuições (SPED), publicadas em .doc | P | 2 |
+| Antidumping | 97 | MDIC, defesa comercial, "medidas em vigor" (HTML sem NCM) | P | 2 |
+| LESSIN | 3.836 | Lista consolidada da Camex (xlsx; Res. Gecex 553/2024) | V | 1 |
+| Produção nacional (apurações) | 1.435 | Secex, Portaria 249, art. 42 (ODS no portal Siscomex) | V | 1 |
+| Regime tarifário e ex-tarifários (LETEC, LEBITBK, DCC, desabastecimento, setor aeronáutico, ACE-14, concessões OMC, ex-tarifários) | 7 + nas fichas | Anexos III–XI da Res. Gecex 272/2021 (mesmo xlsx da TEC); ex-tarifários BIT/BK não conferidos | V (ex-tarifários: P) | 1 |
+| DIRBI (benefícios por anexo) | 212 | Anexo Único da DIRBI (DOU de 07/12/2026, PDF já baixado) | P (PDF) | 2 |
 | Atributos da Duimp por NCM | 2 + nas fichas | Portal Único, CADA (`portalunico.siscomex.gov.br/cadatributos/api/atributo-ncm/download/json`, zip). Medido: JSON de 14,7 MB, `versao` 370, 10.529 NCMs em `listaNcm`, 1.308 atributos em `detalhesAtributos`, com vigência e domínio | V | 1 |
-| Correlação NCM (versões) | 1 | Rastreador NCM do MDIC (correlação de 1996 a 2022 e NCM ↔ NALADI/SH) + tabelas de correlação nas resoluções Gecex | P | 2 |
-| NESH (notas explicativas) | página por posição (957) | IN RFB 2.169/2023 e atualizações | C | 2 |
-| Unidade tributária (uTrib) por NCM | nas fichas | Tabela da NT da NF-e (Portal NF-e) | C | 1 |
-| Medicamentos: preços CMED (PMC), registro Anvisa e lista PIS/COFINS [usuário, 19/12/2026] | nas fichas do cap. 30 + página própria | Lista de preços da CMED (Anvisa) + dados abertos de medicamentos da Anvisa (CSV de 46 MB já baixado) | P | 1 |
-| Zona Franca de Manaus (listas oficiais) | 1 | SUFRAMA e legislação; avaliar o que é dado e o que é texto | C | 2 |
+| Correlação NCM (versões) | 1 | Tabela de correlação NCM 2022 × 2017 (xlsx da Camex); Rastreador NCM sem arquivo estável | V (2017↔2022) | 1 |
+| NESH (notas explicativas) | página por posição (957) | IN RFB 2.169/2023 e atualizações (não localizado) | sem fonte | 2 |
+| Unidade tributária (uTrib) por NCM | nas fichas | Tabela NCM × uTrib do Portal NF-e (xlsx) | V | 1 |
+| Medicamentos: preços CMED (PMC), registro Anvisa e lista PIS/COFINS [usuário, 19/12/2026] | nas fichas do cap. 30 + página própria | Lista de preços da CMED (Anvisa, xlsx) + dados abertos de medicamentos da Anvisa (CSV); nenhuma traz NCM | V | 1 |
+| Zona Franca de Manaus (listas oficiais) | 1 | SUFRAMA e legislação; só há listas preliminares de consulta pública | sem fonte | 2 |
 
 ### Grupo 2 — Operações e tributação
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |

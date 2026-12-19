@@ -4,7 +4,26 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 
 | id | Tabela(s) | Situação | Onde roda | Ficha |
 |---|---|---|---|---|
-| (Grupo 1: preencher na Tarefa 7) | | | | |
+| siscomex-ncm | ncm | V | qualquer | [ficha](fontes/siscomex-ncm.md) |
+| camex-tec | tec, secao | V | qualquer | [ficha](fontes/camex-tec.md) |
+| gecex-regime-tarifario | regime_tarifario | V (mesmo xlsx da TEC) | qualquer | [ficha](fontes/gecex-regime-tarifario.md) |
+| siscomex-atributos-duimp | atributo_duimp, atributo_duimp_ncm | V | qualquer | [ficha](fontes/siscomex-atributos-duimp.md) |
+| gecex-lessin | lessin | V | qualquer | [ficha](fontes/gecex-lessin.md) |
+| secex-producao-nacional | producao_nacional | V (ODS) | qualquer | [ficha](fontes/secex-producao-nacional.md) |
+| gecex-correlacao | correlacao_ncm | V (só 2017↔2022) | qualquer | [ficha](fontes/gecex-correlacao.md) |
+| confaz-cest | cest, cest_ncm | V (HTML) | qualquer | [ficha](fontes/confaz-cest.md) |
+| nfe-utrib | utrib | V (cookie de sessão) | qualquer | [ficha](fontes/nfe-utrib.md) |
+| anvisa-cmed | medicamento | V (sem NCM) | qualquer | [ficha](fontes/anvisa-cmed.md) |
+| anvisa-medicamentos | registro_medicamento | V (sem NCM) | qualquer | [ficha](fontes/anvisa-medicamentos.md) |
+| mdic-antidumping | antidumping | P (sem NCM; `antidumping_ncm` sem fonte) | qualquer | [ficha](fontes/mdic-antidumping.md) |
+| rfb-dirbi | dirbi | P (PDF de leiaute difícil) | local (DOU) | [ficha](fontes/rfb-dirbi.md) |
+| monofasico | monofasico_ncm | P (.doc do SPED) | qualquer | [ficha](fontes/monofasico.md) |
+| rfb-tipi | tipi | sem-fonte | — | [ficha](fontes/rfb-tipi.md) |
+| rfb-nesh | nesh | sem-fonte | — | [ficha](fontes/rfb-nesh.md) |
+| suframa-zfm | zfm | sem-fonte (só listas de consulta pública) | — | [ficha](fontes/suframa-zfm.md) |
+| manual-secoes | — | substituída por `camex-tec` (Anexo I) | — | [ficha](fontes/manual-secoes.md) |
+
+Onde roda "qualquer" = testado só a partir desta máquina; o `sondar-fontes.yml` (runner do GitHub) ainda **não foi rodado**, porque o repositório no GitHub não existe.
 
 ## Inventário local (pastas `Fontes/` e `inventario/`, não versionadas)
 
