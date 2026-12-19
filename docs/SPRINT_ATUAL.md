@@ -11,8 +11,8 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 |---|---|---|---|---|
 | 1 | Repositório e ferramental | testado | Claude Code, 19/12/2026 | `pnpm test` → 1 passou; `pnpm verificar` → exit 0 (e acusa erro de tipo quando há um) |
 | 2 | Núcleo: datas, CSV, definição de tabela | testado | Claude Code, 19/12/2026 | `pnpm test --project nucleo` → 8 passaram |
-| 3 | Núcleo: regra de vigência | em andamento | Claude Code, 19/12/2026 | |
-| 4 | Importadores: orquestrador, bruto, resumo, CLI | pendente | | |
+| 3 | Núcleo: regra de vigência | testado | Claude Code, 19/12/2026 | `pnpm test --project nucleo` → 17 passaram (9 de vigência) |
+| 4 | Importadores: orquestrador, bruto, resumo, CLI | em andamento | Claude Code, 19/12/2026 | |
 | 5 | Fonte manual (.xlsx) | pendente | | |
 | 6 | Base SQLite | pendente | | |
 | 7 | Reconhecimento das fontes do Grupo 1 | pendente | | |
@@ -29,7 +29,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-Tarefa 3, na branch `plano-1`.
+Tarefa 4, na branch `plano-1`.
 
 ## Para decisão do usuário
 

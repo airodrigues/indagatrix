@@ -8,6 +8,12 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 |---|---|---|---|---|---|
 | (nenhuma ainda) | | | | | |
 
+## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
+
+- Campos comparados para decidir se houve mudança: as colunas de dado da tabela, `ato`, `vigencia_inicio` e `vigencia_fim`. A `fonte` não conta.
+- Chave repetida numa mesma coleta é erro (o importador deve consolidar antes).
+- No mesmo `visto_em`, a versão fechada é ordenada antes da aberta.
+
 ## Regras específicas por tabela
 
 - (vazio)
