@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const paletas = ['atlantico', 'jade', 'ambar', 'hibisco', 'carbono'];
 const modos = ['claro', 'escuro'] as const;
-const paginas = ['/esboco/capa/', '/esboco/ncm/'];
+const paginas = ['/', '/ncm/22030000/'];
 
 for (const pagina of paginas) {
   for (const paleta of paletas) {
@@ -21,12 +21,3 @@ for (const pagina of paginas) {
   }
 }
 
-test('ficha NCM do esboço mostra fonte, vigência, falta de dado e o exemplo marcado', async ({ page }) => {
-  await page.goto('/esboco/ncm/');
-  await expect(page.getByText('Vigente desde 01/04/2022')).toBeVisible();
-  await expect(page.getByText('Fonte:').first()).toBeVisible();
-  await expect(page.getByText('a partir de 01/01/2027')).toBeVisible();
-  await expect(page.getByText('Exemplo ilustrativo — não é dado real')).toBeVisible();
-  await expect(page.getByText('Sem dado.').first()).toBeVisible();
-  expect(await page.evaluate(() => document.querySelectorAll('*').length)).toBeLessThan(1500);
-});

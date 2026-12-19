@@ -33,4 +33,5 @@ Formato: data · decisão · justificativa.
 - 2026-12-19 · Caminho de tabelas estatísticas (`estatistica: true`, `saida/estatistica/`) removido · O plano foi revisto (Comex Stat e estatísticas fora do produto, decisão do usuário).
 - 2026-12-19 · Playwright local usa o Edge instalado (`channel: 'msedge'`), sem baixar navegador; no CI (`CI=1`) usa o Chromium do Playwright · Evita download de ~150 MB na máquina do usuário.
 - 2026-12-19 · `pnpm verificar` ainda não cobre o `site/` (Astro tem o próprio `astro check`, que fica para a Tarefa 15) · Escopo da Tarefa 9.
+- 2026-12-19 · Contato sem endereço: nenhum dado pessoal do usuário entra no site; o canal fica "a definir" com aviso de provisório · Regra de privacidade.
 - 2026-12-19 · Fixtures em `pacotes/importadores/test/fixtures/**` marcadas `-text` no `.gitattributes` · O bruto oficial precisa chegar ao teste com os bytes originais (CRLF, BOM, Latin-1).

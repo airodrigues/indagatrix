@@ -1,0 +1,26 @@
+---
+interface Props { codigo: string; titulo: string }
+const { codigo, titulo } = Astro.props;
+---
+<button type="button" class="favorito" data-codigo={codigo} data-titulo={titulo} aria-pressed="false">☆ <span>Favoritar</span></button>
+<script>
+  const CHAVE = 'indagatrix:favoritos';
+  type Fav = { url: string; codigo: string; titulo: string };
+  const ler = (): Fav[] => { try { return JSON.parse(localStorage.getItem(CHAVE) ?? '[]'); } catch { return []; } };
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.favorito')) {
+    const url = location.pathname;
+    const marcar = (on: boolean) => { b.setAttribute('aria-pressed', String(on)); b.firstChild!.textContent = on ? '★ ' : '☆ '; b.querySelector('span')!.textContent = on ? 'Favorito' : 'Favoritar'; };
+    marcar(ler().some((f) => f.url === url));
+    b.addEventListener('click', () => {
+      const lista = ler();
+      const tem = lista.some((f) => f.url === url);
+      const nova = tem ? lista.filter((f) => f.url !== url) : [...lista, { url, codigo: b.dataset.codigo!, titulo: b.dataset.titulo! }];
+      localStorage.setItem(CHAVE, JSON.stringify(nova));
+      marcar(!tem);
+    });
+  }
+</script>
+<style>
+  .favorito { font: inherit; font-size: 0.9rem; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; cursor: pointer; }
+  .favorito[aria-pressed='true'] { border-color: var(--accent); }
+</style>

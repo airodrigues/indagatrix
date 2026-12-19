@@ -3,9 +3,18 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import Favorito from '../components/Favorito.astro';
 import { pt } from '../i18n/pt.ts';
-interface Props { titulo: string; descricao?: string; buscaNoTopo?: boolean; indexar?: boolean }
-const { titulo, descricao = pt.site.descricao, buscaNoTopo = true, indexar = true } = Astro.props;
+import { jsonLd, secaoDaUrl, SITE, type Migalha, type Termo } from '../lib/seo.ts';
+interface Props {
+  titulo: string; descricao?: string; buscaNoTopo?: boolean; indexar?: boolean;
+  /** Fichas: migalhas (JSON-LD BreadcrumbList), termo (DefinedTerm) e botão de favorito. */
+  migalhas?: Migalha[]; termo?: Termo; favorito?: { codigo: string; titulo: string };
+}
+const { titulo, descricao = pt.site.descricao, buscaNoTopo = true, indexar = true, migalhas, termo, favorito } = Astro.props;
+const canonica = new URL(Astro.url.pathname, SITE).toString();
+const og = new URL(`/og/${secaoDaUrl(Astro.url.pathname)}.png`, SITE).toString();
+const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
 ---
 <!doctype html>
 <html lang="pt-BR" data-paleta="ambar" data-tema="claro">
@@ -15,6 +24,14 @@ const { titulo, descricao = pt.site.descricao, buscaNoTopo = true, indexar = tru
     <title>{titulo} · {pt.site.nome}</title>
     <meta name="description" content={descricao} />
     {!indexar && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonica} />
+    <meta property="og:title" content={`${titulo} · ${pt.site.nome}`} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    {migalhas && <script type="application/ld+json" set:html={jsonLd(Astro.url.pathname, migalhas, termo)} />}
     <link rel="preload" href="/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       (function () {
@@ -30,7 +47,12 @@ const { titulo, descricao = pt.site.descricao, buscaNoTopo = true, indexar = tru
   <body>
     <a class="pular" href="#conteudo">{pt.nav.pular}</a>
     <Cabecalho busca={buscaNoTopo} />
-    <main id="conteudo"><slot /></main>
+    <main id="conteudo">
+      {favorito && <div class="acoes"><Favorito codigo={favorito.codigo} titulo={favorito.titulo} /></div>}
+      <slot />
+    </main>
     <Rodape />
+    {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })} />}
   </body>
 </html>
+<style>.acoes { float: right; margin-top: 0.8rem; }</style>

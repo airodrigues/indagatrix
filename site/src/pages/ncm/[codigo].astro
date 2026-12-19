@@ -21,8 +21,15 @@ const fontes = FONTES_DA_FICHA.map(fonteOu).filter((x) => x !== undefined);
 const inicio = fontes.reduce((m, x) => (x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m), '');
 const irmaos = d.tec ? irmaosMesmaAliquota(codigo, 8) : [];
 const titulo = `${fmtNcm(codigo)} — ${d.ultima?.descricao ?? ''}`;
+const migalhas = [
+  { nome: 'NCM', url: '/ncm/' },
+  ...(d.secao ? [{ nome: `Seção ${d.secao.numero}`, url: `/secao/${d.secao.numero}` }] : []),
+  { nome: `Capítulo ${codigo.slice(0, 2)}`, url: `/ncm/capitulo/${codigo.slice(0, 2)}` },
+  { nome: fmtNcm(codigo), url: `/ncm/${codigo}` },
+];
+const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunto: 'Nomenclatura Comum do Mercosul (NCM)', urlConjunto: '/ncm/' };
 ---
-<Base titulo={`NCM ${titulo}`} descricao={`NCM ${fmtNcm(codigo)}: ${d.ultima?.descricao ?? ''} Fonte oficial, vigência, TEC, CEST e atributos.`}>
+<Base titulo={`NCM ${titulo}`} descricao={`NCM ${fmtNcm(codigo)}: ${d.ultima?.descricao ?? ''} Fonte oficial, vigência, TEC, CEST e atributos.`} migalhas={migalhas} termo={termo} favorito={{ codigo: fmtNcm(codigo), titulo: `NCM ${titulo}` }}>
   <Hierarquia secao={d.secao as any} capitulo={d.capitulo as any} posicao={d.posicao as any} atual={fmtNcm(codigo)} />
   <header class="topo">
     <p class="rotulo">{pt.ncm.rotulo}</p>

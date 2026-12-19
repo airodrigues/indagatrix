@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Busca from '../components/Busca.astro';
+import { pt } from '../i18n/pt.ts';
+import { catalogo, ultimasAtualizacoes } from '../lib/catalogo.ts';
+import { data } from '../lib/formato.ts';
+const secoes = catalogo();
+const ultima = ultimasAtualizacoes()[0];
+---
+<Base titulo={pt.site.nome} buscaNoTopo={false}>
+  <section class="heroi">
+    <h1>{pt.capa.titulo}</h1>
+    <p class="mudo">{pt.capa.sub}</p>
+    <Busca destaque />
+  </section>
+  <section aria-labelledby="t-secoes">
+    <h2 id="t-secoes">{pt.capa.secoes}</h2>
+    <ul class="grade lista">
+      {secoes.map((s) => <li class="cartao"><a href={s.href}>{s.nome}</a><p class="mudo">{s.ok ? s.info : <span class="selo">{pt.capa.semFonte}</span>}</p></li>)}
+    </ul>
+  </section>
+  {ultima && (
+    <section aria-labelledby="t-atual" class="cartao atual">
+      <h2 id="t-atual">{pt.capa.ultima(data(ultima.data))}</h2>
+      <ul>{ultima.tabelas.slice(0, 8).map((a) => <li><span class="codigo">{a.tabela}</span>: {a.incluidos.toLocaleString('pt-BR')} {pt.atualizacoes.incluidos}, {a.alterados.toLocaleString('pt-BR')} {pt.atualizacoes.alterados}, {a.excluidos.toLocaleString('pt-BR')} {pt.atualizacoes.excluidos}</li>)}</ul>
+      <a href="/atualizacoes/">{pt.capa.todas}</a>
+    </section>
+  )}
+</Base>
+<style>
+  .heroi { padding: 2.5rem 0 2rem; max-width: 48rem; }
+  .heroi p { font-size: 1.1rem; margin: 0 0 1.4rem; }
+  .lista { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .lista a { font-weight: 600; font-family: var(--fonte-titulo); }
+  .lista p { margin: 0.3rem 0 0; font-size: 0.9rem; }
+  .atual ul { margin: 0.3rem 0 0.8rem; padding-left: 1.1rem; }
+</style>

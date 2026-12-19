@@ -63,5 +63,11 @@ export const pt = {
     nesh: 'O texto oficial das NESH ainda não foi carregado.',
   },
   tabela: { valor: 'Valor', inicio: 'Início', fim: 'Fim', ato: 'Ato', vistoEm: 'Visto em', vistoAte: 'Visto até', atual: 'atual' },
+  capa: { titulo: 'Consulta fiscal com a fonte oficial ao lado de cada valor', sub: 'NCM, CEST, TEC e as demais tabelas de mercadorias, com vigência e data da última conferência.', secoes: 'Mercadorias', ultima: (d: string) => `Última atualização aprovada · ${d}`, todas: 'Todas as atualizações', semFonte: 'fonte oficial não carregada' },
+  atualizacoes: { titulo: 'Atualizações', descricao: 'Rodadas de atualização aprovadas, com o que mudou em cada tabela.', filtro: 'Filtrar por tabela', todas: 'todas', incluidos: 'incluídos', alterados: 'alterados', excluidos: 'excluídos', mostrando: (n: number, t: number) => `mostrando ${n} de ${t}` },
+  fontesPagina: { titulo: 'Fontes', descricao: 'Fontes oficiais usadas pelo Indagatrix, com a situação da última coleta.', colunas: ['Fonte', 'Órgão', 'Situação', 'Mensagem', 'Última coleta', 'Última mudança', 'Registros'] },
+  favoritos: { titulo: 'Favoritos', descricao: 'Fichas que você marcou neste navegador (ficam só aqui, sem conta).', vazio: 'Nenhum favorito ainda. Use o botão "Favoritar" em qualquer ficha.', remover: 'Remover' },
+  provisorio: 'Texto provisório — substituir pelo texto revisado pelo advogado.',
+  nao_encontrada: { titulo: 'Página não encontrada', texto: 'O endereço não existe. Tente a busca ou volte à capa.' },
   esboco: { aviso: 'Esboço para aprovação de layout. Dados reais de dados/ em 19/12/2026, exceto onde marcado como exemplo.', exemplo: 'Exemplo ilustrativo — não é dado real' },
 } as const;

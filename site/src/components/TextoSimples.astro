@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { pt } from '../i18n/pt.ts';
+interface Props { titulo: string; provisorio?: boolean }
+const { titulo, provisorio = false } = Astro.props;
+---
+<Base titulo={titulo}>
+  <article class="texto">
+    <h1>{titulo}</h1>
+    {provisorio && <p class="aviso">{pt.provisorio}</p>}
+    <slot />
+  </article>
+</Base>
+<style>.texto { max-width: 46rem; }</style>

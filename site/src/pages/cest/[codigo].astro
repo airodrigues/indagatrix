@@ -15,7 +15,7 @@ const c = (vigente<Record<string, string>>('cest', codigo) ?? versoes.at(-1)) as
 const ncms = consultar<{ ncm_prefixo: string; descricao: string | null }>('SELECT r.ncm_prefixo, n.descricao FROM cest_ncm_vigente r LEFT JOIN ncm_vigente n ON n.codigo = r.ncm_prefixo WHERE r.cest = ? ORDER BY r.ncm_prefixo', codigo);
 const f = fonteOu('confaz-cest');
 ---
-<Base titulo={`CEST ${fmt(codigo)} — ${c.descricao}`} descricao={`CEST ${fmt(codigo)}: ${c.descricao}. Segmento ${c.segmento}, Anexo ${c.anexo} do Convênio ICMS 142/2018.`}>
+<Base migalhas={[{ nome: 'CEST', url: '/cest/' }, { nome: `Segmento ${c.segmento}`, url: `/cest/segmento/${c.segmento}` }, { nome: fmt(codigo), url: `/cest/${codigo}` }]} termo={{ codigo: fmt(codigo), nome: c.descricao!, conjunto: 'CEST — Convênio ICMS 142/2018', urlConjunto: '/cest/' }} favorito={{ codigo: fmt(codigo), titulo: `CEST ${fmt(codigo)} — ${c.descricao}` }} titulo={`CEST ${fmt(codigo)} — ${c.descricao}`} descricao={`CEST ${fmt(codigo)}: ${c.descricao}. Segmento ${c.segmento}, Anexo ${c.anexo} do Convênio ICMS 142/2018.`}>
   <nav aria-label="Hierarquia" class="migalhas"><a href="/cest/">CEST</a> › <a href={`/cest/segmento/${c.segmento}`}>Segmento {c.segmento}</a> › <span aria-current="page">{fmt(codigo)}</span></nav>
   <p class="rotulo">CEST · Anexo {c.anexo} · item {c.item}</p>
   <h1><span class="codigo">{fmt(codigo)}</span> — {c.descricao}</h1>

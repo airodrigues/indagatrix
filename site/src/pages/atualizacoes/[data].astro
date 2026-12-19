@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pt } from '../../i18n/pt.ts';
+import { consultar } from '../../lib/dados.ts';
+import { data as fmtData } from '../../lib/formato.ts';
+export function getStaticPaths() {
+  return consultar<{ data: string }>('SELECT DISTINCT data FROM atualizacoes').map((r) => ({ params: { data: r.data } }));
+}
+const { data } = Astro.params as { data: string };
+type Diff = { tabela: string; incluidos: string[]; alterados: { chave: string; campos: string[] }[]; excluidos: string[]; reabertos: string[] };
+const diffs = consultar<{ json: string }>('SELECT json FROM atualizacoes WHERE data = ? ORDER BY tabela', data).map((r) => JSON.parse(r.json) as Diff);
+const MAX = 50;
+---
+<Base titulo={`${pt.atualizacoes.titulo} de ${fmtData(data)}`} migalhas={[{ nome: pt.atualizacoes.titulo, url: '/atualizacoes/' }, { nome: fmtData(data), url: `/atualizacoes/${data}` }]}>
+  <p class="rotulo"><a href="/atualizacoes/">{pt.atualizacoes.titulo}</a></p>
+  <h1>{pt.atualizacoes.titulo} de {fmtData(data)}</h1>
+  {diffs.map((d) => (
+    <section class="cartao bloco">
+      <h2 class="codigo">{d.tabela}</h2>
+      <p>{d.incluidos.length + d.reabertos.length} {pt.atualizacoes.incluidos}, {d.alterados.length} {pt.atualizacoes.alterados}, {d.excluidos.length} {pt.atualizacoes.excluidos}</p>
+      {[['incluidos', [...d.incluidos, ...d.reabertos]], ['alterados', d.alterados.map((a) => `${a.chave} (${a.campos.join(', ')})`)], ['excluidos', d.excluidos]].map(([rot, lista]) => (lista as string[]).length > 0 && (
+        <p class="mudo">{pt.atualizacoes[rot as 'incluidos']}: <span class="codigo">{(lista as string[]).slice(0, MAX).join(', ')}</span>{(lista as string[]).length > MAX && ` (${pt.atualizacoes.mostrando(MAX, (lista as string[]).length)})`}</p>
+      ))}
+    </section>
+  ))}
+</Base>
+<style>.bloco { margin-top: var(--espaco); overflow-wrap: anywhere; }</style>

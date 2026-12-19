@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pt } from '../../i18n/pt.ts';
+import { ultimasAtualizacoes } from '../../lib/catalogo.ts';
+import { data } from '../../lib/formato.ts';
+const rodadas = ultimasAtualizacoes();
+const tabelas = [...new Set(rodadas.flatMap((r) => r.tabelas.map((t) => t.tabela)))].sort();
+---
+<Base titulo={pt.atualizacoes.titulo} descricao={pt.atualizacoes.descricao}>
+  <h1>{pt.atualizacoes.titulo}</h1>
+  <p class="mudo">{pt.atualizacoes.descricao}</p>
+  <label>{pt.atualizacoes.filtro}: <select id="filtro"><option value="">{pt.atualizacoes.todas}</option>{tabelas.map((t) => <option value={t}>{t}</option>)}</select></label>
+  <table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Tabela</th><th scope="col">{pt.atualizacoes.incluidos}</th><th scope="col">{pt.atualizacoes.alterados}</th><th scope="col">{pt.atualizacoes.excluidos}</th></tr></thead>
+    <tbody>{rodadas.flatMap((r) => r.tabelas.map((t) => <tr data-tabela={t.tabela}><td><a href={`/atualizacoes/${r.data}`}>{data(r.data)}</a></td><td class="codigo">{t.tabela}</td><td>{t.incluidos}</td><td>{t.alterados}</td><td>{t.excluidos}</td></tr>))}</tbody>
+  </table>
+  <script>
+    const sel = document.getElementById('filtro') as HTMLSelectElement;
+    const aplicar = () => { for (const tr of document.querySelectorAll<HTMLTableRowElement>('tr[data-tabela]')) tr.hidden = !!sel.value && tr.dataset.tabela !== sel.value; };
+    sel.value = new URLSearchParams(location.search).get('tabela') ?? '';
+    sel.addEventListener('change', () => { history.replaceState(null, '', sel.value ? `?tabela=${sel.value}` : location.pathname); aplicar(); });
+    aplicar();
+  </script>
+</Base>
+<style>label { display: block; margin: 0.8rem 0; }</style>

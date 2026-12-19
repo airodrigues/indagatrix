@@ -13,7 +13,7 @@ const { s, f } = Astro.props as { s: Secao; f: Ficha };
 const fontes = s.fontes.map(fonteOu).filter((x) => x !== undefined);
 const principal = fontes[0];
 ---
-<Base titulo={`${f.rotulo} ${f.titulo}`} descricao={`${f.rotulo} ${f.titulo}: ${s.descricao}`}>
+<Base migalhas={[{ nome: s.titulo, url: `/${s.id}/` }, { nome: f.codigo, url: `/${s.id}/${f.codigo}` }]} termo={{ codigo: f.codigo, nome: f.titulo, conjunto: s.titulo, urlConjunto: `/${s.id}/` }} favorito={{ codigo: f.codigo, titulo: `${f.rotulo} ${f.titulo}` }} titulo={`${f.rotulo} ${f.titulo}`} descricao={`${f.rotulo} ${f.titulo}: ${s.descricao}`}>
   <nav aria-label="Hierarquia" class="migalhas"><a href={`/${s.id}/`}>{s.titulo}</a> › <span aria-current="page">{f.codigo}</span></nav>
   <p class="rotulo">{f.rotulo}</p>
   <h1>{f.titulo}</h1>

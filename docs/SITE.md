@@ -12,7 +12,9 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 
 - `/ncm/` (capítulos), `/ncm/capitulo/<cc>`, `/ncm/<8 dígitos>` (toda NCM de 8 dígitos que existe ou já existiu; extinta diz "extinto em"), `/secao/<romano>` (Tarefa 10).
 - Tarefa 11: `/tec/`, `/tec/aliquota/<a>`, `/tipi/`, `/tipi/aliquota/<a>`, `/cest/`, `/cest/segmento/<ss>`, `/cest/<7 dígitos>`; seções genéricas (`lib/secoes.ts`, rotas `[secao]/`, `[secao]/pagina/<n>`, `[secao]/<codigo>`): `/lessin/<ncm>`, `/producao-nacional/<ncm>`, `/regime-tarifario/<anexo>`, `/duimp/<ATT_n>`, `/correlacao-ncm/<ncm>`, `/antidumping/<id>`, `/medicamentos/<ggrem>`, `/nesh/<posição>`; `/monofasico/`, `/zona-franca/`, `/dirbi/` mostram falta de dado. Listas paginadas com 200 itens (`ListaCodigos`).
-- `/esboco/capa/` e `/esboco/ncm/`: esboços aprovados, com `noindex`. Saem quando a capa real (Tarefa 12) existir; não entram no sitemap.
+- Tarefa 12: `/` (capa real, no padrão do esboço aprovado), `/tabelas`, `/atualizacoes/` (filtro por tabela no navegador, `?tabela=`), `/atualizacoes/<data>`, `/fontes`, `/favoritos` (`noindex`), `/sobre`, `/contato`, `/termos`, `/privacidade` (os três últimos com aviso de texto provisório), `404`, `/sitemap-index.xml`, `/sitemap-<secao>.xml` (12 seções), `/robots.txt`. Os esboços `/esboco/*` foram removidos.
+- SEO: canônica, Open Graph com imagem por seção (`public/og/<secao>.png`, gerada por `site/scripts/gerar-og.ts`), JSON-LD `BreadcrumbList` + `DefinedTerm` nas fichas (NCM, CEST e genéricas). Domínio das URLs absolutas: `PUBLIC_SITE` (padrão `https://indagatrix.com.br`). Beacon do Cloudflare Web Analytics só com `PUBLIC_CF_BEACON`.
+- Cabeçalhos de segurança em `public/_headers` (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy).
 
 ## Componentes existentes
 

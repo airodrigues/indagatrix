@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { pt } from '../i18n/pt.ts';
+import { consultar } from '../lib/dados.ts';
+import { data } from '../lib/formato.ts';
+const fontes = consultar<Record<string, string>>('SELECT * FROM fontes ORDER BY nome, id');
+---
+<Base titulo={pt.fontesPagina.titulo} descricao={pt.fontesPagina.descricao}>
+  <h1>{pt.fontesPagina.titulo}</h1>
+  <p class="mudo">{pt.fontesPagina.descricao}</p>
+  <div class="rolagem">
+    <table>
+      <thead><tr>{pt.fontesPagina.colunas.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{fontes.map((f) => <tr><td>{f.url?.startsWith('http') ? <a href={f.url} rel="external">{f.nome}</a> : f.nome} <span class="mudo codigo">{f.id}</span></td><td>{f.orgao}</td><td><span class:list={['selo', `s-${f.situacao}`]}>{f.situacao}</span></td><td>{f.mensagem}</td><td>{data(f.ultima_coleta ?? '')}</td><td>{data(f.ultima_mudanca ?? '')}</td><td>{Number(f.registros).toLocaleString('pt-BR')}</td></tr>)}</tbody>
+    </table>
+  </div>
+</Base>
+<style>.rolagem { overflow-x: auto; } td { overflow-wrap: anywhere; }</style>

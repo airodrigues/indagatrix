@@ -1,0 +1,37 @@
+import { consultar } from './dados.ts';
+import { POR_PAGINA, SECOES } from './secoes.ts';
+import { SECOES_SITE, SITE } from './seo.ts';
+
+const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
+
+/** Caminhos publicados de cada seção (sem /favoritos e 404, que não são indexados). */
+export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
+  const generica = (id: string) => {
+    const s = SECOES.find((x) => x.id === id)!;
+    const n = Math.ceil(s.lista().length / POR_PAGINA);
+    return [`/${id}/`, ...Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/${id}/pagina/${i + 2}`), ...s.fichas().map((f) => `/${id}/${f.codigo}`)];
+  };
+  switch (secao) {
+    case 'ncm':
+      return ['/ncm/', ...col('SELECT DISTINCT codigo FROM ncm WHERE length(codigo) = 2 ORDER BY codigo', 'codigo').map((c) => `/ncm/capitulo/${c}`),
+        ...col('SELECT numero FROM secao_vigente ORDER BY capitulo_inicio', 'numero').map((n) => `/secao/${n}`),
+        ...col('SELECT DISTINCT chave FROM ncm WHERE length(chave) = 8 ORDER BY chave', 'chave').map((c) => `/ncm/${c}`)];
+    case 'tec':
+      return ['/tec/', ...col('SELECT DISTINCT aliquota_ii AS a FROM tec_vigente', 'a').map((a) => `/tec/aliquota/${a}`)];
+    case 'tipi':
+      return ['/tipi/', ...col('SELECT DISTINCT aliquota AS a FROM tipi_vigente', 'a').map((a) => `/tipi/aliquota/${a}`)];
+    case 'cest':
+      return ['/cest/', ...col('SELECT DISTINCT segmento FROM cest_vigente', 'segmento').map((s) => `/cest/segmento/${s}`), ...col('SELECT DISTINCT chave FROM cest ORDER BY chave', 'chave').map((c) => `/cest/${c}`)];
+    case 'geral':
+      return ['/', '/tabelas', '/atualizacoes/', ...col('SELECT DISTINCT data FROM atualizacoes ORDER BY data', 'data').map((d) => `/atualizacoes/${d}`),
+        '/fontes', '/sobre', '/contato', '/termos', '/privacidade', ...['monofasico', 'nesh', 'zona-franca', 'dirbi'].flatMap(generica)];
+    default:
+      return generica(secao);
+  }
+}
+
+const escapar = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export function xmlUrlset(caminhos: string[]): string {
+  const urls = caminhos.map((c) => `<url><loc>${escapar(new URL(c, SITE).toString())}</loc></url>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`;
+}

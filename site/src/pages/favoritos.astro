@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { pt } from '../i18n/pt.ts';
+---
+<Base titulo={pt.favoritos.titulo} indexar={false}>
+  <h1>{pt.favoritos.titulo}</h1>
+  <p class="mudo">{pt.favoritos.descricao}</p>
+  <ul id="favoritos" class="limpa"></ul>
+  <p id="vazio" hidden>{pt.favoritos.vazio}</p>
+  <template id="modelo"><li><a></a> <button type="button">{pt.favoritos.remover}</button></li></template>
+  <script>
+    const CHAVE = 'indagatrix:favoritos';
+    type Fav = { url: string; codigo: string; titulo: string };
+    const ler = (): Fav[] => { try { return JSON.parse(localStorage.getItem(CHAVE) ?? '[]'); } catch { return []; } };
+    const ul = document.getElementById('favoritos')!;
+    const modelo = document.getElementById('modelo') as HTMLTemplateElement;
+    const desenhar = () => {
+      const lista = ler();
+      ul.replaceChildren();
+      document.getElementById('vazio')!.hidden = lista.length > 0;
+      for (const f of lista) {
+        const li = modelo.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+        const a = li.querySelector('a')!;
+        a.href = f.url;
+        a.textContent = f.titulo; // textContent: nada do localStorage vira HTML
+        li.querySelector('button')!.addEventListener('click', () => { localStorage.setItem(CHAVE, JSON.stringify(ler().filter((x) => x.url !== f.url))); desenhar(); });
+        ul.append(li);
+      }
+    };
+    desenhar();
+  </script>
+</Base>
+<style>.limpa { padding-left: 1.1rem; } .limpa button { font: inherit; font-size: 0.85rem; margin-left: 0.5rem; }</style>
