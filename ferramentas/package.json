@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@indagatrix/importadores": "workspace:*",
     "@indagatrix/nucleo": "workspace:*"
   }
 }

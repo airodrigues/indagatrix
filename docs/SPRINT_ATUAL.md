@@ -13,8 +13,8 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 2 | Núcleo: datas, CSV, definição de tabela | testado | Claude Code, 19/12/2026 | `pnpm test --project nucleo` → 8 passaram |
 | 3 | Núcleo: regra de vigência | testado | Claude Code, 19/12/2026 | `pnpm test --project nucleo` → 17 passaram (9 de vigência) |
 | 4 | Importadores: orquestrador, bruto, resumo, CLI | testado | Claude Code, 19/12/2026 | `pnpm test` → 32 passaram (15 do orquestrador/resumo/_fontes); `pnpm importar --offline --dados <tmp>` roda com registro vazio. Upload ao R2 não testado (sem credenciais) |
-| 5 | Fonte manual (.xlsx) | em andamento | Claude Code, 19/12/2026 | |
-| 6 | Base SQLite | pendente | | |
+| 5 | Fonte manual (.xlsx) | testado | Claude Code, 19/12/2026 | `pnpm test` → 36 passaram; `pnpm modelos` roda (0 modelos até a Tarefa 8 registrar `manual-secoes`) |
+| 6 | Base SQLite | em andamento | Claude Code, 19/12/2026 | |
 | 7 | Reconhecimento das fontes do Grupo 1 | pendente | | |
 | 8 | Tabelas e importadores do Grupo 1 | pendente | | |
 | 9 | Órbita + esboços — **ponto de controle com o usuário** | pendente | | |
@@ -29,7 +29,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-Tarefa 5, na branch `plano-1`.
+Tarefa 6, na branch `plano-1`.
 
 ## Para decisão do usuário
 

@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "pacotes/nucleo" }, { "path": "pacotes/importadores" }]
+  "references": [{ "path": "pacotes/nucleo" }, { "path": "pacotes/importadores" }, { "path": "ferramentas" }]
 }

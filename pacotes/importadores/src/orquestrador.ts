@@ -19,7 +19,7 @@ import {
 } from '@indagatrix/nucleo';
 import { enviarR2, gravarBruto, pareceHtml, sha256 } from './bruto.ts';
 import { resumoMarkdown } from './resumo.ts';
-import type { Importador, Rejeicao } from './tipos.ts';
+import { ErroSemFonte, type Importador, type Rejeicao } from './tipos.ts';
 
 export interface OpcoesRodada {
   dadosDir: string;
@@ -119,7 +119,7 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     try {
       bruto = await imp.baixar({ fetch: o.fetch, hoje: o.hoje });
     } catch (e) {
-      fechar('falhou', mensagemDe(e));
+      fechar(e instanceof ErroSemFonte ? 'sem-fonte' : 'falhou', mensagemDe(e));
       continue;
     }
     if (bruto.bytes.length === 0) {

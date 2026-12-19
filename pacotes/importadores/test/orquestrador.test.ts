@@ -7,7 +7,7 @@ import { lerCsv, lerFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
 import { baixarUrl } from '../src/bruto.ts';
 import { rodar, type OpcoesRodada } from '../src/orquestrador.ts';
 import { resumoMarkdown } from '../src/resumo.ts';
-import type { Importador } from '../src/tipos.ts';
+import { ErroSemFonte, type Importador } from '../src/tipos.ts';
 
 type Ncm = { codigo: string; descricao: string };
 const tabelaNcm: DefinicaoTabela<Ncm> = {
@@ -131,6 +131,16 @@ describe('rodar', () => {
     const r = await rodar([importadorFalso()], o);
     expect(r.fontes.falso).toMatchObject({ situacao: 'falhou', mensagem: expect.stringContaining('página de erro') });
     expect(existsSync(join(o.dadosDir, 'ncm.csv'))).toBe(false);
+  });
+
+  test('ErroSemFonte em baixar → sem-fonte, fora dos problemas', async () => {
+    const imp = importadorFalso();
+    imp.baixar = async () => {
+      throw new ErroSemFonte('planilha manual ainda não preenchida');
+    };
+    const r = await rodar([imp], opcoes(fetchFalso([dois])));
+    expect(r.fontes.falso?.situacao).toBe('sem-fonte');
+    expect(r.problemasNovos).toEqual([]);
   });
 
   test('arquivo vazio → falhou', async () => {

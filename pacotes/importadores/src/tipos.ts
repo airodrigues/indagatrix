@@ -1,5 +1,13 @@
 import type { Coletado, Data, DefinicaoTabela } from '@indagatrix/nucleo';
 
+/** Lançado por `baixar` quando a fonte ainda não existe (ex.: planilha manual não preenchida). */
+export class ErroSemFonte extends Error {
+  constructor(mensagem: string) {
+    super(mensagem);
+    this.name = 'ErroSemFonte';
+  }
+}
+
 export interface Bruto {
   bytes: Uint8Array;
   url: string;
