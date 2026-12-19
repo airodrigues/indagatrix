@@ -1,4 +1,16 @@
 {
+  "anvisa-cmed": {
+    "formato": "xlsx",
+    "id": "anvisa-cmed",
+    "nome": "Lista de preços de medicamentos (CMED)",
+    "orgao": "Secretaria-Executiva da CMED (Anvisa)",
+    "registros": 27076,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "2ab07b25a3c13487314e83e02cfcd29eeb771b8ff6c93d12cae999fec9b56c8f",
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos"
+  },
   "camex-tec": {
     "formato": "xlsx",
     "id": "camex-tec",

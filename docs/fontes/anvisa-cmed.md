@@ -11,3 +11,5 @@ Reconhecimento: Claude Code, 19/12/2026 (plano 1, Tarefa 7). Medições feitas a
 - **Vigência/ato:** a data de publicação da lista vale para todas as linhas.
 - **Mapeamento → `medicamento`** (chave `ggrem`): `ggrem`, `ean`, `registro`, `produto`, `apresentacao`, `substancia`, `laboratorio`, `tipo`, `regime_preco`, `pmc_0`, `pmc_17`, `pmc_18`, `pmc_20`, `lista_pis_cofins`, `tarja`. (Só algumas alíquotas para caber no orçamento da página; as demais ficam no bruto.)
 - **Fixture:** `bruto.xlsx`, recorte real (aba Cabeçalho + 100 linhas).
+- **Leitura (Tarefa 8):** preço com marca de nota colada ("253,31*") → número no PMC e a marca em `nota_pmc` (453 linhas têm `*`; o significado está nas notas da aba Cabeçalho). A data de publicação **não** vira vigência declarada, porque mudaria todas as linhas a cada lista; mudança de preço aparece como alteração.
+- **Importação real (19/12/2026):** 27.076 apresentações (todas as linhas da Lista PMC), sem rejeição.

@@ -1,0 +1,85 @@
+{
+  "contagens": {
+    "medicamento": 100
+  },
+  "registros": {
+    "medicamento": [
+      {
+        "dados": {
+          "ggrem": "538912020009303",
+          "ean": "7891106000956",
+          "registro": "1705600230032",
+          "produto": "BAYCUTEN N",
+          "apresentacao": "10 MG/G + 0,443 MG/G CREM DERM CT BG AL X 40 G",
+          "substancia": "21-ACETATO DE DEXAMETASONA;CLOTRIMAZOL",
+          "laboratorio": "BAYER S.A.",
+          "tipo": "Novo",
+          "regime_preco": "Regulado",
+          "pmc_0": "41.22",
+          "pmc_17": "49.66",
+          "pmc_18": "50.28",
+          "pmc_20": "51.53",
+          "nota_pmc": "", "lista_pis_cofins": "Negativa",
+          "tarja": "- (*)"
+        }
+      },
+      {
+        "dados": {
+          "ggrem": "505107701157215",
+          "ean": "7896016806469",
+          "registro": "1018003900019",
+          "produto": "ORENCIA",
+          "apresentacao": "250 MG PO LIOF SOL INJ CT 1 FA + SER DESCARTÁVEL",
+          "substancia": "ABATACEPTE",
+          "laboratorio": "BRISTOL-MYERS SQUIBB FARMACÊUTICA LTDA",
+          "tipo": "Biológico",
+          "regime_preco": "Regulado",
+          "pmc_0": "",
+          "pmc_17": "",
+          "pmc_18": "",
+          "pmc_20": "",
+          "nota_pmc": "", "lista_pis_cofins": "Positiva",
+          "tarja": "Tarja Vermelha"
+        }
+      },
+      {
+        "dados": {
+          "ggrem": "528526090273007",
+          "ean": "7898148292745",
+          "registro": "1256801590039",
+          "produto": "ACEBROFILINA",
+          "apresentacao": "5 MG/ML XPE CT FR VD AMB X 120 ML + COP",
+          "substancia": "ACEBROFILINA",
+          "laboratorio": "PRATI DONADUZZI & CIA LTDA",
+          "tipo": "Genérico",
+          "regime_preco": "Regulado",
+          "pmc_0": "28.12",
+          "pmc_17": "33.88",
+          "pmc_18": "34.29",
+          "pmc_20": "35.15",
+          "nota_pmc": "", "lista_pis_cofins": "Positiva",
+          "tarja": "Tarja Vermelha"
+        }
+      },
+      {
+        "dados": {
+          "ggrem": "506723010097304",
+          "ean": "7896676438888",
+          "registro": "1029805760011",
+          "produto": "ABMETHA",
+          "apresentacao": "250 MG COM CT FR PLAS PEAD OPC X 120",
+          "substancia": "ACETATO DE ABIRATERONA",
+          "laboratorio": "CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.",
+          "tipo": "Similar",
+          "regime_preco": "Regulado",
+          "pmc_0": "15223.72",
+          "pmc_17": "18341.82",
+          "pmc_18": "18565.51",
+          "pmc_20": "19029.65",
+          "nota_pmc": "", "lista_pis_cofins": "Negativa",
+          "tarja": "Tarja Vermelha"
+        }
+      }
+    ]
+  }
+}

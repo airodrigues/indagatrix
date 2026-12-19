@@ -148,7 +148,7 @@ export const zfm = definir({
 
 export const medicamento = definir({
   nome: 'medicamento',
-  campos: ['ggrem', 'ean', 'registro', 'produto', 'apresentacao', 'substancia', 'laboratorio', 'tipo', 'regime_preco', 'pmc_0', 'pmc_17', 'pmc_18', 'pmc_20', 'lista_pis_cofins', 'tarja'] as const,
+  campos: ['ggrem', 'ean', 'registro', 'produto', 'apresentacao', 'substancia', 'laboratorio', 'tipo', 'regime_preco', 'pmc_0', 'pmc_17', 'pmc_18', 'pmc_20', 'nota_pmc', 'lista_pis_cofins', 'tarja'] as const,
   chave: (r) => r.ggrem,
   formas: { ggrem: digitos(15, 15), pmc_0: aliquota, pmc_17: aliquota, pmc_18: aliquota, pmc_20: aliquota },
 });
