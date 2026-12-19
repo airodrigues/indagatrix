@@ -27,6 +27,9 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | rfb-cst-manual | cst (IPI, PIS, COFINS) | V (transcrição XLSX da IN RFB 1.009/2010, 80 registros) | qualquer | [ficha](fontes/rfb-cst-manual.md) |
 | svrs-cclasstrib | cst (IBS/CBS), cst_ibs_cbs, cclasstrib, lc214_relacao | V (18 CST, 18 detalhes, 173 classificações e 4.449 relações) | qualquer | [ficha](fontes/svrs-cclasstrib.md) |
 | camara-lc214-anexos | lc214_anexo_item | V (texto atualizado, 476 itens I–XV, XIV revogado) | qualquer | [ficha](fontes/camara-lc214-anexos.md) |
+| camara-is-2027 | is_anexo_2027 | V (Lei 15.588/2026, 83 parâmetros) | qualquer | [ficha IS](fontes/camara-is-2027.md) |
+| nfe-ncmis | is_ncm | V (XLSX IT 2026.004 v1.00, 149 linhas) | qualquer (cookie e CA do sistema no PC) | [ficha IS](fontes/camara-is-2027.md) |
+| nfe-cclasstribis | cst_is, cclass_is | V (XLSX IT 2026.004 v1.00, 5 CST e 39 classificações) | qualquer (cookie e CA do sistema no PC) | [ficha IS](fontes/camara-is-2027.md) |
 | nfse-cindop | cindop | V (XLSX Anexo VII v1.03.00; 40 códigos) | qualquer | [ficha](fontes/nfse-cindop.md) |
 | svrs-ccredpres | ccredpres, ccredpres_tributo | V (HTML; 13 códigos e 26 pares por tributo) | qualquer | [ficha](fontes/svrs-ccredpres.md) |
 
@@ -71,7 +74,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 2 | CST IPI/PIS/COFINS | F046; IN RFB 1.009/2010 e tabelas SPED 4.3.3/4.3.4 localizadas | V. 80 códigos federais transcritos do ato, tabelas PIS/COFINS conferidas com os downloads oficiais |
 | 2 | cBenef | F048 | V para SP (XLSX aberto localmente); P para as outras 7 UFs |
 | 2 | cCredPres | F058 | V (13 códigos e 26 pares por tributo importados e validados) |
-| 2 | Imposto Seletivo 2027 | F045 | P. Ato aplicável e vigência a confirmar; timeout anterior no Planalto |
+| 2 | Imposto Seletivo 2027 | F045, Lei 15.588/2026, IT 2026.004 | V (83 parâmetros legais, 149 produtos/EXTIPI, 5 CST e 39 classificações; efeitos a partir de 02/02/2027) |
 | 3 | LC 116 | F084 | ✗ Planalto |
 | 3 | NBS | F167 | P |
 | 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | P |

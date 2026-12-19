@@ -31,6 +31,10 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `ccredpres_tributo` | `ccredpres_tributo.csv` | codigo+tributo | svrs-ccredpres | 26 | importado em 19/12/2026 |
 | `lc214_anexo_item` | `lc214_anexo_item.csv` | anexo+item | camara-lc214-anexos | 476 | importado em 19/12/2026 |
 | `lc214_relacao` | `lc214_relacao.csv` | classificação+redação+anexo+tipo+codigo+inicio_fonte+variante | svrs-cclasstrib | 4449 | importado em 19/12/2026 |
+| `is_anexo_2027` | `is_anexo_2027.csv` | anexo+criterio+linha | camara-is-2027 | 83 | importado em 19/12/2026 |
+| `is_ncm` | `is_ncm.csv` | ncm+ex_tipi+inicio | nfe-ncmis | 149 | importado em 19/12/2026 |
+| `cst_is` | `cst_is.csv` | codigo+inicio | nfe-cclasstribis | 5 | importado em 19/12/2026 |
+| `cclass_is` | `cclass_is.csv` | codigo+inicio | nfe-cclasstribis | 39 | importado em 19/12/2026 |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -54,3 +58,4 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `cindop`: código de seis dígitos em texto, com tipo de operação, características, local, dispositivo da LC 214, observação, indicadores `S`/`N`/vazio, local da incidência e versão/URL do XLSX. Sem datas declaradas por código; vigência efetiva inicia pela observação. Ver [ficha NFS-e](fontes/nfse-cindop.md).
 - `ccredpres` contém o cadastro do código e configurações por documento. `ccredpres_tributo` registra aplicabilidade e vigência separadas por IBS e CBS, vinculadas pelo código. Datas originais e textos de ausência preservados; as visões por observação incluem configurações de não aplicabilidade e início desconhecido. Para a ficha, conferir também `aplicavel` e `inicio_fonte`. Ver [ficha SVRS](fontes/svrs-ccredpres.md).
 - `lc214_anexo_item` preserva os quadros legais consolidados I–XV (XIV revogado). `lc214_relacao` conserva relações técnicas por classificação/redação e anexo, código NCM ou NBS e variante de conteúdo, agregando ocorrências equivalentes com seus IDs e timestamps. `lc214_relacao_ncm_vigente` vincula apenas NCMs completos vigentes existentes e a redação vigente da classificação, mantendo condições e vedações. Datas de vigência da relação são as declaradas pela SVRS. Os números de item ausentes na SVRS permanecem vazios. Ver [ficha dos anexos legais e técnicos](fontes/camara-lc214-anexos.md).
+- IS 2027: `is_anexo_2027` conserva os parâmetros legais dos seis anexos da Lei 15.588/2026; `is_ncm` mantém NCM/EXTIPI, valores ad valorem e específicos, unidade, regra variável, fator de importação, referência de linha e base de cálculo. `cst_is` e `cclass_is` registram os códigos técnicos exclusivos do IS e suas condições, vinculados por código e intervalo de vigência, com NCM aplicável e dispositivos legais. As quatro tabelas possuem início futuro (02/02/2027); os fins de vigência informados são conservados. A exibição deverá distinguir ausência de alíquota fixa, zero e regra variável. Ver [ficha IS](fontes/camara-is-2027.md).

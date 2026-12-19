@@ -144,6 +144,47 @@ export const lc214AnexoItem = definir({
   formas: { anexo: ROMANO, item: z.string().regex(/^\d+(?:\.\d+)*$/), titulo_anexo: z.string().min(1), descricao: z.string().min(1) },
 });
 
+const indicadorIs = z.enum(['0', '1']);
+const percentualIs = z.string().regex(/^(?:\d+(?:\.\d+)?)?$/);
+const dataOpcionalIs = z.union([z.iso.date(), z.literal('')]);
+
+export const isNcm = definir({
+  nome: 'is_ncm',
+  campos: ['ncm', 'ex_tipi', 'descricao', 'linha_anexo', 'aliquota_ad_valorem', 'regra_aliquota', 'aliquota_especifica', 'unidade_tributavel',
+    'fator_importacao', 'regra_base_calculo', 'ind_ad_rem', 'ind_q_trib', 'ind_inf_alcool', 'inicio', 'url_fonte'] as const,
+  chave: (r) => `${r.ncm}+${r.ex_tipi}+${r.inicio}`,
+  formas: { ncm: ncm8, ex_tipi: z.string().regex(/^(?:\d{2})?$/), descricao: z.string().min(1), linha_anexo: z.string().min(1),
+    aliquota_ad_valorem: percentualIs, aliquota_especifica: percentualIs, fator_importacao: percentualIs,
+    ind_ad_rem: indicadorIs, ind_q_trib: indicadorIs, ind_inf_alcool: indicadorIs, inicio: z.iso.date() },
+});
+
+export const cstIs = definir({
+  nome: 'cst_is', campos: ['codigo', 'descricao', 'ind_gis', 'ind_gred', 'inicio', 'url_fonte'] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: { codigo: digitos(3, 3), descricao: z.string().min(1), ind_gis: indicadorIs, ind_gred: indicadorIs, inicio: z.iso.date() },
+});
+
+export const cclassIs = definir({
+  nome: 'cclass_is', campos: ['codigo', 'cst', 'nome', 'descricao', 'texto_lc214', 'ref_lc214', 'texto_lei15588', 'ref_lei15588', 'ncm_aplicavel', 'outras_normas',
+    'tipo_aliquota', 'aliquota_ad_valorem', 'percentual_reducao', 'regra_reducao', 'regra_reducao_fonte', 'tipo_regra_reducao', 'ind_trib_regular',
+    'inicio', 'atualizacao_fonte', 'ind_nfe', 'ind_nfce', 'ind_dere', 'ind_dir', 'ind_duimp', 'url_legislacao', 'hiperlink_legislacao', 'regra_base_calculo', 'url_fonte'] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: { codigo: digitos(6, 6), cst: digitos(3, 3), nome: z.string().min(1), descricao: z.string().min(1),
+    ncm_aplicavel: z.string().regex(/^(?:todos|não se aplica|\d{4,8}(?:; \d{4,8})*)$/),
+    tipo_aliquota: z.enum(['Do produto', 'Do cClassIS', 'Sem alíquota']), aliquota_ad_valorem: percentualIs, percentual_reducao: percentualIs,
+    tipo_regra_reducao: z.enum(['texto', 'data', '']), ind_trib_regular: indicadorIs, inicio: z.iso.date(), atualizacao_fonte: dataOpcionalIs,
+    ind_nfe: indicadorIs, ind_nfce: indicadorIs, ind_dere: indicadorIs, ind_dir: indicadorIs, ind_duimp: indicadorIs },
+});
+
+export const isAnexo2027 = definir({
+  nome: 'is_anexo_2027', campos: ['anexo', 'linha', 'criterio', 'descricao_criterio', 'descricao', 'tipo_regra', 'aliquota_inicial', 'regra_inicial', 'fator_conversao',
+    'aliquota_ad_valorem', 'regra_aliquota', 'aliquota_especifica', 'unidade_especifica', 'ajuste_pp', 'percentual_reducao'] as const,
+  chave: (r) => `${r.anexo}+${r.criterio}+${r.linha}`,
+  formas: { anexo: z.enum(['I', 'II', 'III', 'IV', 'V', 'VI']), linha: digitos(1, 3), criterio: z.string().regex(/^[1-5]?$/), descricao: z.string().min(1),
+    tipo_regra: z.enum(['base', 'ajuste', 'aliquota', 'reducao']), aliquota_inicial: percentualIs, fator_conversao: percentualIs,
+    aliquota_ad_valorem: percentualIs, aliquota_especifica: percentualIs, ajuste_pp: z.string().regex(/^(?:[+-]?\d+(?:\.\d+)?)?$/), percentual_reducao: percentualIs },
+});
+
 const indicadorIndOp = z.enum(['S', 'N', '']);
 export const cindop = definir({
   nome: 'cindop',
@@ -289,4 +330,5 @@ export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
+  isNcm, cstIs, cclassIs, isAnexo2027,
 ];

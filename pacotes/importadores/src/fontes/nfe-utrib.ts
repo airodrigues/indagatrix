@@ -8,7 +8,7 @@ export const PAGINA_UTRIB = 'https://www.nfe.fazenda.gov.br/portal/listaConteudo
 const LINK = /Tabela de NCM\s*e respectiva uTrib/i;
 
 /** O portal entra em laço de redirecionamento sem cookie de sessão: pega o cookie na primeira resposta. */
-async function cookieDeSessao(f: typeof fetch): Promise<string> {
+export async function cookieDeSessao(f: typeof fetch): Promise<string> {
   const r = await f(PAGINA_UTRIB, { redirect: 'manual', headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(60_000) });
   const lista = typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : [r.headers.get('set-cookie') ?? ''];
   return lista.map((c) => c.split(';')[0]!.trim()).filter(Boolean).join('; ');

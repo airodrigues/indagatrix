@@ -43,7 +43,7 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 | — | CST ICMS, IPI, PIS, COFINS e CSOSN | — | — | Anexos CONFAZ e IN RFB 1.009/2010 importados; tabelas SPED 4.3.3 e 4.3.4 conferidas. Ver [ficha CONFAZ](fontes/confaz-cst.md) e [ficha RFB](fontes/rfb-cst-manual.md) |
 | — | CFOP | — | — | CONFAZ F063 importado e validado. Código 3217 do inventário aguarda confirmação de fonte oficial; ver [ficha](fontes/confaz-cfop.md) |
 | 🔴 | cBenef | Tabelas DF, ES, GO, PR, RJ, RS, SC | código, descrição, CST, base legal, vigência, conforme a fonte | Site oficial da SEFAZ de cada UF; XLSX de SP (F048) já baixado |
-| 🔴 | Imposto Seletivo 2027 | Atos oficiais aplicáveis a 2027 | código, alíquota (se definida), unidade, vigência e ato | F045 é uma pista; confirmar situação legal e texto atualizado em fonte oficial |
+| — | Imposto Seletivo 2027 | — | — | Lei 15.588/2026 e planilhas oficiais NCMIS e cClassTribIS importadas e validadas. Regra de redução do `200013` aguarda correção oficial da célula. Ver [ficha IS](fontes/camara-is-2027.md). |
 
 ## Grupo 3 — Serviços e atividades (plano 3)
 

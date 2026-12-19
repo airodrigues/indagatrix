@@ -1,0 +1,6 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,codigo,descricao,ind_gis,ind_gred,inicio,url_fonte
+000+2027-02-02,2027-02-02,,,2026-12-19,,nfe-cclasstribis,000,Tributação integral,1,0,2027-02-02,https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=nJEwqis0Fl8=
+200+2027-02-02,2027-02-02,,,2026-12-19,,nfe-cclasstribis,200,Alíquota reduzida,1,1,2027-02-02,https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=nJEwqis0Fl8=
+400+2027-02-02,2027-02-02,,,2026-12-19,,nfe-cclasstribis,400,Isenção,0,0,2027-02-02,https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=nJEwqis0Fl8=
+410+2027-02-02,2027-02-02,,,2026-12-19,,nfe-cclasstribis,410,Imunidade e não incidência,0,0,2027-02-02,https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=nJEwqis0Fl8=
+550+2027-02-02,2027-02-02,,,2026-12-19,,nfe-cclasstribis,550,Suspensão,1,0,2027-02-02,https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=nJEwqis0Fl8=
