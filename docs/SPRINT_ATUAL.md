@@ -46,10 +46,13 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-Tarefa 8, na branch `plano-1`, nesta ordem (cada uma: teste de fixture → importador → `pnpm importar --fonte <id>` → ficha → commit `feat(fonte): <id>`):
-1. `anvisa-medicamentos`: CSV Latin-1 `;`. Medido: 230.408 linhas, 32.974 números de registro; cada registro se repete (uma linha por classe terapêutica/processo) e 2.393 registros variam em situação/produto; há linhas sem número de registro (produtos de baixo risco). Decidir a chave (provável `registro+processo`) e a regra de consolidação antes de implementar.
-2. Fechar a Tarefa 8: `pnpm test`, `pnpm verificar`, atualizar esta tabela e rodar `ls Fontes/Novas` (arquivos novos do usuário).
-3. Tarefa 9 (Órbita + esboços) e **parar** para a aprovação do usuário.
+**Tarefa 13 (busca)**, na branch `plano-1`. Ler o plano (Tarefa 13) e a spec 5.6. Contexto útil:
+- Site Astro em `site/`; dados por `site/src/lib/dados.ts` (node:sqlite, variável `INDAGATRIX_DB`); seções genéricas em `site/src/lib/secoes.ts`; o formulário `site/src/components/Busca.astro` já envia GET para `/busca` e vira ilha com JS próprio.
+- Testes: `pnpm test` (64 verdes), `pnpm verificar` (exit 0), `pnpm --filter @indagatrix/site e2e` (42 verdes; Playwright sobre base de fixture `site/test/base-teste.ts`, servida por `site/test/preparar-e2e.ts` em `dist-teste`; usa o Edge instalado, `channel: 'msedge'`, fora do CI).
+- Build real: `pnpm base` e, dentro de `site/`, `pnpm exec astro build` (~11 min, 46 mil páginas).
+- Decidir onde o índice é gerado (antes do build do Astro) e registrar em `ARQUITETURA.md`.
+
+Pendências que esperam o usuário (não bloqueiam a 13): `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". Ajustes de orçamento anotados para a Tarefa 15: paginar `/regime-tarifario/VI` (12.801 nós) e capítulos grandes (cap. 84).
 
 ## Para decisão do usuário
 
