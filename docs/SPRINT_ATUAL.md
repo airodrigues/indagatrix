@@ -21,7 +21,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 10 | Módulo de dados do site + fichas NCM | testado | Claude Code, 19/12/2026 | `pnpm test --project site` → 5 testes de `dados.ts`; `pnpm --filter @indagatrix/site e2e` → 25 verdes (fichas sobre base de fixture com vigência futura); build real (`pnpm base` + `astro build`) → 10.635 páginas em 9 min 40 s, 10.516 fichas NCM; maiores fichas 7,6 KB gzip e 478 nós |
 | 11 | Demais páginas do Grupo 1 | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 36 verdes (um exemplo por tipo de página + índices); build real → 46.237 páginas em 11 min 10 s, sem erro. Fichas 4,7–6,7 KB gzip, 119–498 nós. **Exceção:** `/regime-tarifario/VI` (LEBITBK, 1.411 linhas) tem 42 KB gzip e 12.801 nós — paginar na Tarefa 15 |
 | 12 | Páginas gerais e SEO | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 42 verdes (favoritos com recarga, atualizações com filtro, fonte "falhou" com mensagem, 404, JSON-LD, sitemaps, `_headers`, 10 combinações de aparência na capa e na ficha reais); `pnpm test` → 64; `pnpm verificar` → exit 0. Build real: ver registro de sessões |
-| 13 | Busca | pendente | | |
+| 13 | Busca | pendente | | próxima |
 | 14 | Verificação de cobertura | pendente | | |
 | 15 | Orçamentos e CI | pendente | | |
 | 16 | Robô, publicação e prévia privada | pendente | | |
@@ -85,3 +85,4 @@ Tarefa 8, na branch `plano-1`, nesta ordem (cada uma: teste de fixture → impor
 |---|---|---|---|
 | 2026-12-19 | Claude Code | Brainstorming com o usuário. Spec escrita, revisada por leitor independente e aprovada pelo usuário. A linha do ISS foi corrigida depois da aprovação, com medição da fonte oficial. Plano 1 escrito, revisado contra a spec e **aprovado pelo usuário**. Documentação inicial e AGENTS.md criados. Nenhum código. | Medição do zip de ISS e do cadastro de adesão; nenhum teste (não há código) |
 | 2026-12-19 | Claude Code (sessão lateral) | Tarefas 1–7 testadas/implementadas e commitadas; Tarefa 8 em andamento: 10 fontes importadas de verdade (NCM, TEC + seções, CEST, uTrib, LESSIN, correlação, atributos Duimp, regimes tarifários, CMED) e 5 planilhas manuais registradas. Caminho estatístico removido (plano revisto). | `pnpm test` → 18 arquivos/57 testes verdes; `pnpm verificar` → exit 0; importações reais conferidas contra o arquivo da fonte (contagens nas fichas). Não validado: `sondar-fontes.yml` (sem GitHub), upload R2 |
+| 2026-12-19 | Claude Code (sessão lateral) | Esboços aprovados pelo usuário; Tarefas 10, 11 e 12 testadas e commitadas. | Build real: 46.246 páginas em 10 min 45 s, 46.278 arquivos, 13 sitemaps (o de medicamentos tem 2 MB), sem erro; e2e 42 verdes; `pnpm test` 64 verdes; `pnpm verificar` exit 0 |
