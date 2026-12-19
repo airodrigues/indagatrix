@@ -6,10 +6,11 @@ import { importadorGecexLessin } from './fontes/gecex-lessin.ts';
 import { importadorNfeUtrib } from './fontes/nfe-utrib.ts';
 import { importadorSiscomexNcm } from './fontes/siscomex-ncm.ts';
 import { importadorManual, type DefinicaoManual } from './manual.ts';
+import { manuaisDoGrupo1 } from './manuais.ts';
 import type { Importador } from './tipos.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
-export const manuais: DefinicaoManual<any>[] = [];
+export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1];
 
 /** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
 export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, ...manuais.map(importadorManual)];

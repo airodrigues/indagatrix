@@ -37,6 +37,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | gecex-lessin | lessin | testado + importado | teste de fixture; importação real → 23.007 (10 linhas repetidas rejeitadas) |
 | gecex-correlacao | correlacao_ncm | testado + importado | teste de fixture; importação real → 1.338 pares |
 | siscomex-atributos-duimp | atributo_duimp, atributo_duimp_ncm | testado + importado | teste de fixture; importação real → 1.308 atributos, 62.744 vínculos |
+| manual-tipi, manual-nesh, manual-zfm, manual-monofasico_ncm, manual-antidumping_ncm | tipi, nesh, zfm, monofasico_ncm, antidumping_ncm | testado (sem dado) | 3 testes (registro, TIPI com "NT" e ex-tarifário, prefixo do monofásico); `pnpm importar` → `sem-fonte` |
 | camex-tec (inclui as seções; substitui `manual-secoes`) | secao, tec | testado + importado | teste de fixture; `pnpm importar --fonte camex-tec` → 20 seções (a fonte não traz a III), 10.516 TEC |
 
 ## Próximo passo
@@ -55,7 +56,8 @@ Tarefa 8, na branch `plano-1`.
    - **Antidumping × NCM** (`antidumping_ncm`): a página de medidas em vigor não traz NCM; exigiria ler cada resolução.
    - **Medicamentos × NCM**: nem a CMED nem a Anvisa trazem NCM; a página de medicamentos fica própria, sem ligação com as fichas do capítulo 30.
    - **DIRBI**: só PDF; extração com `pdfjs-dist`, risco alto de erro.
-   - **Seções do SH**: não precisam de planilha manual; vêm do Anexo I da Res. Gecex 272/2021 (ruling da Tarefa 7, ver `docs/fontes/manual-secoes.md`).
+   - **Seções do SH**: vêm do Anexo I da Res. Gecex 272/2021 (ruling da Tarefa 7), mas **a fonte não traz a Seção III** e, por isso, o último capítulo da Seção II fica indeterminado. Decidir: esperar correção da fonte, achar outro documento oficial com as seções ou aceitar uma planilha manual só para a Seção III.
+   - **Planilhas manuais já registradas** (Tarefa 8): `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm`. Modelos em `modelos-manuais/`; preenchidas em `dados/manuais/<tabela>.xlsx`, entram na próxima rodada. Até lá a fonte aparece como `sem-fonte` e as fichas mostram falta de dado.
 
 ## Passos que só o usuário pode fazer (necessários na Tarefa 16)
 
