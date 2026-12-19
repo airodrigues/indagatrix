@@ -1,0 +1,8 @@
+---
+import ListaSimples from '../../components/ListaSimples.astro';
+import { consultar } from '../../lib/dados.ts';
+import { aliquota } from '../../lib/formato.ts';
+const al = consultar<{ a: string; n: number }>("SELECT aliquota_ii AS a, count(*) AS n FROM tec_vigente GROUP BY aliquota_ii ORDER BY CAST(aliquota_ii AS REAL)");
+---
+<ListaSimples titulo="TEC — Imposto de Importação por alíquota" descricao="Alíquotas da Tarifa Externa Comum (Anexo I da Res. Gecex nº 272/2021) e quantas NCMs têm cada uma." voltar={{ href: '/tabelas', texto: 'Tabelas' }} fontes={['camex-tec']}
+  itens={al.map((x) => ({ href: `/tec/aliquota/${x.a}`, rotulo: aliquota(x.a), descricao: `${x.n.toLocaleString('pt-BR')} NCMs` }))} />

@@ -1,0 +1,9 @@
+---
+import ListaSimples from '../../components/ListaSimples.astro';
+import { consultar } from '../../lib/dados.ts';
+import { aliquota } from '../../lib/formato.ts';
+import { pt } from '../../i18n/pt.ts';
+const al = consultar<{ a: string; n: number }>('SELECT aliquota AS a, count(*) AS n FROM tipi_vigente GROUP BY aliquota ORDER BY aliquota');
+---
+<ListaSimples titulo="TIPI — IPI por alíquota" descricao="Alíquotas do IPI da TIPI (Decreto nº 11.158/2022 e alterações)." voltar={{ href: '/tabelas', texto: 'Tabelas' }} fontes={['manual-tipi']} semDado={pt.falta.ipi}
+  itens={al.map((x) => ({ href: `/tipi/aliquota/${x.a}`, rotulo: aliquota(x.a), descricao: `${x.n} NCMs` }))} />

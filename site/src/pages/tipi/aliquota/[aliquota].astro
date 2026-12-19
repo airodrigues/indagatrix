@@ -1,0 +1,12 @@
+---
+import ListaSimples from '../../../components/ListaSimples.astro';
+import { consultar } from '../../../lib/dados.ts';
+import { aliquota as fmtA, ncm as fmt } from '../../../lib/formato.ts';
+export function getStaticPaths() {
+  return consultar<{ a: string }>('SELECT DISTINCT aliquota AS a FROM tipi_vigente').map((x) => ({ params: { aliquota: x.a } }));
+}
+const { aliquota } = Astro.params as { aliquota: string };
+const itens = consultar<{ ncm: string; ex: string; descricao: string }>('SELECT t.ncm, t.ex, n.descricao FROM tipi_vigente t LEFT JOIN ncm_vigente n ON n.codigo = t.ncm WHERE t.aliquota = ? ORDER BY t.ncm, t.ex', aliquota);
+---
+<ListaSimples titulo={`TIPI ${fmtA(aliquota)}`} descricao={`NCMs com IPI de ${fmtA(aliquota)}.`} voltar={{ href: '/tipi/', texto: 'TIPI' }} fontes={['manual-tipi']}
+  itens={itens.map((i) => ({ href: `/ncm/${i.ncm}`, rotulo: `${fmt(i.ncm)}${i.ex ? ` ex ${i.ex}` : ''}`, descricao: i.descricao ?? '' }))} />

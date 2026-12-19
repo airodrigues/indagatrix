@@ -1,0 +1,6 @@
+---
+import type { Celula } from '../lib/secoes.ts';
+interface Props { c: Celula }
+const { c } = Astro.props;
+---
+{typeof c === 'string' ? c : <a href={c.href} class:list={{ codigo: c.codigo }} rel={c.externo ? 'external' : undefined}>{c.texto}</a>}

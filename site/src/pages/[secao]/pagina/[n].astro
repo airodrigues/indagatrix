@@ -1,0 +1,12 @@
+---
+import PaginaSecao from '../../../components/PaginaSecao.astro';
+import { POR_PAGINA, SECOES, type Secao } from '../../../lib/secoes.ts';
+export function getStaticPaths() {
+  return SECOES.flatMap((s) => {
+    const paginas = Math.ceil(s.lista().length / POR_PAGINA);
+    return Array.from({ length: Math.max(0, paginas - 1) }, (_, i) => ({ params: { secao: s.id, n: String(i + 2) }, props: { s, pagina: i + 2 } }));
+  });
+}
+const { s, pagina } = Astro.props as { s: Secao; pagina: number };
+---
+<PaginaSecao s={s} pagina={pagina} />

@@ -1,0 +1,20 @@
+---
+import type { ItemLista } from '../lib/secoes.ts';
+interface Props { itens: ItemLista[]; pagina: number; paginas: number; base: string }
+const { itens, pagina, paginas, base } = Astro.props;
+const href = (n: number) => (n === 1 ? `${base}/` : `${base}/pagina/${n}`);
+---
+<table class="lista">
+  <tbody>{itens.map((i) => <tr><td><a class="codigo" href={i.href}>{i.rotulo}</a></td><td>{i.descricao}</td></tr>)}</tbody>
+</table>
+{paginas > 1 && (
+  <nav class="paginas" aria-label="Páginas">
+    {pagina > 1 && <a href={href(pagina - 1)} rel="prev">‹ anterior</a>}
+    <span>página {pagina} de {paginas}</span>
+    {pagina < paginas && <a href={href(pagina + 1)} rel="next">próxima ›</a>}
+  </nav>
+)}
+<style>
+  .lista td:first-child { white-space: nowrap; }
+  .paginas { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; }
+</style>

@@ -49,10 +49,28 @@ export function gerarBaseTeste(): string {
     { ...ctl('0302100+22030000', { fonte: 'confaz-cest' }), cest: '0302100', ncm_prefixo: '22030000' },
   ]);
   csv('utrib', ['ncm', 'unidade', 'descricao_unidade'], [{ ...ctl('22030000', { fonte: 'nfe-utrib', vigencia_inicio: '2026-10-01' }), ncm: '22030000', unidade: 'LT', descricao_unidade: 'Litro' }]);
+  csv('lessin', ['ncm', 'ex', 'descricao', 'codigo_lessin', 'aliquota_ii', 'quota', 'unidade_quota', 'fundamento'], [
+    { ...ctl('22030000+001+S', { fonte: 'gecex-lessin', ato: 'Res. Gecex 391/2022', vigencia_inicio: '2022-09-01' }), ncm: '22030000', ex: '001', descricao: 'Item de teste', codigo_lessin: 'S', aliquota_ii: '0', quota: '', unidade_quota: '', fundamento: 'Res. Gecex 272/2021 - Anexo II (TEB)' },
+  ]);
+  csv('producao_nacional', ['ncm', 'descricao', 'fabricante', 'marca', 'modelo', 'fabricante_nacional', 'consulta_publica'], [
+    { ...ctl('22030000+M1+27/20', { fonte: 'secex-producao-nacional' }), ncm: '22030000', descricao: 'Mercadoria de teste', fabricante: 'Fab', marca: 'Marca', modelo: 'M1', fabricante_nacional: 'sim', consulta_publica: '27/20' },
+  ]);
+  csv('regime_tarifario', ['anexo', 'ncm', 'ex', 'descricao', 'aliquota', 'quota', 'unidade_quota', 'inicio'], [
+    { ...ctl('IV+22030000++2026-01-21+x', { fonte: 'gecex-regime-tarifario', ato: 'Resolução Gecex nº 846', vigencia_inicio: '2026-01-21', vigencia_fim: '2027-01-20' }), anexo: 'IV', ncm: '22030000', ex: '', descricao: 'Teste', aliquota: '0', quota: '100', unidade_quota: 'Toneladas', inicio: '2026-01-21' },
+  ]);
+  csv('atributo_duimp', ['codigo', 'nome', 'forma_preenchimento', 'orgaos'], [{ ...ctl('ATT_1', { fonte: 'siscomex-atributos-duimp', vigencia_inicio: '2023-11-06' }), codigo: 'ATT_1', nome: 'Atributo de teste', forma_preenchimento: 'TEXTO', orgaos: 'MAPA' }]);
+  csv('atributo_duimp_ncm', ['ncm', 'codigo', 'modalidade', 'obrigatorio'], [{ ...ctl('22030000+ATT_1+Importação', { fonte: 'siscomex-atributos-duimp' }), ncm: '22030000', codigo: 'ATT_1', modalidade: 'Importação', obrigatorio: 'sim' }]);
+  csv('correlacao_ncm', ['ncm_novo', 'ncm_antigo', 'parcial', 'observacao'], [{ ...ctl('22030000+22030000', { fonte: 'gecex-correlacao', vigencia_inicio: '2022-04-01' }), ncm_novo: '22030000', ncm_antigo: '22030000', parcial: 'nao', observacao: '' }]);
+  csv('antidumping', ['id', 'produto', 'paises', 'direito', 'prazo'], [{ ...ctl('acido-citrico', { fonte: 'mdic-antidumping' }), id: 'acido-citrico', produto: 'Ácido cítrico', paises: 'China', direito: 'Direito Antidumping Definitivo', prazo: '18/10/2028' }]);
+  csv('medicamento', ['ggrem', 'ean', 'registro', 'produto', 'apresentacao', 'substancia', 'laboratorio', 'tipo', 'regime_preco', 'pmc_0', 'pmc_17', 'pmc_18', 'pmc_20', 'nota_pmc', 'lista_pis_cofins', 'tarja'], [
+    { ...ctl('538912020009303', { fonte: 'anvisa-cmed' }), ggrem: '538912020009303', ean: '7891106000956', registro: '1705600230032', produto: 'BAYCUTEN N', apresentacao: '10 MG/G CREM', substancia: 'X', laboratorio: 'L', tipo: 'Novo', regime_preco: 'Regulado', pmc_0: '41.22', pmc_17: '49.66', pmc_18: '50.28', pmc_20: '51.53', nota_pmc: '', lista_pis_cofins: 'Negativa', tarja: '-' },
+  ]);
   const f = (id: string, nome: string, situacao: EstadoFonte['situacao'] = 'ok'): EstadoFonte => ({ id, nome, orgao: 'Órgão', url: `https://exemplo.gov.br/${id}`, formato: 'x', ultimo_hash: 'h', ultima_coleta: '2026-12-19', ultima_mudanca: '2026-12-19', situacao, registros: 1 });
   gravarFontes(dados, {
     'siscomex-ncm': f('siscomex-ncm', 'Nomenclatura Comum do Mercosul'), 'camex-tec': f('camex-tec', 'Tarifa Externa Comum'), 'confaz-cest': f('confaz-cest', 'CEST'),
     'nfe-utrib': f('nfe-utrib', 'uTrib'), 'manual-tipi': f('manual-tipi', 'Planilha mantida pelo Indagatrix'),
+    'gecex-lessin': f('gecex-lessin', 'LESSIN'), 'secex-producao-nacional': f('secex-producao-nacional', 'Produção nacional'), 'gecex-regime-tarifario': f('gecex-regime-tarifario', 'Regimes'),
+    'siscomex-atributos-duimp': f('siscomex-atributos-duimp', 'Atributos'), 'gecex-correlacao': f('gecex-correlacao', 'Correlação'), 'mdic-antidumping': f('mdic-antidumping', 'Defesa comercial'), 'anvisa-cmed': f('anvisa-cmed', 'CMED'),
   });
   mkdirSync(join(dados, '_atualizacoes'));
   writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }] }));

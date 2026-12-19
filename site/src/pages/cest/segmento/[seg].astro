@@ -1,0 +1,12 @@
+---
+import ListaSimples from '../../../components/ListaSimples.astro';
+import { consultar } from '../../../lib/dados.ts';
+import { cest as fmt } from '../../../lib/formato.ts';
+export function getStaticPaths() {
+  return consultar<{ segmento: string }>('SELECT DISTINCT segmento FROM cest_vigente').map((s) => ({ params: { seg: s.segmento } }));
+}
+const { seg } = Astro.params as { seg: string };
+const itens = consultar<{ codigo: string; descricao: string; anexo: string }>('SELECT codigo, descricao, anexo FROM cest_vigente WHERE segmento = ? ORDER BY codigo', seg);
+---
+<ListaSimples titulo={`CEST — segmento ${seg} (Anexo ${itens[0]?.anexo ?? ''})`} descricao="Códigos do segmento, conforme o Convênio ICMS 142/2018." voltar={{ href: '/cest/', texto: 'CEST' }} fontes={['confaz-cest']}
+  itens={itens.map((i) => ({ href: `/cest/${i.codigo}`, rotulo: fmt(i.codigo), descricao: i.descricao }))} />

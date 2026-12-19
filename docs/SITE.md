@@ -11,6 +11,7 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 ## Rotas existentes
 
 - `/ncm/` (capítulos), `/ncm/capitulo/<cc>`, `/ncm/<8 dígitos>` (toda NCM de 8 dígitos que existe ou já existiu; extinta diz "extinto em"), `/secao/<romano>` (Tarefa 10).
+- Tarefa 11: `/tec/`, `/tec/aliquota/<a>`, `/tipi/`, `/tipi/aliquota/<a>`, `/cest/`, `/cest/segmento/<ss>`, `/cest/<7 dígitos>`; seções genéricas (`lib/secoes.ts`, rotas `[secao]/`, `[secao]/pagina/<n>`, `[secao]/<codigo>`): `/lessin/<ncm>`, `/producao-nacional/<ncm>`, `/regime-tarifario/<anexo>`, `/duimp/<ATT_n>`, `/correlacao-ncm/<ncm>`, `/antidumping/<id>`, `/medicamentos/<ggrem>`, `/nesh/<posição>`; `/monofasico/`, `/zona-franca/`, `/dirbi/` mostram falta de dado. Listas paginadas com 200 itens (`ListaCodigos`).
 - `/esboco/capa/` e `/esboco/ncm/`: esboços aprovados, com `noindex`. Saem quando a capa real (Tarefa 12) existir; não entram no sitemap.
 
 ## Componentes existentes
@@ -23,4 +24,5 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 ## Medições de orçamento (últimas)
 
 - 19/12/2026, build real: 10.635 páginas (10.640 arquivos). Fichas NCM mais pesadas (11010010, 19019090, 30049068): ~37 KB de HTML, **7,6 KB gzip**, **478 nós**. Build leva ~10 min na máquina do usuário.
+- 19/12/2026, build com o Grupo 1 inteiro: 46.237 páginas (11 min 10 s). Medicamentos 27.212, LESSIN 3.661, produção nacional 1.443, Duimp 1.315, CEST 1.069. Página de anexo de regime tarifário com mais de 1.000 linhas estoura os nós (Anexo VI: 12.801).
 - Página de capítulo lista todas as NCMs do capítulo; o capítulo 84 passa de 1.500 nós (sem orçamento próprio; paginar com `ListaCodigos` na Tarefa 11 se a Tarefa 15 exigir).

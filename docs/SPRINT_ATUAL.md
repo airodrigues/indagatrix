@@ -19,8 +19,8 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 8 | Tabelas e importadores do Grupo 1 | em andamento (testado em 10 fontes + 5 planilhas manuais) | Claude Code, 19/12/2026 | ver "Tarefa 8 por fonte"; falta `anvisa-medicamentos` (e `rfb-dirbi`, pendente de decisão) |
 | 9 | Órbita + esboços — **ponto de controle com o usuário** | validado (esboços aprovados pelo usuário em 19/12/2026) | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site build` → 2 páginas; `pnpm --filter @indagatrix/site e2e` → 21 testes verdes (10 combinações paleta × modo nas duas páginas, axe WCAG 2.2 AA sem violações, < 1.500 nós). Esboços: `/esboco/capa/` e `/esboco/ncm/` |
 | 10 | Módulo de dados do site + fichas NCM | testado | Claude Code, 19/12/2026 | `pnpm test --project site` → 5 testes de `dados.ts`; `pnpm --filter @indagatrix/site e2e` → 25 verdes (fichas sobre base de fixture com vigência futura); build real (`pnpm base` + `astro build`) → 10.635 páginas em 9 min 40 s, 10.516 fichas NCM; maiores fichas 7,6 KB gzip e 478 nós |
-| 11 | Demais páginas do Grupo 1 | em andamento | Claude Code, 19/12/2026 | |
-| 12 | Páginas gerais e SEO | pendente | | |
+| 11 | Demais páginas do Grupo 1 | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 36 verdes (um exemplo por tipo de página + índices); build real → 46.237 páginas em 11 min 10 s, sem erro. Fichas 4,7–6,7 KB gzip, 119–498 nós. **Exceção:** `/regime-tarifario/VI` (LEBITBK, 1.411 linhas) tem 42 KB gzip e 12.801 nós — paginar na Tarefa 15 |
+| 12 | Páginas gerais e SEO | em andamento | Claude Code, 19/12/2026 | |
 | 13 | Busca | pendente | | |
 | 14 | Verificação de cobertura | pendente | | |
 | 15 | Orçamentos e CI | pendente | | |

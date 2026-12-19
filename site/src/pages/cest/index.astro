@@ -1,0 +1,7 @@
+---
+import ListaSimples from '../../components/ListaSimples.astro';
+import { consultar } from '../../lib/dados.ts';
+const segs = consultar<{ segmento: string; anexo: string; n: number }>('SELECT segmento, min(anexo) AS anexo, count(*) AS n FROM cest_vigente GROUP BY segmento ORDER BY segmento');
+---
+<ListaSimples titulo="CEST — Código Especificador da Substituição Tributária" descricao="Segmentos e códigos dos anexos do Convênio ICMS 142/2018." voltar={{ href: '/tabelas', texto: 'Tabelas' }} fontes={['confaz-cest']}
+  itens={segs.map((s) => ({ href: `/cest/segmento/${s.segmento}`, rotulo: `Segmento ${s.segmento}`, descricao: `Anexo ${s.anexo} — ${s.n} CESTs` }))} />

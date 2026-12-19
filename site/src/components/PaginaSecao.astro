@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import FaltaDeDado from './FaltaDeDado.astro';
+import ListaCodigos from './ListaCodigos.astro';
+import Transparencia from './Transparencia.astro';
+import { fonteOu } from '../lib/ficha-ncm.ts';
+import { POR_PAGINA, type Secao } from '../lib/secoes.ts';
+interface Props { s: Secao; pagina: number }
+const { s, pagina } = Astro.props;
+const todos = s.lista();
+const paginas = Math.max(1, Math.ceil(todos.length / POR_PAGINA));
+const itens = todos.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+const fontes = s.fontes.map(fonteOu).filter((x) => x !== undefined);
+---
+<Base titulo={pagina > 1 ? `${s.titulo} — página ${pagina}` : s.titulo} descricao={s.descricao}>
+  <p class="rotulo"><a href="/tabelas">Tabelas</a></p>
+  <h1>{s.titulo}</h1>
+  <p class="mudo">{s.descricao} {todos.length > 0 && `${todos.length.toLocaleString('pt-BR')} itens.`}</p>
+  {todos.length ? <ListaCodigos itens={itens} pagina={pagina} paginas={paginas} base={`/${s.id}`} /> : <FaltaDeDado motivo={s.semDado ?? 'Nenhum dado em vigor.'} />}
+  <Transparencia fontes={fontes} inicio={fontes.reduce((m, x) => (x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m), '')} />
+</Base>
