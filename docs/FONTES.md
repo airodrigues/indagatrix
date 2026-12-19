@@ -22,6 +22,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | rfb-nesh | nesh | sem-fonte | — | [ficha](fontes/rfb-nesh.md) |
 | suframa-zfm | zfm | sem-fonte (só listas de consulta pública) | — | [ficha](fontes/suframa-zfm.md) |
 | manual-secoes | — | substituída por `camex-tec` (Anexo I) | — | [ficha](fontes/manual-secoes.md) |
+| confaz-cfop | cfop | V (HTML, 696 redações importadas) | qualquer | [ficha](fontes/confaz-cfop.md) |
 
 Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
@@ -59,7 +60,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 2 | cClassTrib + CST IBS/CBS | F004 | V (formato reconhecido localmente). JSON no HTML da SVRS, 18 CST e 173 classificações; importador pendente |
 | 2 | Anexos da LC 214 por NCM/NBS | F004, F186, F115 | P. F004 contém 4.728 relações; conferir os atos e identificadores. A API retornou 403; o Planalto, timeout na tentativa anterior |
 | 2 | cIndOp | F050 | V (XLSX oficial baixado e aberto localmente); importador pendente |
-| 2 | CFOP | F063, F046 | P. Anexo II do Convênio s/nº de 1970 (CONFAZ) + tabelas SPED |
+| 2 | CFOP | F063 | V. Anexo II do Convênio s/nº de 1970; Ajustes SINIEF 03/24 e 39/25 conferidos. 619 operações, 76 agrupamentos e uma redação histórica |
 | 2 | CST ICMS/IPI/PIS/COFINS e CSOSN | F158, F046 | P. HTML CONFAZ reconhecido; localizar tabelas SPED/RFB |
 | 2 | cBenef | F048 | V para SP (XLSX aberto localmente); P para as outras 7 UFs |
 | 2 | cCredPres | F058 | V (HTML SVRS, 13 códigos reconhecidos); importador pendente |

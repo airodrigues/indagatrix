@@ -53,6 +53,19 @@ export const cestNcm = definir({
   formas: { cest: digitos(7, 7), ncm_prefixo: digitos(2, 8) },
 });
 
+export const cfop = definir({
+  nome: 'cfop',
+  // A fonte contém redações sucessivas do mesmo código; o início declarado distingue os períodos.
+  campos: ['codigo', 'nivel', 'pai', 'descricao', 'texto', 'inicio', 'nota'] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: {
+    codigo: z.string().regex(/^[123567]\d{3}$/),
+    nivel: z.enum(['grupo', 'subgrupo', 'operacao']),
+    pai: z.string().regex(/^(?:[123567]\d{3})?$/),
+    inicio: z.iso.date(),
+  },
+});
+
 export const monofasicoNcm = definir({
   nome: 'monofasico_ncm',
   campos: ['ncm_prefixo', 'regime', 'lei', 'artigo'] as const,
@@ -165,5 +178,5 @@ export const registroMedicamento = definir({
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
-  medicamento, registroMedicamento,
+  medicamento, registroMedicamento, cfop,
 ];

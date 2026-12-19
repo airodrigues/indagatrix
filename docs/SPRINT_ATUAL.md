@@ -13,7 +13,7 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 | # | Tarefa | Estado | Agente / data | Notas |
 |---|---|---|---|---|
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 19/12/2026 | Inventário e formatos oficiais conferidos localmente; validação detalhada por fonte nas próximas tarefas. |
-| 2 | CFOP | pendente | — | HTML CONFAZ F063 disponível. |
+| 2 | CFOP | validado | Codex, 19/12/2026 | 696 linhas importadas (619 operações vigentes, 76 agrupamentos e uma redação encerrada); 5 testes novos. Código 3217 pendente de fonte oficial. |
 | 3 | CST/CSOSN ICMS, IPI, PIS e COFINS | pendente | — | F158 disponível; localizar arquivos SPED/RFB. |
 | 4 | CST IBS/CBS e cClassTrib | pendente | — | JSON estruturado em F004. |
 | 5 | cIndOp | pendente | — | XLSX oficial baixado. |
@@ -27,7 +27,11 @@ Desenvolvimento, testes, importações, builds e commits são locais. GitHub Act
 
 ## Próximo passo
 
-Tarefa 2 (CFOP): confirmar conteúdo, vigência, hierarquia e duplicidade do Anexo CFOP oficial do CONFAZ. Depois aplicar TDD e importar localmente. O roteiro de reconhecimento está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
+Tarefa 3 (CST/CSOSN ICMS, IPI, PIS e COFINS): reconhecer F158 e localizar arquivos oficiais SPED/RFB, examinando vigência, origem ICMS e distinção entre tabelas de tributos. O roteiro inicial está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
+
+## Pendências do Plano 2
+
+- CFOP 3217 do inventário (619 de 620 operações cobertas pelos dados oficiais reconhecidos). A ausência seguirá para a Tarefa 11; sem exclusão aprovada nem confirmação de ato legal que sustente essa ficha. A implementação de páginas está na Tarefa 10.
 
 ## Pendências preservadas do Plano 1
 
@@ -44,6 +48,13 @@ Tarefa 2 (CFOP): confirmar conteúdo, vigência, hierarquia e duplicidade do Ane
 - Baixados pelo coletor local e conferidos com ExcelJS o XLSX do Anexo VII da NFS-e e o XLSX cBenef-SP. Brutos ignorados pelo git em `.brutos/reconhecimento-plano-2/`; hashes, formatos, medidas e pendências na ficha de reconhecimento.
 - `pnpm test` → exit 0, 25 arquivos e 83 testes aprovados. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. A fundação mantém a bateria de testes automatizados verde. Nenhum novo importador ou ficha foi implementado nesta tarefa; o build e a cobertura do Grupo 2 serão medidos após sua incorporação.
 - Atualizados AGENTS, índice, spec, mapa/busca de fontes e sprint. Próximo passo: Tarefa 2. Nenhum envio ao GitHub ou publicação Cloudflare nesta etapa.
+
+### 19/12/2026 — Codex — Tarefa 2
+
+- Reconhecimento detalhado do HTML F063 e dos Ajustes SINIEF 03/24 e 39/25. Confirmada a hierarquia com 6 grupos e 70 subgrupos; a segunda ocorrência de 7.667 é a redação histórica (fim em 31/01/2026).
+- TDD: teste dirigido falhou na ausência do importador; depois 5 testes de CFOP aprovados. `pnpm test` → exit 0, 26 arquivos/88 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte confaz-cfop --local` → exit 0, 696 inclusões, nenhuma rejeição. `pnpm importar --fonte confaz-cfop --local --forcar` → exit 0, sem mudança. `pnpm base` → exit 0. Confronto do SQLite com o bruto: 696 cabeçalhos e textos idênticos, 695 vigentes, 619 operações vigentes, 0 futuras, nenhuma chave duplicada na visão vigente ou pai ausente. Ficha da fonte, hash e diferença 3217 em [fontes/confaz-cfop.md](fontes/confaz-cfop.md).
+- Incluídos CSV, metadados da fonte e diff local do dia. Atualizados `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md` e esta sprint. Próximo passo Tarefa 3; nenhuma execução de CI remota ou publicação.
 
 ## Recomendações
 

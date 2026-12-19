@@ -35,6 +35,18 @@
     "ultimo_hash": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18"
   },
+  "confaz-cfop": {
+    "formato": "html",
+    "id": "confaz-cfop",
+    "nome": "CFOP — Convênio s/nº de 1970 (Anexo II)",
+    "orgao": "CONFAZ",
+    "registros": 696,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "2d333c80791c0fe0f73e5471d11a235bc5d2d5b2abda9055f2d67a46168ea4c1",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24"
+  },
   "gecex-correlacao": {
     "formato": "xlsx",
     "id": "gecex-correlacao",

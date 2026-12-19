@@ -22,6 +22,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `antidumping` | `antidumping.csv` | id | mdic-antidumping | 97 | importado em 19/12/2026 |
 | `producao_nacional` | `producao_nacional.csv` | ncm+modelo+consulta | secex-producao-nacional | 36272 | importado em 19/12/2026 |
 | `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |
+| `cfop` | `cfop.csv` | codigo+inicio | confaz-cfop | 696 | importado em 19/12/2026 |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -39,3 +40,4 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 
 - `producao_nacional`: a presença de contato na coluna Fabricante Nacional é armazenada apenas como indicativo. O recorte de teste foi sanitizado para remover contato e metadados pessoais.
 - `antidumping`: identificadores mantidos da fonte oficial. A correspondência entre slugs de inventários distintos permanece pendente de conferência.
+- `cfop`: 6 grupos, 70 subgrupos, 619 códigos de operação e uma redação de operação encerrada; a chave inclui o início declarado da redação. Consultar as versões por `codigo`, usando a vigência efetiva, e distinguir os agrupamentos das operações pelo `nivel`. Detalhes em [fontes/confaz-cfop.md](fontes/confaz-cfop.md).
