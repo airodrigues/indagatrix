@@ -1,0 +1,15 @@
+node_modules/
+saida/
+.brutos/
+site/dist/
+site/.astro/
+.wrangler/
+.env*
+.superpowers/
+test-results/
+playwright-report/
+# Inventário local do usuário: nunca entra no git (AGENTS.md, regra 7)
+/Fontes/
+/inventario/
+/*.zip
+*.tsbuildinfo

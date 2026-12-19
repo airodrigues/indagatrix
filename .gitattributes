@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Brutos oficiais usados como fixture: bytes intactos (CRLF, BOM, Latin-1 fazem parte do teste)
+pacotes/importadores/test/fixtures/** -text
+*.xlsx binary
+*.xls binary
+*.pdf binary
+*.zip binary
+*.png binary
+*.woff2 binary
+*.sqlite binary

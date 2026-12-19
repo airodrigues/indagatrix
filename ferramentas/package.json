@@ -1,0 +1,9 @@
+{
+  "name": "@indagatrix/ferramentas",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@indagatrix/nucleo": "workspace:*"
+  }
+}

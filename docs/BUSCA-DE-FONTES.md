@@ -1,0 +1,83 @@
+# Busca de fontes: o que falta achar
+
+Lista de trabalho do usuário. Para cada seção, ela diz **qual arquivo oficial falta**: o que ele precisa conter para a página ter tudo com fonte e onde vale começar a procurar. Fica fora daqui o que já está conferido (NCM, atributos da Duimp, DARF, ISS). O mapa completo e os IDs F001–F200 estão em [`FONTES.md`](FONTES.md).
+
+**Como entregar o que achar:** salve o arquivo em `Fontes/Novas/<seção>/`, sem renomear, e anote nesta lista o link da página oficial e a data. O ideal é planilha (xlsx/csv), JSON ou API. PDF e HTML também servem, mas dão mais trabalho e quebram com mais facilidade.
+
+**Legenda:**
+- 🔴 bloqueia o plano em andamento
+- 🟡 plano seguinte
+- ⚪ mais adiante
+- **[eu]** = o agente consegue resolver sozinho, sem a sua busca
+
+## Grupo 1 — Mercadorias (plano 1, em construção)
+
+| Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
+|---|---|---|---|---|
+| 🔴 | TIPI | Tabela TIPI vigente | NCM, ex-tarifário, descrição do ex, alíquota de IPI (incluindo "NT"), ato da última alteração | Receita Federal, página da TIPI (F083 é a página de aduana; o arquivo ainda não foi achado) |
+| 🔴 | TEC | Planilha da TEC vigente | NCM, alíquota do II, marca BIT/BK | MDIC/Camex, "tarifas vigentes" (F020) |
+| 🔴 | Exceções à TEC | Planilhas da LETEC, LEBITBK, DCC, desabastecimento, setor aeronáutico, ACE-14 e concessões OMC | NCM, alíquota aplicada, resolução Gecex, vigência | Mesma página (F021–F028) |
+| 🔴 | Ex-tarifários | Lista de ex-tarifários vigentes | NCM, número do ex, descrição, alíquota, resolução, vigência | MDIC, ex-tarifário (F039) |
+| 🔴 | Monofásico PIS/COFINS | Arquivos das tabelas externas da EFD-Contribuições (4.3.10 a 4.3.17 e similares) | NCM, regime, alíquotas, vigência | SPED, tabelas externas (F163). Precisamos do arquivo de download de cada tabela, não da página |
+| 🔴 | Antidumping | Lista de medidas em vigor | produto, NCMs, países, direito aplicado, resolução, vigência | MDIC, defesa comercial (F037) |
+| 🔴 | LESSIN | Lista vigente | NCM, grupo, alíquota reduzida, ato | MDIC/Camex (F012) |
+| 🔴 | Produção nacional | Relação das apurações | NCM, resultado (com ou sem fabricante nacional), data, processo | Siscomex, importação (F018) |
+| 🔴 | uTrib | Tabela de unidade tributável do comércio exterior por NCM | NCM, unidade, descrição | Portal NF-e. O site bloqueia robôs (erro de certificado); baixar pelo navegador |
+| 🔴 | NESH | Texto oficial das Notas Explicativas do SH | texto por posição (4 dígitos) | Receita Federal: IN RFB 2.169/2023 e atualizações |
+| 🔴 | Medicamentos (CMED) | Lista de preços de medicamentos (PMC) vigente | GTIN/EAN, registro Anvisa, produto, apresentação, PMC por alíquota de ICMS, lista PIS/COFINS (positiva, negativa ou neutra) | Anvisa/CMED, preços (F043). O CSV de registros da Anvisa (F047) já está baixado |
+| 🔴 | Zona Franca de Manaus | Listas oficiais de produtos e IPI da ZFM | NCM, tratamento, ato, vigência | Receita Federal (F162) e SUFRAMA |
+| 🟡 | Correlação NCM | Exportação do Rastreador NCM ou tabelas de correlação | NCM antigo, NCM novo, ato | MDIC, Rastreador NCM (F197) |
+| — | Seções do SH (21) | — | — | **[eu]**, planilha manual com o texto da NCM |
+| — | CEST | — | — | **[eu]**, a partir do HTML do Convênio 142/18 já baixado (F060) |
+
+## Grupo 2 — Operações e tributação (plano 2)
+
+| Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
+|---|---|---|---|---|
+| 🟡 | cClassTrib + CST IBS/CBS | Planilha oficial da tabela | cClassTrib, CST, descrição, tipo de alíquota, redução, vigência | SVRS / Portal NF-e (F004) |
+| 🟡 | Anexos da LC 214 | Lista de NCM e NBS por anexo | anexo, NCM ou NBS, descrição, redução | API do Conformidade Fácil (F186) bloqueou o robô (403); tentar pelo navegador ou achar planilha |
+| 🟡 | cCredPres | Tabela de crédito presumido | código, descrição, percentual, vigência | SVRS (F058) |
+| 🟡 | cIndOp | Anexo VII da NFS-e | código, descrição, uso | NFS-e, RTC (F050). **[eu]** se o anexo tiver planilha |
+| 🟡 | CST ICMS, IPI, PIS, COFINS e CSOSN | Tabelas | código, descrição, vigência | CONFAZ (F158) e SPED (F046). **[eu]** |
+| 🟡 | CFOP | — | — | **[eu]**, CONFAZ (F063) |
+| 🟡 | cBenef | Tabela de cada uma das 8 UFs (DF, ES, GO, PR, RJ, RS, SC, SP) | código, descrição, CST, base legal, vigência | Site da SEFAZ de cada UF (SP: F048) |
+| 🟡 | Imposto Seletivo 2027 | Ato com as alíquotas | NCM, alíquota, vigência | MP 1.399/2026 (F045; o Planalto deu timeout) |
+
+## Grupo 3 — Serviços e atividades (plano 3)
+
+| Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
+|---|---|---|---|---|
+| ⚪ | LC 116 | Texto da lista anexa | item, subitem, descrição | Planalto (F084, timeout). Salvar a página pelo navegador |
+| ⚪ | NBS 2.0 | Planilha da NBS | código, descrição, notas | MDIC (F167) |
+| ⚪ | Correlação LC 116 × NBS × cIndOp × cClassTrib | Anexo VIII em planilha | as quatro colunas | NFS-e, RTC (F051) |
+| ⚪ | cTribNac | Lista de serviço nacional | código, descrição, item da LC 116, local de incidência | NFS-e (F068) |
+| ⚪ | CNAE 2.3 | — | — | **[eu]**, pela API do IBGE (`servicodados.ibge.gov.br`) |
+| ⚪ | Natureza jurídica | — | — | **[eu]**, pela API do IBGE; se não der, CONCLA pelo navegador |
+| ⚪ | RAT e grau de risco | Anexo V do Decreto 3.048 + NR-04 | CNAE, RAT, grau de risco | Planalto (F199, timeout) |
+| ⚪ | CBO 2002 | Arquivos de download | código, título, família, sinônimos | MTE (F195) |
+| ⚪ | Códigos de serviço municipais | Tabela de cada cidade que entrar | código municipal, item da LC 116, alíquota | Prefeituras (F133, F177, F178, F190, F192…) |
+
+## Grupo 4 — Documentos fiscais (plano 4)
+
+| Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
+|---|---|---|---|---|
+| ⚪ | Rejeições de cada DF-e | Manual ou anexo de **regras de validação** de cada documento: CT-e, CT-e OS, GTV-e, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, DC-e, NF-e ABI, NFS-e Nacional, NFS-e Via | código, mensagem, regra, campo, seção | Portais de cada DF-e (F054, F066, F069, F088, F098, F100, F103, F109, F110, F113). NF-e: **[eu]** (F106) |
+| ⚪ | Tags e campos XML | Pacotes XSD vigentes de cada DF-e | os XSD | Mesmos portais (F014, F038, F067, F070, F089, F099, F102, F105, F112, F114, F123) |
+| ⚪ | DeRE | Leiaute 1.4.0 e tabelas | campos, códigos, erros, eventos | CGIBS (F007, F008) |
+| ⚪ | eSocial | Anexo I dos leiautes (tabelas) | tabelas 01 a 31 | gov.br/esocial (F075) |
+| ⚪ | EFD-Reinf | Tabelas (natureza de rendimento) | código, descrição, vigência | SPED (F079) |
+| ⚪ | EFD ICMS/IPI | Tabela 5.1.1 de cada UF | código de ajuste, descrição, vigência | SPED, tabelas externas (F011) |
+| ⚪ | DCTFWeb | MIT, leiaute do JSON | campos | RFB (F077) |
+| ⚪ | Tabelas menores da NF-e | cMun, tPag, tBand, cEnq, prefixos GS1, RECOPI, veículos | código, descrição | Portal NF-e. Bloqueia robôs; baixar pelo navegador |
+
+## Grupo 5 — Estaduais e arrecadação (plano 5)
+
+| Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
+|---|---|---|---|---|
+| ⚪ | Alíquotas de ICMS por UF | Lei de cada UF com as alíquotas interna, fundo e interestadual | UF, alíquota, produto ou regra, ato | SEFAZ de cada UF. Não use o Legisweb (é privado) |
+| ⚪ | FCP por UF | Tabela de FCP | UF, percentual, produtos, ato | Portal NF-e (F081, bloqueado) e leis estaduais (F159) |
+| ⚪ | ICMS-ST e MVA | Planilhas do Portal Nacional da ST + atos de cada UF | CEST, NCM, UF, MVA, ato, vigência | CONFAZ (F095, F096, F122) e legislação das UFs (F040, F042) |
+| ⚪ | GNRE | Tabelas por UF | código de receita, produto, UF | Portal GNRE (F076) |
+| ⚪ | Simples Nacional | Anexos I a V vigentes e os de 2027 | faixas, alíquotas, partilha | LC 123 (F118) e Resolução CGSN 196/2026 (F019) |
+| ⚪ | ICMS do Simples por UF | Atos de cada UF | UF, benefício, faixa, ato | Leis estaduais (F143–F157; vários PDFs já baixados) |
+| ⚪ | Sintegra e RICMS | Link oficial de cada UF | UF, URL | **[eu]** |

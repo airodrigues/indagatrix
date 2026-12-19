@@ -1,0 +1,10 @@
+import { defineConfig } from 'vitest/config';
+
+// Vitest 4+ não lê mais vitest.workspace.ts: os projetos ficam aqui (ver docs/ARQUITETURA.md).
+export default defineConfig({
+  test: {
+    projects: [
+      { test: { name: 'nucleo', root: './pacotes/nucleo', include: ['test/**/*.test.ts'] } },
+    ],
+  },
+});

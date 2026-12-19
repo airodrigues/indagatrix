@@ -1,0 +1,117 @@
+# Fontes oficiais
+
+O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a **situação real** de cada fonte, atualizada no reconhecimento (Tarefa 7 de cada plano). A ficha completa de cada fonte fica em `fontes/<id>.md`: URL, formato, campos, medições e onde roda.
+
+| id | Tabela(s) | Situação | Onde roda | Ficha |
+|---|---|---|---|---|
+| (Grupo 1: preencher na Tarefa 7) | | | | |
+
+## Inventário local (pastas `Fontes/` e `inventario/`, não versionadas)
+
+O usuário reuniu em 19/12/2026, a partir do espelho FiscalWeb, 200 entradas (F001–F200). Elas apontam para 159 endereços distintos. Os arquivos ficam em:
+- `Fontes/historico.csv`: ID, URL, resultado, caminho local, bytes e SHA-256;
+- `Fontes/pendentes.csv`: as entradas que falharam, com o erro;
+- `Fontes/Arquivos/`: downloads diretos;
+- `Fontes/Paginas/`: o HTML das páginas de consulta;
+- `inventario/`: o cadastro e as páginas consumidoras.
+
+**Regra:** use os endereços como pista. Os textos descritivos do inventário vêm do cadastro do site original e não podem ser copiados (`AGENTS.md`, regra 1).
+
+### Seções do catálogo × IDs do inventário
+
+V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta localizar ou extrair o arquivo. ✗ = o acesso automatizado falhou (ver "Restrições de acesso").
+
+| Grupo | Seção | IDs | Estado |
+|---|---|---|---|
+| 1 | NCM | F013 | **V**. 15.157 nós, 10.516 NCMs de 8 dígitos (igual ao espelho), 957 posições; vigência e ato por linha |
+| 1 | Atributos da Duimp | F010 | **V**. Zip com JSON de 14,7 MB, versão 370, 10.529 NCMs, 1.308 atributos com vigência |
+| 1 | TIPI | F083 | P. A página da RFB está baixada; o arquivo da tabela ainda não foi localizado |
+| 1 | TEC, regimes e exceções | F020–F028, F039 | P. Página "tarifas vigentes" (TEC, LETEC, LEBITBK, DCC, desabastecimento, aeronáutico, OMC, ACE-14) + página de ex-tarifários |
+| 1 | CEST | F060, F120 | P. HTML do Convênio 142/18 baixado (931 KB), incluindo o Anexo XXVII |
+| 1 | Monofásico PIS/COFINS | F163, F065, F187 | P. Tabelas externas do SPED (estruturadas); as leis no Planalto deram ✗ |
+| 1 | Antidumping | F037 | P |
+| 1 | LESSIN | F012 | P |
+| 1 | Produção nacional | F018 | P |
+| 1 | DIRBI | F072 | P. PDF do DOU de 07/12/2026 baixado |
+| 1 | Correlação NCM | F197, F200 | P. Rastreador NCM (MDIC) |
+| 1 | uTrib | F097 | ✗ Portal NF-e |
+| 1 | Zona Franca | F162 | P. Listas preliminares do IPI da ZFM para 2027 |
+| 1 | NESH | — | não está no inventário |
+| 2 | cClassTrib + CST IBS/CBS | F004 | P. Página da SVRS (4,2 MB) |
+| 2 | Anexos da LC 214 por NCM/NBS | F186, F115 | ✗. A API do Conformidade Fácil (SVRS) respondeu 403; o Planalto, timeout |
+| 2 | cIndOp | F050 | P |
+| 2 | CFOP | F063, F046 | P. Anexo II do Convênio s/nº de 1970 (CONFAZ) + tabelas SPED |
+| 2 | CST ICMS/IPI/PIS/COFINS | F158, F046 | P |
+| 2 | cBenef | F048 | P (página da SEFAZ-SP) |
+| 3 | LC 116 | F084 | ✗ Planalto |
+| 3 | NBS | F167 | P |
+| 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | P |
+| 3 | cTribNac | F068, F191 | P |
+| 3 | ISS por município | F127, F128, F193 | **V** (abaixo). F193 é a API de parâmetros municipais |
+| 3 | Códigos municipais e CNAE × LC 116 por cidade | F033, F133, F134, F138–F141, F175–F183, F190, F192 | P (vários PDFs baixados); F133 ✗ (403) |
+| 3 | CNAE | F044 | ✗ CONCLA (403) |
+| 3 | CBO | F195 | P |
+| 3 | Natureza jurídica | F198 | ✗ CONCLA (403) |
+| 3 | RAT / grau de risco | F199 | ✗ Planalto |
+| 4 | Rejeições e regras de validação | F106 (NF-e, HTML do MOC de 1,2 MB), F054, F066, F069, F088, F098, F100, F103, F109, F110, F113, F170 | P |
+| 4 | NTs, leiautes e XSD dos DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123 | P |
+| 4 | Ajustes SINIEF | F005, F034 | P |
+| 4 | DeRE | F007, F008 | P |
+| 4 | eSocial | F075 | P |
+| 4 | EFD-Reinf | F079 | P |
+| 4 | EFD ICMS/IPI por UF | F011 | P |
+| 4 | DCTFWeb (MIT) | F077 | P |
+| 4 | NF-e ABI (domínios) | F108 | ✗ Portal NF-e |
+| 4 | Tabelas menores da NF-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos) | F059, F082, F092–F094, F053, F107 | ✗ Portal NF-e |
+| 5 | MVA / ICMS-ST | F095, F096, F040, F042, F122 | P |
+| 5 | GNRE | F076 | P |
+| 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |
+| 5 | Simples Nacional (anexos) | F118, F019 | ✗ Planalto / DOU |
+| 5 | FCP por UF | F081, F159 | ✗ Portal NF-e / P |
+
+### Fontes candidatas fora do catálogo (decisão do usuário em `SPRINT_ATUAL.md`)
+
+- **Tabelas de códigos.** Minha recomendação é incluir cada uma no grupo correspondente:
+  - cCredPres (F058) e cClass setoriais (F057);
+  - Imposto Seletivo 2027 (F045);
+  - ocupações e limites do MEI (F090, F091);
+  - AFRMM (F121);
+  - taxa Siscomex (F174);
+  - ICMS do Simples por UF (F143–F157);
+  - cotas Camex (F006, F032);
+  - tratamento administrativo de importação (F073, F074);
+  - TTCE (F189);
+  - NCM × CNAE/PRODLIST (F184);
+  - cronograma e regras de emissão dos DF-e da reforma (F001, F002);
+  - adicional da Cofins-Importação (F055).
+- **Estatística e microdados** (decisão: fora do escopo do produto): Comex Stat (F142), CAGED (F056), RAIS (F172), PNAD (F164), CAT (F166), Censo da Educação Superior (F165), Portal da Transparência (F062), ISS arrecadado/DCA (F194).
+- **Medicamentos**: CMED/Anvisa (F043, F047), com 46 MB de CSV.
+- **Não servem como fonte de dado**:
+  - Legisweb (F160, F161) é privado. Use as leis estaduais.
+  - Manuais, FAQs e orientações (F030, F080, F085, F086, F119, F135) são texto explicativo, ou seja, editorial, fora do produto.
+  - Soluções de consulta (F188) são atos individuais. Avaliar depois.
+
+### Restrições de acesso medidas pelo inventário
+
+| Domínio | Resultado | Tratamento no importador |
+|---|---|---|
+| `www.nfe.fazenda.gov.br` (13 entradas) | falha na verificação TLS | cadeia ICP-Brasil em `NODE_EXTRA_CA_CERTS` (plano 1, Tarefa 4) |
+| `www.planalto.gov.br` (15) | timeout de leitura | timeout de 60 s + tentativas; se persistir, roda local |
+| `www.in.gov.br` (3) | conexão encerrada pelo servidor | tentativas espaçadas; alternativa: PDF do DOU via `pesquisa.in.gov.br` (F001 e F072 funcionaram) |
+| `concla.ibge.gov.br` (3), `cff.svrs.rs.gov.br` (1), `prefeitura.sp.gov.br` (1) | HTTP 403 | testar outro `User-Agent` e a API oficial do IBGE (`servicodados.ibge.gov.br`); se persistir, roda local ou entra como planilha manual |
+| `antigo.sefa.pa.gov.br` (1) | HTTP 410 | endereço extinto: localizar o novo |
+
+## Já conferidas antes do plano 1 (Grupo 3, para o plano 3)
+
+- **Alíquotas de ISSQN da NFS-e Nacional**
+  - Página: `https://www.gov.br/nfse/pt-br/biblioteca/aliquotas`. Há um só arquivo, a extração de 03/09/2026: `https://www.gov.br/nfse/pt-br/biblioteca/aliquotas/aliquotas-municipios-20260903-extr1.zip/@@download/file` (página conferida em 19/12/2026).
+  - Formato: um CSV por UF + um TXT com tudo. UTF-8 com BOM, separador `;`, CRLF, decimal com vírgula.
+  - Colunas: `codigo_ibge, uf, nome_municipio, codigo_servico, incidencia, aliquota, dt_ini, dt_fim`.
+  - Medição: 1.919.368 linhas de dados; 5.341 municípios (a página diz 5.571); 26 UFs, **sem DF**; 333 códigos de serviço; 160.779 linhas com `dt_fim`. A coluna `incidencia` foi igual a `codigo_servico` em 100% das linhas.
+  - Municípios sem registro (cruzamento por UF + nome com o cadastro de adesão): cerca de 230. Desses, 26 têm convênio não ativo; o resto é conveniado ativo sem alíquota cadastrada, Brasília inclusive.
+  - **Para o plano 3:** a fonte traz o próprio histórico (várias versões por município + serviço, com `dt_ini` e `dt_fim`) e o zip tem 278 MB. O `aplicarColeta` supõe uma linha por chave em cada coleta, então a chave (ex.: `codigo_ibge+codigo_servico+dt_ini`) e o armazenamento precisam ser decididos no reconhecimento.
+  - Uma cópia de trabalho está em `C:\Users\airod\Downloads\aliquotas-municipios-20260903-extr1.zip`.
+- **Cadastro de adesão à NFS-e Nacional**
+  - Origem: `https://www.gov.br/nfse/pt-br/municipios/monitoramento-adesoes/municipios-aderentes-20261124.xlsx`.
+  - Conteúdo: 5.571 municípios com região, UF, nome, CNPJ, situação no convênio, adesão ao ambiente, ao emissor e ao MAN, população, publicação e início de vigência. Não tem alíquotas.
+  - Uso: cadastro-base dos municípios e explicação para os que não têm alíquota.

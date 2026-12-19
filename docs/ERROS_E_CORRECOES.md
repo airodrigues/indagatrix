@@ -1,0 +1,16 @@
+# Erros e correções
+
+Só aprendizados reutilizáveis. Formato: **problema** · causa raiz · correção · prevenção. Consolide erros semelhantes.
+
+## Herdados do projeto FiscalWeb (aplicáveis aqui)
+
+1. **Acentos corrompidos ("audiÃªncia")** · O PowerShell decodificou UTF-8 como Latin-1 ao ler e gravar texto · Ler e gravar bytes brutos no Node, com codificação explícita · Nunca use `Invoke-WebRequest`, `Set-Content`, `Out-File` ou `WriteAllText` para texto do projeto.
+2. **Script `.ps1` quebra com "string sem terminador"** · O PowerShell 5.1 não entende arquivo só com LF e se confunde com `"$var ("` · Converta scripts `.ps1` para CRLF e use `${var}` · Prefira scripts Node a `.ps1`. Se precisar de `.ps1`, configure exceção CRLF no `.gitattributes`.
+3. **Git reescrevendo fins de linha** · `core.autocrlf` ligado no Windows · `git config core.autocrlf false` + `.gitattributes` com `eol=lf` · Confira no início de cada máquina nova.
+4. **Push grande devolve HTTP 500 no GitHub** · Pacote de cerca de 2 GB num push só · Commits em lotes · Artefatos gerados (site, SQLite, brutos) nunca vão para o git (ver `.gitignore`).
+5. **Portais bloqueiam coleta em rajada (HTTP 429)** · Limite de taxa do servidor · Uma requisição por vez, respeitando `Retry-After` · Não rode coletas em paralelo com testes que acessem a mesma fonte.
+
+## Deste projeto
+
+1. **Cobertura de fonte afirmada sem abrir o arquivo** (19/12/2026) · Afirmei que a NFS-e Nacional "só cobre quem aderiu" sem conferir a página de alíquotas de ISSQN. Depois quase repeti o erro no sentido oposto, ao aceitar o texto da página ("todos os 5.571 municípios") sem medir · Abri o zip e medi: 5.341 municípios (sem DF), 333 serviços e vigência declarada · Nunca descreva cobertura, formato ou campos de uma fonte sem abrir o arquivo real. Registre a medição em `fontes/<id>.md`.
+2. **Coleta de fontes oficiais falha por TLS, timeout ou 403** (inventário de 19/12/2026, 37 de 200 entradas) · O Portal NF-e usa a cadeia ICP-Brasil, ausente do repositório padrão de certificados; o Planalto demora a responder; o DOU e o CONCLA recusam clientes automatizados · Na coleta: cadeia ICP-Brasil via `NODE_EXTRA_CA_CERTS`, timeout de 60 s, tentativas com espera, `User-Agent` próprio · Não conclua que uma fonte "não existe" por falha de acesso. Registre o erro e tente o tratamento da tabela "Restrições de acesso" em `FONTES.md`. Nunca desligue a verificação TLS.

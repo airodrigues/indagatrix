@@ -1,0 +1,27 @@
+# Arquitetura
+
+O desenho está na spec, seção 5, e não é repetido aqui. Este arquivo registra o **estado real** e as **decisões tomadas durante a execução**.
+
+## Estado
+
+Monorepo pnpm criado (Tarefa 1). Pacotes existentes: `pacotes/nucleo`, `ferramentas`.
+
+## Mapa dos pacotes (preencher conforme forem criados)
+
+| Pacote | Responsabilidade | Interfaces públicas |
+|---|---|---|
+| `pacotes/nucleo` | datas, CSV, definição de tabela, vigência, `_fontes.json` | ver o plano, Tarefas 2 a 4 |
+| `pacotes/tabelas` | definição de cada tabela | Tarefa 8 |
+| `pacotes/importadores` | contrato `Importador`, orquestrador, resumo, fonte manual, um módulo por fonte | Tarefas 4, 5 e 8 |
+| `pacotes/base` | geração do SQLite e do índice de busca | Tarefas 6 e 13 |
+| `site` | Astro estático | Tarefas 9 a 13 |
+| `ferramentas` | cobertura, orçamentos, modelos manuais | Tarefas 5, 14 e 15 |
+
+## Decisões tomadas na execução
+
+Formato: data · decisão · justificativa.
+
+- 2026-12-19 · TypeScript roda direto pelo *type stripping* nativo do Node 26, sem etapa de build. Cada pacote exporta `src/index.ts`; imports relativos levam a extensão `.ts`; `erasableSyntaxOnly` proíbe `enum` e parâmetros-propriedade · Menos ferramenta e nada para compilar; conferido com import entre pacotes pelo link do pnpm no Windows.
+- 2026-12-19 · Projetos do Vitest em `vitest.config.ts` (`test.projects`), não em `vitest.workspace.ts` · O Vitest 4+ removeu o arquivo de workspace; `pnpm test --project <nome>` continua valendo.
+- 2026-12-19 · `pnpm verificar` = `tsc -b --noEmit` sobre as referências do `tsconfig.json` raiz (TypeScript 7.1) · Cada pacote novo entra em `references`.
+- 2026-12-19 · Fixtures em `pacotes/importadores/test/fixtures/**` marcadas `-text` no `.gitattributes` · O bruto oficial precisa chegar ao teste com os bytes originais (CRLF, BOM, Latin-1).
