@@ -6,7 +6,20 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 
 | Tabela | Arquivo em `dados/` | Chave | Fonte (id) | Registros | Estado |
 |---|---|---|---|---|---|
-| (nenhuma ainda) | | | | | |
+| `secao` | `secao.csv` | ver `pacotes/tabelas/src/index.ts` | camex-tec | 20 | importado em 19/12/2026 |
+| `tec` | `tec.csv` | ver `pacotes/tabelas/src/index.ts` | camex-tec | 10516 | importado em 19/12/2026 |
+| `ncm` | `ncm.csv` | ver `pacotes/tabelas/src/index.ts` | siscomex-ncm | 15157 | importado em 19/12/2026 |
+| `cest` | `cest.csv` | ver `pacotes/tabelas/src/index.ts` | confaz-cest | 1043 | importado em 19/12/2026 |
+| `cest_ncm` | `cest_ncm.csv` | ver `pacotes/tabelas/src/index.ts` | confaz-cest | 1341 | importado em 19/12/2026 |
+| `utrib` | `utrib.csv` | ver `pacotes/tabelas/src/index.ts` | nfe-utrib | 10516 | importado em 19/12/2026 |
+| `lessin` | `lessin.csv` | ver `pacotes/tabelas/src/index.ts` | gecex-lessin | 23007 | importado em 19/12/2026 |
+| `correlacao_ncm` | `correlacao_ncm.csv` | ver `pacotes/tabelas/src/index.ts` | gecex-correlacao | 1338 | importado em 19/12/2026 |
+| `atributo_duimp` | `atributo_duimp.csv` | ver `pacotes/tabelas/src/index.ts` | siscomex-atributos-duimp | 1308 | importado em 19/12/2026 |
+| `atributo_duimp_ncm` | `atributo_duimp_ncm.csv` | ver `pacotes/tabelas/src/index.ts` | siscomex-atributos-duimp | 62744 | importado em 19/12/2026 |
+| `regime_tarifario` | `regime_tarifario.csv` | ver `pacotes/tabelas/src/index.ts` | gecex-regime-tarifario | 3093 | importado em 19/12/2026 |
+| `medicamento` | `medicamento.csv` | ver `pacotes/tabelas/src/index.ts` | anvisa-cmed | 27076 | importado em 19/12/2026 |
+| `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm` | (planilha manual) | | manual-<tabela> | 0 | sem fonte: aguardam `dados/manuais/<tabela>.xlsx` |
+| `antidumping`, `producao_nacional`, `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

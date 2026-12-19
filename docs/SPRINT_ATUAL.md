@@ -16,7 +16,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 5 | Fonte manual (.xlsx) | testado | Claude Code, 19/12/2026 | `pnpm test` → 36 passaram; `pnpm modelos` roda (0 modelos até a Tarefa 8 registrar `manual-secoes`) |
 | 6 | Base SQLite | testado | Claude Code, 19/12/2026 | `pnpm test` → 41 passaram (5 da base); `pnpm base` gera `saida/indagatrix.sqlite` (vazio até a Tarefa 8) |
 | 7 | Reconhecimento das fontes do Grupo 1 | implementado | Claude Code, 19/12/2026 | 18 fichas em `docs/fontes/`: 11 fontes V, 3 P, 3 sem fonte, 1 substituída; 12 fixtures `bruto.*` (≤ 200 KB, recortes reais). `sondar-fontes.yml` escrito, **não rodado** (sem repositório no GitHub) |
-| 8 | Tabelas e importadores do Grupo 1 | em andamento | Claude Code, 19/12/2026 | |
+| 8 | Tabelas e importadores do Grupo 1 | em andamento (testado em 10 fontes + 5 planilhas manuais) | Claude Code, 19/12/2026 | ver "Tarefa 8 por fonte"; faltam `secex-producao-nacional`, `anvisa-medicamentos`, `mdic-antidumping` (e `rfb-dirbi`, pendente de decisão) |
 | 9 | Órbita + esboços — **ponto de controle com o usuário** | pendente | | |
 | 10 | Módulo de dados do site + fichas NCM | pendente | | |
 | 11 | Demais páginas do Grupo 1 | pendente | | |
@@ -44,7 +44,12 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-Tarefa 8, na branch `plano-1`.
+Tarefa 8, na branch `plano-1`, nesta ordem (cada uma: teste de fixture → importador → `pnpm importar --fonte <id>` → ficha → commit `feat(fonte): <id>`):
+1. `secex-producao-nacional`: ODS = zip + `content.xml`; ler com `lerZip` (util.ts) e cheerio em modo XML (`table:table-row`, `table:table-cell`, atributo `table:number-columns-repeated`). Cabeçalho na linha 6 da aba `Lista_Consolidada`. A página muda o nome do arquivo: usar `baixarPeloLink` com `/Relacao_dos_resultados_das_apuracoes[^"]*\.ods/i` na página `https://www.gov.br/siscomex/pt-br/informacoes/importacao`. Medir colisões da chave `ncm+modelo+consulta_publica` no arquivo real antes de fixar.
+2. `anvisa-medicamentos`: CSV Latin-1 `;`. Medido: 230.408 linhas, 32.974 números de registro; cada registro se repete (uma linha por classe terapêutica/processo) e 2.393 registros variam em situação/produto; há linhas sem número de registro (produtos de baixo risco). Decidir a chave (provável `registro+processo`) e a regra de consolidação antes de implementar.
+3. `mdic-antidumping`: tabela HTML `PRODUTO | MEDIDA | ORIGEM | PRAZO DE VIGÊNCIA` (fixture pronta). Sem NCM.
+4. Fechar a Tarefa 8: `pnpm test`, `pnpm verificar`, atualizar esta tabela e rodar `ls Fontes/Novas` (arquivos novos do usuário).
+5. Tarefa 9 (Órbita + esboços) e **parar** para a aprovação do usuário.
 
 ## Para decisão do usuário
 
@@ -77,3 +82,4 @@ Tarefa 8, na branch `plano-1`.
 | Data | Agente | O que foi feito | Verificado como |
 |---|---|---|---|
 | 2026-12-19 | Claude Code | Brainstorming com o usuário. Spec escrita, revisada por leitor independente e aprovada pelo usuário. A linha do ISS foi corrigida depois da aprovação, com medição da fonte oficial. Plano 1 escrito, revisado contra a spec e **aprovado pelo usuário**. Documentação inicial e AGENTS.md criados. Nenhum código. | Medição do zip de ISS e do cadastro de adesão; nenhum teste (não há código) |
+| 2026-12-19 | Claude Code (sessão lateral) | Tarefas 1–7 testadas/implementadas e commitadas; Tarefa 8 em andamento: 10 fontes importadas de verdade (NCM, TEC + seções, CEST, uTrib, LESSIN, correlação, atributos Duimp, regimes tarifários, CMED) e 5 planilhas manuais registradas. Caminho estatístico removido (plano revisto). | `pnpm test` → 16 arquivos/57 testes verdes; `pnpm verificar` → exit 0; importações reais conferidas contra o arquivo da fonte (contagens nas fichas). Não validado: `sondar-fontes.yml` (sem GitHub), upload R2 |
