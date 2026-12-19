@@ -6,10 +6,10 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 
 | Item | Estado |
 |---|---|
-| Repositório GitHub privado | criado (19/12/2026): `airodrigues/indagatrix` |
+| Repositório GitHub privado | criado (19/12/2026): `airodrigues/indagatrix`, `main` padrão, `plano-1` enviada |
 | Cloudflare Workers Paid | assinado (informado pelo usuário em 19/12/2026) |
 | Bucket R2 `indagatrix-brutos` | criado (19/12/2026); acesso r2.dev desativado e sem domínios personalizados, conferidos pela API |
-| Segredos no GitHub (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`) | não cadastrados |
+| Segredos no GitHub | `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET` e `R2_ENDPOINT` cadastrados com autorização; faltam `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY` |
 | Worker `indagatrix` | criado com placeholder (19/12/2026); `workers.dev` e URLs de versão desativadas, conferidos pela API |
 | Cloudflare Access na prévia | aguarda política do usuário |
 | Domínios | `indagatrix.com.br` e `indagatrix.com` são do usuário; ligar só no lançamento (plano 6) |
@@ -19,7 +19,7 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 
 - `.github/workflows/ci.yml` roda em push e pull request no Ubuntu com Node 26 e pnpm do projeto. Instalação congelada, tipos, testes, importação offline em pasta temporária, base versionada, build, orçamentos, Playwright (Chromium + axe) e Lighthouse mobile.
 - A cobertura dos sitemaps continua sendo local. O workflow guarda relatórios do Playwright e do Lighthouse como artefatos.
-- Dependabot semanal para npm e actions. A execução remota aguarda o repositório GitHub da Tarefa 16.
+- Dependabot semanal para npm e actions. As primeiras execuções remotas passaram integralmente na [main](https://github.com/airodrigues/indagatrix/actions/runs/50531134471) e na [plano-1](https://github.com/airodrigues/indagatrix/actions/runs/50531135613) em 19/12/2026.
 
 ## Rotina do usuário
 
@@ -40,7 +40,7 @@ O repositório e os dois recursos Cloudflare já foram criados com autorização
 1. No [painel Cloudflare](https://dash.cloudflare.com/), abra Workers & Pages → indagatrix → Access. Se necessário, habilite Zero Trust. Proteja todo o tráfego do Worker, com política Allow restrita ao seu e-mail e método de autenticação de sua escolha (por exemplo, código de uso único). Confira que não há regras Bypass ou Allow para todos.
 2. No Worker, aba Domains, habilite o endereço `workers.dev` mantendo URLs de versão desabilitadas. Use janela anônima para verificar que a capa e a ficha `/ncm/22030000/` pedem autenticação. A URL prevista é `https://indagatrix.alexandre-iglesias.workers.dev`. Veja [Cloudflare Access para Workers](https://developers.cloudflare.com/workers/configuration/cloudflare-access/).
 3. Gere o token de deploy do Worker no painel de API tokens da conta, usando o modelo de edição de Workers e escopo restrito à sua conta. Copie o ID da conta conforme indicado no painel. O R2 tem credenciais S3 próprias. No bucket `indagatrix-brutos`, crie credenciais R2 de leitura e gravação de objetos limitadas a esse bucket. Veja [autenticação para CI](https://developers.cloudflare.com/workers/ci-cd/external-cicd/gitlab-cicd/) e [R2 S3](https://developers.cloudflare.com/r2/get-started/s3/).
-4. Em [GitHub → Settings → Secrets and variables → Actions](https://github.com/airodrigues/indagatrix/settings/secrets/actions), cadastre os seis nomes abaixo em Repository secrets. Cole os valores diretamente do painel Cloudflare, sem enviá-los por chat ou gravá-los no repositório.
+4. Em [GitHub → Settings → Secrets and variables → Actions](https://github.com/airodrigues/indagatrix/settings/secrets/actions), cadastre as credenciais pendentes em Repository secrets. Os três campos de identificação do recurso já foram cadastrados em 19/12/2026. Cole os valores diretamente do painel Cloudflare, sem enviá-los por chat ou gravá-los no repositório.
 
    | Nome | Origem |
    |---|---|

@@ -23,8 +23,8 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 | 12 | Páginas gerais e SEO | testado | Claude Code, 19/12/2026 | `pnpm --filter @indagatrix/site e2e` → 42 verdes (favoritos com recarga, atualizações com filtro, fonte "falhou" com mensagem, 404, JSON-LD, sitemaps, `_headers`, 10 combinações de aparência na capa e na ficha reais); `pnpm test` → 64; `pnpm verificar` → exit 0. Build real: ver registro de sessões |
 | 13 | Busca | testado | Codex, 19/12/2026 | 46.009 destinos, 1.999 JSON. Primeira busca por `2203` no Edge com base real transferiu 3.375 bytes. |
 | 14 | Verificação de cobertura | testado | Codex, 19/12/2026 | `pnpm cobertura` → exit 1, 496 ausências sem justificativa. Ver resultado abaixo. |
-| 15 | Orçamentos e CI | testado | Codex, 19/12/2026 | 76 Vitest, 51 Playwright, orçamentos verdes. CI remoto pendente. Lighthouse local normal falhou por injeção do Kaspersky; diagnóstico das 25 URLs passou. |
-| 16 | Robô, publicação e prévia privada | testado | Codex, 19/12/2026 | Workflows e Wrangler testados localmente. GitHub privado, bucket e Worker placeholder criados. PR real e publicação aguardam segredos R2/Cloudflare e Access. |
+| 15 | Orçamentos e CI | testado | Codex, 19/12/2026 | 76 Vitest, 51 Playwright, orçamentos verdes. CI remoto aprovado após criação do GitHub na Tarefa 16, inclusive Lighthouse normal (25 URLs). |
+| 16 | Robô, publicação e prévia privada | testado | Codex, 19/12/2026 | Workflows e Wrangler testados localmente. GitHub privado, bucket e Worker placeholder criados. CI remoto verde nas duas branches. PR real e publicação aguardam três credenciais e Access. |
 | 17 | Fechamento do plano | pendente | | |
 
 ## Tarefa 8 por fonte
@@ -46,7 +46,7 @@ Estados: pendente, em andamento, implementado, testado, validado, publicado.
 
 ## Próximo passo
 
-**Tarefa 16 (validação remota)**, na branch `plano-1`. Workflows implementados. Ativar a proteção e cadastrar os segredos e a variável de prévia conforme `OPERACAO.md`. Validar PR de atualização real, publicação e login antes do fechamento da Tarefa 17.
+**Tarefa 16 (validação remota)**, na branch `plano-1`. Workflows enviados ao repositório privado, `main` padrão. Ativar a proteção e cadastrar as três credenciais restantes e a variável de prévia conforme `OPERACAO.md`. Validar PR de atualização real, publicação e login antes do fechamento da Tarefa 17.
 
 Pendências que esperam o usuário: `anvisa-medicamentos` (modelo do registro), `rfb-dirbi`, Seção III, fontes sem arquivo e canal de contato — ver "Para decisão do usuário". A cobertura continua com 496 ausências sem justificativa e precisa estar verde na Tarefa 17.
 
@@ -85,7 +85,7 @@ Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O
 
 ## Recomendações fora do escopo
 
-- (vazio)
+- Conferir o PR do Dependabot para `pnpm/action-setup` (v4 emite aviso de runtime Node 20 na primeira execução do CI). Não houve falha do workflow.
 
 ## Registro de sessões
 
@@ -98,3 +98,4 @@ Em 19/12/2026, os nove padrões do plano abrangeram 16.200 rotas dos sitemaps. O
 | 2026-12-19 | Codex | Tarefa 14, verificador local e relatório real. Comparação por rota, sem validar equivalência fiscal entre identificadores diferentes. | `pnpm test` 72 verdes, incluindo 4 de cobertura. `pnpm verificar` exit 0. `pnpm base` e `pnpm site:build` exit 0, 46.247 páginas em 13 min 25 s. `pnpm cobertura` exit 1 pelas ausências acima. |
 | 2026-12-19 | Codex | Tarefa 15, orçamentos, paginação, CI e Dependabot. Conferência de todas as linhas paginadas de seis casos grandes contra SQLite. | `pnpm install --frozen-lockfile`, `pnpm verificar` e tsc do site exit 0; `pnpm test` 76 verdes, Playwright 51 verdes; importação offline temporária → 11 ok, 5 sem-fonte, exit 0. `pnpm site:build` 47.144 páginas em 11 min 34 s, `pnpm orcamentos` exit 0 (49.176 arquivos, busca 2.000, máximo 9.236 bytes gzip e 1.028 elementos em 27 páginas). Cobertura permaneceu com 496 ausências. Lighthouse mobile normal da capa real: 2.106 ms, exit 1, script do Kaspersky injetado no HTTP local. Auditoria diagnóstica de 25 URLs bloqueando apenas essa requisição no navegador do teste: máximo 1.383 ms, exit 0 (`saida/lighthouse-local/manifest.json`). Configuração normal do CI permanece sem bloqueio. GitHub CI ainda não executado (sem remoto); astro check pendente de compatibilidade com TS 7.1. |
 | 2026-12-19 | Codex | Tarefa 16, automação de atualização e publicação, instalação Wrangler 4.176.0, proteção verificada antes/depois do deploy, provisionamento de repositório e recursos privados. | `pnpm install --frozen-lockfile` e `pnpm verificar` exit 0; `pnpm test` 79 verdes; `pnpm exec wrangler deploy --dry-run` exit 0; `wrangler dev --local`: ficha 200, rota inexistente 404, cinco cabeçalhos de segurança em ambas. API confirmou Worker com workers.dev/URLs de versão desativadas e R2 privado. Sem deploy dos dados reais nem PR do robô, aguardando Access e secrets. |
+| 2026-12-19 | Codex | Envio inicial autorizado de `4084b2a` à main e à plano-1; três campos conhecidos cadastrados como secrets com autorização específica. | CI GitHub [main](https://github.com/airodrigues/indagatrix/actions/runs/50531134471) e [plano-1](https://github.com/airodrigues/indagatrix/actions/runs/50531135613) passaram em todas as etapas. LCP máximo real no runner da main de 686,2 ms nas 25 URLs. Workflow de publicação ficou corretamente desabilitado por ausência da variável de prévia. Não há credenciais de upload R2 nem de deploy cadastradas. |
