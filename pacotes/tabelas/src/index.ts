@@ -420,10 +420,42 @@ export const nfseCorrelacaoRegra = definir({
   formas: { onerosa: z.enum(['sim', 'nao']), adquirente_exterior: z.enum(['sim', 'nao']), cindop: digitos(6, 6), celula_fonte: z.string().regex(/^[BCEF]\d+$/) },
 });
 
+export const codigoIbge = z.string().regex(/^(?:1[1-7]|2[1-9]|3[1235]|4[1-3]|5[0-3])\d{5}$/);
+const siglaUf = z.string().regex(/^[A-Z]{2}$/);
+export const municipio = definir({
+  nome: 'municipio',
+  campos: ['codigo_ibge', 'nome', 'uf', 'codigo_uf', 'nome_uf', 'slug', 'chave_indice', 'url_fonte'] as const,
+  chave: r => r.codigo_ibge,
+  formas: { codigo_ibge: codigoIbge, nome: z.string().min(1), uf: siglaUf, codigo_uf: digitos(2, 2), nome_uf: z.string().min(1),
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), chave_indice: z.string().regex(/^[a-z]{2}\/[a-z0-9]+(?:-[a-z0-9]+)*$/) },
+});
+
+/** Identidades e grafias expressamente publicadas no Anexo A da NFS-e. */
+export const nfseMunicipio = definir({
+  nome: 'nfse_municipio',
+  campos: ['codigo_ibge', 'nome_fonte', 'uf_fonte', 'nome_uf_fonte', 'versao_fonte', 'data_fonte', 'url_fonte'] as const,
+  chave: r => r.codigo_ibge,
+  formas: { codigo_ibge: codigoIbge, nome_fonte: z.string().min(1), uf_fonte: z.union([siglaUf, z.literal('')]), nome_uf_fonte: z.string().min(1) },
+});
+
+const indicadorAdesao = z.enum(['sim', 'nao', '']);
+const dataOpcionalAdesao = z.union([z.iso.date(), z.literal('')]);
+export const nfseAdesao = definir({
+  nome: 'nfse_adesao',
+  campos: ['codigo_ibge', 'uf_fonte', 'nome_fonte', 'metodo_vinculo', 'url_evidencia_vinculo', 'motivo_vinculo',
+    'status_convenio', 'aderente_ambiente_nacional', 'aderente_emissor_nacional', 'aderente_man', 'ativo_na_base', 'ativo_ultimo_periodo', 'situacao',
+    'publicacao_fonte', 'inicio_vigencia_fonte', 'publicacao_convenio', 'inicio_vigencia_convenio', 'atualizacao_fonte', 'hora_atualizacao_fonte', 'data_fonte', 'url_fonte'] as const,
+  chave: r => r.codigo_ibge || `pendente+${r.uf_fonte}+${r.nome_fonte}`,
+  formas: { codigo_ibge: z.union([codigoIbge, z.literal('')]), uf_fonte: siglaUf, nome_fonte: z.string().min(1),
+    metodo_vinculo: z.enum(['nome-uf', 'alias-verificado', 'pendente']), status_convenio: z.string().min(1),
+    aderente_ambiente_nacional: indicadorAdesao, aderente_emissor_nacional: indicadorAdesao, aderente_man: indicadorAdesao, ativo_na_base: indicadorAdesao,
+    ativo_ultimo_periodo: indicadorAdesao, publicacao_convenio: dataOpcionalAdesao, inicio_vigencia_convenio: dataOpcionalAdesao, data_fonte: dataOpcionalAdesao },
+});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao,
 ];

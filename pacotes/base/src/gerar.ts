@@ -71,6 +71,38 @@ export function gerarBase(o: OpcoesBase): void {
           CASE WHEN r.cclasstrib <> '' AND EXISTS (SELECT 1 FROM cclasstrib_vigente c WHERE c.codigo = r.cclasstrib) THEN r.cclasstrib ELSE '' END AS cclasstrib_destino
         FROM nfse_correlacao_vigente r`);
     }
+    if (vistas.has('municipio')) {
+      db.exec(`CREATE INDEX municipio_indice ON municipio (chave_indice);
+        CREATE VIEW municipio_uf_vigente AS
+        SELECT uf, codigo_uf, nome_uf, lower(uf) AS chave_indice, count(*) AS municipios
+        FROM municipio_vigente GROUP BY uf, codigo_uf, nome_uf`);
+    }
+    if (['municipio', 'nfse_municipio', 'nfse_adesao'].every(t => vistas.has(t))) {
+      db.exec(`CREATE INDEX nfse_adesao_codigo_ibge ON nfse_adesao (codigo_ibge);
+        CREATE VIEW municipio_adesao_vigente AS
+        SELECT m.*,
+          coalesce(n.codigo_ibge, '') AS codigo_anexo_a,
+          coalesce(n.nome_fonte, '') AS nome_anexo_a,
+          coalesce(n.uf_fonte, '') AS uf_anexo_a,
+          coalesce(n.url_fonte, '') AS url_anexo_a,
+          coalesce(a.codigo_ibge, '') AS codigo_adesao,
+          coalesce(a.nome_fonte, '') AS nome_adesao,
+          coalesce(a.metodo_vinculo, '') AS metodo_vinculo,
+          coalesce(a.status_convenio, '') AS status_convenio,
+          coalesce(a.aderente_ambiente_nacional, '') AS aderente_ambiente_nacional,
+          coalesce(a.aderente_emissor_nacional, '') AS aderente_emissor_nacional,
+          coalesce(a.aderente_man, '') AS aderente_man,
+          coalesce(a.ativo_na_base, '') AS ativo_na_base,
+          coalesce(a.ativo_ultimo_periodo, '') AS ativo_ultimo_periodo,
+          coalesce(a.situacao, '') AS situacao,
+          coalesce(a.publicacao_convenio, '') AS publicacao_convenio,
+          coalesce(a.inicio_vigencia_convenio, '') AS inicio_vigencia_convenio,
+          coalesce(a.data_fonte, '') AS data_fonte_adesao,
+          coalesce(a.url_fonte, '') AS url_fonte_adesao
+        FROM municipio_vigente m
+        LEFT JOIN nfse_municipio_vigente n ON n.codigo_ibge = m.codigo_ibge
+        LEFT JOIN nfse_adesao_vigente a ON a.codigo_ibge = m.codigo_ibge`);
+    }
     if (vistas.has('is_ncm')) db.exec('CREATE INDEX is_ncm_codigo ON is_ncm (ncm)');
 
     const dirAt = join(o.dadosDir, '_atualizacoes');

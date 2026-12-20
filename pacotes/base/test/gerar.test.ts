@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
-import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop } from '@indagatrix/tabelas';
+import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -102,6 +102,32 @@ test('mantém todas as correlações referenciais e resolve somente destinos vig
       { chave: 'legal-2', lc116_destino: '01.01', ctribnac_destino: '', nbs_destino: '115021000', cindop_destino: '050101', cclasstrib_destino: '' },
       { chave: 'tecnico', lc116_destino: '', ctribnac_destino: '990101', nbs_destino: '', cindop_destino: '', cclasstrib_destino: '' },
     ]);
+  } finally { db.close(); }
+});
+
+test('gera índices pelo cadastro IBGE e preserva ausência de Anexo A ou adesão', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-municipios-'));
+  escreverCsv(join(raiz, 'municipio.csv'), [...CAMPOS_CONTROLE, ...municipio.campos], [
+    { ...ctl('5101837'), codigo_ibge: '5101837', nome: 'Boa Esperança do Norte', uf: 'MT', codigo_uf: '51', nome_uf: 'Mato Grosso', chave_indice: 'mt/boa-esperanca-do-norte' },
+    { ...ctl('5300108'), codigo_ibge: '5300108', nome: 'Brasília', uf: 'DF', codigo_uf: '53', nome_uf: 'Distrito Federal', chave_indice: 'df/brasilia' },
+  ]);
+  escreverCsv(join(raiz, 'nfse_municipio.csv'), [...CAMPOS_CONTROLE, ...nfseMunicipio.campos], [{ ...ctl('5300108'), codigo_ibge: '5300108', nome_fonte: 'Brasília' }]);
+  escreverCsv(join(raiz, 'nfse_adesao.csv'), [...CAMPOS_CONTROLE, ...nfseAdesao.campos], [
+    { ...ctl('5101837'), codigo_ibge: '5101837', status_convenio: 'Conveniado Ativo', inicio_vigencia_convenio: '2025-01-01' },
+    { ...ctl('pendente'), codigo_ibge: '', nome_fonte: 'Cidade não associada', status_convenio: 'Conveniado Ativo' },
+  ]);
+  const saida = join(raiz, 'base.sqlite');
+  gerarBase({ dadosDir: raiz, saida, hoje: '2026-12-19', tabelas: [municipio, nfseMunicipio, nfseAdesao] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT codigo_ibge, chave_indice, codigo_anexo_a, codigo_adesao, status_convenio FROM municipio_adesao_vigente ORDER BY codigo_ibge').all()).toEqual([
+      { codigo_ibge: '5101837', chave_indice: 'mt/boa-esperanca-do-norte', codigo_anexo_a: '', codigo_adesao: '5101837', status_convenio: 'Conveniado Ativo' },
+      { codigo_ibge: '5300108', chave_indice: 'df/brasilia', codigo_anexo_a: '5300108', codigo_adesao: '', status_convenio: '' },
+    ]);
+    expect(db.prepare('SELECT uf,chave_indice,municipios FROM municipio_uf_vigente ORDER BY uf').all()).toEqual([
+      { uf: 'DF', chave_indice: 'df', municipios: 1 }, { uf: 'MT', chave_indice: 'mt', municipios: 1 },
+    ]);
+    expect(db.prepare('SELECT count(*) n FROM nfse_adesao_vigente').get()?.n).toBe(2);
   } finally { db.close(); }
 });
 

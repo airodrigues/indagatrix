@@ -52,12 +52,13 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 | — | NBS 2.0 | — | — | CSV MDIC e dois anexos oficiais obtidos e importados. Retificação de 2026 registrada nas páginas do MDIC; cópia direta do DOU indisponível. Ver [ficha NBS/NEBS](fontes/mdic-nbs.md). |
 | — | cTribNac | — | — | Anexo B v1.01 importado, com oito referências da série 99 documentadas nas NTs e ainda ausentes do arquivo. Ver [ficha cTribNac](fontes/nfse-ctribnac.md). |
 | — | Correlação NFS-e | — | — | Anexo VIII v1.02.00 importado. Permanecem as referências sem destino na série 99 do Anexo B e os doze códigos NBS ausentes da nomenclatura obtida do MDIC. Ver [ficha de correlação](fontes/nfse-correlacao.md). |
+| — | Municípios e adesão | — | — | IBGE, Anexo A e planilha de adesão de 24/11/2026 importados. As 13 variantes estão comprovadas. O índice de monitoramento atual oferece painel; a edição datada continua disponível. Ver [ficha municípios e adesão](fontes/ibge-municipios-nfse.md). |
 | 🔴 | CNAE | Confirmação da versão e atos da estrutura da API | versão da CNAE, alterações, vigência | CONCLA; API IBGE já obtida com 1.332 subclasses distintas |
 | 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |
 | 🔴 | RAT e grau de risco | Anexo V atualizado do Decreto 3.048 + NR-04 | CNAE, RAT, grau de risco, vigência | Planalto (F199, timeout), Ministério do Trabalho (NR-04) |
 | 🔴 | Códigos de serviço municipais | Tabelas completas e vigentes de SP e BH, confirmação das demais versões | código municipal, item da LC 116, alíquota, ato | Prefeituras (F133, F134, F177, F178, F190, F192 e PDFs locais) |
 
-Fontes já obtidas e aguardando a tarefa de importação: Anexo A da NFS-e de produção, cadastro IBGE de municípios, adesão e ZIP de ISS da NFS-e Nacional, estrutura CNAE da API e seis CSVs CBO do MTE. Ver [reconhecimento inicial e medidas](fontes/reconhecimento-plano-3.md).
+Fontes já obtidas e aguardando a tarefa de importação: ZIP de ISS da NFS-e Nacional, estrutura CNAE da API e seis CSVs CBO do MTE. Ver [reconhecimento inicial e medidas](fontes/reconhecimento-plano-3.md).
 
 ## Grupo 4 — Documentos fiscais (plano 4)
 

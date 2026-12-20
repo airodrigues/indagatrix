@@ -1,0 +1,185 @@
+[
+  {
+    "id": 2802601,
+    "nome": "Graccho Cardoso",
+    "microrregiao": {
+      "id": 28001,
+      "nome": "Sergipana do Sertão do São Francisco",
+      "mesorregiao": {
+        "id": 2801,
+        "nome": "Sertão Sergipano",
+        "UF": {
+          "id": 28,
+          "sigla": "SE",
+          "nome": "Sergipe",
+          "regiao": {
+            "id": 2,
+            "sigla": "NE",
+            "nome": "Nordeste"
+          }
+        }
+      }
+    },
+    "regiao-imediata": {
+      "id": 280006,
+      "nome": "Nossa Senhora da Glória",
+      "regiao-intermediaria": {
+        "id": 2802,
+        "nome": "Itabaiana",
+        "UF": {
+          "id": 28,
+          "sigla": "SE",
+          "nome": "Sergipe",
+          "regiao": {
+            "id": 2,
+            "sigla": "NE",
+            "nome": "Nordeste"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 2922250,
+    "nome": "Muquém do São Francisco",
+    "microrregiao": {
+      "id": 29006,
+      "nome": "Barra",
+      "mesorregiao": {
+        "id": 2902,
+        "nome": "Vale São-Franciscano da Bahia",
+        "UF": {
+          "id": 29,
+          "sigla": "BA",
+          "nome": "Bahia",
+          "regiao": {
+            "id": 2,
+            "sigla": "NE",
+            "nome": "Nordeste"
+          }
+        }
+      }
+    },
+    "regiao-imediata": {
+      "id": 290021,
+      "nome": "Xique-Xique ¿ Barra",
+      "regiao-intermediaria": {
+        "id": 2907,
+        "nome": "Irecê",
+        "UF": {
+          "id": 29,
+          "sigla": "BA",
+          "nome": "Bahia",
+          "regiao": {
+            "id": 2,
+            "sigla": "NE",
+            "nome": "Nordeste"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 5101837,
+    "nome": "Boa Esperança do Norte",
+    "microrregiao": null,
+    "regiao-imediata": {
+      "id": 510008,
+      "nome": "Sorriso",
+      "regiao-intermediaria": {
+        "id": 5103,
+        "nome": "Sinop",
+        "UF": {
+          "id": 51,
+          "sigla": "MT",
+          "nome": "Mato Grosso",
+          "regiao": {
+            "id": 5,
+            "sigla": "CO",
+            "nome": "Centro-Oeste"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 5203500,
+    "nome": "Bom Jesus de Goiás",
+    "microrregiao": {
+      "id": 52015,
+      "nome": "Meia Ponte",
+      "mesorregiao": {
+        "id": 5205,
+        "nome": "Sul Goiano",
+        "UF": {
+          "id": 52,
+          "sigla": "GO",
+          "nome": "Goiás",
+          "regiao": {
+            "id": 5,
+            "sigla": "CO",
+            "nome": "Centro-Oeste"
+          }
+        }
+      }
+    },
+    "regiao-imediata": {
+      "id": 520007,
+      "nome": "Itumbiara",
+      "regiao-intermediaria": {
+        "id": 5202,
+        "nome": "Itumbiara",
+        "UF": {
+          "id": 52,
+          "sigla": "GO",
+          "nome": "Goiás",
+          "regiao": {
+            "id": 5,
+            "sigla": "CO",
+            "nome": "Centro-Oeste"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 5300108,
+    "nome": "Brasília",
+    "microrregiao": {
+      "id": 53001,
+      "nome": "Brasília",
+      "mesorregiao": {
+        "id": 5301,
+        "nome": "Distrito Federal",
+        "UF": {
+          "id": 53,
+          "sigla": "DF",
+          "nome": "Distrito Federal",
+          "regiao": {
+            "id": 5,
+            "sigla": "CO",
+            "nome": "Centro-Oeste"
+          }
+        }
+      }
+    },
+    "regiao-imediata": {
+      "id": 530001,
+      "nome": "Distrito Federal",
+      "regiao-intermediaria": {
+        "id": 5301,
+        "nome": "Distrito Federal",
+        "UF": {
+          "id": 53,
+          "sigla": "DF",
+          "nome": "Distrito Federal",
+          "regiao": {
+            "id": 5,
+            "sigla": "CO",
+            "nome": "Centro-Oeste"
+          }
+        }
+      }
+    }
+  }
+]

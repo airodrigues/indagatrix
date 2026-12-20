@@ -131,6 +131,18 @@
     "ultimo_hash": "6a5daff40d9082c6cf17cbc1b492d17303ee420fb846762a3f6fc9cb36f55ced",
     "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes"
   },
+  "ibge-municipios": {
+    "formato": "json",
+    "id": "ibge-municipios",
+    "nome": "Cadastro de municípios — API de localidades",
+    "orgao": "IBGE",
+    "registros": 5571,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "cf005d0277172793bc3c3409a926aeae307dff6a3468d75c7edf8ffb7b49cf7a",
+    "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
+  },
   "manual-antidumping_ncm": {
     "formato": "xlsx",
     "id": "manual-antidumping_ncm",
@@ -305,6 +317,18 @@
     "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
   },
+  "nfse-adesao": {
+    "formato": "xlsx",
+    "id": "nfse-adesao",
+    "nome": "Monitoramento das adesões à NFS-e Nacional",
+    "orgao": "SE/CGNFS-e",
+    "registros": 5571,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "eee8a3b86a4acca0740a6097356854bf142d5cd47a7ad39e2fa04b50bb1f2da1",
+    "url": "https://www.gov.br/nfse/pt-br/municipios/monitoramento-adesoes"
+  },
   "nfse-cindop": {
     "formato": "xlsx",
     "id": "nfse-cindop",
@@ -339,6 +363,18 @@
     "ultima_coleta": "2026-12-19",
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "e74b0be8ad204e458932efb1716225a3fb5703a84e5475ce5c4c6789d1c61b1a",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
+  },
+  "nfse-municipios": {
+    "formato": "xlsx",
+    "id": "nfse-municipios",
+    "nome": "Municípios — Anexo A da NFS-e",
+    "orgao": "SE/CGNFS-e",
+    "registros": 5570,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "238b715ab2dcc2c9e0857c44d69048e0af806b45ec8499568342de4a37f4419d",
     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
   },
   "rfb-cst-manual": {
