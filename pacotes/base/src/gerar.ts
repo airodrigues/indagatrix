@@ -186,6 +186,10 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('dere_tabela')) db.exec('CREATE INDEX dere_tabela_codigo ON dere_tabela (tabela,versao)');
     if (vistas.has('dere_campo_xml')) db.exec('CREATE INDEX dere_campo_xml_tag ON dere_campo_xml (tag,pacote)');
     if (vistas.has('dere_versao_xml')) db.exec('CREATE INDEX dere_versao_xml_data ON dere_versao_xml (data_indice,esquema)');
+    if (vistas.has('esocial_tabela')) db.exec('CREATE INDEX esocial_tabela_codigo ON esocial_tabela (tabela,edicao)');
+    if (vistas.has('esocial_item')) db.exec('CREATE INDEX esocial_item_codigo ON esocial_item (tabela,codigo,edicao)');
+    if (vistas.has('esocial_fpas')) db.exec('CREATE INDEX esocial_fpas_codigo ON esocial_fpas (codigo_fpas,edicao)');
+    if (vistas.has('esocial_relacao')) db.exec('CREATE INDEX esocial_relacao_codigo ON esocial_relacao (tabela,codigo,edicao)');
     criarReferenciasTransversais(db, vistas);
     if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
       SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d

@@ -757,6 +757,32 @@ export const dereVersaoXml=definir({nome:'dere_versao_xml',
   chave:r=>JSON.stringify([r.data_indice,r.esquema]),formas:{...origemDereFormas,data_indice:z.iso.date(),esquema:z.string().min(1),
     evento:z.union([eventoDere,z.literal('')]),producao:versaoMatrizDere,restrita:versaoMatrizDere,documentacao:versaoMatrizDere}});
 
+const origemEsocial=['edicao','tabela','url_fonte'] as const;
+const formasEsocial={edicao:z.string().min(1),tabela:digitos(2,2),url_fonte:z.url()};
+export const esocialEdicao=definir({nome:'esocial_edicao',
+  campos:['edicao','versao','nota_tecnica','revisao','titulo_fonte','sha256','url_fonte'] as const,
+  chave:r=>r.edicao,formas:{edicao:z.string().min(1),versao:z.string().min(1),nota_tecnica:z.string().regex(/^\d{2}\/\d{4}$/),
+    revisao:z.union([z.literal(''),z.iso.date()]),titulo_fonte:z.string().min(1),sha256:z.string().regex(/^[a-f0-9]{64}$/),url_fonte:z.url()}});
+export const esocialTabela=definir({nome:'esocial_tabela',
+  campos:[...origemEsocial,'titulo','colunas','notas','quantidade_linhas'] as const,
+  chave:r=>JSON.stringify([r.edicao,r.tabela]),formas:{...formasEsocial,titulo:z.string().min(1),quantidade_linhas:digitos(1,6)}});
+export const esocialItem={...definir({nome:'esocial_item',
+  campos:[...origemEsocial,'identidade','linha_fonte','tipo_registro','codigo','grupo','subgrupo','descricao','detalhe',
+    'inicio_fonte','fim_fonte','criacao_fonte','extincao_fonte','aliquota_fonte','aliquota_percentual','dados_fonte'] as const,
+  chave:r=>JSON.stringify([r.edicao,r.tabela,r.identidade]),formas:{...formasEsocial,identidade:z.string().min(1),linha_fonte:digitos(1,6),
+    tipo_registro:z.enum(['codigo','grupo','relacao']),aliquota_percentual:aliquota, dados_fonte:z.string().min(1)}}),preservarVigenciaDeclarada:true};
+export const esocialFpas=definir({nome:'esocial_fpas',
+  campos:[...origemEsocial,'chave_linha','linha_fonte','codigo_fpas','atividade','escopo','base_calculo','terceiros','codigo_terceiros',
+    'aliquota_fonte','aliquota_percentual','tipo_registro'] as const,
+  chave:r=>r.chave_linha,formas:{...formasEsocial,chave_linha:z.string().min(1),linha_fonte:digitos(1,6),codigo_fpas:digitos(3,3),
+    codigo_terceiros:digitos(4,4),aliquota_percentual:aliquota,tipo_registro:z.enum(['entidade','total','sem-entidade'])}});
+export const esocialRelacao={...definir({nome:'esocial_relacao',
+  campos:[...origemEsocial,'chave_linha','linha_fonte','tipo','codigo','tipo_relacionado','codigo_relacionado','classificacao_fonte',
+    'categoria_fonte','origem_fonte','incidencia_fonte','condicao_fonte','resultado'] as const,
+  chave:r=>JSON.stringify([r.chave_linha,r.tipo_relacionado,r.codigo_relacionado]),formas:{...formasEsocial,chave_linha:z.string().min(1),
+    linha_fonte:digitos(1,6),tipo:z.enum(['categoria','lotacao','fpas','afastamento','desligamento','tipo-valor-fgts']),
+    tipo_relacionado:z.enum(['lotacao','classificacao-tributaria','categoria']),resultado:z.enum(['','S','N'])}}),preservarVigenciaDeclarada:true};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -766,4 +792,5 @@ export const todas = [
   cteRegra, cteMensagem, cteEvento, cteCampoLeiaute, cteReferencia, cteCampoXml,
   dfeRegra, dfeMensagem, dfeEvento, dfeCampoLeiaute, dfeReferencia, dfeCampoXml,dfeEntradaXml,dfeAto,rtcErro,
   dereDocumento,dereEvento,dereCampo,dereCodtrib,dereErro,dereRegra,dereTabela,dereTabelaConteudo,dereCorrespondencia,dereCampoXml,dereEntradaXml,dereVersaoXml,
+  esocialEdicao,esocialTabela,esocialItem,esocialFpas,esocialRelacao,
 ];

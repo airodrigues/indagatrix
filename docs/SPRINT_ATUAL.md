@@ -23,7 +23,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 9 | NFS-e Nacional e NFS-e Via | validado | Codex, 20/12/2026 | 3.354 regras, 3.521 mensagens, 12.385 ocorrências XSD; 1.088/1.089 destinos de erro NFS-e e 72/72 Via, 687/687 tags e 16/16 eventos. ABRASF independente. |
 | 10 | Referências transversais de DF-e e RTC | validado | Codex, 20/12/2026 | 1.214 códigos cStat, 14.443 referências, 68 Ajustes SINIEF, 172 NTs, 300 tags RTC e 51 erros. 763/763 cStat, 134/135 tags e 50/50 erros do inventário. |
 | 11 | DeRE | validado | Codex, 20/12/2026 | 52 publicações, seis versões, 759 correspondências, 232 entradas XSD. 361/361 campos, 810/810 codTrib, 298/298 erros, 31/31 eventos e 16/16 tabelas. |
-| 12 | eSocial | pendente | — | Tabelas oficiais do leiaute. |
+| 12 | eSocial | validado | Codex, 20/12/2026 | Quatro edições S-1.3, 116 tabelas, 13.700 linhas, 508 registros FPAS e 6.444 relações. 412/412 destinos da NT 08/2026. |
 | 13 | EFD-Reinf e EFD ICMS/IPI | pendente | — | Naturezas e códigos de ajuste. |
 | 14 | DCTFWeb / MIT | pendente | — | Leiaute e esquema de importação. |
 | 15 | Catálogo, fichas, busca e SEO | pendente | — | Novas coleções, identidades, história e sitemaps. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 12 — eSocial. Conferir as tabelas oficiais F075, edição S-1.3 NT 08/2026, incluindo categorias, naturezas, FPAS, afastamentos, desligamentos, compatibilidades, datas e alíquotas publicadas. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 13 — EFD-Reinf e EFD ICMS/IPI. Conferir as tabelas de natureza de rendimentos, eventos e versões F079 e os arquivos de código de ajuste 5.1.1, genérico e por UF, F011. Identificar as 27 UFs, preservar vigências e preparar modelos manuais para fontes indisponíveis. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -139,6 +139,15 @@ Tarefa 12 — eSocial. Conferir as tabelas oficiais F075, edição S-1.3 NT 08/2
 - Biblioteca xmlschema: 229/232 entradas validadas em modo estrito, três esquemas históricos 1.0.0 com irregularidades da publicação preservadas e expansão em modo lax. As 25.450 ocorrências dos 232 esquemas coincidem em caminhos, natureza e multiplicidades. Confronto SQLite: 361/361 campos, 810/810 codTrib, 298/298 mensagens, 31/31 eventos e 16/16 tabelas da versão 1.4.0. Relatórios em `saida/tarefa11-plano4/`.
 - TDD com falha inicial pelo importador ausente. `pnpm test` → 59 arquivos, 245 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
 - Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha DeRE](fontes/dere.md), plano e sprint. Desenvolvimento, importações e testes locais. Próximo passo: Tarefa 12 — eSocial.
+
+### 20/12/2026 — Codex — Integração da Tarefa 11 e Tarefa 12
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Ambas as referências remotas em `c08b3af4cff0107640dfa883dba52b7c8dd2b0a4`. GitHub Actions desativado pela API.
+- F075 e índice oficial: quatro edições S-1.3, incluindo as três versões/revisões da NT 07/2026 e a NT 08/2026. A coleta preservou 116 índices, 13.700 linhas documentais, 508 registros FPAS e 6.444 relações, com as células originais, notas, datas, percentuais expressos e condições publicadas. A edição 08/2026 tem nove linhas da Tabela 18 com início em 01/01/2027.
+- `pnpm importar --fonte esocial-tabelas --forcar --local --dados saida/tarefa12-plano4/validacao/dados` → fonte ok, 20.772 registros. Repetição dos brutos aceitos com metadados anteriores → sem mudança, zero alterações, exclusões ou rejeições. Os cinco CSVs coincidiram byte a byte. Conferência independente das 43.136 células físicas, 45.324 posições expandidas, 2.088 linhas de vigência, 508 registros FPAS, 5.772 células de matrizes e 672 expressões condicionais sem divergências.
+- SQLite confirmou 47/47 categorias, 212/212 rubricas, 49/49 afastamentos, 49/49 desligamentos, 26/26 FPAS e 29/29 tabelas da NT 08/2026. Relatórios locais em `saida/tarefa12-plano4/conferencia-celulas.json` e `cobertura-final.json`.
+- TDD com falha inicial pelo importador ausente, além de conferência do BOM e cabeçalhos intermediários. `pnpm test` → 60 arquivos, 251 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
+- Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha eSocial](fontes/esocial.md), plano e sprint. Coleta, desenvolvimento e testes no PC local. Próximo passo: Tarefa 13 — EFD-Reinf e EFD ICMS/IPI.
 
 ## Recomendações
 

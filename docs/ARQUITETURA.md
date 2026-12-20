@@ -30,6 +30,7 @@ Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributa�
 - 2026-12-20 · NFS-e: as partições Nacional, Via e ABRASF 2.04 distinguem os padrões e os ambientes, com código de retorno alfanumérico textual e modelo numérico vazio. Os XLSX, catálogos, mensagens primárias e XSD usam a identidade documental; as tabelas municipais do Grupo 3 permanecem separadas. Ver [ficha NFS-e](fontes/nfse-documentacao.md).
 - 2026-12-20 · Referências transversais: as visões SQLite `dfe_cstat_referencia`, `dfe_cstat`, `rtc_tag_referencia` e `rtc_tag` derivam diretamente das regras, mensagens e XSD versionados, com identidade de origem e escopo documental. Atos SINIEF, índices de NTs e erros oficiais RTC possuem coleções próprias. Ver [ficha](fontes/dfe-rtc-transversal.md).
 - 2026-12-20 · DeRE: coleta documental integral do índice CGIBS com hashes conferidos; as identidades de edição, evento, codTrib, mensagem, tabela e pacote XSD preservam a revisão oficial e a proveniência. A matriz oficial de esquemas é confrontada com os ZIPs por nome e versão. Ver [ficha](fontes/dere.md).
+- 2026-12-20 · eSocial: as edições do Anexo I mantêm uma identidade própria, e as grades HTML conservam origem e extensão das células mescladas. Relações das matrizes, expressões condicionais e linhas de terceiros do FPAS usam a chave da linha documental. Ver [ficha](fontes/esocial.md).
 
 Formato: data · decisão · justificativa.
 

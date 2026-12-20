@@ -67,6 +67,7 @@
 ## Tarefa 12 — eSocial
 
 - Tabelas do leiaute oficial F075 (S-1.3 NT 08/2026, edição do arquivo a conferir). Importar as tabelas publicadas com suas chaves, datas e colunas oficiais, incluindo categorias, natureza de rubrica, FPAS, afastamento e desligamento. Preservar as relações de compatibilidade e as alíquotas somente quando publicadas; tratar o formato multilinha/mesclado e manter os índices de tabelas. Não implementar folha de pagamento ou cálculos.
+- Execução local: 29 tabelas por edição em quatro edições oficiais S-1.3, 13.700 linhas, 508 registros FPAS e 6.444 relações. Cobertura da NT 08/2026 de 47/47 categorias, 212/212 rubricas, 49/49 afastamentos, 49/49 desligamentos, 26/26 FPAS e 29/29 índices. Conferência independente das células e vigências sem divergências. Ver [ficha eSocial](../../fontes/esocial.md).
 
 ## Tarefa 13 — EFD-Reinf e EFD ICMS/IPI
 

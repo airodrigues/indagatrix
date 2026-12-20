@@ -88,6 +88,11 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `dere_entrada_xml` | `dere_entrada_xml.csv` | pacote+entrada | cgibs-dere | 232 | ambientes, versões e observações XSD |
 | `dere_campo_xml` | `dere_campo_xml.csv` | pacote+entrada+caminho+namespace+contexto | cgibs-dere | 25450 | ocorrências XSD dos 15 ZIPs |
 | `dere_versao_xml` | `dere_versao_xml.csv` | data da matriz+esquema | cgibs-dere | 66 | versões oficiais por ambiente em duas datas |
+| `esocial_edicao` | `esocial_edicao.csv` | edição | esocial-tabelas | 4 | versões, NTs, revisões e hashes |
+| `esocial_tabela` | `esocial_tabela.csv` | edição+tabela | esocial-tabelas | 116 | títulos, colunas, notas e quantidade de linhas |
+| `esocial_item` | `esocial_item.csv` | edição+tabela+identidade da linha | esocial-tabelas | 13700 | códigos, grupos, relações, vigências e células originais |
+| `esocial_fpas` | `esocial_fpas.csv` | chave de linha da Tabela 04 | esocial-tabelas | 508 | atividades, escopos, bases, terceiros e alíquotas publicadas |
+| `esocial_relacao` | `esocial_relacao.csv` | chave da linha+dimensão+código relacionado | esocial-tabelas | 6444 | compatibilidades S/N e expressões condicionais |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

@@ -113,7 +113,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | Ajustes SINIEF e NTs | F005, F034, F051, portais oficiais DF-e | V: 46 Ajustes de 2026, 22 históricos e 172 referências de NTs. [Ficha](fontes/dfe-rtc-transversal.md). |
 | 4 | RTC, códigos de erro | F185, API oficial | V: 50/50 códigos do inventário e VAL-001, consultados individualmente. A API não oferece enumeração integral. [Ficha](fontes/dfe-rtc-transversal.md). |
 | 4 | DeRE | F007, F008 | V: 52 publicações, seis versões de leiaute, 759 correspondências codTrib, 15 ZIPs XSD. Cobertura integral dos cinco catálogos da versão 1.4.0. [Ficha](fontes/dere.md). |
-| 4 | eSocial | F075 | P: 29 tabelas oficiais S-1.3 NT 08/2026 reconhecidas. |
+| 4 | eSocial | F075 e índice de documentação técnica oficial | V: 29 tabelas em quatro edições S-1.3 NT 07/2026 e NT 08/2026. Todos os 412 destinos de códigos e índices de tabelas conferidos. [Ficha](fontes/esocial.md). |
 | 4 | EFD-Reinf | F079 | P: ZIP de tabelas de 15/01/2026 obtido. |
 | 4 | EFD ICMS/IPI por UF | F011 | P: índice oficial reconhecido; arquivos das 27 UFs a localizar. |
 | 4 | DCTFWeb (MIT) | F077 | P: PDFs de leiaute e esquema JSON obtidos. |
