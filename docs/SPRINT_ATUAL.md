@@ -18,7 +18,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 4 | CT-e, CT-e OS e GTV-e | validado | Codex, 20/12/2026 | 960 regras, 984 mensagens, 48 registros de evento e 16.784 ocorrências XSD. Todos os 631 destinos cStat cobertos nos modelos; sete diferenças de nomes/escopo XML documentadas. |
 | 5 | MDF-e e BP-e | validado | Codex, 20/12/2026 | 896 regras, 1.051 mensagens, 51 ocorrências de eventos e 22.939 ocorrências XSD. Todos os 530 códigos e 598 nomes de tags encontrados. Duas dependências XSD históricas ausentes documentadas. |
 | 6 | NF3e e NFCom | validado | Codex, 20/12/2026 | 1.604 regras (836 primárias), 1.624 mensagens e 18.962 ocorrências XSD. Todos os 582 destinos cStat com mensagem; 653/654 tags, uma diferença de nome documentada. |
-| 7 | NFGas e NFAg | pendente | — | MOC, NTs e XSD. |
+| 7 | NFGas e NFAg | validado | Codex, 20/12/2026 | 1.200 regras (619 primárias), 1.200 mensagens e 8.790 ocorrências XSD. 452/452 códigos com mensagem e 623/623 tags. |
 | 8 | DC-e e NF-e ABI | pendente | — | MOC, códigos/domínios, regras e tags. |
 | 9 | NFS-e Nacional e NFS-e Via | pendente | — | Leiautes, erros, eventos e XSD, preservando Grupo 3. |
 | 10 | Referências transversais de DF-e e RTC | pendente | — | cStat, atos/NTs, tags RTC e erros oficiais. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 7 — NFGas e NFAg: regras, mensagens, eventos e tags. Começar pelos MOCs e portais SVRS reconhecidos em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md), reutilizando a extração estrutural dos XSD. As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 8 — DC-e e NF-e ABI: MOCs, códigos/domínios, regras e tags. Começar pelos portais SVRS reconhecidos em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md), incluindo MOC e Anexo I próprios de NF-e ABI. As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -96,6 +96,14 @@ Tarefa 7 — NFGas e NFAg: regras, mensagens, eventos e tags. Começar pelos MOC
 - `pnpm importar --fonte nf3e-moc,nfcom-moc,nf3e-xsd-2026-004,nf3e-xsd-2026-002,nf3e-xsd-2026-001,nf3e-xsd-2025-001,nf3e-xsd-2024-001,nf3e-xsd-2023-001,nf3e-xsd-100a,nfcom-xsd-2026-005,nfcom-xsd-2026-004,nfcom-xsd-2026-002,nfcom-xsd-2025-001,nfcom-xsd-2026-001,nfcom-xsd-2024-002,nfcom-xsd-2024-001,nfcom-xsd-2023-002,nfcom-xsd-2023-001 --forcar --local` → 18 fontes ok. Rodada dos brutos aceitos com metadados anteriores à tarefa e repetição em ordem inversa → 18 fontes sem mudança, zero rejeições, alterações ou exclusões. Confronto com 24.422 linhas CSV sem divergência. SQLite confirmou as contagens, a preservação das partições MDF-e/BP-e e a cobertura de 291/291 códigos com mensagens de cada documento, 356/356 tags NF3e e 297/298 NFCom. O nome evTributacaoSN no inventário é o nome do arquivo; o schema oficial declara evTribSN. A divergência fica registrada para a Tarefa 16 no relatório local `saida/tarefa6-plano4/cobertura-final.json`.
 - Biblioteca independente `xmlschema` abriu em modo estrito 212 entradas XSD; caminhos declarados e multiplicidades coincidentes, com 16 curingas implícitos xs:anyType discriminados. TDD com falha inicial por ausência do importador. `pnpm test` → 54 arquivos, 227 testes passaram; `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores dos Planos 1/2. As páginas do Grupo 4 serão geradas na Tarefa 15.
 - Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha NF3e/NFCom](fontes/nf3e-nfcom-moc.md), plano e sprint. Desenvolvimento, coletas e testes no PC local. Próximo passo: NFGas e NFAg.
+
+### 20/12/2026 — Codex — Integração da Tarefa 6 e Tarefa 7
+
+- Documentação da Tarefa 6 conferida. `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Ambas as referências remotas confirmadas em `32f93b1dd86f07d8b78d5afd296905a4b8f4048d`. GitHub Actions desativado pela API.
+- Reconhecidas 28 páginas dos MOCs on-line, 13 PDFs primários distintos (14 vínculos) e oito ZIPs oficiais. MOCs finais 1.00g NFGas (modelo 76) e 1.00l NFAg (modelo 75), publicados em 25/08/2026, e NTs até 2026.004 v1.02. São 1.200 regras (619 primárias), 1.200 mensagens, 18 registros de eventos, 1.056 campos de leiaute, 614 referências, 100 entradas XSD e 8.790 ocorrências. Onze continuações de páginas recompostas, dez candidatos primários ambíguos registrados na ficha. As relações SVRS preservam homologação e produção, sem publicação distinta de produção restrita localizada.
+- `pnpm importar --fonte nfgas-moc,nfag-moc,nfgas-xsd-2026-004,nfgas-xsd-2026-002,nfgas-xsd-2026-001,nfgas-xsd-100e,nfag-xsd-2026-004,nfag-xsd-2026-002,nfag-xsd-2026-001,nfag-xsd-100j --forcar --local` → dez fontes ok. Em rodada isolada com os brutos aceitos e metadados anteriores, repetição em ordem inversa → dez fontes sem mudança, zero rejeições, alterações ou exclusões. Conferidas 12.978 linhas CSV com as extrações. SQLite confirmou as contagens anteriores e a cobertura integral desta tarefa (NFGas 234/234 códigos, 330/330 tags; NFAg 218/218 códigos, 293/293 tags). Relatórios locais em `saida/tarefa7-plano4/`.
+- Biblioteca independente xmlschema abriu as 100 entradas XSD em modo estrito, com caminhos e multiplicidades declarados coincidentes e 16 curingas implícitos xs:anyType discriminados. TDD inicial falhou pela ausência dos novos modelos. `pnpm test` → 55 arquivos, 230 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
+- Atualizados DADOS, FONTES, ARQUITETURA, BUSCA-DE-FONTES, [ficha NFGas/NFAg](fontes/nfgas-nfag-moc.md), plano e sprint. Desenvolvimento, importações e testes no PC local. Próxima tarefa: DC-e e NF-e ABI.
 
 ## Recomendações
 

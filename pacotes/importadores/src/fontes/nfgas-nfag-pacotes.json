@@ -1,0 +1,74 @@
+[
+  {
+    "pacote": "nfgas-2026-004",
+    "documento": "nfgas",
+    "arquivo": "PL_NFGas_NT2026.004 RTC_1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_NT2026.004+RTC_1.02.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Nota Técnica 2026.004 RTC v1.02",
+    "hash_reconhecimento": "8658f8d416213200f28f763a13d6c93e34ccc79d6c2f6fbe5d88e68d8d1ce2c1"
+  },
+  {
+    "pacote": "nfgas-2026-002",
+    "documento": "nfgas",
+    "arquivo": "PL_NFGas_NT2026.002 RTC_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_NT2026.002+RTC_1.01.zip",
+    "publicacao": "2026-06-29",
+    "notas_tecnicas": "Schemas NT 2026.002 RTC",
+    "hash_reconhecimento": "8d751ba15135a1a755732e8492c37d0f7b44c4465af1f37438f687d1fd4d6ca2"
+  },
+  {
+    "pacote": "nfgas-2026-001",
+    "documento": "nfgas",
+    "arquivo": "PL_NFGas_1.00d_NT2026.001 RTC_VincPgto_v1.01a_Corr.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_1.00d_NT2026.001+RTC_VincPgto_v1.01a_Corr.zip",
+    "publicacao": "2026-06-03",
+    "notas_tecnicas": "Schemas NT 2026.001 RTC Vinculação Pagamento v1.01",
+    "hash_reconhecimento": "e7b286eab30f071775ea60bc734dcb7ee351582c961df362e5524131de6c6f0a"
+  },
+  {
+    "pacote": "nfgas-100e",
+    "documento": "nfgas",
+    "arquivo": "PL_NFGas_1.00e.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_1.00e.zip",
+    "publicacao": "2026-03-13",
+    "notas_tecnicas": "Pacote de Schemas NFGas 1.00e",
+    "hash_reconhecimento": "44b8b02baeb9b5492e5657b01d37a9cdd8d6d00992dd088353feab1ca83eec28"
+  },
+  {
+    "pacote": "nfag-2026-004",
+    "documento": "nfag",
+    "arquivo": "PL_NFAg_NT2026.004 RTC_1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_NT2026.004+RTC_1.02.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Nota Técnica 2026.004 RTC v1.02",
+    "hash_reconhecimento": "d154d0578e486d0dcdd7435f547106546ed4915264034bd114c10f4c9e0ddcef"
+  },
+  {
+    "pacote": "nfag-2026-002",
+    "documento": "nfag",
+    "arquivo": "PL_NFAg_NT2026.002 RTC_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_NT2026.002+RTC_1.01.zip",
+    "publicacao": "2026-06-29",
+    "notas_tecnicas": "Schema NT 2026.002 RTC",
+    "hash_reconhecimento": "1c06ccd79c2f2fbadfa8aedbc2390c4963052885f3ce7336cf9ccc8ffca6e28d"
+  },
+  {
+    "pacote": "nfag-2026-001",
+    "documento": "nfag",
+    "arquivo": "PL_NFAg_1.00e_NT2026.001 RTC_VincPgto_1.01_Corr.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_1.00e_NT2026.001+RTC_VincPgto_1.01_Corr.zip",
+    "publicacao": "2026-06-03",
+    "notas_tecnicas": "Schemas NT 2026.001 RTC Vinculação Pagamento v1.01",
+    "hash_reconhecimento": "82d2731e0e1fd1424eb1cedc07987f9a6d58069823c19f760c8b7aea03d6f52c"
+  },
+  {
+    "pacote": "nfag-100j",
+    "documento": "nfag",
+    "arquivo": "PL_NFAg_1.00j.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_1.00j.zip",
+    "publicacao": "2026-03-13",
+    "notas_tecnicas": "Pacote de Schemas NFAG 1.00j",
+    "hash_reconhecimento": "cbfa0c184db635e5fe4d156e6390163a83a247b1bc632a8bf7080201d9f09ac6"
+  }
+]

@@ -6,15 +6,22 @@ import { limpar } from '../util.ts';
 import { texto } from './nfe-moc.ts';
 import primarios from './nf3e-nfcom-primarios.json' with {type:'json'};
 
-export type DocumentoEnergiaComunicacao='nf3e'|'nfcom';
-const bases={nf3e:'https://moc.sped.fazenda.pr.gov.br/NF3e/',nfcom:'https://moc.sped.fazenda.pr.gov.br/NFCom/'};
-const edicoes={nf3e:'MOC on-line NF3e (1.00a, NT 2026.004 v1.02)',nfcom:'MOC on-line NFCom (1.00a e atualizações)'};
-const modelo=(doc:DocumentoEnergiaComunicacao)=>doc==='nf3e'?'66':'62';
+export type DocumentoEnergiaComunicacao='nf3e'|'nfcom'|'nfgas'|'nfag';
+const bases={nf3e:'https://moc.sped.fazenda.pr.gov.br/NF3e/',nfcom:'https://moc.sped.fazenda.pr.gov.br/NFCom/',
+  nfgas:'https://moc.sped.fazenda.pr.gov.br/NFGAS/',nfag:'https://moc.sped.fazenda.pr.gov.br/NFAG/'};
+const edicoes={nf3e:'MOC on-line NF3e (1.00a, NT 2026.004 v1.02)',nfcom:'MOC on-line NFCom (1.00a e atualizações)',
+  nfgas:'MOC on-line NFGas (1.00f e NT 2026.004 v1.02)',nfag:'MOC on-line NFAg (1.00k e NT 2026.004 v1.02)'};
+const modelos={nf3e:'66',nfcom:'62',nfgas:'76',nfag:'75'} as const;
+const modelo=(doc:DocumentoEnergiaComunicacao)=>modelos[doc];
 export const paginasEnergiaComunicacao={
   nf3e:['VisaoGeral','NF3eRecepcaoLote','NF3eRecepcao','NF3eRetRecepcao','NF3eConsulta','NF3eStatusServico','NFeConsultaCadastro',
     'RecepcaoEventoGeral','RecepcaoEventoCancelamento','EventosEspecificos','Leiaute','RegrasDeValidacao','DANF3E','QRCodeConsultaPublica','Contingencia','SCEE','TabelasEInformacoes','HistoricoDeImplantacao'],
   nfcom:['VisaoGeral','NFComRecepcao','NFComConsulta','NFComStatusServico','NFeConsultaCadastro','RecepcaoEventoGeral','RecepcaoEventoCancelamento',
     'EventoVinculacaoPagamento','EventoCancelamentoVinculacaoPagamento','Leiaute','RegrasDeValidacao','DANFECOM','QRCodeConsultaPublica','Contingencia','TabelasECodigos','HistoricoDeImplantacao'],
+  nfgas:['VisaoGeral','NFGasRecepcao','NFGasConsulta','NFGasStatusServico','RecepcaoEventoGeral','RecepcaoEventoCancelamento',
+    'EventosEspecificos','Leiaute','RegrasDeValidacao','DANFGas','QRCodeConsultaPublica','Contingencia','TabelasEInformacoes','HistoricoDeImplantacao'],
+  nfag:['VisaoGeral','NFAgRecepcao','NFAgConsulta','NFAgStatusServico','RecepcaoEventoGeral','RecepcaoEventoCancelamento',
+    'EventosEspecificos','Leiaute','RegrasDeValidacao','DANFAG','QRCodeConsultaPublica','Contingencia','TabelasEInformacoes','HistoricoDeImplantacao'],
 };
 const TACHADO='s,strike,del,[style*="line-through"]';
 const historicoLote=(pagina:string)=>['NF3eRecepcaoLote','NF3eRetRecepcao'].includes(pagina);
@@ -131,8 +138,8 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
           descricao:v('Descrição','Descrição/Observação'),ele:v('Ele.','Ele'),tipo:v('Tipo'),ocorrencia:v('Ocorr.','Ocor.'),tamanho:v('Tamanho','Tam.'),
           dominio:v('Domínio'),expressao:v('Exp. Reg.','Exp.Reg.'),observacao:[v('Observações'),...tachados].filter(Boolean).join('\n')}));
       } else if(cab[0]==='Tipo de Evento'&&/^\d{6}$/.test(valores[0]??'')) {
-        dfe_evento.push(dfeEvento.esquema.parse({...base,evento:valores[0],titulo:v('Descrição','Descrição Evento'),schema_fonte:'',
-          autor:v('Autor','Tipo de Autor do Evento'),meio:v('Meio','Tipo de Meio Informação'),local_evento:'',exige_documento:v('NF3e deve existir?','NFCom deve existir?'),
+        dfe_evento.push(dfeEvento.esquema.parse({...base,evento:valores[0],titulo:v('Descrição','Descrição Evento','Descrição do Evento'),schema_fonte:'',
+          autor:v('Autor','Tipo de Autor do Evento'),meio:v('Meio','Tipo de Meio Informação','Tipo de Meio de Informação'),local_evento:'',exige_documento:v('NF3e deve existir?','NFCom deve existir?','NFGAS deve existir?','NFAg deve existir?'),
           contexto:JSON.stringify(valores)}));
       }else {
         const codigo=valores[0]||`linha-${j+2}`;
@@ -149,14 +156,17 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
   return {dfe_regra,dfe_mensagem,dfe_evento,dfe_campo_leiaute,dfe_referencia};
 }
 
-export const importadoresMocEnergiaComunicacao:Importador[]=(['nf3e','nfcom'] as const).map(documento=>{
-  const url=bases[documento]+'VisaoGeral.html',docs=primarios.filter(d=>d.documento===documento);
+export function criarImportadorMocEnergiaComunicacao(documento:DocumentoEnergiaComunicacao,publicacoes:typeof primarios,urlServicos?:string):Importador {
+  const url=bases[documento]+'VisaoGeral.html',docs=publicacoes.filter(d=>d.documento===documento);
   return {id:`${documento}-moc`,nome:`MOC on-line ${documento.toUpperCase()} e publicações primárias`,orgao:'SEFAZ-PR / ENCAT / SVRS',url,formato:'json',ondeRoda:'local',
     tabelas:[dfeRegra,dfeMensagem,dfeEvento,dfeCampoLeiaute,dfeReferencia],
     async baixar(ctx){
       const paginas:Record<string,string>={},hashes:Record<string,string>={};
       for(const pagina of paginasEnergiaComunicacao[documento]){
         const b=await baixarUrl(ctx.fetch,bases[documento]+pagina+'.html',{extensao:'html'});paginas[pagina]=new TextDecoder('utf-8',{fatal:true}).decode(b.bytes);
+      }
+      if(urlServicos){
+        const b=await baixarUrl(ctx.fetch,urlServicos,{extensao:'html'});paginas.Servicos=new TextDecoder('utf-8',{fatal:true}).decode(b.bytes);
       }
       for(const doc of docs){
         const b=await baixarUrl(ctx.fetch,doc.url,{extensao:'pdf'}),hash=sha256(b.bytes);
@@ -172,6 +182,24 @@ export const importadoresMocEnergiaComunicacao:Importador[]=(['nf3e','nfcom'] as
         if(typeof paginas[pagina]!=='string')throw new Error(`página ausente: ${pagina}`);
         for(const [nome,registros] of Object.entries(extrairMocEnergiaComunicacao(documento,pagina,paginas[pagina]!)))
           (tabelas[nome]??=[]).push(...registros.map(dados=>({dados})));
+      }
+      if(urlServicos){
+        if(typeof paginas.Servicos!=='string')throw new Error('página de ambientes SVRS ausente');
+        const $=cheerio.load(paginas.Servicos);
+        const servicos=$('table').filter((_,t)=>$(t).find('tr').first().text().includes('Serviço'));
+        if(!servicos.length)throw new Error('relação de serviços SVRS ausente');
+        servicos.each((i,t)=>{
+          const ambiente=$(t).parent().prevAll('a').first().attr('name')??'';
+          if(!/Produção|Homologação|Restrita/i.test(ambiente))throw new Error('ambiente SVRS não identificado');
+          $(t).find('tr').slice(1).each((j,r)=>{
+            const v=$(r).children().map((_,c)=>texto($(c))).get();
+            if(!v[1]||!v[2]||!v[3])return;
+            tabelas.dfe_referencia!.push({dados:dfeReferencia.esquema.parse({documento,modelo:modelo(documento),variante:'',
+              edicao_fonte:'Relação de Serviços Web SVRS',tipo_edicao:'consolidacao',pagina:'Servicos',secao:ambiente,
+              linha_fonte:`t${i+1}:l${j+2}`,evento:'',situacao_documental:'publicada',url_fonte:urlServicos,tipo:'serviço por ambiente',
+              codigo:v[1],descricao:v[3],dados_fonte:JSON.stringify({ambiente,versao:v[2],url:v[3]})})});
+          });
+        });
       }
       for(const doc of docs){
         if(hashes[doc.id]!==doc.hash)throw new Error(`publicação primária não conferida: ${doc.id}`);
@@ -196,4 +224,5 @@ export const importadoresMocEnergiaComunicacao:Importador[]=(['nf3e','nfcom'] as
       return {tabelas,rejeitados:[]};
     },
   };
-});
+}
+export const importadoresMocEnergiaComunicacao:Importador[]=(['nf3e','nfcom'] as const).map(documento=>criarImportadorMocEnergiaComunicacao(documento,primarios));

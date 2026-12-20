@@ -6,13 +6,14 @@ import { lerZip } from '../util.ts';
 import { extrairCamposXsd } from './nfe-xsd.ts';
 import pacotes from './nf3e-nfcom-pacotes.json' with {type:'json'};
 
-const eventos:Record<string,string>={evCancNF3e:'110111',evCancNFCom:'110111',evVincPgto:'110300',evCancVincPgto:'110301',
+const eventos:Record<string,string>={evCancNF3e:'110111',evCancNFCom:'110111',evCancNFGas:'110111',evCancNFAg:'110111',evVincPgto:'110300',evCancVincPgto:'110301',evCancVincPGto:'110301',
   evTributacaoSN:'412140',evCancTributacaoSN:'412141'};
 const nomeEntrada=(entrada:string)=>entrada.split('/').at(-1)!.replace(/_v\d+\.\d+\.xsd$/i,'');
 
-export const importadoresXsdEnergiaComunicacao:Importador[]=pacotes.map(p=>{
-  const documento=p.documento,modelo=documento==='nf3e'?'66':'62';
-  return {id:p.pacote.replace(/^(nf3e|nfcom)-/,'$1-xsd-'),nome:`Schemas ${documento.toUpperCase()} — ${p.notas_tecnicas}`,
+const modelos:Record<string,string>={nf3e:'66',nfcom:'62',nfgas:'76',nfag:'75'};
+export function criarImportadoresXsdEnergiaComunicacao(publicacoes:typeof pacotes):Importador[]{return publicacoes.map(p=>{
+  const documento=p.documento,modelo=modelos[documento];
+  return {id:p.pacote.replace(/^([^-]+)-/,'$1-xsd-'),nome:`Schemas ${documento.toUpperCase()} — ${p.notas_tecnicas}`,
     orgao:'ENCAT / SVRS',url:p.url,formato:'zip',ondeRoda:'local',tabelas:[dfeCampoXml,dfeEntradaXml],
     async baixar(ctx){return baixarUrl(ctx.fetch,p.url,{extensao:'zip'});},
     async extrair(b){
@@ -38,4 +39,5 @@ export const importadoresXsdEnergiaComunicacao:Importador[]=pacotes.map(p=>{
       return {tabelas:{dfe_campo_xml:campos,dfe_entrada_xml:catalogo},rejeitados:[]};
     },
   };
-});
+});}
+export const importadoresXsdEnergiaComunicacao=criarImportadoresXsdEnergiaComunicacao(pacotes);

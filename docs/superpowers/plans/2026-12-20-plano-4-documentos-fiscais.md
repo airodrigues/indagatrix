@@ -42,6 +42,7 @@
 ## Tarefa 7 — NFGas e NFAg
 
 - Portais SVRS F100–F102/F110–F112. Manter as duas novas famílias de documentos independentes. Conferir versões efetivas de MOC, NTs e produção restrita quando houver publicação distinta. Importar regras oficiais e campos XML, verificar identidades e referências de cada edição.
+- Resultado validado na [ficha NFGas e NFAg](../../fontes/nfgas-nfag-moc.md): MOCs finais e consolidados, NTs primárias e oito pacotes XSD, com 452/452 códigos e 623/623 tags do inventário.
 
 ## Tarefa 8 — DC-e e NF-e ABI
 

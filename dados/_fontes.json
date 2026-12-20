@@ -834,6 +834,66 @@
     "ultimo_hash": "a4849898e2b43a8e742afeda752378a9354af334880a4485b50c777e254a0836",
     "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2026.004+RTC_1.02.zip"
   },
+  "nfag-moc": {
+    "formato": "json",
+    "id": "nfag-moc",
+    "nome": "MOC on-line NFAG e publicações primárias",
+    "orgao": "SEFAZ-PR / ENCAT / SVRS",
+    "registros": 1922,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "3a8a2b3cc8a314b4e950c5e35a2df0fa1912ca6479d1cae0895b9ee889293191",
+    "url": "https://moc.sped.fazenda.pr.gov.br/NFAG/VisaoGeral.html"
+  },
+  "nfag-xsd-100j": {
+    "formato": "zip",
+    "id": "nfag-xsd-100j",
+    "nome": "Schemas NFAG — Pacote de Schemas NFAG 1.00j",
+    "orgao": "ENCAT / SVRS",
+    "registros": 979,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "cbfa0c184db635e5fe4d156e6390163a83a247b1bc632a8bf7080201d9f09ac6",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_1.00j.zip"
+  },
+  "nfag-xsd-2026-001": {
+    "formato": "zip",
+    "id": "nfag-xsd-2026-001",
+    "nome": "Schemas NFAG — Schemas NT 2026.001 RTC Vinculação Pagamento v1.01",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1008,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "82d2731e0e1fd1424eb1cedc07987f9a6d58069823c19f760c8b7aea03d6f52c",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_1.00e_NT2026.001+RTC_VincPgto_1.01_Corr.zip"
+  },
+  "nfag-xsd-2026-002": {
+    "formato": "zip",
+    "id": "nfag-xsd-2026-002",
+    "nome": "Schemas NFAG — Schema NT 2026.002 RTC",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1030,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "1c06ccd79c2f2fbadfa8aedbc2390c4963052885f3ce7336cf9ccc8ffca6e28d",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_NT2026.002+RTC_1.01.zip"
+  },
+  "nfag-xsd-2026-004": {
+    "formato": "zip",
+    "id": "nfag-xsd-2026-004",
+    "nome": "Schemas NFAG — Nota Técnica 2026.004 RTC v1.02",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1072,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "d154d0578e486d0dcdd7435f547106546ed4915264034bd114c10f4c9e0ddcef",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFAG/DownloadArquivoEstatico/?sistema=NFAG&tipoArquivo=2&nomeArquivo=PL_NFAg_NT2026.004+RTC_1.02.zip"
+  },
   "nfcom-moc": {
     "formato": "json",
     "id": "nfcom-moc",
@@ -1073,6 +1133,66 @@
     "ultima_mudanca": "2026-12-20",
     "ultimo_hash": "47816c411efac8b585e98d2f7526e9ccf30c96aa4824599f3684270adaf5f25b",
     "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=2&nomeArquivo=PL_010i_v1.02.zip"
+  },
+  "nfgas-moc": {
+    "formato": "json",
+    "id": "nfgas-moc",
+    "nome": "MOC on-line NFGAS e publicações primárias",
+    "orgao": "SEFAZ-PR / ENCAT / SVRS",
+    "registros": 2166,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "d2f447809befb759d9ff192afad6951e819e3ea6b6660dc6f9ed6f42bc61ff8a",
+    "url": "https://moc.sped.fazenda.pr.gov.br/NFGAS/VisaoGeral.html"
+  },
+  "nfgas-xsd-100e": {
+    "formato": "zip",
+    "id": "nfgas-xsd-100e",
+    "nome": "Schemas NFGAS — Pacote de Schemas NFGas 1.00e",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1147,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "44b8b02baeb9b5492e5657b01d37a9cdd8d6d00992dd088353feab1ca83eec28",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_1.00e.zip"
+  },
+  "nfgas-xsd-2026-001": {
+    "formato": "zip",
+    "id": "nfgas-xsd-2026-001",
+    "nome": "Schemas NFGAS — Schemas NT 2026.001 RTC Vinculação Pagamento v1.01",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1176,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "e7b286eab30f071775ea60bc734dcb7ee351582c961df362e5524131de6c6f0a",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_1.00d_NT2026.001+RTC_VincPgto_v1.01a_Corr.zip"
+  },
+  "nfgas-xsd-2026-002": {
+    "formato": "zip",
+    "id": "nfgas-xsd-2026-002",
+    "nome": "Schemas NFGAS — Schemas NT 2026.002 RTC",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1224,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "8d751ba15135a1a755732e8492c37d0f7b44c4465af1f37438f687d1fd4d6ca2",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_NT2026.002+RTC_1.01.zip"
+  },
+  "nfgas-xsd-2026-004": {
+    "formato": "zip",
+    "id": "nfgas-xsd-2026-004",
+    "nome": "Schemas NFGAS — Nota Técnica 2026.004 RTC v1.02",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1254,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "8658f8d416213200f28f763a13d6c93e34ccc79d6c2f6fbe5d88e68d8d1ce2c1",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_NT2026.004+RTC_1.02.zip"
   },
   "nfse-adesao": {
     "formato": "xlsx",
