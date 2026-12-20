@@ -45,6 +45,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | camara-rat | cnae_rat | V (Anexo V consolidado, 1.332 subclasses vigentes) | qualquer | [ficha RAT e NR-04](fontes/cnae-rat-risco.md) |
 | manual-cnae-rat-2010 | cnae_rat | V (Anexo V, Decreto 6.957/2009, 1.301 redações encerradas) | qualquer | [ficha RAT e NR-04](fontes/cnae-rat-risco.md) |
 | manual-cnae-nr04 | cnae_grau_risco | V (NR-04, 673 classes e GRs) | qualquer | [ficha RAT e NR-04](fontes/cnae-rat-risco.md) |
+| mte-cbo | cbo, cbo_sinonimo | V (seis CSVs, 3.574 códigos hierárquicos e 7.778 sinônimos) | qualquer | [ficha CBO](fontes/mte-cbo.md) |
 
 Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
@@ -96,7 +97,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | ISS por município | F127, F128, F193 | V: 1.919.368 linhas importadas e conferidas em 5.341 municípios; 230 sem linha nacional. F193 é a API de parâmetros municipais. Ver [ficha ISSQN](fontes/nfse-iss.md). |
 | 3 | Códigos municipais e CNAE × LC 116 por cidade | F033, F133, F134, F138–F141, F175–F183, F190, F192 | V (quatro municípios prioritários, 3.176 registros e 10.246 correlações); P (CNAE × ISS SP, CTISS × CTN BH, alíquotas Salvador e demais cidades); ver [ficha](fontes/servicos-municipais.md) |
 | 3 | CNAE | F044, API IBGE de CNAE | V: CNAE 2.0 e Subclasses 2.3, 2.398 códigos dos cinco níveis confirmados na publicação oficial; F044 substituído pela API. Ver [ficha](fontes/ibge-cnae.md). |
-| 3 | CBO | F195 | V no reconhecimento: seis CSVs oficiais, 2.694 ocupações e 7.778 linhas de sinônimos |
+| 3 | CBO | F195 | V: seis CSVs oficiais, 2.694 ocupações e 7.778 sinônimos importados, filiação conferida. Ver [ficha CBO](fontes/mte-cbo.md). |
 | 3 | Natureza jurídica | F198 | ✗ CONCLA (403) |
 | 3 | RAT / grau de risco | F199, Câmara e MTE | V: Anexo V (1.332 vigentes e 1.301 históricos) e NR-04 (673 classes), validados em 20/12/2026. Ver [ficha](fontes/cnae-rat-risco.md). |
 | 4 | Rejeições e regras de validação | F106 (NF-e, HTML do MOC de 1,2 MB), F054, F066, F069, F088, F098, F100, F103, F109, F110, F113, F170 | P |

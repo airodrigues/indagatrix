@@ -149,6 +149,8 @@ export function gerarBase(o: OpcoesBase): void {
         LEFT JOIN cnae_grau_risco_vigente g ON g.codigo = CASE WHEN c.nivel = 'classe' THEN c.codigo ELSE p.codigo END
         WHERE c.nivel IN ('classe', 'subclasse');`);
     }
+    if (vistas.has('cbo')) db.exec('CREATE INDEX cbo_pai ON cbo (pai)');
+    if (vistas.has('cbo_sinonimo')) db.exec('CREATE INDEX cbo_sinonimo_codigo ON cbo_sinonimo (codigo)');
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

@@ -535,10 +535,26 @@ export const cnaeGrauRisco = {
   preservarVigenciaDeclarada: true,
 };
 
+export const cbo = definir({
+  nome: 'cbo',
+  campos: ['codigo', 'codigo_formatado', 'nivel', 'pai', 'titulo', 'versao_fonte', 'url_fonte', 'url_ato'] as const,
+  chave: r => r.codigo,
+  formas: { codigo: z.string().regex(/^(?:\d{1,4}|\d{6})$/), codigo_formatado: z.string().min(1),
+    nivel: z.enum(['grande-grupo', 'subgrupo-principal', 'subgrupo', 'familia', 'ocupacao']), pai: z.string().regex(/^\d{0,4}$/),
+    titulo: z.string().min(1), versao_fonte: z.literal('2002'), url_fonte: z.url(), url_ato: z.url() },
+});
+
+/** Um mesmo título pode ser sinônimo de mais de uma ocupação oficial. */
+export const cboSinonimo = definir({
+  nome: 'cbo_sinonimo', campos: ['codigo', 'titulo', 'versao_fonte', 'url_fonte', 'url_ato'] as const,
+  chave: r => `${r.codigo}+${encodeURIComponent(r.titulo)}`,
+  formas: { codigo: digitos(6, 6), titulo: z.string().min(1), versao_fonte: z.literal('2002'), url_fonte: z.url(), url_ato: z.url() },
+});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo,
 ];

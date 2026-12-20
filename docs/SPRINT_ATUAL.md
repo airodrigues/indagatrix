@@ -22,7 +22,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 | 8 | Códigos de serviço municipais e CTISS | validado | Codex, 20/12/2026 | 3.176 registros de SP, Rio, BH e Salvador; 10.246 correlações; complementos de fontes pendentes registrados. |
 | 9 | CNAE | validado | Codex, 20/12/2026 | CNAE 2.0/Subclasses 2.3, 2.398 códigos dos cinco níveis, 4.568 notas, 17.282 descritores oficiais; 1.332 subclasses e 87 divisões do inventário conferidas. |
 | 10 | RAT e grau de risco | validado | Codex, 20/12/2026 | 1.332 alíquotas RAT vigentes, 1.301 históricas e GR de 673 classes; vínculos CNAE conferidos. |
-| 11 | CBO 2002 | pendente | — | Arquivos oficiais, famílias e sinônimos. |
+| 11 | CBO 2002 | validado | Codex, 20/12/2026 | 2.694 ocupações, 880 categorias hierárquicas e 7.778 relações de sinônimos; 2.690 destinos do inventário conferidos. |
 | 12 | Natureza jurídica | pendente | — | Tabela CONCLA/IBGE. |
 | 13 | Catálogo, fichas, busca e SEO | pendente | — | Reutilizar o design aprovado. |
 | 14 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Incluir Grupo 3, preservar ausências anteriores. |
@@ -30,7 +30,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 
 ## Próximo passo
 
-Tarefa 11 — CBO 2002. Importar os arquivos oficiais do Ministério do Trabalho e Emprego, com ocupações, sinônimos, filiação e grupos hierárquicos, conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
+Tarefa 12 — Natureza jurídica. Obter a tabela oficial CONCLA/IBGE vigente, identificar as versões e conferir os 92 destinos do inventário, conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
 A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no-codex-cloud). Conferir o estado da branch antes de iniciar; a cobertura que exige o inventário privado permanece pendente de conferência no PC.
 
@@ -51,6 +51,7 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - ISS: importadas 1.919.368 linhas, 856 intervalos invertidos, 18.983 alíquotas vazias e 33 grupos com redações simultaneamente vigentes (32 com alíquotas distintas em 20/12/2026). A reserva oficial para os 230 municípios sem registro permanece sem preenchimento. A apresentação e os orçamentos do site ficam nas Tarefas 13 e 14. Ver [ficha ISSQN](fontes/nfse-iss.md).
 - Códigos municipais: fontes prioritárias importadas. Restam consolidar as alterações da IN 10/2017 (CNAE × ISS SP), obter a planilha CTISS × CTN de BH, conferir alíquotas de Salvador e eventuais atos Rio posteriores ao anexo disponível. Os modelos de transcrição e a documentação estão na [ficha de serviços municipais](fontes/servicos-municipais.md). Outras cidades permanecem candidatas condicionadas à validação de atos. Cobertura de destinos municipais nas Tarefas 13–14.
 - CNAE: cinco níveis confirmados na publicação oficial e API, com 1.332 subclasses e 87 divisões correspondentes a todos os destinos do inventário. As quatro rotas auxiliares estão identificadas na [ficha CNAE](fontes/ibge-cnae.md). RAT e GR do Anexo V e NR-04 foram conferidos e importados; a revisão de graus NR-04 encontra-se em tramitação oficial. Natureza jurídica exige fonte oficial consolidada e vigente na tarefa própria.
+- CBO: os 2.690 códigos de ocupação do inventário foram encontrados nos seis CSVs oficiais. Há quatro ocupações adicionais (`223525`, `223530`, `223535`, `241210`). Os CSVs não informam datas de vigência individuais. Fichas e cobertura web nas Tarefas 13–14. Ver [ficha CBO](fontes/mte-cbo.md).
 - As diferenças deste reconhecimento preliminar não entram ainda no relatório global. A Tarefa 14 apurará cobertura contra dados oficiais e fichas efetivamente geradas.
 
 ## Registro de sessões
@@ -140,6 +141,14 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - TDD: falha inicial dos testes de importador e da visão SQLite. Quatro testes novos passaram, envolvendo alíquotas de 1–3, GR de 1–4, vigências, ausência de vínculo, associação por classe/subclasse e preservação de histórico. `pnpm importar --fonte 'camara-rat,manual-cnae-rat-2010,manual-cnae-nr04' --local` → exit 0; repetição com `--forcar` → sem mudança. Coleta offline `camara-rat` → cinco registros, exit 0.
 - `pnpm test` → 181 testes em 44 arquivos, todos passaram; `pnpm verificar`, `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck`, `pnpm modelos` (22 modelos, dois novos) e `pnpm base` → exit 0. SQLite: 2.633 redações RAT, 1.332 RAT vigentes, 673 GR vigentes e 2.005 identidades na visão CNAE. Zero subclasses sem correspondência, zero duplicatas e zero alíquotas RAT atribuídas a classes; `PRAGMA quick_check` = `ok`. Todos os 1.301 percentuais históricos confirmados por leitura textual independente do PDF.
 - Atualizados dados, fontes, modelos, especificação, ficha da fonte, erros e esta sprint. Tarefa 10 desenvolvida e validada localmente no PC; commit da tarefa na `plano-3`. Próximo passo: Tarefa 11. Rotas e cobertura web ficam nas Tarefas 13–14.
+
+### 20/12/2026 — Codex — Integração e Tarefa 11
+
+- A sincronização da Tarefa 10 foi realizada por solicitação anterior do usuário. `git ls-remote --heads origin main plano-3` confirmou ambas as branches no commit `283a9da7d16d8119e271ebdca27e8b47689620cb`. GitHub Actions permanece desativado e Cloudflare adiada.
+- Reconhecidos os seis CSVs oficiais do MTE em Windows-1252, com hashes idênticos aos da Tarefa 1, e a Portaria Consolidada MTE nº 1/2025, arts. 62–67. Importados 10 grandes grupos, 49 subgrupos principais, 195 subgrupos, 626 famílias, 2.694 ocupações e 7.778 relações de sinônimos. Preservados dois subgrupos e duas famílias sem filhos e quatro títulos de sinônimos compartilhados por ocupações distintas. Os CSVs não informam vigências individuais. O inventário possui 2.690 ocupações, todas encontradas, e a fonte oficial possui quatro adicionais. Ver [ficha CBO](fontes/mte-cbo.md).
+- TDD: falha inicial por ausência do importador, seguida de seis testes aprovados. `pnpm importar --fonte mte-cbo --local` → 3.574 classificações, 7.778 sinônimos, zero rejeitados; repetição com `--forcar` → sem mudança. `pnpm importar --fonte mte-cbo --offline --local --dados .brutos/reconhecimento-cbo/dados-teste` → 20 classificações, seis sinônimos, exit 0.
+- `pnpm test` → 187 testes em 45 arquivos, todos passaram. `pnpm verificar`, `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` e `pnpm base` → exit 0. Conferência independente com os CSVs oficiais: 124.242 comparações de campos e controles, zero diferenças. SQLite: 3.574 classificações vigentes, 7.778 sinônimos ligados a 1.865 ocupações, zero órfãos e duplicatas; `PRAGMA quick_check` = `ok`.
+- Atualizados dados, fontes, busca de fontes, reconhecimento, especificação, erros, ficha CBO e esta sprint. Tarefa 11 validada no PC e registrada em commit local na `plano-3`. Próximo passo: Tarefa 12. As fichas, rotas e cobertura web ficam nas Tarefas 13–14.
 
 ## Recomendações
 

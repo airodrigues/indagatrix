@@ -414,6 +414,18 @@
     "ultimo_hash": "99c9ca66b58223d7c32af4079ee9443b5b6a172a18643017bb7ed9d75d2cf5b8",
     "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/arquivos/nbs2-0.csv/@@download/file"
   },
+  "mte-cbo": {
+    "formato": "json",
+    "id": "mte-cbo",
+    "nome": "Classificação Brasileira de Ocupações — CBO 2002",
+    "orgao": "Ministério do Trabalho e Emprego",
+    "registros": 11352,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "98356dd6f28ac0fe190cf6420b810cd63be14297b21efe9d899d4051a3463b7f",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/downloads"
+  },
   "nfe-cclasstribis": {
     "formato": "xlsx",
     "id": "nfe-cclasstribis",

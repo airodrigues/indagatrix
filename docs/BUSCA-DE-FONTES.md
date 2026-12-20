@@ -56,9 +56,10 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 | — | CNAE | — | — | CNAE 2.0/Subclasses 2.3 confirmadas, 2.398 códigos importados, notas e descritores da API oficial. Ver [ficha CNAE](fontes/ibge-cnae.md). |
 | 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |
 | — | RAT e grau de risco | — | — | Anexo V consolidado da Câmara e histórico do Decreto 6.957/2009, NR-04 vigente do MTE, todos importados. Acompanhar a revisão oficial do Anexo I da NR-04. Ver [ficha RAT e NR-04](fontes/cnae-rat-risco.md). |
+| — | CBO 2002 | — | — | Seis CSVs do MTE importados e confrontados com inventário. Ver [ficha CBO](fontes/mte-cbo.md). |
 | 🟡 | Códigos de serviço municipais | CNAE × ISS (SP), CTISS × CTN (BH), alíquotas de Salvador e eventuais novas edições Rio; atos das cidades adicionais | associação expressa, alíquota e vigência | [Fontes municipais reconhecidas](fontes/servicos-municipais.md) |
 
-ISSQN nacional importado e validado; a reserva para 230 municípios aguarda atos locais oficiais. Ver [ficha ISSQN](fontes/nfse-iss.md). Os seis CSVs CBO do MTE já foram obtidos para a tarefa correspondente. Ver [reconhecimento inicial e medidas](fontes/reconhecimento-plano-3.md).
+ISSQN nacional importado e validado; a reserva para 230 municípios aguarda atos locais oficiais. Ver [ficha ISSQN](fontes/nfse-iss.md) e [reconhecimento inicial e medidas](fontes/reconhecimento-plano-3.md).
 
 ## Grupo 4 — Documentos fiscais (plano 4)
 
