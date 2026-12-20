@@ -66,6 +66,31 @@ export const cfop = definir({
   },
 });
 
+/** A publicação original e os atos de alteração distinguem cada redação da lista legal. */
+export const lc116 = definir({
+  nome: 'lc116',
+  campos: ['codigo', 'codigo_fonte', 'nivel', 'pai', 'descricao', 'descricao_consolidada', 'inicio', 'nota', 'url_fonte', 'ato_fim', 'url_fim'] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: {
+    codigo: z.string().regex(/^\d{2}(?:\.\d{2})?$/),
+    codigo_fonte: z.string().regex(/^\d{1,2}(?:\.\d{2})?$/),
+    nivel: z.enum(['item', 'subitem']),
+    pai: z.string().regex(/^(?:\d{2})?$/),
+    descricao: z.string().min(1), inicio: z.iso.date(),
+  },
+});
+
+/** Proposições vetadas são referências documentais e nunca redações da lista em vigor. */
+export const lc116Veto = definir({
+  nome: 'lc116_veto',
+  campos: ['codigo', 'codigo_fonte', 'pai', 'marcador', 'descricao_proposta', 'publicacao', 'url_fonte'] as const,
+  chave: (r) => r.codigo,
+  formas: {
+    codigo: z.string().regex(/^\d{2}\.\d{2}$/), codigo_fonte: z.string().regex(/^\d{1,2}\.\d{2}$/),
+    pai: digitos(2, 2), marcador: z.literal('(VETADO)'), descricao_proposta: z.string().min(1), publicacao: z.iso.date(),
+  },
+});
+
 const sistemasCst = z.enum(['icms', 'csosn', 'ipi', 'pis', 'cofins', 'ibs-cbs']);
 const arquivoCst = (sistema: string) => `cst-${sistemasCst.parse(sistema)}.csv`;
 
@@ -346,5 +371,5 @@ export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto,
 ];

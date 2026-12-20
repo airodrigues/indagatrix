@@ -79,7 +79,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 2 | cBenef | F048 e sete portais estaduais | V para DF, ES, GO, PR, RS, SC e SP (2.838 códigos distintos). RJ sem fonte, bloqueio de acesso. Ver [ficha cBenef](fontes/cbenef.md). |
 | 2 | cCredPres | F058 | V (13 códigos e 26 pares por tributo importados e validados) |
 | 2 | Imposto Seletivo 2027 | F045, Lei 15.588/2026, IT 2026.004 | V (83 parâmetros legais, 149 produtos/EXTIPI, 5 CST e 39 classificações; efeitos a partir de 02/02/2027) |
-| 3 | LC 116 | F084 | ✗ Planalto (ECONNRESET em 19/12/2026); buscar o texto legal oficial consolidado na Tarefa 2 |
+| 3 | LC 116 | F084, Câmara dos Deputados (texto original, consolidado, LC 157/2016, LC 183/2021, veto e LC 214) | V: 248 redações legais e cinco vetos documentais importados. Planalto havia retornado ECONNRESET; ver [ficha LC 116](fontes/camara-lc116.md). |
 | 3 | NBS | F167, F016 | P (normativos MDIC localizados; Anexo B da NFS-e reconhecido; falta validar a nomenclatura consolidada e notas) |
 | 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | V no reconhecimento: Anexo VIII v01.02.00, 1.611 linhas preenchidas; validação detalhada na Tarefa 5 |
 | 3 | cTribNac | F016 (produção), F068 e F191 | V no reconhecimento: Anexo B v1.01, 338 códigos distintos, correspondência integral com inventário normalizado |

@@ -23,6 +23,18 @@
     "ultimo_hash": "0da41e1d94ddacff0370e1e92a20636cc23eb47f86cd6aefe7cf53c96dcf1415",
     "url": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-normaatualizada-pl.html"
   },
+  "camara-lc116": {
+    "formato": "json",
+    "id": "camara-lc116",
+    "nome": "LC 116/2003 — lista anexa e redações",
+    "orgao": "Câmara dos Deputados",
+    "registros": 253,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "7852184bfbce0142034bfbaf11bb8a2dc2ba5bd33ff3b9687a3e2517e70d8187",
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2003/leicomplementar-116-31-julho-2003-492028-normaatualizada-pl.html"
+  },
   "camara-lc214-anexos": {
     "formato": "html",
     "id": "camara-lc214-anexos",

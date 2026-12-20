@@ -49,7 +49,6 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🔴 | LC 116 | Texto consolidado da lista anexa e atos de alteração | item, subitem, descrição, vigência | Planalto (F084, ECONNRESET); Câmara dos Deputados como alternativa oficial |
 | 🔴 | NBS 2.0 | Tabela consolidada da NBS e notas explicativas | código, hierarquia, descrição, notas, atos de 2026 | MDIC (F167, página normativa obtida), com Anexo B da NFS-e reconhecido como complemento |
 | 🔴 | CNAE | Confirmação da versão e atos da estrutura da API | versão da CNAE, alterações, vigência | CONCLA; API IBGE já obtida com 1.332 subclasses distintas |
 | 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |

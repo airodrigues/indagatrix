@@ -13,7 +13,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 | # | Tarefa | Estado | Agente / data | Notas |
 |---|---|---|---|---|
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 19/12/2026 | Plano detalhado, inventário, fontes e medições iniciais de ISS, NFS-e, CNAE e CBO. |
-| 2 | Lista de serviços da LC 116 | pendente | — | Texto consolidado oficial e atos. |
+| 2 | Lista de serviços da LC 116 | validado | Codex, 19/12/2026 | 248 redações legais (40 itens, 200 subitens vigentes, 8 encerradas) e cinco vetos documentais; 6 testes novos. |
 | 3 | NBS 2.0 | pendente | — | Hierarquia, notas e confronto com Anexo B. |
 | 4 | cTribNac da NFS-e Nacional | pendente | — | Anexo B de produção. |
 | 5 | Correlação LC 116, NBS, cIndOp e cClassTrib | pendente | — | Anexo VIII e relações NBS da LC 214. |
@@ -30,7 +30,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 
 ## Próximo passo
 
-Tarefa 2 — Lista de serviços da LC 116. Localizar o texto legal consolidado oficial e os atos de alteração (Planalto retornou `ECONNRESET` na Tarefa 1); confrontar com a lista técnica da NFS-e. Seguir o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md), com o reconhecimento detalhado e o importador a desenvolver.
+Tarefa 3 — NBS 2.0. Reconhecer a publicação oficial do MDIC e as alterações de setembro de 2026, com hierarquia e notas explicativas; confrontar com a lista técnica do Anexo B da NFS-e, seguindo o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
 ## Pendências preservadas dos planos anteriores
 
@@ -41,7 +41,7 @@ Tarefa 2 — Lista de serviços da LC 116. Localizar o texto legal consolidado o
 
 ## Pendências do Plano 3
 
-- LC 116: texto legal consolidado e alterações ainda sem arquivo reconhecido. Planalto retornou `ECONNRESET` em 19/12/2026.
+- LC 116: texto legal e atos obtidos na Câmara. Os 200 subitens vigentes coincidem com os destinos do inventário. O código técnico `99.01` da NFS-e fica separado da lista legal. As fichas serão implementadas na Tarefa 13. Ver [ficha da fonte](fontes/camara-lc116.md).
 - NBS: o Anexo B de produção está disponível; três códigos do inventário faltam na aba NBS (`104022900`, `104032900`, `109044000`) e o marcador `999999999` requer análise. Confirmar a nomenclatura e notas oficiais MDIC e as resoluções de setembro de 2026, antes de definir a cobertura definitiva. Nenhuma exclusão aprovada.
 - Municípios: API IBGE com 5.571 IDs; Anexo A com 5.570, sem Boa Esperança do Norte (`5101837`). A planilha de adesão tem 13 grafias sem associação nominal inequívoca, pendentes de conferência oficial. O ZIP nacional contém 5.341 IDs com registros, faltam 230 municípios (204 conveniados ativos, 26 não ativos). Modelo de reserva na Tarefa 7.
 - ISS: 1.919.368 linhas confirmadas, 856 intervalos invertidos e 33 grupos com redações simultaneamente vigentes (32 com alíquotas distintas em 19/12/2026). Preservar as divergências do documento, sem eleger uma taxa. Medir importação, partições e tamanho real do site no decorrer do plano.
@@ -59,6 +59,14 @@ Tarefa 2 — Lista de serviços da LC 116. Localizar o texto legal consolidado o
 - ISS: confronto dos 26 CSVs com o TXT consolidado confirmou as 1.919.368 linhas sem divergências. A chave candidata por município, serviço, incidência e início é única nessa extração; conflitos e intervalos invertidos registrados. Confronto com a API IBGE confirmou 230 municípios sem linha no ZIP e 13 variantes de grafia na planilha de adesão, pendentes de associação oficial.
 - `pnpm test` → exit 0, 35 arquivos/135 testes; `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. `pnpm cobertura` sobre o build real do fechamento anterior → exit 1 esperado, relatório idêntico byte a byte ao do Plano 2 com 1.158 ausências sem exclusão aprovada. Como esta tarefa altera somente documentação, não foi necessário novo build nem Playwright.
 - Atualizados `AGENTS.md`, `INDEX.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, spec, registro de erros, o reconhecimento, o plano e esta sprint. Todas as pendências dos planos anteriores permanecem abertas; nenhuma alteração de dados, cobertura ou infraestrutura hospedada. Próximo passo: Tarefa 2.
+
+### 19/12/2026 — Codex — Tarefa 2
+
+- Reconhecidos os seis documentos oficiais da Câmara: publicação original e compilação da LC 116, alterações pelas LC 157/2016 e 183/2021, Mensagem de veto nº 362/2003 e art. 543, IV da LC 214. Confirmadas as vigências de publicação e a revogação programada para 01/01/2033. As oito redações substituídas em 2016 terminam em 29/12/2016; seis subitens foram acrescidos em 2016 e um em 2021. Preservadas duas diferenças de transcrição do consolidado, e remissões a ADIs sem inferência de efeito. Ver [ficha LC 116](fontes/camara-lc116.md).
+- TDD: o teste dirigido falhou na ausência do importador e o teste de remissão legislativa desconhecida reproduziu aceitação indevida; seis testes passaram após a implementação. `pnpm test` → exit 0, 36 arquivos/141 testes; `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0.
+- `pnpm importar --fonte camara-lc116 --local` → 248 redações legais e cinco vetos documentais incluídos, sem rejeições. Repetido com `--forcar` → sem mudança. `pnpm base` → exit 0; `node saida/auditar-plano3-t2.mjs` → exit 0, seis hashes individuais, 1.994 comparações independentes dos arquivos e do SQLite sem divergências. 240 linhas legais vigentes (40 itens e 200 subitens), oito encerradas, zero intervalos invertidos e zero chaves vigentes duplicadas; cinco vetos em tabela própria. `PRAGMA quick_check` → `ok`. Os 200 destinos de subitem correspondem integralmente ao inventário, e o Anexo B contém ainda o código técnico `99.01`.
+- `pnpm cobertura` no build do fechamento do Plano 2 → exit 1 esperado, relatório idêntico ao anterior, 1.158 ausentes sem exclusão aprovada. Os registros em `_fontes.json` e diffs de atualização anteriores foram conferidos individualmente (nenhum modificado). As fichas e a cobertura do Grupo 3 ficam nas Tarefas 13 e 14.
+- Atualizados os dois CSVs, metadados, atualização do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, spec, registro de erros, ficha LC 116 e sprint. Nenhuma execução de CI remota ou publicação. Próximo passo: Tarefa 3.
 
 ## Recomendações
 

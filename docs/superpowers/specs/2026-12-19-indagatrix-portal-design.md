@@ -273,7 +273,7 @@ O usuário aprovou a inclusão de cCredPres e Imposto Seletivo 2027 no Plano 2 e
 ### Grupo 3 — Serviços e atividades
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |
 |---|---|---|---|---|
-| LC 116 (itens) | 215 | LC 116/2003, lista anexa (Planalto) | C | 2 |
+| LC 116 (itens) | 215 | Câmara dos Deputados: lista anexa e redações da LC 116/2003, 200 subitens vigentes e 40 itens; cinco vetos documentais separados | V | 2 |
 | NBS | 948 | NBS (MDIC) + correlação NBS↔cClassTrib (NFS-e) | P | 1–2 |
 | cTribNac | 338 | Anexo B v1.01 da NFS-e Nacional (produção, 338 códigos distintos reconhecidos) | V | 1 |
 | ISS por município | 5.602 | **Alíquotas de ISSQN da NFS-e Nacional** (`gov.br/nfse/pt-br/biblioteca/aliquotas`; V: extração de 03/09/2026, zip de 26 CSVs + TXT único). Medidos 1.919.368 registros e **5.341 municípios com registro (26 UFs, sem DF)**. A extração tem 333 serviços e 160.779 linhas com término informado. Pelo cadastro oficial IBGE de 5.571 municípios, há 230 IDs sem registro (26 com convênio não ativo e 204 ativos no cadastro de adesão de 24/11/2026, Brasília inclusive). Para esses, mostrar situação da fonte e adesão, com **planilha manual** de reserva. Particionar por UF; identidade candidata única na extração por município, serviço, incidência e início. Preservar intervalos invertidos e conflitos de vigência como inconsistências explícitas. Medições e formato no [reconhecimento do Plano 3](../../fontes/reconhecimento-plano-3.md). | V | 1 |
