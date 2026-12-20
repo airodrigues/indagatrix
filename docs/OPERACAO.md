@@ -8,7 +8,8 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 
 | Item | Estado |
 |---|---|
-| Repositório GitHub privado | criado (19/12/2026): `airodrigues/indagatrix`, `main` padrão, `plano-1` enviada |
+| Repositório GitHub privado | `airodrigues/indagatrix`, `main` padrão; `main` e `plano-3` sincronizadas até a Tarefa 6 do Plano 3 |
+| Codex Cloud | ambiente privado `indagatrix` publicado e validado em 19/12/2026, restrito ao repositório e a domínios oficiais selecionados |
 | Cloudflare Workers Paid | assinado (informado pelo usuário em 19/12/2026) |
 | Bucket R2 `indagatrix-brutos` | criado (19/12/2026); acesso r2.dev desativado e sem domínios personalizados, conferidos pela API |
 | Segredos no GitHub | `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET` e `R2_ENDPOINT` cadastrados com autorização; faltam `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY` |
@@ -35,7 +36,7 @@ Na raiz do repositório, com Node e pnpm do projeto:
 ## Retomada no Codex Cloud
 
 - Repositório privado `airodrigues/indagatrix`, branch de trabalho `plano-3`. Escolha essa branch para continuar a Tarefa 7 do Plano 3.
-- Ambiente Linux, Node 26 e `pnpm@12.18.0` (conforme `package.json`). Instale com `pnpm install --frozen-lockfile`; execute `pnpm test` e `pnpm verificar` no ambiente de desenvolvimento.
+- Ambiente Linux `indagatrix`, disponível no seletor de localização do Codex Cloud, inclusive pelo Android. O script salvo instala Node 26.15.1 e `pnpm@12.18.0` (conforme `package.json`). Em cada shell, ative-os com `export PATH="/workspace/.indagatrix/tools/node_modules/.bin:$PATH"` antes dos comandos. Instale com `pnpm install --frozen-lockfile` quando necessário; execute `pnpm test` e `pnpm verificar` no ambiente de desenvolvimento. Sincronize pelo avanço direto de `plano-3` com a árvore limpa, conforme a instrução de início do ambiente.
 - `Fontes/`, `inventario/`, `.brutos/` e `saida/` são locais e não serão transferidos pelo Git. Obtenha os arquivos oficiais necessários pelos endereços versionados nas fichas de fontes e confira os hashes disponíveis. Preserve as 1.158 ausências anteriores; a cobertura real contra o inventário privado só pode ser conferida no PC.
 - GitHub Actions permanece desativado. O ambiente não precisa de credenciais Cloudflare ou R2 para o desenvolvimento. A publicação permanece adiada.
 
