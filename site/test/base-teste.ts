@@ -96,6 +96,7 @@ export function gerarBaseTeste(): string {
   op('lc214_relacao', 'lc214_relacao', [
     { ...ctl('000001+1+22030000', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', codigo: '22030000', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Cerveja', permissao: 'PERMITIDO', condicao: 'Condição de teste' },
     { ...ctl('000001+1+99999999', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', codigo: '99999999', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Código ausente', permissao: 'VEDADO' },
+    { ...ctl('000001+1+101011100', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NBS', codigo: '101011100', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Serviço de teste', permissao: 'PERMITIDO' },
   ]);
   op('is_ncm', 'is_ncm', [
     { ...ctl('22030000++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02' }), ncm: '22030000', descricao: 'Produto IS de teste', linha_anexo: 'IV-1', aliquota_ad_valorem: '0', inicio: '2027-02-02' },
@@ -108,6 +109,34 @@ export function gerarBaseTeste(): string {
     { ...ctl('SP+codigo+SP010010+2026-01-01', { fonte: 'sefaz-sp-cbenef', vigencia_inicio: '2026-01-01' }), uf: 'SP', codigo: 'SP010010', tipo_registro: 'codigo', descricao: 'Benefício de teste', inicio: '2026-01-01', csts: '40', cst_indicadores: '{"40":"SIM","41":""}', url_fonte: 'https://exemplo.gov.br/cbenef' },
     { ...ctl('SP+sem-preenchimento++', { fonte: 'sefaz-sp-cbenef' }), uf: 'SP', tipo_registro: 'sem-preenchimento', descricao: 'Sem preenchimento do cBenef', csts: '00', cst_indicadores: '{"00":"SIM"}' },
   ]);
+  op('lc116', 'lc116', [
+    { ...ctl('01+2003-08-01', { fonte: 'camara-lc116', vigencia_inicio: '2003-08-01' }), codigo: '01', codigo_fonte: '1', nivel: 'item', descricao: 'Serviços de informática' },
+    { ...ctl('01.01+2003-08-01', { fonte: 'camara-lc116', vigencia_inicio: '2003-08-01' }), codigo: '01.01', codigo_fonte: '1.01', nivel: 'subitem', pai: '01', descricao: 'Análise de sistemas' },
+  ]);
+  op('nbs', 'nbs', [
+    { ...ctl('101+2019-01-01', { fonte: 'mdic-nbs', vigencia_inicio: '2019-01-01' }), codigo: '101', codigo_fonte: '1.01', nivel: 'capitulo', tipo_registro: 'hierarquia', descricao: 'Serviços de construção' },
+    { ...ctl('101011100+2019-01-01', { fonte: 'mdic-nbs', vigencia_inicio: '2019-01-01' }), codigo: '101011100', codigo_fonte: '1.0101.11.00', nivel: 'subposicao2', tipo_registro: 'servico', pai: '101', descricao: 'Construção de edificações' },
+  ]);
+  op('nebs', 'nebs', [{ ...ctl('codigo+101011100', { fonte: 'rfb-nebs-manual' }), codigo: '101011100', escopo: 'codigo', texto: 'Nota oficial de teste', url_fonte: 'https://exemplo.gov.br/nebs' }]);
+  op('ctribnac', 'ctribnac', [{ ...ctl('010101', { fonte: 'nfse-ctribnac' }), codigo: '010101', codigo_fonte: '10101', pai: '01.01', lc116_codigo: '01.01', tipo_registro: 'servico', descricao: 'Análise de sistemas' }]);
+  op('ctribnac_grupo', 'ctribnac_grupo', [{ ...ctl('01.01', { fonte: 'nfse-ctribnac' }), codigo: '01.01', nivel: 'subitem', lc116_codigo: '01.01', descricao: 'Análise de sistemas' }]);
+  op('nfse_correlacao', 'nfse_correlacao', [
+    { ...ctl('relacao1', { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '101011100', cindop: '010101', cclasstrib: '000001', descricao_item: 'Análise de sistemas', url_fonte: 'https://exemplo.gov.br/anexo-viii' },
+    { ...ctl('relacao2', { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '999999999', cindop: '999999', cclasstrib: '999999' },
+  ]);
+  op('cbo', 'cbo', [
+    { ...ctl('0', { fonte: 'mte-cbo' }), codigo: '0', codigo_formatado: '0', nivel: 'grande-grupo', titulo: 'Forças armadas' },
+    { ...ctl('010105', { fonte: 'mte-cbo' }), codigo: '010105', codigo_formatado: '0101-05', nivel: 'ocupacao', pai: '0', titulo: 'Oficial general da aeronáutica' },
+  ]);
+  op('cbo_sinonimo', 'cbo_sinonimo', [{ ...ctl('010105+Brigadeiro', { fonte: 'mte-cbo' }), codigo: '010105', titulo: 'Brigadeiro' }]);
+  op('cnae', 'cnae', [
+    { ...ctl('01', { fonte: 'ibge-cnae' }), codigo: '01', codigo_formatado: '01', nivel: 'divisao', descricao: 'Agricultura' },
+    { ...ctl('01113', { fonte: 'ibge-cnae' }), codigo: '01113', codigo_formatado: '01.11-3', nivel: 'classe', pai: '01', descricao: 'Cultivo de cereais' },
+    { ...ctl('0111301', { fonte: 'ibge-cnae' }), codigo: '0111301', codigo_formatado: '0111-3/01', nivel: 'subclasse', pai: '01113', descricao: 'Cultivo de arroz', atividades: '["Arroz em casca"]' },
+  ]);
+  op('cnae-rat', 'cnae_rat', [{ ...ctl('0111301+2020-07-01', { fonte: 'camara-rat', vigencia_inicio: '2020-07-01' }), codigo: '0111301', aliquota: '3', inicio: '2020-07-01' }]);
+  op('cnae_grau_risco', 'cnae_grau_risco', [{ ...ctl('01113+2022-11-09', { fonte: 'manual-cnae-nr04', vigencia_inicio: '2022-11-09' }), codigo: '01113', grau_risco: '3', inicio: '2022-11-09', descricao: 'Cultivo de cereais' }]);
+  op('natureza_juridica', 'natureza_juridica', [{ ...ctl('2305+2021', { fonte: 'manual-natureza-juridica', vigencia_inicio: '2021-11-17' }), codigo: '2305', codigo_formatado: '230-5', grupo: '2', descricao_grupo: 'Entidades Empresariais', descricao: 'Empresa Individual de Responsabilidade Limitada', versao_fonte: '2021', data_transformacao_eireli: '2021-08-27', data_atualizacao_cnpj: '2022-12-10', url_situacao_cnpj: 'https://exemplo.gov.br/drei' }]);
   const f = (id: string, nome: string, situacao: EstadoFonte['situacao'] = 'ok'): EstadoFonte => ({ id, nome, orgao: 'Órgão', url: `https://exemplo.gov.br/${id}`, formato: 'x', ultimo_hash: 'h', ultima_coleta: '2026-12-19', ultima_mudanca: '2026-12-19', situacao, registros: 1 });
   gravarFontes(dados, {
     'siscomex-ncm': f('siscomex-ncm', 'Nomenclatura Comum do Mercosul'), 'camex-tec': f('camex-tec', 'Tarifa Externa Comum'), 'confaz-cest': f('confaz-cest', 'CEST'),
@@ -115,7 +144,7 @@ export function gerarBaseTeste(): string {
     'gecex-lessin': f('gecex-lessin', 'LESSIN'), 'secex-producao-nacional': f('secex-producao-nacional', 'Produção nacional'), 'gecex-regime-tarifario': f('gecex-regime-tarifario', 'Regimes'),
     'siscomex-atributos-duimp': f('siscomex-atributos-duimp', 'Atributos'), 'gecex-correlacao': f('gecex-correlacao', 'Correlação'), 'mdic-antidumping': { ...f('mdic-antidumping', 'Defesa comercial', 'falhou'), mensagem: 'falha ao baixar: HTTP 503' }, 'anvisa-cmed': f('anvisa-cmed', 'CMED'),
     'manual-monofasico_ncm': f('manual-monofasico_ncm', 'Planilha manual de teste'), 'manual-zfm': f('manual-zfm', 'Planilha manual de teste'),
-    ...Object.fromEntries(['confaz-cfop','confaz-cst','svrs-cclasstrib','nfse-cindop','svrs-ccredpres','camara-lc214-anexos','nfe-ncmis','nfe-cclasstribis','camara-is-2027','sefaz-sp-cbenef'].map(id => [id, f(id, id)])),
+    ...Object.fromEntries(['confaz-cfop','confaz-cst','svrs-cclasstrib','nfse-cindop','svrs-ccredpres','camara-lc214-anexos','nfe-ncmis','nfe-cclasstribis','camara-is-2027','sefaz-sp-cbenef','camara-lc116','mdic-nbs','rfb-nebs-manual','nfse-ctribnac','nfse-correlacao','mte-cbo','ibge-cnae','camara-rat','manual-cnae-nr04','manual-natureza-juridica'].map(id => [id, f(id, id)])),
   });
   mkdirSync(join(dados, '_atualizacoes'));
   writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }] }));

@@ -1,4 +1,4 @@
-import { GRUPOS_OPERACOES, caminhoOperacao, sqlOperacoes, type GrupoOperacao } from '@indagatrix/base';
+import { GRUPOS_FICHAS, caminhoOperacao, sqlOperacoes, type GrupoOperacao } from '@indagatrix/base';
 import { consultar, hoje, temFichaNcm } from './dados.ts';
 import { aliquota, data, ncm } from './formato.ts';
 import type { Celula, ItemLista } from './secoes.ts';
@@ -13,9 +13,15 @@ export const ROOTS: Record<string, { nome: string; descricao: string }> = {
   reforma: { nome: 'Anexos da LC 214', descricao: 'Itens dos anexos legais e relações oficiais de classificação tributária.' },
   'imposto-seletivo': { nome: 'Imposto Seletivo 2027', descricao: 'Parâmetros legais, produtos, CST e classificações do Imposto Seletivo.' },
   cbenef: { nome: 'cBenef por UF', descricao: 'Códigos estaduais de benefício fiscal e correspondência com CST do ICMS.' },
+  lc116: { nome: 'LC 116', descricao: 'Lista de serviços da Lei Complementar nº 116/2003, com redações e atos oficiais.' },
+  nbs: { nome: 'NBS', descricao: 'Nomenclatura Brasileira de Serviços e notas explicativas oficiais.' },
+  ctribnac: { nome: 'cTribNac', descricao: 'Códigos de tributação nacional da NFS-e.' },
+  cnae: { nome: 'CNAE', descricao: 'Classificação Nacional de Atividades Econômicas, alíquotas RAT e graus de risco da NR-04.' },
+  cbo: { nome: 'CBO', descricao: 'Classificação Brasileira de Ocupações, hierarquia e sinônimos oficiais.' },
+  'natureza-juridica': { nome: 'Natureza jurídica', descricao: 'Tabela CONCLA de Naturezas Jurídicas e suas edições.' },
 };
 
-export const gruposDaRaiz = (raiz: string) => GRUPOS_OPERACOES.filter(g => g.rota.split('/')[0] === raiz);
+export const gruposDaRaiz = (raiz: string) => GRUPOS_FICHAS.filter(g => g.rota.split('/')[0] === raiz);
 export const TAMANHO_LISTA = 200;
 export const TAMANHO_TABELA = 60;
 export const TAMANHO_VERSOES = 8;
@@ -63,16 +69,27 @@ const linkNcm = (codigo: string): Celula => temFichaNcm(codigo) ? { href: `/ncm/
 const romano = (n: string) => ['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'][Number(n)] ?? '';
 
 export function linkFicha(rota: string, codigo: string, nome = codigo): Celula {
-  const g = GRUPOS_OPERACOES.find(x => x.rota === rota);
+  const g = GRUPOS_FICHAS.find(x => x.rota === rota);
   if (!g || !codigo || !consultar(`SELECT 1 FROM ${g.tabela} WHERE ${g.filtro ? `${g.filtro} AND ` : ''}lower(${g.codigo}) = ? LIMIT 1`, codigo.toLowerCase()).length) return nome;
   return { href: caminhoOperacao(g, codigo), texto: nome, codigo: true };
 }
+
+const linkLc116 = (codigo: string) => linkFicha('lc116', codigo.replace(/^0/, '').replace('.', '-'), codigo);
+const linkNbs = (codigo: string) => !codigo ? 'Não informado' : /^1\d{2}$/.test(codigo) ? linkFicha('nbs/capitulo', codigo.slice(1), codigo) : linkFicha('nbs', codigo);
+const linkCnae = (codigo: string) => linkFicha(codigo.length === 2 ? 'cnae/divisao' : 'cnae', codigo);
 
 export const linkAnexo = (l: Linha): Celula => l.tipo_anexo === 'legal'
   ? linkFicha('reforma/anexo', romano(l.anexo!), `Anexo ${romano(l.anexo!) || l.anexo}`)
   : linkFicha('reforma/relacao', l.anexo!, `Anexo técnico ${l.anexo}`);
 
 const CAMPOS: Record<string, Record<string, string>> = {
+  lc116: { nivel: 'Nível', codigo_fonte: 'Código publicado', descricao_consolidada: 'Redação compilada', nota: 'Nota', ato_fim: 'Ato de encerramento' },
+  nbs: { codigo_fonte: 'Código publicado', nivel: 'Nível', tipo_registro: 'Tipo de registro', secao: 'Seção', situacao: 'Situação na fonte' },
+  ctribnac: { codigo_fonte: 'Código na fonte', tipo_registro: 'Tipo de registro', item: 'Item', subitem: 'Subitem', desdobro_nacional: 'Desdobramento nacional', data_fonte: 'Data da fonte' },
+  ctribnac_grupo: { nivel: 'Nível', tipo_registro: 'Tipo de registro', data_fonte: 'Data da fonte' },
+  cnae: { codigo_formatado: 'Código publicado', nivel: 'Nível', inicio_versao: 'Início da edição' },
+  cbo: { codigo_formatado: 'Código publicado', nivel: 'Nível' },
+  natureza_juridica: { codigo_formatado: 'Código publicado', grupo: 'Grupo', descricao_grupo: 'Denominação do grupo' },
   cfop: { nivel: 'Nível', texto: 'Texto oficial', nota: 'Nota' },
   cst: { tabela: 'Tabela', texto: 'Texto oficial', nota: 'Nota' },
   cst_ibs_cbs: { ind_exige_trib: 'Exige tributação', ind_monofasica: 'Monofásica', ind_reducao_aliq: 'Redução de alíquota', ind_diferimento: 'Diferimento', ind_reducao_bc: 'Redução de base de cálculo', ind_transferencia_cred: 'Transferência de crédito', ind_cred_pres_ibs_zfm: 'Crédito presumido IBS ZFM', ind_ajuste_compet: 'Ajuste de competência' },
@@ -98,6 +115,19 @@ function camposFonte(l: Linha, tabela: string): Campo[] {
 
 function versao(g: GrupoOperacao, l: Linha): VersaoOperacao {
   const campos: Campo[] = [campo('Descrição oficial', vazio(l.descricao ?? l.descricao_rota))];
+  if (l.pai && g.tabela === 'lc116') campos.push(campo('Item superior', linkLc116(l.pai)));
+  if (l.pai && g.tabela === 'nbs') campos.push(campo('Código superior', linkNbs(l.pai)));
+  if (['ctribnac', 'ctribnac_grupo'].includes(g.tabela)) {
+    if (l.pai) campos.push(campo('Grupo superior', linkFicha('ctribnac/grupo', l.pai)));
+    if (l.lc116_codigo) campos.push(campo('Item LC 116', linkLc116(l.lc116_codigo)));
+  }
+  if (l.pai && g.tabela === 'cnae') campos.push(campo('Código superior', linkCnae(l.pai)));
+  if (l.pai && g.tabela === 'cbo') campos.push(campo('Código superior', linkFicha('cbo', l.pai)));
+  if (l.url_ato) campos.push(campo('Ato oficial', linkExterno(l.url_ato)));
+  if (l.url_fim) campos.push(campo('Ato de encerramento', linkExterno(l.url_fim)));
+  if (g.tabela === 'natureza_juridica' && l.data_atualizacao_cnpj) {
+    campos.push(campo('Situação no CNPJ', 'Natureza jurídica de EIRELI desativada'), campo('Data da transformação legal de EIRELI', data(l.data_transformacao_eireli!)), campo('Data da atualização cadastral no CNPJ', data(l.data_atualizacao_cnpj)), campo('Fonte da situação cadastral', linkExterno(l.url_situacao_cnpj)));
+  }
   if (g.tabela === 'cfop' && l.pai) campos.push(campo('Código superior', linkFicha('cfop', l.pai)));
   if (g.tabela === 'cst' && l.sistema === 'icms' && l.tabela === 'composto') campos.push(campo('Origem da mercadoria', linkFicha('cst/icms', l.origem!)), campo('Tributação do ICMS', linkFicha('cst/icms', l.tributacao!)));
   if (g.tabela === 'cclasstrib') {
@@ -127,13 +157,73 @@ function versao(g: GrupoOperacao, l: Linha): VersaoOperacao {
 
 function tabelaRelacoes(linhas: Linha[]): TabelaOperacao {
   return { titulo: 'Relações oficiais da SVRS', cabecalho: ['Classificação', 'Anexo', 'Código', 'Descrição', 'Permissão', 'Condição, exceção e observação', 'Vigência e fundamento'], linhas: linhas.map(l => [
-    linkFicha('cclasstrib', l.cclasstrib!), linkAnexo(l), l.tipo_codigo === 'NCM' ? linkNcm(l.codigo!) : l.codigo!, `${l.descricao_item || 'Não informada'} (${l.tipo_codigo})${l.item_lei ? ` — item legal ${l.item_lei}` : ''}${l.artigo_anexo ? ` — art. ${l.artigo_anexo}` : ''}`, vazio(l.permissao),
+    linkFicha('cclasstrib', l.cclasstrib!), linkAnexo(l), l.tipo_codigo === 'NCM' ? linkNcm(l.codigo!) : l.tipo_codigo === 'NBS' && /^\d{9}$/.test(l.codigo!) ? linkNbs(l.codigo!) : l.codigo!, `${l.descricao_item || 'Não informada'} (${l.tipo_codigo})${l.item_lei ? ` — item legal ${l.item_lei}` : ''}${l.artigo_anexo ? ` — art. ${l.artigo_anexo}` : ''}`, vazio(l.permissao),
     [l.condicao && `Condição: ${l.condicao}`, l.excecao && `Exceção: ${l.excecao}`, l.observacao && `Observação: ${l.observacao}`].filter(Boolean).join('\n') || 'Não informado', `${estado(l)}\n${l.ato || ''}`,
   ]) };
 }
 
-function tabelasFicha(g: GrupoOperacao, codigo: string, ls: Linha[]): TabelaOperacao[] {
+function relacoesServicos(selecao: 'lc116_codigo' | 'nbs' | 'ctribnac_codigo' | 'cindop' | 'cclasstrib', codigo: string): TabelaOperacao | undefined {
+  const registros = consultar<Linha>(`SELECT * FROM nfse_correlacao WHERE ${selecao} = ? ORDER BY item_fonte, nbs, cindop, cclasstrib, chave`, codigo);
+  if (!registros.length) return undefined;
+  return { titulo: 'Correlações oficiais — Anexo VIII da NFS-e', cabecalho: ['Item LC 116 / código técnico', 'cTribNac', 'NBS', 'cIndOp', 'cClassTrib', 'Atividade do Simples Nacional', 'Local de incidência IBS', 'Versão e fonte'], linhas: registros.map(l => [
+    l.lc116_codigo ? linkLc116(l.lc116_codigo) : vazio(l.item_fonte), linkFicha('ctribnac', l.ctribnac_codigo!, vazio(l.ctribnac_codigo)), linkNbs(l.nbs!), linkFicha('cindop', l.cindop!, vazio(l.cindop)), linkFicha('cclasstrib', l.cclasstrib!, vazio(l.cclasstrib)), [l.atividade_sn_fonte, l.descricao_atividade_sn].filter(Boolean).join(' — ') || 'Não informado', vazio(l.local_incidencia_ibs), l.url_fonte ? { href: l.url_fonte, texto: l.versao_fonte || 'Anexo VIII', externo: true } : vazio(l.versao_fonte),
+  ]) };
+}
+
+function tabelasServicos(g: GrupoOperacao, ls: Linha[]): TabelaOperacao[] {
+  const r = ls[0]!;
   const tabelas: TabelaOperacao[] = [];
+  const filhos = (t: string, codigo: string, ligar: (c: string) => Celula, coluna = 'descricao') => {
+    const linhas = consultar<Linha>(`SELECT DISTINCT codigo, ${coluna} AS descricao FROM ${t}_vigente WHERE pai = ? ORDER BY codigo`, codigo);
+    if (linhas.length) tabelas.push({ titulo: 'Códigos subordinados', cabecalho: ['Código', 'Denominação'], linhas: linhas.map(l => [ligar(l.codigo!), l.descricao!]) });
+  };
+  if (g.tabela === 'lc116') {
+    filhos('lc116', r.codigo!, linkLc116);
+    const vetos = consultar<Linha>('SELECT * FROM lc116_veto WHERE pai = ? ORDER BY codigo', r.codigo!);
+    if (vetos.length) tabelas.push({ titulo: 'Vetos documentados', cabecalho: ['Código', 'Marcador', 'Proposta', 'Fonte'], linhas: vetos.map(l => [l.codigo!, l.marcador!, l.descricao_proposta!, linkExterno(l.url_fonte)]) });
+    const nacionais = consultar<Linha>('SELECT codigo, descricao FROM ctribnac_vigente WHERE lc116_codigo = ? ORDER BY codigo', r.codigo!);
+    if (nacionais.length) tabelas.push({ titulo: 'Códigos nacionais da NFS-e', cabecalho: ['cTribNac', 'Descrição'], linhas: nacionais.map(l => [linkFicha('ctribnac', l.codigo!), l.descricao!]) });
+  }
+  if (g.tabela === 'nbs') {
+    filhos('nbs', r.codigo!, linkNbs);
+    const notas = consultar<Linha>("SELECT * FROM nebs_vigente WHERE codigo = ? AND escopo = 'codigo' ORDER BY chave", r.codigo!);
+    if (notas.length) tabelas.push({ titulo: 'Notas explicativas da NBS', cabecalho: ['Texto oficial', 'Ato', 'Fonte'], linhas: notas.map(l => [l.texto!, l.ato!, linkExterno(l.url_fonte)]) });
+    const relacoes = consultar<Linha>("SELECT * FROM lc214_relacao WHERE tipo_codigo = 'NBS' AND codigo = ? ORDER BY cclasstrib, anexo, chave", r.codigo!);
+    if (relacoes.length) tabelas.push(tabelaRelacoes(relacoes));
+  }
+  if (g.tabela === 'ctribnac_grupo') {
+    filhos('ctribnac_grupo', r.codigo!, c => linkFicha('ctribnac/grupo', c));
+    filhos('ctribnac', r.codigo!, c => linkFicha('ctribnac', c));
+  }
+  if (g.tabela === 'cbo') {
+    filhos('cbo', r.codigo!, c => linkFicha('cbo', c), 'titulo');
+    const sinonimos = consultar<Linha>('SELECT * FROM cbo_sinonimo_vigente WHERE codigo = ? ORDER BY titulo', r.codigo!);
+    if (sinonimos.length) tabelas.push({ titulo: 'Sinônimos oficiais', cabecalho: ['Título', 'Fonte'], linhas: sinonimos.map(l => [l.titulo!, linkExterno(l.url_fonte)]) });
+  }
+  if (g.tabela === 'cnae') {
+    filhos('cnae', r.codigo!, linkCnae);
+    for (const [campo, titulo] of [['observacoes', 'Notas explicativas'], ['atividades', 'Descritores oficiais']] as const) {
+      const textos = JSON.parse(r[campo] || '[]') as string[];
+      if (textos.length) tabelas.push({ titulo, cabecalho: ['Texto oficial'], linhas: textos.map(t => [t]) });
+    }
+    const rat = consultar<Linha>('SELECT * FROM cnae_rat WHERE codigo = ? ORDER BY efetivo_inicio DESC', r.codigo!);
+    if (rat.length) tabelas.push({ titulo: 'Alíquotas RAT publicadas', cabecalho: ['Subclasse', 'Alíquota', 'Vigência', 'Ato', 'Fonte'], linhas: rat.map(l => [l.codigo_fonte || l.codigo!, percentual(l.aliquota), estado(l), vazio(l.ato), linkExterno(l.url_fonte)]) });
+    const classe = r.nivel === 'subclasse' ? r.pai! : r.nivel === 'classe' ? r.codigo! : '';
+    const graus = classe ? consultar<Linha>('SELECT * FROM cnae_grau_risco WHERE codigo = ? ORDER BY efetivo_inicio DESC', classe) : [];
+    if (graus.length) tabelas.push({ titulo: 'Grau de risco NR-04 da classe', cabecalho: ['Classe', 'Grau', 'Vigência', 'Ato', 'Fonte'], linhas: graus.map(l => [linkCnae(l.codigo!), linkFicha('cnae/grau-de-risco', l.grau_risco!), estado(l), vazio(l.ato), linkExterno(l.url_fonte)]) });
+  }
+  if (g.tabela === 'cnae_grau_risco') tabelas.push({ titulo: 'Classes da NR-04', cabecalho: ['Classe', 'Descrição', 'Grau', 'Vigência', 'Fonte'], linhas: ls.map(l => [linkCnae(l.codigo!), l.descricao!, l.grau_risco!, estado(l), linkExterno(l.url_fonte)]) });
+  const camposRelacao: Record<string, 'lc116_codigo' | 'nbs' | 'ctribnac_codigo' | 'cindop' | 'cclasstrib'> = { lc116: 'lc116_codigo', nbs: 'nbs', ctribnac: 'ctribnac_codigo', cindop: 'cindop', cclasstrib: 'cclasstrib' };
+  const campoRelacao = camposRelacao[g.tabela];
+  if (campoRelacao) {
+    const relacoes = relacoesServicos(campoRelacao, r.codigo!);
+    if (relacoes) tabelas.push(relacoes);
+  }
+  return tabelas;
+}
+
+function tabelasFicha(g: GrupoOperacao, codigo: string, ls: Linha[]): TabelaOperacao[] {
+  const tabelas: TabelaOperacao[] = tabelasServicos(g, ls);
   if (g.tabela === 'cfop') {
     const filhos = consultar<Linha>('SELECT DISTINCT codigo, descricao FROM cfop_vigente WHERE pai = ? ORDER BY codigo', codigo);
     if (filhos.length) tabelas.push({ titulo: 'Códigos subordinados', cabecalho: ['CFOP', 'Descrição'], linhas: filhos.map(l => [linkFicha('cfop', l.codigo!), l.descricao!]) });
@@ -174,7 +264,7 @@ export function fichaOperacao(g: GrupoOperacao, codigo: string, linhas = consult
   const ls = [...linhas].sort(ordemVersoes);
   const registro = ls[0]!;
   const descricao = registro.descricao_rota || 'Descrição não informada';
-  const tabular = ['lc214_anexo_item', 'lc214_relacao', 'is_anexo_2027'].includes(g.tabela);
+  const tabular = ['lc214_anexo_item', 'lc214_relacao', 'is_anexo_2027', 'cnae_grau_risco'].includes(g.tabela);
   const tabelas = tabelasFicha(g, codigo, ls);
   const fontes = [...new Set([...ls.map(l => l.fonte!), ...(tabelas.some(t => t.titulo === 'Relações oficiais da SVRS') ? ['svrs-cclasstrib'] : [])])];
   return { codigo: registro.codigo_rota!, titulo: `${g.nome} ${registro.codigo_rota}`, descricao, registro,

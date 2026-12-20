@@ -31,6 +31,22 @@ export const GRUPOS_OPERACOES: GrupoOperacao[] = [
 
 export const RAIZES_OPERACOES = ['cfop', 'cst', 'cclasstrib', 'cindop', 'ccredpres', 'reforma', 'imposto-seletivo', 'cbenef'] as const;
 
+export const GRUPOS_SERVICOS: GrupoOperacao[] = [
+  grupo('lc116', 'LC 116', 'lc116', "replace(ltrim(codigo, '0'), '.', '-')"),
+  grupo('nbs', 'NBS', 'nbs', 'codigo', 'descricao', "nivel <> 'capitulo'"),
+  grupo('nbs/capitulo', 'Capítulo NBS', 'nbs', 'substr(codigo, 2)', 'descricao', "nivel = 'capitulo'"),
+  grupo('ctribnac', 'cTribNac', 'ctribnac'),
+  grupo('ctribnac/grupo', 'Grupo cTribNac', 'ctribnac_grupo'),
+  grupo('cnae', 'CNAE', 'cnae', 'codigo', 'descricao', "nivel <> 'divisao'"),
+  grupo('cnae/divisao', 'Divisão CNAE', 'cnae', 'codigo', 'descricao', "nivel = 'divisao'"),
+  grupo('cnae/grau-de-risco', 'Grau de risco', 'cnae_grau_risco', 'grau_risco', "'Grau de risco ' || grau_risco"),
+  grupo('cbo', 'CBO', 'cbo', 'codigo', 'titulo'),
+  grupo('natureza-juridica', 'Natureza jurídica', 'natureza_juridica', 'codigo_formatado'),
+];
+
+export const RAIZES_SERVICOS = ['lc116', 'nbs', 'ctribnac', 'cnae', 'cbo', 'natureza-juridica'] as const;
+export const GRUPOS_FICHAS = [...GRUPOS_OPERACOES, ...GRUPOS_SERVICOS];
+
 export const caminhoOperacao = (g: GrupoOperacao, codigo: string) => `/${g.rota}/${codigo.toLowerCase()}`;
 
 /** A identidade da ficha inclui todas as redações e, no IS por NCM, todos os Ex TIPI. */

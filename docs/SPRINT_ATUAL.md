@@ -24,13 +24,13 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 | 10 | RAT e grau de risco | validado | Codex, 20/12/2026 | 1.332 alíquotas RAT vigentes, 1.301 históricas e GR de 673 classes; vínculos CNAE conferidos. |
 | 11 | CBO 2002 | validado | Codex, 20/12/2026 | 2.694 ocupações, 880 categorias hierárquicas e 7.778 relações de sinônimos; 2.690 destinos do inventário conferidos. |
 | 12 | Natureza jurídica | validado | Codex, 20/12/2026 | 92 códigos da CONCLA 2021 em cinco grupos, 255 registros históricos e 92 destinos do inventário conferidos. |
-| 13 | Catálogo, fichas, busca e SEO | pendente | — | Reutilizar o design aprovado. |
+| 13 | Catálogo, fichas, busca e SEO | em andamento | Codex, 20/12/2026 | Primeira parte testada: LC 116, NBS, cTribNac, CNAE, CBO e natureza jurídica em catálogo, fichas, busca e sitemaps. ISS e serviço municipal pendentes. |
 | 14 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Incluir Grupo 3, preservar ausências anteriores. |
 | 15 | Fechamento local | pendente | — | Revisão independente única, testes e registro final. |
 
 ## Próximo passo
 
-Tarefa 13 — Catálogo, fichas, busca e SEO. Incorporar as seções do Grupo 3 ao site, reutilizar o layout Órbita aprovado e validar a navegação e o build local conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
+Tarefa 13 — Continuar com ISS por UF/município e códigos municipais da NFS-e/CTISS. Preservar as identidades municipais e as variantes de grafia já documentadas, apresentar a adesão e o estado da fonte, definir paginação do histórico respeitando os limites de arquivos, HTML e DOM, integrar busca e sitemaps e fazer o build real local das seções do Grupo 3, conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md). A primeira parte das seis classificações já tem fichas, navegação e busca testadas.
 
 A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no-codex-cloud). Conferir o estado da branch antes de iniciar; a cobertura que exige o inventário privado permanece pendente de conferência no PC.
 
@@ -158,6 +158,14 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - TDD: falha inicial por ausência do importador, seguida de quatro testes aprovados. `pnpm importar --fonte manual-natureza-juridica --local` → 347 registros, zero rejeitados; repetição com `--forcar` → sem mudança. `pnpm test` → 191 testes em 46 arquivos, todos passaram após incluir o novo modelo na lista esperada. `pnpm verificar`, `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck`, `pnpm modelos` (23 modelos) e `pnpm base` → exit 0.
 - Conferência independente por PDFium: 792 comparações de campos nas três estruturas digitais, zero divergências; conferência visual do Anexo Único assinado de 2016. SQLite: 92 códigos da edição 2021, 255 históricos, oito datas-limite conferidas sem duplicatas, duas situações EIRELI com datas documentadas; `PRAGMA quick_check` = `ok`.
 - Atualizados dados, fontes, busca de fontes, reconhecimento, especificação, erros, ficha da natureza jurídica, modelo manual e esta sprint. Tarefa 12 validada e testada integralmente no PC, commit local na `plano-3`. Próximo passo: Tarefa 13. As fichas, rotas e cobertura web ficam nas Tarefas 13–14.
+
+### 20/12/2026 — Codex — Integração da Tarefa 12 e início da Tarefa 13
+
+- `gh api repos/airodrigues/indagatrix/actions/permissions --jq '.enabled'` → `false`. `git fetch origin`, `git merge --ff-only plano-3` em `main`, `git push --atomic origin main plano-3` e retorno à `plano-3` → exit 0. `git ls-remote --heads origin main plano-3` confirmou ambas as branches em `5d61854ca8bf64fec6f2f7d36312ccf0dc87ec63` (Tarefas 1–12). Publicação Cloudflare adiada.
+- TDD: dois testes novos falharam inicialmente pela ausência das seções e passaram após criar as seis coleções reutilizando `PaginaOperacao`, o catálogo, o design Órbita e as identidades de fichas compartilhadas com o índice e sitemaps. Incluídos vínculos por código oficial, históricos, hierarquias, sinônimos e descritores, imagens OG, canônicos e JSON-LD. A busca reconhece os códigos com sua pontuação e as formas alternativas LC 116/cTribNac. Ver [SITE.md](SITE.md).
+- Base real local: 8.284 caminhos enumerados (248 LC 116, 1.253 NBS, 588 cTribNac, 2.483 CNAE, 3.614 CBO e 98 naturezas jurídicas), sem duplicatas. Índice com 8.128 fichas dessas seções, zero sem caminho correspondente; 1.999 arquivos JSON, 32.384.142 bytes. Dez consultas simuladas sobre o índice real, com gzip, máximo de 73.384 bytes por consulta e até 50 resultados. Artefatos diagnósticos locais em `saida/tarefa13/`.
+- `pnpm test` → 193 testes em 46 arquivos, `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. `pnpm --filter @indagatrix/site exec node scripts/gerar-og.ts lc116 nbs ctribnac cnae cbo natureza-juridica` → exit 0. Playwright na fixture: bateria completa de 92 testes passou, incluindo nova navegação por teclado, metadados e as cinco paletas nos dois modos; repetição dirigida de busca e Grupo 3 após aliases → sete testes aprovados. Após alinhar o sinônimo CBO da fixture ao dado oficial, repetição de `site/test/dados.test.ts` (12 testes) e `paginas-grupo3.spec.ts` (três testes) → exit 0.
+- Primeira parte da Tarefa 13 testada no PC e registrada em commit local na `plano-3`. Atualizados `SITE.md` e esta sprint. Próximo passo: implementar ISS e os códigos municipais/CTISS, incluir busca e SEO dessas seções e fazer o build real. A cobertura e os orçamentos completos seguem reservados à Tarefa 14. Nenhuma execução remota ou publicação.
 
 ## Recomendações
 

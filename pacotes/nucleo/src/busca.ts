@@ -1,11 +1,15 @@
-export interface Resultado { c: string; t: string; d: string; u: string }
+export interface Resultado { c: string; t: string; d: string; u: string; codigosAlternativos?: string[] }
 export const LOTE = 2000;
 export const LIMITE = 50;
 export const PARTE = 100;
 
 export function normalizar(s: string): string {
-  return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(?<=\d)\.(?=\d)/g, '');
+  return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(?<=\d)[.\/-](?=\d)/g, '');
 }
+
+/** Formatos oficiais numéricos (NCM, LC 116, CNAE, CBO, natureza jurídica). */
+export const codigoBusca = (s: string): string => s.replace(/[.\/-]/g, '').toLowerCase();
+export const codigosDoResultado = (r: Resultado): string[] => [...new Set([codigoBusca(r.c), ...(r.codigosAlternativos ?? [])])];
 
 export function radical(t: string): string {
   if (t.endsWith('oes')) return t.slice(0, -3) + 'ao';

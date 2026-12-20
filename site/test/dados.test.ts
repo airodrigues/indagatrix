@@ -6,8 +6,43 @@ import { gerarIndice, normalizar, radical } from '@indagatrix/base';
 import { buscar } from '../src/lib/busca-cliente.ts';
 import { secao } from '../src/lib/secoes.ts';
 import { abrirBase, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
+import { catalogo } from '../src/lib/catalogo.ts';
+import { fichaOperacao, gruposDaRaiz, rotasOperacao } from '../src/lib/operacoes.ts';
+import { caminhosDaSecao } from '../src/lib/sitemap.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('Grupo 3 compartilha caminhos do catálogo, fichas, sitemap e busca', async () => {
+  const exemplos = { lc116: '/lc116/1-01', nbs: '/nbs/101011100', ctribnac: '/ctribnac/010101', cnae: '/cnae/0111301', cbo: '/cbo/010105', 'natureza-juridica': '/natureza-juridica/230-5' } as const;
+  for (const [raiz, caminho] of Object.entries(exemplos)) {
+    expect(catalogo().find(s => s.href === `/${raiz}/`)?.ok).toBe(true);
+    expect(rotasOperacao(raiz).map(r => r.caminho)).toContain(caminho);
+    expect(caminhosDaSecao(raiz as keyof typeof exemplos)).toContain(caminho);
+  }
+  expect(rotasOperacao('nbs').map(r => r.caminho)).toContain('/nbs/capitulo/01');
+  expect(rotasOperacao('cnae').map(r => r.caminho)).toContain('/cnae/divisao/01');
+  expect(rotasOperacao('cnae').map(r => r.caminho)).toContain('/cnae/grau-de-risco/3');
+  const destino = join(DIR_TESTE, 'busca-grupo3');
+  const db = abrirBase(BASE_TESTE);
+  expect(gerarIndice(db, destino).arquivos).toBeLessThanOrEqual(2000);
+  db.close();
+  const ler = async (arquivo: string) => JSON.parse(readFileSync(join(destino, arquivo), 'utf8'));
+  for (const [consulta, caminho] of [['1.01', exemplos.lc116], ['01.01', exemplos.lc116], ['cTribNac 10101', exemplos.ctribnac], ['10101', exemplos.ctribnac], ['0101-05', exemplos.cbo], ['230-5', exemplos['natureza-juridica']], ['0111-3/01', exemplos.cnae], ['brigadeiro', exemplos.cbo]]) {
+    expect((await buscar(consulta!, ler)).map(x => x.u)).toContain(caminho);
+  }
+});
+
+test('fichas do Grupo 3 preservam relações, risco, notas e situação cadastral', () => {
+  const ficha = (raiz: string, codigo: string) => fichaOperacao(gruposDaRaiz(raiz)[0]!, codigo);
+  const lc = ficha('lc116', '1-01');
+  expect(JSON.stringify(lc.tabelas)).toContain('/nbs/101011100');
+  expect(JSON.stringify(lc.tabelas)).not.toContain('/nbs/999999999');
+  expect(JSON.stringify(ficha('nbs', '101011100').tabelas)).toContain('Nota oficial de teste');
+  expect(JSON.stringify(ficha('nbs', '101011100').tabelas)).toContain('/reforma/anexo/i');
+  expect(JSON.stringify(ficha('cbo', '010105').tabelas)).toContain('Brigadeiro');
+  expect(JSON.stringify(ficha('cnae', '0111301').tabelas)).toContain('3%');
+  expect(JSON.stringify(ficha('natureza-juridica', '230-5').versoes)).toContain('10/12/2022');
+});
 
 test('normalização e plurais da busca', () => {
   expect(normalizar('2203.00.00')).toBe('22030000');
