@@ -1,0 +1,675 @@
+<!DOCTYPE html><html><head><title>Leiaute</title></head><body><span><span>Atualizado até a NT 2025.002-RTC v1.61 de dezembro de 2026</span></span><div id="principal"><titulo_tabela id="1. Leiaute da NF-e" class="titulo-secao">1. Leiaute da NF-e</titulo_tabela>
+<table><tbody><tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Campo</th>
+            <th>Descrição</th>
+            <th>Ele</th>
+            <th>Pai</th>
+            <th>Tipo</th>
+            <th>Ocor.</th>
+            <th>Tam.</th>
+            <th>Observação</th>
+          </tr><tr class="linha_grupo">
+            <td>0</td>
+            <td>-</td>
+            <td>NFe</td>
+            <td>TAG raiz da NF-e</td>
+            <td>G</td>
+            <td>-</td>
+            <td></td>
+            <td>1-1</td>
+            <td></td>
+            <td>TAG raiz da NF-e</td>
+          </tr></tbody></table>
+<titulo_tabela id="Grupo A. Dados da Nota Fiscal eletrônica">Grupo A. Dados da Nota Fiscal eletrônica</titulo_tabela>
+<table><tbody><tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Campo</th>
+            <th>Descrição</th>
+            <th>Ele</th>
+            <th>Pai</th>
+            <th>Tipo</th>
+            <th>Ocor.</th>
+            <th>Tam.</th>
+            <th>Observação</th>
+          </tr><tr class="linha_grupo">
+            <td>1</td>
+            <td>A01</td>
+            <td>infNFe</td>
+            <td>Informações da NF-e</td>
+            <td>G</td>
+            <td>Raiz</td>
+            <td>-</td>
+            <td>1-1</td>
+            <td></td>
+            <td>Grupo que contém as informações da NF-e</td>
+          </tr><tr class="">
+            <td>2</td>
+            <td>A02</td>
+            <td>versao</td>
+            <td>Versão do leiaute</td>
+            <td>A</td>
+            <td>A01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>1 - 4</td>
+            <td>Versão do leiaute (4.00)</td>
+          </tr><tr class="">
+            <td>3</td>
+            <td>A03</td>
+            <td>Id</td>
+            <td>Identificador da TAG a ser assinada</td>
+            <td>ID</td>
+            <td>A01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>47</td>
+            <td>Informar a Chave de Acesso precedida do literal ‘NFe’</td>
+          </tr><tr class="">
+            <td>4</td>
+            <td>A04</td>
+            <td>pk_nItem</td>
+            <td>Regra para que a numeração do item de detalhe da NF-e seja única.</td>
+            <td>RC</td>
+            <td>-</td>
+            <td>-</td>
+            <td>1-1</td>
+            <td></td>
+            <td>Regra de validação do item de detalhe da NF-e, campo de controle do Schema XML, o contribuinte não deve se preocupar com o preenchimento deste campo.</td>
+          </tr></tbody></table>
+<titulo_tabela id="Grupo B. Identificação da Nota Fiscal eletrônica">Grupo B. Identificação da Nota Fiscal eletrônica</titulo_tabela>
+<table><tbody><tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Campo</th>
+            <th>Descrição</th>
+            <th>Ele</th>
+            <th>Pai</th>
+            <th>Tipo</th>
+            <th>Ocor.</th>
+            <th>Tam.</th>
+            <th>Observação</th>
+          </tr><tr class="linha_grupo">
+            <td>5</td>
+            <td>B01</td>
+            <td>ide</td>
+            <td>Informações de identificação da NF-e</td>
+            <td>G</td>
+            <td>A01</td>
+            <td></td>
+            <td>1-1</td>
+            <td></td>
+            <td></td>
+          </tr><tr class="">
+            <td>6</td>
+            <td>B02</td>
+            <td>cUF</td>
+            <td>Código da UF do emitente do Documento Fiscal</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>2</td>
+            <td>Código da UF do emitente do Documento Fiscal. Utilizar a Utilizar a <a href="./VisaoGeral.html#8.1. Tabela de Código de UF do IBGE"> Tabela de código de UF do IBGE</a></td>
+          </tr><tr class="">
+            <td>7</td>
+            <td>B03</td>
+            <td>cNF</td>
+            <td>Código Numérico que compõe a Chave de Acesso</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>8</td>
+            <td>Código numérico que compõe a Chave de Acesso. Número aleatório gerado pelo emitente para cada NF-e para evitar acessos indevidos da NF-e. (v2.0)</td>
+          </tr><tr class="">
+            <td>8</td>
+            <td>B04</td>
+            <td>natOp</td>
+            <td>Descrição da Natureza da Operação</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>1 - 60</td>
+            <td>Informar a natureza da operação de que decorrer a saída ou a entrada, tais como: venda, compra, transferência, devolução, importação, consignação, remessa (para fins de demonstração, de industrialização ou outra), conforme previsto na
+              alínea 'i', inciso I, art. 19 do CONVÊNIO S/Nº, de 15 de dezembro de 1970.</td>
+          </tr><tr class="linha_revogada">
+            <td>9</td>
+            <td>B05</td>
+            <td>indPag</td>
+            <td>Indicador da forma de pagamento</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>0=Pagamento à vista; 1=Pagamento a prazo; 2=Outros. <div>(Excluído no leiaute 4.0 - NT 2016/002)</div>
+            </td>
+          </tr><tr class="">
+            <td>10</td>
+            <td>B06</td>
+            <td>mod</td>
+            <td>Código do Modelo do Documento Fiscal</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>2</td>
+            <td>55=NF-e emitida em substituição ao modelo 1 ou 1A;<br>65=NFC-e, utilizada nas operações de venda no varejo (a critério da UF aceitar este modelo de documento).</td>
+          </tr><tr class="">
+            <td>11</td>
+            <td>B07</td>
+            <td>serie</td>
+            <td>Série do Documento Fiscal</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1 - 3</td>
+            <td>Série do Documento Fiscal, preencher com zeros na hipótese de a NF-e não possuir série. Série na faixa:<br>- [000-889]: Aplicativo do Contribuinte; Emitente=CNPJ; Assinatura pelo e-CNPJ do contribuinte (procEmi&lt;&gt;1,2);<br>- [120-999]: Aplicativo NFF; Emitente=CNPJ/CPF; Assinatura pelo e-CNPJ da PROCERGS (procEmi=3);<br>- [890-899]:
+                Emissão no site do Fisco (NFA-e - Avulsa); Emitente= CNPJ / CPF; Assinatura pelo e-CNPJ da SEFAZ (procEmi=1);<br>- [900-909]: Emissão no site do Fisco (NFA-e); Emitente= CNPJ; Assinatura pelo e-CNPJ da SEFAZ (procEmi=1), ou Assinatura
+                pelo e-CNPJ do contribuinte (procEmi=2);<br>- [910-919]: Emissão no site do Fisco (NFA-e); Emitente= CPF; Assinatura pelo e-CNPJ da SEFAZ (procEmi=1), ou Assinatura pelo e-CPF do contribuinte (procEmi=2);<br>- [920-969]: Aplicativo do
+                Contribuinte; Emitente=CPF; Assinatura pelo e-CPF do contribuinte (procEmi&lt;&gt;1,2);<br>- [970-979]: Emissão por Provedor de Assinatura e Autorização - PAA, Emitente CPF <br>- [980-989]: Emissão por Provedor de Assinatura e Autorização – PAA, Emitente CNPJ<br></td>
+          </tr><tr class="">
+            <td>12</td>
+            <td>B08</td>
+            <td>nNF</td>
+            <td>Número do Documento Fiscal</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1 - 9</td>
+            <td>Número do Documento Fiscal.</td>
+          </tr><tr class="">
+            <td>13</td>
+            <td>B09</td>
+            <td>dhEmi</td>
+            <td>Data e hora de emissão do Documento Fiscal</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>D</td>
+            <td>1-1</td>
+            <td></td>
+            <td>Data e hora no formato UTC (Universal Coordinated Time): AAAA-MM-DDThh:mm:ssTZD<br><b>Observação 1:</b> Caso tpNFDebito=”06-Pagamento antecipado”, esta data corresponde à data do pagamento antecipado.<br><b>Observação 2:</b> Caso tpNFDebito=”04-Multa e juros” ou tpNFCredito=”01-Multa e juros”, esta data corresponde à data do pagamento da Multa e Juros.</td>
+          </tr><tr class="">
+            <td>14</td>
+            <td>B10</td>
+            <td>dhSaiEnt</td>
+            <td>Data e hora de Saída ou da Entrada da Mercadoria/Produto</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>D</td>
+            <td>0-1</td>
+            <td></td>
+            <td>Data e hora no formato UTC (Universal Coordinated Time): <br>AAAA-MM-DDThh:mm:ssTZD. <br>Observação: Não informar este campo para a NFC-e.</td>
+          </tr><tr class="">
+            <td>14a</td>
+            <td>B10a</td>
+            <td>dPrevEntrega</td>
+            <td>Data da previsão de entrega ou disponibilização do bem.</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>D</td>
+            <td>0-1</td>
+            <td>10</td>
+            <td>Formato: “AAAA-MM-DD”<br><b>Observação:</b> Não informar este campo para a NFC-e.</td>
+          </tr><tr class="">
+            <td>15</td>
+            <td>B11</td>
+            <td>tpNF</td>
+            <td>Tipo de Operação</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>0=Entrada;<br>1=Saída</td>
+          </tr><tr class="">
+            <td>15a</td>
+            <td>B11a</td>
+            <td>idDest</td>
+            <td>Identificador de local de destino da operação</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>1=Operação interna;<br>2=Operação interestadual;<br>3=Operação com exterior.</td>
+          </tr><tr class="">
+            <td>16</td>
+            <td>B12</td>
+            <td>cMunFG</td>
+            <td>Código do Município de Ocorrência do Fato Gerador do ICMS</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>7</td>
+            <td>Informar o município de ocorrência do fato gerador do ICMS. Utilizar a <a href="./VisaoGeral.html#8.2. Tabela de Código de Município do IBGE"> Tabela de código de Município do IBGE</a></td>
+          </tr><tr class="">
+            <td>16a</td>
+            <td>B12a</td>
+            <td>cMunFGIBS</td>
+            <td>Código do Município de consumo, fato gerador do IBS / CBS</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>0-1</td>
+            <td>7</td>
+            <td>Informar o município de ocorrência do fato gerador do IBS / CBS.<br>Campo preenchido somente quando “indPres = 5 (Operação presencial, fora do estabelecimento)”, e não estiver preenchido o endereço do destinatário (grupo: E05) nem o local de entrega (grupo: G01).</td>
+          </tr><tr class="">
+            <td>25</td>
+            <td>B21</td>
+            <td>tpImp</td>
+            <td>Formato de Impressão do DANFE</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>0=Sem geração de DANFE;<br>1=DANFE normal, Retrato; <br>2=DANFE normal, Paisagem; <br>3=DANFE Simplificado; <br>4=DANFE NFC-e; <br>5=DANFE NFC-e em mensagem eletrônica (o envio de mensagem eletrônica pode ser feita de forma simultânea com a impressão do DANFE; usar o tpImp=5 quando esta for a única forma de disponibilização do DANFE)<br>6=DANFE Simplificado Tipo 2 (nas condições do Ajuste SINIEF 13/26).</td>
+          </tr><tr class="">
+            <td>26</td>
+            <td>B22</td>
+            <td>tpEmis</td>
+            <td>Tipo de Emissão da NF-e</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>1=Emissão normal (não em contingência);<br>2=Contingência FS-IA, com impressão do DANFE em Formulário de Segurança - Impressor Autônomo; <br>3= Regime Especial NFF (NT 2021.002)<span class="linha_revogada">Contingência SCAN (Sistema
+                de Contingência do Ambiente Nacional); *Desativado * NT 2015/002</span>
+              <br>4=Contingência EPEC (Evento Prévio da Emissão em Contingência); <br>5=Contingência FS-DA, com impressão do DANFE em Formulário de Segurança - Documento Auxiliar; <br>6=Contingência SVC-AN (SEFAZ Virtual de Contingência do AN);
+              <br>7=Contingência
+              SVC-RS (SEFAZ Virtual de Contingência do RS);<br>9=Contingência off-line da NFC-e e da NF-e com DANFE Simplificado Tipo 2.<br><br><b>Observação:</b> Para a NFC-e somente é válida a opção de contingência: <br>9-Contingência Off-Line e, a critério da UF, opção 4-Contingência EPEC. (NT
+                2015/002)
+            </td>
+          </tr><tr class="">
+            <td>27</td>
+            <td>B23</td>
+            <td>cDV</td>
+            <td>Dígito Verificador da Chave de Acesso da NF-e</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>Informar o DV da Chave de Acesso da NF-e, o DV será calculado com a aplicação do algoritmo módulo 11 (base 2,9) da Chave de Acesso. (vide item <a href="./VisaoGeral.html#2.2.6.2. Cálculo do Dígito Verificador da Chave de Acesso da NF-e">2.2.6.2
+                do MOC – Visão Geral</a>)</td>
+          </tr><tr class="">
+            <td>28</td>
+            <td>B24</td>
+            <td>tpAmb</td>
+            <td>Identificação do Ambiente</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>1=Produção;<br>2=Homologação</td>
+          </tr><tr class="">
+            <td>29</td>
+            <td>B25</td>
+            <td>finNFe</td>
+            <td>Finalidade de emissão da NF-e</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>1=NF-e normal;<br>2=NF-e complementar;<br>3=NF-e de ajuste;<br>4=Devolução de mercadoria.<br>5=Nota de crédito;<br>6=Nota de débito.</td>
+          </tr><tr class="">
+            <td>29.1</td>
+            <td>B25.1</td>
+            <td>tpNFDebito</td>
+            <td>Tipo de Nota de Débito</td>
+            <td>CE</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>0-1</td>
+            <td>2</td>
+            <td>01=Transferência de créditos para Cooperativas;<br>02=Anulação de Crédito por Saídas Imunes/Isentas;<br>03=Débitos de notas fiscais não processadas na apuração;<br>04=Multa e juros;<br>05=Transferência de crédito na sucessão;<br>06=Pagamento antecipado;<br>07=Perda em estoque (Perecimento, Perda, Furto, Roubo);<br>08=Desenquadramento do SN;<br>09=Retorno por recusa parcial na entrega (emitida pelo Destinatário).</td>
+          </tr><tr class="">
+            <td>29.2</td>
+            <td>B25.2</td>
+            <td>tpNFCredito</td>
+            <td>Tipo de Nota de Crédito</td>
+            <td>CE</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>0-1</td>
+            <td>2</td>
+            <td>01=Multa e juros;<br>02=Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM (art. 450, § 1º, LC 214/25);<br>03=Retorno por recusa total na entrega ou por não localização do destinatário na tentativa de entrega;<br>04=Redução de valores ou quantidades;<br>05=Transferência de crédito na sucessão;<br>06=Retorno por recusa parcial na entrega.</td>
+          </tr><tr class="">
+            <td>29.3</td>
+            <td>B25a</td>
+            <td>indFinal</td>
+            <td>Indica operação com Consumidor final para fins de ICMS (não se aplica ao IBS/CBS)</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>0=Normal;<br>1=Consumidor final;<br>
+            </td>
+          </tr><tr class="">
+            <td>29.4</td>
+            <td>B25b</td>
+            <td>indPres</td>
+            <td>Indicador de presença do comprador no estabelecimento comercial no momento da operação</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>0=Não se aplica (por exemplo, Nota Fiscal complementar ou de ajuste);<br>1=Operação presencial;<br>2=Operação não presencial, pela Internet;<br>3=Operação não presencial, Teleatendimento;<br>4=Operações não presenciais com NFC-e e NFe com DANFE Simplificado Tipo 2 (com entrega);<br>5=Operação presencial, fora do estabelecimento; (incluído NT 2016/002)<br>9=Operação não presencial, outros.</td>
+          </tr><tr class="">
+            <td>29.5</td>
+            <td>B25c</td>
+            <td>indIntermed</td>
+            <td>Indicador de intermediador/marketplace</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>0-1</td>
+            <td>1</td>
+            <td>0=Operação sem intermediador (em site ou plataforma própria)<br>1=Operação em site ou plataforma de terceiros (intermediadores/marketplace)<br>• Considera-se intermediador/marketplace os prestadores de serviços e de negócios referentes às transações comerciais ou de prestação de serviços intermediadas, realizadas por pessoas jurídicas inscritas no Cadastro Nacional de Pessoa Jurídica - CNPJ <s>ou pessoas físicas inscritas no Cadastro de Pessoa Física - CPF</s>, ainda que não inscritas no cadastro de contribuintes do ICMS.<br>• Considera-se site/plataforma própria as vendas que não foram intermediadas (por marketplace), como venda em site próprio, teleatendimento.<br>(Criado na NT 2020.006)</td>
+          </tr><tr class="">
+            <td>29.6</td>
+            <td>B25d</td>
+            <td>cIndOp</td>
+            <td>Código indicador do local da operação de fornecimento</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>0-1</td>
+            <td>6</td>
+            <td>Preenchimento obrigatório no caso de:<br><br> - Leilão judicial ou Licitação promovida pelo poder público (cIndOp=010104) <br>- Constatação de irregularidade pela falta de documentação fiscal ou pelo acobertamento por documentação inidônea (cIndOp=010105)<br><br> <b>Observação:</b> Consultar tabela “Código Indicador do Local de Operação”.</td>
+          </tr><tr class="">
+            <td>29a</td>
+            <td>B26</td>
+            <td>procEmi</td>
+            <td>Processo de emissão da NF-e</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>0=Emissão de NF-e com aplicativo do contribuinte;<br>1=Emissão de NF-e avulsa pelo Fisco;<br>2=Emissão de NF-e avulsa, pelo contribuinte com seu certificado digital, através do site do Fisco;<br>3=Emissão NF-e pelo contribuinte com aplicativo fornecido pelo Fisco.<br>4=Emissão de NF-e por Provedor de Assinatura e Autorização - PAA</td>
+          </tr><tr class="">
+            <td>29b</td>
+            <td>B27</td>
+            <td>verProc</td>
+            <td>Versão do Processo de emissão da NF-e</td>
+            <td>E</td>
+            <td>B01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>1- 20</td>
+            <td>Informar a versão do aplicativo emissor de NF-e.</td>
+          </tr><tr class="linha_grupo">
+            <td>29b.1</td>
+            <td>B27.1</td>
+            <td>-x-</td>
+            <td>Sequência XML</td>
+            <td>G</td>
+            <td>B01</td>
+            <td></td>
+            <td>0-1</td>
+            <td></td>
+            <td>Grupo opcional.</td>
+          </tr><tr class="">
+            <td>29c</td>
+            <td>B28</td>
+            <td>dhCont</td>
+            <td>Data e Hora da entrada em contingência</td>
+            <td>E</td>
+            <td>B27.1</td>
+            <td>D</td>
+            <td>1-1</td>
+            <td></td>
+            <td>Data e hora no formato UTC (Universal Coordinated Time): AAAA-MM-DDThh:mm:ssTZD</td>
+          </tr><tr class="">
+            <td>29d</td>
+            <td>B29</td>
+            <td>xJust</td>
+            <td>Justificativa da entrada em contingência</td>
+            <td>E</td>
+            <td>B27.1</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>15 - 256</td>
+            <td>(v2.0)</td>
+          </tr><tr class="linha_grupo">
+          <td><s>29f</s></td>
+          <td><s>B31</s></td>
+          <td><s>gCompraGov</s></td>
+          <td><s>Grupo de Compra Governamental</s></td>
+          <td><s>G</s></td>
+          <td><s>B01</s></td>
+          <td><s>-</s></td>
+          <td><s>0-1</s></td>
+          <td><s></s></td>
+          <td><b>Observação:</b> movido para “Grupo BB. Grupo de Compras Governamentais”, para compatibilização com o esquema XML.</td>
+        </tr><tr class="linha_revogada">
+            <td>29f.1</td>
+            <td>B32</td>
+            <td>tpEnteGov</td>
+            <td>Tipo de ente governamental</td>
+            <td>E</td>
+            <td>B31</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>1=União<br> 2=Estados<br> 3=Distrito Federal<br> 4=Município</td>
+          </tr><tr class="linha_revogada">
+            <td>29f.2</td>
+            <td>B33</td>
+            <td>pRedutor</td>
+            <td>Percentual de redução de aliquota em compra governamental</td>
+            <td>E</td>
+            <td>B31</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>3v2-4</td>
+            <td>Conforme o art. 472/370 da LC 214/2025.</td>
+          </tr><tr class="linha_revogada">
+            <td>29f.3</td>
+            <td>B34</td>
+            <td>tpOperGov</td>
+            <td>Tipo de operação com o ente governamental </td>
+            <td>E</td>
+            <td>B31</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>1</td>
+            <td>1=Fornecimento;<br>2=Recebimento do pagamento, conforme fato gerador do IBS/CBS definido no Art. 10 § 2º</td>
+          </tr></tbody></table>
+<titulo_tabela id="Grupo I. Produtos e Serviços da NF-e">Grupo I. Produtos e Serviços da NF-e</titulo_tabela>
+<table><tbody><tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Campo</th>
+            <th>Descrição</th>
+            <th>Ele</th>
+            <th>Pai</th>
+            <th>Tipo</th>
+            <th>Ocor.</th>
+            <th>Tam.</th>
+            <th>Observação</th>
+          </tr><tr class="linha_grupo">
+            <td>100</td>
+            <td>I01</td>
+            <td>prod</td>
+            <td>Detalhamento de Produtos e Serviços</td>
+            <td>G</td>
+            <td>H01</td>
+            <td></td>
+            <td>1-1</td>
+            <td></td>
+            <td></td>
+          </tr><tr class="">
+            <td>101</td>
+            <td>I02</td>
+            <td>cProd</td>
+            <td>Código do produto ou serviço</td>
+            <td>E</td>
+            <td>I01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>1 - 60</td>
+            <td>Preencher com CFOP, caso se trate de itens não relacionados com mercadorias/produtos e que o contribuinte não possua codificação própria.Formato: 'CFOP9999'</td>
+          </tr><tr class="">
+            <td>102</td>
+            <td>I03</td>
+            <td>cEAN</td>
+            <td>GTIN (Global Trade Item Number) do produto, antigo código EAN ou código de barras</td>
+            <td>E</td>
+            <td>I01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>0,8,12,13,14</td>
+            <td>Preencher com o código GTIN-8, GTIN-12, GTIN-13 ou GTIN-14 (antigos códigos EAN, UPC e DUN-14). Para produtos que não possuem código de barras com GTIN, deve ser informado o literal “SEM GTIN”; (atualizado NT 2017/001)</td>
+          </tr><tr class="">
+            <td>103</td>
+            <td>I04</td>
+            <td>xProd</td>
+            <td>Descrição do produto ou serviço</td>
+            <td>E</td>
+            <td>I01</td>
+            <td>C</td>
+            <td>1-1</td>
+            <td>1 - 120</td>
+            <td></td>
+          </tr><tr class="">
+            <td>104</td>
+            <td>I05</td>
+            <td>NCM</td>
+            <td>Código NCM com 8 dígitos</td>
+            <td>E</td>
+            <td>I01</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>2,8</td>
+            <td>Obrigatória informação do NCM completo (8 dígitos).<br>Nota: Em caso de item de serviço ou item que não tenham produto (ex. transferência de crédito, crédito do ativo imobilizado, etc.), informar o valor 00 (dois zeros). (NT 2014/004)
+            </td>
+          </tr><tr class="linha_grupo">
+            <td>104.02</td>
+            <td>l05b</td>
+            <td>-x-</td>
+            <td>Sequência XML</td>
+            <td>G</td>
+            <td>I01</td>
+            <td></td>
+            <td>0-1</td>
+            <td></td>
+            <td>(Incluído na NT 2016.002)</td>
+          </tr><tr class="">
+            <td>104.03</td>
+            <td>l05c</td>
+            <td>CEST</td>
+            <td>Código CEST</td>
+            <td>E</td>
+            <td>I05b</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>7</td>
+            <td>Campo CEST (Código Especificador da Substituição Tributária), que estabelece a sistemática de uniformização e identificação das mercadorias e bens passíveis de sujeição aos regimes de substituição tributária e de antecipação de
+              recolhimento do ICMS.<br>(Incluído na NT 2015/003. Atualizado NT 2016/002)</td>
+          </tr><tr class="linha_grupo">
+            <td>110.01</td>
+            <td>I11a</td>
+            <td>-x-</td>
+            <td>Sequência XML</td>
+            <td>G</td>
+            <td>I01</td>
+            <td></td>
+            <td>0-1</td>
+            <td></td>
+            <td><b>Observação:</b> Futuramente essa sequência será obrigatória.</td>
+          </tr></tbody></table>
+<titulo_tabela id="Grupo YA. Informações de Pagamento">Grupo YA. Informações de Pagamento</titulo_tabela>
+<table><tbody><tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Campo</th>
+            <th>Descrição</th>
+            <th>Ele</th>
+            <th>Pai</th>
+            <th>Tipo</th>
+            <th>Ocor.</th>
+            <th>Tam.</th>
+            <th>Observação</th>
+          </tr><tr class="linha_grupo">
+            <td>398.01</td>
+            <td>YA01</td>
+            <td>pag</td>
+            <td>Grupo de Informações de Pagamento</td>
+            <td>G</td>
+            <td>A01</td>
+            <td></td>
+            <td>1-1</td>
+            <td></td>
+            <td>Obrigatório o preenchimento do Grupo Informações de Pagamento para NF-e e NFC-e. Para as notas com finalidade de Ajuste ou Devolução o campo Meio de Pagamento deve ser preenchido com 90=Sem Pagamento.</td>
+          </tr><tr class="linha_grupo">
+            <td>398.10</td>
+            <td>YA01a</td>
+            <td>detPag</td>
+            <td>Grupo Detalhamento do Pagamento</td>
+            <td>G</td>
+            <td>YA01</td>
+            <td></td>
+            <td>1-100</td>
+            <td></td>
+            <td></td>
+          </tr><tr class="">
+            <td>398.12</td>
+            <td>YA02</td>
+            <td>tPag</td>
+            <td>Meio de pagamento</td>
+            <td>E</td>
+            <td>YA01a</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>2</td>
+            <td>Utilizar a Tabela de códigos dos meios de pagamentos publicada no <a href="https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=">Portal Nacional da Nota Fiscal Eletrônica</a><br>Atualizado na NT 2020.006
+            </td>
+          </tr><tr class="">
+            <td>398.13</td>
+            <td>YA03</td>
+            <td>vPag</td>
+            <td>Valor do Pagamento</td>
+            <td>E</td>
+            <td>YA01a</td>
+            <td>N</td>
+            <td>1-1</td>
+            <td>13v2</td>
+            <td></td>
+          </tr><tr class="linha_grupo">
+            <td>398.20</td>
+            <td>YA04</td>
+            <td>card</td>
+            <td>Grupo de Cartões PIX, Boletos e outros Pagamentos Eletrônicos </td>
+            <td>G</td>
+            <td>YA01a</td>
+            <td></td>
+            <td>0-1</td>
+            <td></td>
+            <td></td>
+          </tr><tr class="">
+            <td>398.23</td>
+            <td>YA06</td>
+            <td>tBand</td>
+            <td>Bandeira da operadora de cartão de crédito e/ou débito</td>
+            <td>E</td>
+            <td>YA04</td>
+            <td>N</td>
+            <td>0-1</td>
+            <td>2</td>
+            <td>Utilizar a Tabela de Códigos das Operadoras de cartão de crédito e/ou débito publicada no <a href="https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus=">Portal Nacional da Nota Fiscal Eletrônica</a>.</td>
+          </tr></tbody></table></div></body></html>

@@ -24,7 +24,7 @@ type DadosMensagem = ReturnType<typeof nfeMensagem.esquema.parse>;
 type Origem = Pick<DadosRegra, 'edicao_fonte' | 'tipo_edicao' | 'pagina' | 'secao' | 'url_fonte' | 'linhas_fonte' | 'variante'>;
 
 /** Mantém parágrafos, quebras, condições e tabelas auxiliares dentro de uma célula. */
-function texto(celula: Selecao): string {
+export function texto(celula: Selecao): string {
   const copia = celula.clone();
   copia.find('br').replaceWith(SEPARADOR);
   copia.find('p,div,li,tr').before(SEPARADOR).after(SEPARADOR);

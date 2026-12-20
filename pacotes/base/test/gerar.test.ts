@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
 import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, cnae, cnaeRat, cnaeGrauRisco } from '@indagatrix/tabelas';
+import { nfeCampoXml, nfeCampoLeiaute, nfeCronograma, nfeDominio } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -21,6 +22,23 @@ const tipi: DefinicaoTabela<Tipi> = {
 
 const ctl = (chave: string, extra: Record<string, string> = {}) => ({
   chave, vigencia_inicio: '', vigencia_fim: '', ato: '', visto_em: '2026-12-01', visto_ate: '', fonte: 'f', ...extra,
+});
+
+test('NF-e resolve caminho XML exato, evento expresso e código de município', () => {
+  const raiz=mkdtempSync(join(tmpdir(),'indagatrix-nfe-campos-'));
+  const xml=(chave:string,caminho:string,evento='')=>({...ctl(chave),caminho,tag:caminho.split('/').at(-1)!,natureza:'elemento',evento,pacote:'PL_010i_v1.02'});
+  escreverCsv(join(raiz,'nfe_campo_xml-010i.csv'),[...CAMPOS_CONTROLE,...nfeCampoXml.campos],[xml('a','/NFe/infNFe/emit/CNPJ'),xml('b','/NFe/infNFe/dest/CNPJ'),xml('e','/detEvento/CNPJ','211110')]);
+  escreverCsv(join(raiz,'nfe_campo_leiaute.csv'),[...CAMPOS_CONTROLE,...nfeCampoLeiaute.campos],[{...ctl('m'),campo:'CNPJ',caminho:'/NFe/infNFe/emit/CNPJ',tipo_ocorrencia:'elemento'},{...ctl('s'),campo:'CNPJ',caminho:'',tipo_ocorrencia:'elemento'}]);
+  escreverCsv(join(raiz,'nfe_cronograma.csv'),[...CAMPOS_CONTROLE,...nfeCronograma.campos],[{...ctl('c'),tipo:'evento',codigo:'211110',producao:'05/04/2027'},{...ctl('r'),tipo:'regra',codigo:'211110',producao:'01/01/2026'}]);
+  escreverCsv(join(raiz,'nfe_dominio-cmun.csv'),[...CAMPOS_CONTROLE,...nfeDominio.campos],[{...ctl('b'),tabela:'cmun',codigo:'5300108',descricao:'Brasília DF'},{...ctl('x'),tabela:'cmun',codigo:'0000000',descricao:'Brasília'}]);
+  escreverCsv(join(raiz,'municipio.csv'),[...CAMPOS_CONTROLE,...municipio.campos],[{...ctl('5300108'),codigo_ibge:'5300108',nome:'Brasília',uf:'DF'}]);
+  const saida=join(raiz,'base.sqlite');
+  gerarBase({dadosDir:raiz,saida,hoje:'2026-12-20',tabelas:[nfeCampoXml,nfeCampoLeiaute,nfeCronograma,nfeDominio,municipio]});
+  const db=new DatabaseSync(saida);
+  expect(db.prepare('SELECT chave_leiaute,chave_xsd FROM nfe_campo_leiaute_xsd').all()).toEqual([{chave_leiaute:'m',chave_xsd:'a'}]);
+  expect(db.prepare('SELECT chave_xsd,producao FROM nfe_campo_evento_cronograma').all()).toEqual([{chave_xsd:'e',producao:'05/04/2027'}]);
+  expect(db.prepare('SELECT codigo,codigo_ibge,nome_ibge FROM nfe_cmun_ibge ORDER BY codigo').all()).toEqual([{codigo:'0000000',codigo_ibge:null,nome_ibge:null},{codigo:'5300108',codigo_ibge:'5300108',nome_ibge:'Brasília'}]);
+  db.close();
 });
 
 test('ISS conserva conflitos e intervalos inválidos, com precedência nacional sobre reserva manual', () => {

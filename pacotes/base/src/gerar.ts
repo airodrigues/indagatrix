@@ -154,6 +154,20 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('nfe_regra')) db.exec('CREATE INDEX nfe_regra_cstat ON nfe_regra (cstat, tipo_edicao)');
     if (vistas.has('nfe_mensagem')) db.exec('CREATE INDEX nfe_mensagem_cstat ON nfe_mensagem (cstat, tipo_edicao)');
     if (vistas.has('nfe_cronograma')) db.exec('CREATE INDEX nfe_cronograma_codigo ON nfe_cronograma (tipo, codigo)');
+    if (vistas.has('nfe_campo_xml')) db.exec('CREATE INDEX nfe_campo_xml_tag ON nfe_campo_xml (tag); CREATE INDEX nfe_campo_xml_caminho ON nfe_campo_xml (caminho, natureza); CREATE INDEX nfe_campo_xml_evento ON nfe_campo_xml (evento);');
+    if (vistas.has('nfe_campo_leiaute')) db.exec('CREATE INDEX nfe_campo_leiaute_campo ON nfe_campo_leiaute (campo); CREATE INDEX nfe_campo_leiaute_caminho ON nfe_campo_leiaute (caminho, tipo_ocorrencia);');
+    if (vistas.has('nfe_campo_xml') && vistas.has('nfe_campo_leiaute')) db.exec(`CREATE VIEW nfe_campo_leiaute_xsd AS
+      SELECT m.chave AS chave_leiaute, x.chave AS chave_xsd, m.id_campo, m.campo, m.caminho, m.edicao_fonte, x.pacote, x.entrada
+      FROM nfe_campo_leiaute_vigente m JOIN nfe_campo_xml_vigente x
+        ON x.caminho=m.caminho AND x.natureza=m.tipo_ocorrencia AND x.evento='' AND x.tag=m.campo
+      WHERE m.caminho<>'' AND m.tipo_ocorrencia IN ('elemento','atributo')`);
+    if (vistas.has('nfe_campo_xml') && vistas.has('nfe_cronograma')) db.exec(`CREATE VIEW nfe_campo_evento_cronograma AS
+      SELECT x.chave AS chave_xsd, x.evento, c.* FROM nfe_campo_xml_vigente x
+      JOIN nfe_cronograma_vigente c ON c.tipo='evento' AND c.codigo=x.evento WHERE x.evento<>''`);
+    if (vistas.has('nfe_dominio')) db.exec('CREATE INDEX nfe_dominio_codigo ON nfe_dominio (tabela,codigo,subcodigo)');
+    if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
+      SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d
+      LEFT JOIN municipio_vigente m ON m.codigo_ibge=d.codigo WHERE d.tabela='cmun'`);
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

@@ -103,7 +103,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | RAT / grau de risco | F199, Câmara e MTE | V: Anexo V (1.332 vigentes e 1.301 históricos) e NR-04 (673 classes), validados em 20/12/2026. Ver [ficha](fontes/cnae-rat-risco.md). |
 | 4 | NF-e/NFC-e: cStat, mensagens e regras | F106, MOC Anexo I 7.00, NTs primárias SVRS | V: 1.563 regras, 1.095 mensagens, 220 referências de cronograma e 1.141 códigos distintos. Cobertura dos códigos do inventário integral; [ficha NF-e/NFC-e](fontes/nfe-moc.md). |
 | 4 | Rejeições e regras de validação dos demais DF-e | F054, F066, F069, F088, F098, F100, F103, F109, F110, F113; MOC online PR e SVRS | P: HTML de regras reconhecido e MOCs primários CT-e e NF-e ABI baixados; importação pendente. F170 (ABRASF) é outro leiaute. |
-| 4 | NTs, leiautes e XSD de todos os DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123, F016, F051 | P: índices reconhecidos; alguns pacotes oficiais já obtidos (NF-e, NF-e ABI, NFS-e Nacional e Via). |
+| 4 | NF-e/NFC-e: leiaute e XSD | MOC online PR, SVRS e NTs RTC | V: leiaute e pacotes 010i/010c, 1.243 linhas documentais e 2.431 ocorrências estruturais. 622/622 nomes do inventário na base. [Ficha de leiaute](fontes/nfe-leiaute.md). |
+| 4 | NTs, leiautes e XSD dos demais DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123, F016, F051 | P: índices reconhecidos; alguns pacotes oficiais já obtidos (NF-e ABI, NFS-e Nacional e Via). |
 | 4 | Ajustes SINIEF | F005, F034 | P: índices oficiais reconhecidos. |
 | 4 | RTC, códigos de erro | F185, API oficial | P: OpenAPI e consulta de exemplo de código obtidas; lista integral a conferir. |
 | 4 | DeRE | F007, F008 | P: três PDFs v1.4.0 e XSD de produção obtidos. |
@@ -112,7 +113,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | EFD ICMS/IPI por UF | F011 | P: índice oficial reconhecido; arquivos das 27 UFs a localizar. |
 | 4 | DCTFWeb (MIT) | F077 | P: PDFs de leiaute e esquema JSON obtidos. |
 | 4 | NF-e ABI (domínios) | F108, F014 | P: F108 indisponível, MOC Anexo I e XSD obtidos no portal oficial NF-e ABI SVRS. |
-| 4 | Tabelas menores da NF-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos) | F059, F082, F092–F094, F053, F107 | ✗ Portal NF-e |
+| 4 | Tabelas auxiliares NF-e/NFC-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos, unidade, regimes, combustíveis) | F059, F082, F092–F094, F053, F107; Portal NF-e e MOC Visão Geral | V: 7.473 registros em 15 domínios, com 5.571 cMun vinculados ao IBGE. A tabela ANP nacional publica apenas códigos; o arquivo complementar I-SIMP/T012 não retornou o ZIP. [Ficha](fontes/nfe-leiaute.md). |
 | 5 | MVA / ICMS-ST | F095, F096, F040, F042, F122 | P |
 | 5 | GNRE | F076 | P |
 | 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |

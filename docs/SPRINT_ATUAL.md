@@ -14,7 +14,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 |---|---|---|---|---|
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 20/12/2026 | Inventário medido, 33 brutos oficiais obtidos, orçamento atualizado e testes locais conferidos. |
 | 2 | NF-e e NFC-e: cStat, mensagens e regras | validado | Codex, 20/12/2026 | 1.563 regras, 1.095 mensagens, 220 referências de cronograma; 1.141/1.141 códigos do inventário. |
-| 3 | NF-e e NFC-e: campos XML e tabelas auxiliares | pendente | — | Leiaute, schemas, domínios oficiais. |
+| 3 | NF-e e NFC-e: campos XML e tabelas auxiliares | validado | Codex, 20/12/2026 | 2.431 ocorrências XSD, 1.243 linhas MOC, 7.473 registros auxiliares; 622/622 tags do inventário. |
 | 4 | CT-e, CT-e OS e GTV-e | pendente | — | Regras, mensagens, eventos e tags. |
 | 5 | MDF-e e BP-e | pendente | — | MOC, NTs e XSD. |
 | 6 | NF3e e NFCom | pendente | — | MOC, NTs e XSD. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 3 — NF-e e NFC-e: campos XML e tabelas auxiliares. Começar pelo leiaute MOC, schemas oficiais e NTs registrados no [reconhecimento](fontes/reconhecimento-plano-4.md) e na [ficha NF-e/NFC-e](fontes/nfe-moc.md). As fichas públicas e busca são a Tarefa 15.
+Tarefa 4 — CT-e, CT-e OS e GTV-e: regras, mensagens, eventos e tags. Começar pelos MOCs, leiaute, XSD e portais SVRS reconhecidos em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md), reutilizando a extração estrutural de [NF-e/NFC-e](fontes/nfe-leiaute.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -64,6 +64,14 @@ Tarefa 3 — NF-e e NFC-e: campos XML e tabelas auxiliares. Começar pelo leiaut
 - `pnpm importar --fonte 'nfe-moc,nfe-nt-complementares' --forcar --local` → fontes ok. Importação final com cronogramas reproduzida no PC via orquestrador e os mesmos brutos oficiais, seguida por segunda rodada forçada em ordem inversa → ambas `sem-mudanca`, sem exclusões ou alterações. Cinco CSVs canônicos com 1.563 regras, 1.095 mensagens e 220 referências de cronograma. Comparação brutos/extrator/CSV/SQLite → zero divergências. Os 1.141 códigos do inventário NF-e estão na base (zero ausências e extras); ainda sem geração de fichas do Grupo 4.
 - TDD dos importadores MOC e NTs complementares: testes falharam inicialmente por ausência do importador e depois da nova tabela de cronograma. Fixtures e testes passaram após implementação. `pnpm test` → 48 arquivos, 207 testes passaram; `pnpm verificar` e tsc do site → exit 0. `pnpm base` → exit 0; consulta SQLite confirmou as contagens e a distinção de cStat 1354 entre dois eventos; cStat 1303 associado ao cronograma I07-10 de 22/03/2027 em produção. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores. O build do site e Playwright não foram refeitos nesta tarefa de dados, previstos nas tarefas 15–17.
 - Documentação atualizada em DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha NF-e/NFC-e](fontes/nfe-moc.md) e plano. A base está validada contra as publicações reconhecidas; a data de implantação técnica é separada da vigência fiscal e as redações anteriores ficam identificadas. Desenvolvimento, coletas, importações e testes ocorreram no PC local. Próximo passo: Tarefa 3.
+
+### 20/12/2026 — Codex — Integração da Tarefa 2 e Tarefa 3
+
+- `git fetch origin` confirmou main local/remota coincidentes e `plano-4` um commit à frente do remoto. `git switch main`, `git merge --ff-only plano-4` e `git push --atomic origin main plano-4` → exit 0. `git ls-remote --heads origin main plano-4` confirmou ambas em `bedaeed202f77ed57c2b943fc4fcba6351cb6364`. Retorno a `plano-4`; GitHub Actions desativado.
+- Reconhecidos o MOC Leiaute e Visão Geral, MOC 7.00 primário, NTs RTC e pacotes XSD oficiais SVRS 010i (07/12/2026) e 010c (20/03/2026). Expandidas 22 entradas com dependências locais; uma segunda implementação independente (`xmlschema` 4.3.0 no PC, modo estrito) enumerou os mesmos 2.431 caminhos e multiplicidades. Nas 86 tabelas de leiaute do MOC foram preservadas 1.243 linhas, incluindo grupos e restrições documentais. A visão de correspondência por caminho completo vincula 1.133 dos 1.177 elementos/atributos documentais em pelo menos um dos pacotes (1.110 no 010i), com os demais registros preservados.
+- Resgate dos arquivos oficiais auxiliares no Portal NF-e mediante o cookie de sessão existente. Importados 7.473 registros de 15 tabelas, incluindo tPag, tBand, cEnq, cMun, GS1, RECOPI, NCM especiais de exportação, veículos, unidade comercial, regime especial e combustíveis. 5.571 códigos cMun conferidos com o IBGE, sem ausência em ambos os sentidos e com 35 grafias divergentes preservadas. A tabela ANP da NF-e possui códigos sem descrições; a consulta ao ZIP complementar I-SIMP retornou HTML, por isso as descrições ausentes permanecem como pendência complementar.
+- `pnpm importar --fonte 'nfe-xsd-010i,nfe-xsd-010c,nfe-leiaute,nfe-dominios,nfe-visao-geral' --forcar --local` → cinco fontes ok. Importação final reproduzida a partir dos brutos oficiais em diretório temporário com a base de metadados anterior à tarefa, após compactar as identidades XSD pelo digest de contexto e conferir a cardinalidade de atributos; repetição forçada na ordem inversa → cinco fontes `sem-mudanca`, sem exclusões nem alterações. Dezoito CSVs canônicos conferidos com o extrator e SQLite, sem diferenças. Cobertura documental dos nomes de tags NF-e: 622/622, mais 72 nomes oficiais adicionais; as fichas estáticas serão geradas na Tarefa 15.
+- TDD: testes falharam inicialmente pela ausência dos três importadores e apontaram duplicidade de contexto de alternativas IPI. Corrigido o contexto ancestral, todos os testes passaram. `pnpm test` → 51 arquivos, 214 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2, sem alteração de build nesta tarefa de dados. Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha do leiaute e domínios](fontes/nfe-leiaute.md) e sprint. Próxima tarefa: CT-e, CT-e OS e GTV-e.
 
 ## Recomendações
 

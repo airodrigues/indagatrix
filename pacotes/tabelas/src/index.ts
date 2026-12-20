@@ -598,10 +598,37 @@ export const nfeCronograma = definir({ nome: 'nfe_cronograma',
     tipo: z.enum(['regra', 'evento']), codigo: z.string().min(1), acao: z.string().min(1), homologacao: z.string().min(1), producao: z.string().min(1), url_fonte: z.url() },
 });
 
+const pacotesNfeXml = { 'PL_010i_v1.02':'nfe_campo_xml-010i.csv', 'PL_010c_NT2022_002v1.30':'nfe_campo_xml-010c.csv' } as const;
+/** Ocorrência do schema, incluindo atributos, contextos de escolha e versões publicadas. */
+export const nfeCampoXml = { ...definir({ nome: 'nfe_campo_xml',
+  campos: ['pacote','publicacao','notas_tecnicas','ambiente','entrada','evento','versao_entrada','caminho','namespace_caminho','tag','namespace','natureza','min_ocorre','max_ocorre','compositores','tipo','tipo_base','restricoes','descricao','descricao_tipo','valor_padrao','valor_fixo','nillable','identidades','arquivo_declaracao','arquivo_tipo','url_fonte'] as const,
+  chave: r => JSON.stringify([r.pacote,r.entrada,r.caminho,r.namespace,r.natureza,createHash('sha256').update(JSON.stringify([r.namespace_caminho,r.compositores])).digest('hex')]),
+  formas: { pacote: z.enum(['PL_010i_v1.02','PL_010c_NT2022_002v1.30']), entrada: z.string().min(1), caminho: z.string().startsWith('/'), tag: z.string().min(1),
+    natureza: z.enum(['elemento','atributo','curinga']), min_ocorre: z.string().regex(/^\d+$/), max_ocorre: z.string().regex(/^(?:\d+|unbounded)$/), url_fonte: z.url() },
+}), arquivo: (r: { pacote?: string }) => pacotesNfeXml[z.enum(['PL_010i_v1.02','PL_010c_NT2022_002v1.30']).parse(r.pacote)],
+  arquivos: Object.values(pacotesNfeXml) };
+
+/** Identidades documentais do MOC; a relação com o XSD exige o caminho completo. */
+export const nfeCampoLeiaute = definir({ nome: 'nfe_campo_leiaute',
+  campos: ['edicao_fonte','secao','numero','id_campo','campo','descricao','ele','pai','tipo','ocorrencia','tamanho','observacao','contexto','caminho','tipo_ocorrencia','situacao_documental','trechos_tachados','linha_fonte','url_fonte'] as const,
+  chave: r => JSON.stringify([r.edicao_fonte,r.secao,r.numero,r.id_campo,r.campo,r.linha_fonte]),
+  formas: { edicao_fonte: z.string().min(1), campo: z.string().min(1), secao: z.string().min(1),
+    tipo_ocorrencia: z.enum(['elemento','atributo','sequencia','restricao','referencia']), situacao_documental: estadoDocumentalNfe, url_fonte: z.url() },
+});
+
+const dominiosNfe = ['tpag','tband','cmun','anp','anp-moc','combustivel-mono-atual','combustivel-mono-historico','biocombustivel','gs1','veiculos','regimes','unidades','cenq','recopi','ncm-exportacao'] as const;
+/** Domínios de apoio publicados pela NF-e, particionados para manter as coletas independentes. */
+export const nfeDominio = { ...definir({ nome: 'nfe_dominio',
+  campos: ['tabela','campo_xml','codigo','subcodigo','descricao','grupo','inicio','fim','edicao_fonte','linha_fonte','dados_fonte','url_fonte'] as const,
+  chave: r => JSON.stringify([r.tabela,r.codigo,r.subcodigo,r.inicio,r.fim]),
+  formas: { tabela:z.enum(dominiosNfe),codigo:z.string().min(1),inicio:z.union([z.iso.date(),z.literal('')]),fim:z.union([z.iso.date(),z.literal('')]),edicao_fonte:z.string().min(1),linha_fonte:z.string().min(1),url_fonte:z.url() },
+}), arquivo: (r: { tabela?: string }) => `nfe_dominio-${z.enum(dominiosNfe).parse(r.tabela)}.csv`,
+  arquivos: dominiosNfe.map(t => `nfe_dominio-${t}.csv`), preservarVigenciaDeclarada: true };
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma, nfeCampoXml, nfeCampoLeiaute, nfeDominio,
 ];

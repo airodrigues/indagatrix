@@ -450,6 +450,30 @@
     "ultimo_hash": "d550237017a76bb4871c0f81c0ca76869ce22014a6868de133e65ef4d4559f6b",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
   },
+  "nfe-dominios": {
+    "formato": "json",
+    "id": "nfe-dominios",
+    "nome": "NF-e — tabelas auxiliares do Portal Nacional",
+    "orgao": "Portal Nacional da NF-e / ENCAT",
+    "registros": 7095,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "456aeffa0af1c9fb114e3ac5d52eaac65422ff4b2df32510941044e0fad5cbc7",
+    "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
+  },
+  "nfe-leiaute": {
+    "formato": "html",
+    "id": "nfe-leiaute",
+    "nome": "MOC online NF-e/NFC-e — leiaute",
+    "orgao": "SEFAZ-PR (MOC nacional)",
+    "registros": 1243,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "bc30ac50717821e61eba6a5f1eba0cb2b2bc1162d6d4f2e8e838aae4feed5ea3",
+    "url": "https://moc.sped.fazenda.pr.gov.br/NFe_NFCe/Leiaute.html"
+  },
   "nfe-moc": {
     "formato": "json",
     "id": "nfe-moc",
@@ -497,6 +521,42 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "afc8bfc94c4f957572dbcb94be2b1b0ce226124dc6d4d60eea94163305de98af",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
+  },
+  "nfe-visao-geral": {
+    "formato": "html",
+    "id": "nfe-visao-geral",
+    "nome": "MOC online NF-e — tabelas da visão geral",
+    "orgao": "SEFAZ-PR (MOC nacional)",
+    "registros": 378,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "51d1e22e0fe8bdf862f437edc3aff7c49d969ba4b9b9dd48dadf661ba56e49fd",
+    "url": "https://moc.sped.fazenda.pr.gov.br/NFe_NFCe/VisaoGeral.html"
+  },
+  "nfe-xsd-010c": {
+    "formato": "zip",
+    "id": "nfe-xsd-010c",
+    "nome": "Schemas NF-e/NFC-e PL_010c_NT2022_002v1.30",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1066,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "aceb8df3ba5235aea4dcac2502a68ef00c6cd34f1d26cb3f6eebae9d675cd0fc",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=2&nomeArquivo=PL_010c_NT2022_002v1.30.zip"
+  },
+  "nfe-xsd-010i": {
+    "formato": "zip",
+    "id": "nfe-xsd-010i",
+    "nome": "Schemas NF-e/NFC-e PL_010i_v1.02",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1365,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "47816c411efac8b585e98d2f7526e9ccf30c96aa4824599f3684270adaf5f25b",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=2&nomeArquivo=PL_010i_v1.02.zip"
   },
   "nfse-adesao": {
     "formato": "xlsx",

@@ -68,14 +68,14 @@ O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os port
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
 | 🔴 | Rejeições dos demais DF-e | MOCs, anexos e NTs de CT-e, CT-e OS, GTV-e, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, DC-e, NF-e ABI, NFS-e Nacional e Via | código, mensagem, regra, campo, seção, modelo, edição | **[eu]** MOC online PR e portais SVRS; PDFs primários CT-e/NF-e ABI obtidos. NF-e/NFC-e já importadas e conferidas na [ficha](fontes/nfe-moc.md). |
-| 🔴 | Tags e campos XML de todos os DF-e | Pacotes XSD e leiautes por documento, edição e ambiente | XSD, caminhos, tipos, restrições | **[eu]** Mesmos portais; pacotes NF-e, NF-e ABI, NFS-e e Via já obtidos. |
+| 🔴 | Tags e campos XML dos demais DF-e | Pacotes XSD e leiautes por documento, edição e ambiente | XSD, caminhos, tipos, restrições | **[eu]** Mesmos portais; pacotes NF-e ABI, NFS-e e Via já obtidos. NF-e/NFC-e já importadas e conferidas na [ficha](fontes/nfe-leiaute.md). |
 | 🔴 | cStat, atos, NTs e RTC | Ajustes SINIEF, NTs e catálogos/documentação RTC | identificadores, relações expressas, mensagens, vigência | **[eu]** F005, F034, F051, F185; API de erros reconhecida, lista integral a conferir. |
 | 🔴 | DeRE | Leiautes, anexos e XSD de produção e restrita | campos, códigos, erros, eventos, versão | **[eu]** CGIBS (F007, F008); PDFs 1.4.0 e pacote produção obtidos. |
 | 🔴 | eSocial | Tabelas publicadas por edição do leiaute | códigos, vínculos, datas | **[eu]** gov.br/esocial (F075), 29 tabelas reconhecidas. |
 | 🔴 | EFD-Reinf | Tabelas (natureza de rendimento) | código, descrição, vigência | **[eu]** SPED (F079), ZIP obtido. |
 | 🔴 | EFD ICMS/IPI | Tabela 5.1.1 genérica e das 27 UFs | código de ajuste, descrição, vigência, UF | SPED, tabelas externas (F011); índice obtido, arquivos a identificar. |
 | 🔴 | DCTFWeb | MIT, leiaute e esquema do JSON | campos, tipos, domínios | **[eu]** RFB (F077), PDFs obtidos. |
-| 🔴 | Tabelas menores da NF-e | cMun, tPag, tBand, cEnq, prefixos GS1, RECOPI, veículos | código, descrição | Portal NF-e (bloqueio automatizado), alternativas oficiais SVRS/IBGE a conferir. |
+| ⚪ | Descrições complementares de produtos ANP | Tabela de apoio I-SIMP T012 (complemento de descrição) | código, descrição, datas oficiais | A lista de códigos NF-e e as descrições do MOC foram importadas. O [endereço ANP](https://csa.anp.gov.br/informacoes/simp) retornou o HTML do sistema no lugar do ZIP indicado no informe técnico. Ver [ficha](fontes/nfe-leiaute.md). |
 
 ## Grupo 5 — Estaduais e arrecadação (plano 5)
 

@@ -1,0 +1,311 @@
+{
+  "hash": "4bbee279990cfd9ba6be1038d4391e78c421e7d1e9388da738d0dec69344cb13",
+  "aba": "Unidades",
+  "linhas": [
+    {
+      "linha": 4,
+      "codigo": "AMPOLA",
+      "descricao": "AMPOLA"
+    },
+    {
+      "linha": 5,
+      "codigo": "BALDE",
+      "descricao": "BALDE"
+    },
+    {
+      "linha": 6,
+      "codigo": "BANDEJ",
+      "descricao": "BANDEJA"
+    },
+    {
+      "linha": 7,
+      "codigo": "BARRA",
+      "descricao": "BARRA"
+    },
+    {
+      "linha": 8,
+      "codigo": "BISNAG",
+      "descricao": "BISNAGA"
+    },
+    {
+      "linha": 9,
+      "codigo": "BLOCO",
+      "descricao": "BLOCO"
+    },
+    {
+      "linha": 10,
+      "codigo": "BOBINA",
+      "descricao": "BOBINA"
+    },
+    {
+      "linha": 11,
+      "codigo": "BOMB",
+      "descricao": "BOMBONA"
+    },
+    {
+      "linha": 12,
+      "codigo": "CAPS",
+      "descricao": "CAPSULA"
+    },
+    {
+      "linha": 13,
+      "codigo": "CART",
+      "descricao": "CARTELA"
+    },
+    {
+      "linha": 14,
+      "codigo": "CENTO",
+      "descricao": "CENTO"
+    },
+    {
+      "linha": 15,
+      "codigo": "CJ",
+      "descricao": "CONJUNTO"
+    },
+    {
+      "linha": 16,
+      "codigo": "CM",
+      "descricao": "CENTIMETRO"
+    },
+    {
+      "linha": 17,
+      "codigo": "CM2",
+      "descricao": "CENTIMETRO QUADRADO"
+    },
+    {
+      "linha": 18,
+      "codigo": "CX",
+      "descricao": "CAIXA"
+    },
+    {
+      "linha": 19,
+      "codigo": "CX2",
+      "descricao": "CAIXA COM 2 UNIDADES"
+    },
+    {
+      "linha": 20,
+      "codigo": "CX3",
+      "descricao": "CAIXA COM 3 UNIDADES"
+    },
+    {
+      "linha": 21,
+      "codigo": "CX5",
+      "descricao": "CAIXA COM 5 UNIDADES"
+    },
+    {
+      "linha": 22,
+      "codigo": "CX10",
+      "descricao": "CAIXA COM 10 UNIDADES"
+    },
+    {
+      "linha": 23,
+      "codigo": "CX15",
+      "descricao": "CAIXA COM 15 UNIDADES"
+    },
+    {
+      "linha": 24,
+      "codigo": "CX20",
+      "descricao": "CAIXA COM 20 UNIDADES"
+    },
+    {
+      "linha": 25,
+      "codigo": "CX25",
+      "descricao": "CAIXA COM 25 UNIDADES"
+    },
+    {
+      "linha": 26,
+      "codigo": "CX50",
+      "descricao": "CAIXA COM 50 UNIDADES"
+    },
+    {
+      "linha": 27,
+      "codigo": "CX100",
+      "descricao": "CAIXA COM 100 UNIDADES"
+    },
+    {
+      "linha": 28,
+      "codigo": "DISP",
+      "descricao": "DISPLAY"
+    },
+    {
+      "linha": 29,
+      "codigo": "DUZIA",
+      "descricao": "DUZIA"
+    },
+    {
+      "linha": 30,
+      "codigo": "EMBAL",
+      "descricao": "EMBALAGEM"
+    },
+    {
+      "linha": 31,
+      "codigo": "FARDO",
+      "descricao": "FARDO"
+    },
+    {
+      "linha": 32,
+      "codigo": "FOLHA",
+      "descricao": "FOLHA"
+    },
+    {
+      "linha": 33,
+      "codigo": "FRASCO",
+      "descricao": "FRASCO"
+    },
+    {
+      "linha": 34,
+      "codigo": "GALAO",
+      "descricao": "GALÃO"
+    },
+    {
+      "linha": 35,
+      "codigo": "GF",
+      "descricao": "GARRAFA"
+    },
+    {
+      "linha": 36,
+      "codigo": "GRAMAS",
+      "descricao": "GRAMAS"
+    },
+    {
+      "linha": 37,
+      "codigo": "JOGO",
+      "descricao": "JOGO"
+    },
+    {
+      "linha": 38,
+      "codigo": "KG",
+      "descricao": "QUILOGRAMA"
+    },
+    {
+      "linha": 39,
+      "codigo": "KIT",
+      "descricao": "KIT"
+    },
+    {
+      "linha": 40,
+      "codigo": "LATA",
+      "descricao": "LATA"
+    },
+    {
+      "linha": 41,
+      "codigo": "LITRO",
+      "descricao": "LITRO"
+    },
+    {
+      "linha": 42,
+      "codigo": "M",
+      "descricao": "METRO"
+    },
+    {
+      "linha": 43,
+      "codigo": "M2",
+      "descricao": "METRO QUADRADO"
+    },
+    {
+      "linha": 44,
+      "codigo": "M3",
+      "descricao": "METRO CÚBICO"
+    },
+    {
+      "linha": 45,
+      "codigo": "MILHEI",
+      "descricao": "MILHEIRO"
+    },
+    {
+      "linha": 46,
+      "codigo": "ML",
+      "descricao": "MILILITRO"
+    },
+    {
+      "linha": 47,
+      "codigo": "MWH",
+      "descricao": "MEGAWATT HORA"
+    },
+    {
+      "linha": 48,
+      "codigo": "PACOTE",
+      "descricao": "PACOTE"
+    },
+    {
+      "linha": 49,
+      "codigo": "PALETE",
+      "descricao": "PALETE"
+    },
+    {
+      "linha": 50,
+      "codigo": "PARES",
+      "descricao": "PARES"
+    },
+    {
+      "linha": 51,
+      "codigo": "PC",
+      "descricao": "PEÇA"
+    },
+    {
+      "linha": 52,
+      "codigo": "POTE",
+      "descricao": "POTE"
+    },
+    {
+      "linha": 53,
+      "codigo": "K",
+      "descricao": "QUILATE"
+    },
+    {
+      "linha": 54,
+      "codigo": "RESMA",
+      "descricao": "RESMA"
+    },
+    {
+      "linha": 55,
+      "codigo": "ROLO",
+      "descricao": "ROLO"
+    },
+    {
+      "linha": 56,
+      "codigo": "SACO",
+      "descricao": "SACO"
+    },
+    {
+      "linha": 57,
+      "codigo": "SACOLA",
+      "descricao": "SACOLA"
+    },
+    {
+      "linha": 58,
+      "codigo": "TAMBOR",
+      "descricao": "TAMBOR"
+    },
+    {
+      "linha": 59,
+      "codigo": "TANQUE",
+      "descricao": "TANQUE"
+    },
+    {
+      "linha": 60,
+      "codigo": "TON",
+      "descricao": "TONELADA"
+    },
+    {
+      "linha": 61,
+      "codigo": "TUBO",
+      "descricao": "TUBO"
+    },
+    {
+      "linha": 62,
+      "codigo": "UNID",
+      "descricao": "UNIDADE"
+    },
+    {
+      "linha": 63,
+      "codigo": "VASIL",
+      "descricao": "VASILHAME"
+    },
+    {
+      "linha": 64,
+      "codigo": "VIDRO",
+      "descricao": "VIDRO"
+    }
+  ]
+}
