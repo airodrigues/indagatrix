@@ -54,7 +54,7 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 | — | Correlação NFS-e | — | — | Anexo VIII v1.02.00 importado. Permanecem as referências sem destino na série 99 do Anexo B e os doze códigos NBS ausentes da nomenclatura obtida do MDIC. Ver [ficha de correlação](fontes/nfse-correlacao.md). |
 | — | Municípios e adesão | — | — | IBGE, Anexo A e planilha de adesão de 24/11/2026 importados. As 13 variantes estão comprovadas. O índice de monitoramento atual oferece painel; a edição datada continua disponível. Ver [ficha municípios e adesão](fontes/ibge-municipios-nfse.md). |
 | — | CNAE | — | — | CNAE 2.0/Subclasses 2.3 confirmadas, 2.398 códigos importados, notas e descritores da API oficial. Ver [ficha CNAE](fontes/ibge-cnae.md). |
-| 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |
+| — | Natureza jurídica | — | — | Estruturas oficiais CONCLA/IBGE de 2016, retificação de 2017, 2018 e 2021 transcritas e conferidas. [Ficha](fontes/ibge-natureza-juridica.md). |
 | — | RAT e grau de risco | — | — | Anexo V consolidado da Câmara e histórico do Decreto 6.957/2009, NR-04 vigente do MTE, todos importados. Acompanhar a revisão oficial do Anexo I da NR-04. Ver [ficha RAT e NR-04](fontes/cnae-rat-risco.md). |
 | — | CBO 2002 | — | — | Seis CSVs do MTE importados e confrontados com inventário. Ver [ficha CBO](fontes/mte-cbo.md). |
 | 🟡 | Códigos de serviço municipais | CNAE × ISS (SP), CTISS × CTN (BH), alíquotas de Salvador e eventuais novas edições Rio; atos das cidades adicionais | associação expressa, alíquota e vigência | [Fontes municipais reconhecidas](fontes/servicos-municipais.md) |

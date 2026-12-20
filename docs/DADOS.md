@@ -54,6 +54,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `cnae_grau_risco` | `cnae_grau_risco.csv` | codigo+inicio | manual-cnae-nr04 | 673 | Anexo I da NR-04, Portaria MTP 2.318/2022 |
 | `cbo` | `cbo.csv` | codigo | mte-cbo | 3574 | 2.694 ocupações e 880 categorias hierárquicas, validado em 20/12/2026 |
 | `cbo_sinonimo` | `cbo_sinonimo.csv` | código+titulo | mte-cbo | 7778 | vínculos oficiais conferidos em 20/12/2026 |
+| `natureza_juridica` | `natureza_juridica.csv` | código+edição | manual-natureza-juridica | 347 | 92 códigos da edição 2021 e 255 registros de edições encerradas, conferidos em 20/12/2026 |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -89,3 +90,4 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `cnae` conserva os cinco níveis oficiais, o pai publicado, o código textual com DV e a apresentação, as notas e descritores publicados em listas JSON. CNAE 2.0 (01/01/2007) nos quatro níveis de base e CNAE-Subclasses 2.3 (01/01/2019) no quinto nível. `inicio_versao` identifica a edição; a vigência individual dos níveis superiores permanece por observação. As duas classes sem subclasse permanecem na classificação. Ver [ficha CNAE](fontes/ibge-cnae.md).
 - `cnae_rat` registra percentuais de 1 a 3 por subclasse e edição legal do Anexo V do RPS. As partições das redações de 2010 e 2020 são independentes. `cnae_grau_risco` registra GRs de 1 a 4 por classe conforme Anexo I da NR-04. A visão `cnae_riscos_vigentes` expõe o RAT da identidade exata da subclasse e o GR da classe publicada, via o pai imediato oficial quando o código consultado for subclasse, com referência às duas fontes e campos vazios para ausências. Ver [ficha RAT e NR-04](fontes/cnae-rat-risco.md).
 - `cbo` registra os cinco níveis da CBO 2002 com código textual, pai oficial e título. `cbo_sinonimo` identifica cada relação por código de ocupação e título, inclusive títulos compartilhados entre códigos. A fonte não traz datas individuais de vigência; as versões são controladas pela observação. As categorias sem descendentes da edição são preservadas. Ver [ficha CBO](fontes/mte-cbo.md).
+- `natureza_juridica` registra códigos e grupos das estruturas CONCLA com chave por código e edição. Conserva os dígitos originais de 2016 e a retificação de 2017 e usa a vigência de cada versão da tabela. As datas da transformação legal e atualização CNPJ dos dois códigos EIRELI têm referência própria. Ver [ficha](fontes/ibge-natureza-juridica.md).

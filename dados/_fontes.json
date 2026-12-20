@@ -279,6 +279,18 @@
     "ultimo_hash": "",
     "url": "dados/manuais/monofasico_ncm.xlsx"
   },
+  "manual-natureza-juridica": {
+    "formato": "xlsx",
+    "id": "manual-natureza-juridica",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 347,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "6c424359954eb35be029a704165d47106424f1df99de2a50994539a52cb78389",
+    "url": "dados/manuais/natureza-juridica.xlsx"
+  },
   "manual-nesh": {
     "formato": "xlsx",
     "id": "manual-nesh",

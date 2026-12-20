@@ -551,10 +551,23 @@ export const cboSinonimo = definir({
   formas: { codigo: digitos(6, 6), titulo: z.string().min(1), versao_fonte: z.literal('2002'), url_fonte: z.url(), url_ato: z.url() },
 });
 
+/** Edições da classificação CONCLA; a situação no CNPJ tem datas próprias. */
+export const naturezaJuridica = {
+  ...definir({ nome: 'natureza_juridica',
+    campos: ['codigo', 'codigo_formatado', 'grupo', 'descricao_grupo', 'descricao', 'versao_fonte', 'url_fonte', 'url_ato',
+      'data_transformacao_eireli', 'data_atualizacao_cnpj', 'url_situacao_cnpj'] as const,
+    chave: r => `${r.codigo}+${r.versao_fonte}`,
+    formas: { codigo: digitos(4, 4), codigo_formatado: z.string().regex(/^\d{3}-\d$/), grupo: z.enum(['1', '2', '3', '4', '5']),
+      descricao_grupo: z.string().min(1), descricao: z.string().min(1), versao_fonte: z.enum(['2016', '2016-retificada', '2018', '2021']),
+      url_fonte: z.url(), url_ato: z.url(), data_transformacao_eireli: z.union([z.iso.date(), z.literal('')]),
+      data_atualizacao_cnpj: z.union([z.iso.date(), z.literal('')]), url_situacao_cnpj: z.union([z.url(), z.literal('')]) },
+  }), preservarVigenciaDeclarada: true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica,
 ];

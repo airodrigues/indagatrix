@@ -280,7 +280,7 @@ O usuário aprovou a inclusão de cCredPres e Imposto Seletivo 2027 no Plano 2 e
 | Código de serviço municipal (CTISS etc.) | 665 | Tabelas das prefeituras (SP, Rio, BH, Salvador…) | C | 3 |
 | CNAE (subclasses, divisões, grau de risco) | 1.427 | API IBGE/CONCLA: CNAE 2.0 e Subclasses 2.3, 2.398 códigos validados; Anexo V do Decreto 3.048 (RAT de 1.332 subclasses atuais e 1.301 históricas); NR-04 (673 classes). Identidades e vigências independentes por norma. | V | 1 |
 | CBO | 2.690 | MTE (CBO 2002), seis CSVs oficiais importados e validados: 2.694 ocupações, 880 categorias hierárquicas e 7.778 relações de sinônimos. | V | 1–2 |
-| Natureza jurídica | 92 | CONCLA/IBGE | C | 1 |
+| Natureza jurídica | 92 | CONCLA/IBGE, estruturas oficiais transcritas e validadas: 347 registros de quatro edições, 92 códigos na edição 2021. | V | 1 |
 
 ### Grupo 4 — Documentos fiscais
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |

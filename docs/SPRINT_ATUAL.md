@@ -23,14 +23,14 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 | 9 | CNAE | validado | Codex, 20/12/2026 | CNAE 2.0/Subclasses 2.3, 2.398 códigos dos cinco níveis, 4.568 notas, 17.282 descritores oficiais; 1.332 subclasses e 87 divisões do inventário conferidas. |
 | 10 | RAT e grau de risco | validado | Codex, 20/12/2026 | 1.332 alíquotas RAT vigentes, 1.301 históricas e GR de 673 classes; vínculos CNAE conferidos. |
 | 11 | CBO 2002 | validado | Codex, 20/12/2026 | 2.694 ocupações, 880 categorias hierárquicas e 7.778 relações de sinônimos; 2.690 destinos do inventário conferidos. |
-| 12 | Natureza jurídica | pendente | — | Tabela CONCLA/IBGE. |
+| 12 | Natureza jurídica | validado | Codex, 20/12/2026 | 92 códigos da CONCLA 2021 em cinco grupos, 255 registros históricos e 92 destinos do inventário conferidos. |
 | 13 | Catálogo, fichas, busca e SEO | pendente | — | Reutilizar o design aprovado. |
 | 14 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Incluir Grupo 3, preservar ausências anteriores. |
 | 15 | Fechamento local | pendente | — | Revisão independente única, testes e registro final. |
 
 ## Próximo passo
 
-Tarefa 12 — Natureza jurídica. Obter a tabela oficial CONCLA/IBGE vigente, identificar as versões e conferir os 92 destinos do inventário, conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
+Tarefa 13 — Catálogo, fichas, busca e SEO. Incorporar as seções do Grupo 3 ao site, reutilizar o layout Órbita aprovado e validar a navegação e o build local conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
 A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no-codex-cloud). Conferir o estado da branch antes de iniciar; a cobertura que exige o inventário privado permanece pendente de conferência no PC.
 
@@ -50,8 +50,9 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - Municípios: API IBGE com 5.571 IDs (Brasília e Fernando de Noronha inclusive), Anexo A com 5.570, sem Boa Esperança do Norte (`5101837`), que consta no IBGE, na adesão e no ZIP de ISS. As 13 grafias divergentes da adesão foram comprovadas com o Siconfi, totalizando 5.571 vínculos. A planilha datada de 24/11/2026 tem 5.545 conveniados ativos e 26 não ativos, com duas linhas sem datas de convênio. O ZIP nacional contém 5.341 IDs com registros, faltam 230 municípios (204 conveniados ativos, 26 não ativos). Modelo de reserva na Tarefa 7. Os 27 índices de UF e as 5.571 chaves canônicas foram gerados; 18 caminhos com grafias anteriores no inventário ficam para resolução na Tarefa 13 e cobertura na Tarefa 14, sem exclusão. Ver [ficha municípios e adesão](fontes/ibge-municipios-nfse.md).
 - ISS: importadas 1.919.368 linhas, 856 intervalos invertidos, 18.983 alíquotas vazias e 33 grupos com redações simultaneamente vigentes (32 com alíquotas distintas em 20/12/2026). A reserva oficial para os 230 municípios sem registro permanece sem preenchimento. A apresentação e os orçamentos do site ficam nas Tarefas 13 e 14. Ver [ficha ISSQN](fontes/nfse-iss.md).
 - Códigos municipais: fontes prioritárias importadas. Restam consolidar as alterações da IN 10/2017 (CNAE × ISS SP), obter a planilha CTISS × CTN de BH, conferir alíquotas de Salvador e eventuais atos Rio posteriores ao anexo disponível. Os modelos de transcrição e a documentação estão na [ficha de serviços municipais](fontes/servicos-municipais.md). Outras cidades permanecem candidatas condicionadas à validação de atos. Cobertura de destinos municipais nas Tarefas 13–14.
-- CNAE: cinco níveis confirmados na publicação oficial e API, com 1.332 subclasses e 87 divisões correspondentes a todos os destinos do inventário. As quatro rotas auxiliares estão identificadas na [ficha CNAE](fontes/ibge-cnae.md). RAT e GR do Anexo V e NR-04 foram conferidos e importados; a revisão de graus NR-04 encontra-se em tramitação oficial. Natureza jurídica exige fonte oficial consolidada e vigente na tarefa própria.
+- CNAE: cinco níveis confirmados na publicação oficial e API, com 1.332 subclasses e 87 divisões correspondentes a todos os destinos do inventário. As quatro rotas auxiliares estão identificadas na [ficha CNAE](fontes/ibge-cnae.md). RAT e GR do Anexo V e NR-04 foram conferidos e importados; a revisão de graus NR-04 encontra-se em tramitação oficial.
 - CBO: os 2.690 códigos de ocupação do inventário foram encontrados nos seis CSVs oficiais. Há quatro ocupações adicionais (`223525`, `223530`, `223535`, `241210`). Os CSVs não informam datas de vigência individuais. Fichas e cobertura web nas Tarefas 13–14. Ver [ficha CBO](fontes/mte-cbo.md).
+- Natureza jurídica: todos os 92 códigos do inventário constam da estrutura CONCLA 2021. O histórico contém as edições de 2016 em diante; as edições anteriores estão reconhecidas na cronologia e aguardam eventual transcrição. Os dois códigos EIRELI constam da estrutura CONCLA, com datas próprias de transformação legal e atualização CNPJ documentadas pelo DREI. Exibir a situação cadastral nas fichas da Tarefa 13. Ver [ficha](fontes/ibge-natureza-juridica.md).
 - As diferenças deste reconhecimento preliminar não entram ainda no relatório global. A Tarefa 14 apurará cobertura contra dados oficiais e fichas efetivamente geradas.
 
 ## Registro de sessões
@@ -149,6 +150,14 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - TDD: falha inicial por ausência do importador, seguida de seis testes aprovados. `pnpm importar --fonte mte-cbo --local` → 3.574 classificações, 7.778 sinônimos, zero rejeitados; repetição com `--forcar` → sem mudança. `pnpm importar --fonte mte-cbo --offline --local --dados .brutos/reconhecimento-cbo/dados-teste` → 20 classificações, seis sinônimos, exit 0.
 - `pnpm test` → 187 testes em 45 arquivos, todos passaram. `pnpm verificar`, `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` e `pnpm base` → exit 0. Conferência independente com os CSVs oficiais: 124.242 comparações de campos e controles, zero diferenças. SQLite: 3.574 classificações vigentes, 7.778 sinônimos ligados a 1.865 ocupações, zero órfãos e duplicatas; `PRAGMA quick_check` = `ok`.
 - Atualizados dados, fontes, busca de fontes, reconhecimento, especificação, erros, ficha CBO e esta sprint. Tarefa 11 validada no PC e registrada em commit local na `plano-3`. Próximo passo: Tarefa 12. As fichas, rotas e cobertura web ficam nas Tarefas 13–14.
+
+### 20/12/2026 — Codex — Integração e Tarefa 12
+
+- Por solicitação anterior do usuário, `git merge --ff-only plano-3`, `git push --atomic origin main plano-3` e retorno à `plano-3` → exit 0. `git ls-remote --heads origin main plano-3` confirmou ambas no commit `9efda13e7f15be9fe41e9cc7fe7eb09933998ab2` (Tarefas 1–11). GitHub Actions desativado e Cloudflare adiada.
+- Obtidos oito PDFs de estruturas e atos oficiais em endereços alternativos ao portal CONCLA (HTTP 403). Transcritos 83 códigos da edição original de 2016, 83 da retificação de 2017, 89 de 2018 e 92 da edição 2021, com cinco grupos e 347 registros ao todo. Preservados `330-6` e `412-4` da publicação original e suas correções. A estrutura vigente coincide integralmente com os 92 destinos do inventário. O Ofício Circular DREI 4856/2022 documenta as datas de transformação legal e alteração cadastral CNPJ das EIRELI. Ver [ficha](fontes/ibge-natureza-juridica.md).
+- TDD: falha inicial por ausência do importador, seguida de quatro testes aprovados. `pnpm importar --fonte manual-natureza-juridica --local` → 347 registros, zero rejeitados; repetição com `--forcar` → sem mudança. `pnpm test` → 191 testes em 46 arquivos, todos passaram após incluir o novo modelo na lista esperada. `pnpm verificar`, `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck`, `pnpm modelos` (23 modelos) e `pnpm base` → exit 0.
+- Conferência independente por PDFium: 792 comparações de campos nas três estruturas digitais, zero divergências; conferência visual do Anexo Único assinado de 2016. SQLite: 92 códigos da edição 2021, 255 históricos, oito datas-limite conferidas sem duplicatas, duas situações EIRELI com datas documentadas; `PRAGMA quick_check` = `ok`.
+- Atualizados dados, fontes, busca de fontes, reconhecimento, especificação, erros, ficha da natureza jurídica, modelo manual e esta sprint. Tarefa 12 validada e testada integralmente no PC, commit local na `plano-3`. Próximo passo: Tarefa 13. As fichas, rotas e cobertura web ficam nas Tarefas 13–14.
 
 ## Recomendações
 
