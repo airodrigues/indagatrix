@@ -274,12 +274,12 @@ O usuário aprovou a inclusão de cCredPres e Imposto Seletivo 2027 no Plano 2 e
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |
 |---|---|---|---|---|
 | LC 116 (itens) | 215 | LC 116/2003, lista anexa (Planalto) | C | 2 |
-| NBS | 948 | NBS (MDIC) + correlação NBS↔cClassTrib (NFS-e) | C | 1–2 |
-| cTribNac | 338 | Tabela da NFS-e Nacional | C | 1 |
-| ISS por município | 5.602 | **Alíquotas de ISSQN da NFS-e Nacional** (`gov.br/nfse/pt-br/biblioteca/aliquotas`; V: extração de 03/09/2026, zip com um CSV por UF + TXT único). Formato: UTF-8 com BOM, `;`, CRLF, decimal com vírgula; colunas `codigo_ibge; uf; nome_municipio; codigo_servico (cTribNac); incidencia; aliquota; dt_ini; dt_fim`. A página diz que abrange os 5.571 municípios, mas a extração medida tem 1.919.368 linhas de dados, **5.341 municípios com registro (26 UFs; não há `DF.csv` nem linha do DF)**, 333 códigos de serviço e 160.779 linhas com `dt_fim` (a fonte traz o próprio histórico de vigência). Os ~230 sem registro, cruzados com o cadastro de adesão de 24/11/2026: 26 com convênio não ativo; o resto conveniado ativo sem alíquota cadastrada, Brasília inclusive. Para esses, a página mostra a situação no cadastro de adesão e usa a **planilha manual** como reserva. Particionar por UF (MG ≈ 23 MB). A chave e o tratamento do histórico próprio da fonte são decididos no reconhecimento do plano 3 | V | 1 |
+| NBS | 948 | NBS (MDIC) + correlação NBS↔cClassTrib (NFS-e) | P | 1–2 |
+| cTribNac | 338 | Anexo B v1.01 da NFS-e Nacional (produção, 338 códigos distintos reconhecidos) | V | 1 |
+| ISS por município | 5.602 | **Alíquotas de ISSQN da NFS-e Nacional** (`gov.br/nfse/pt-br/biblioteca/aliquotas`; V: extração de 03/09/2026, zip de 26 CSVs + TXT único). Medidos 1.919.368 registros e **5.341 municípios com registro (26 UFs, sem DF)**. A extração tem 333 serviços e 160.779 linhas com término informado. Pelo cadastro oficial IBGE de 5.571 municípios, há 230 IDs sem registro (26 com convênio não ativo e 204 ativos no cadastro de adesão de 24/11/2026, Brasília inclusive). Para esses, mostrar situação da fonte e adesão, com **planilha manual** de reserva. Particionar por UF; identidade candidata única na extração por município, serviço, incidência e início. Preservar intervalos invertidos e conflitos de vigência como inconsistências explícitas. Medições e formato no [reconhecimento do Plano 3](../../fontes/reconhecimento-plano-3.md). | V | 1 |
 | Código de serviço municipal (CTISS etc.) | 665 | Tabelas das prefeituras (SP, Rio, BH, Salvador…) | C | 3 |
-| CNAE (subclasses, divisões, grau de risco) | 1.427 | API do IBGE/CONCLA + Anexo V do Decreto 3.048 (RAT) | C | 1 |
-| CBO | 2.690 | MTE (CBO 2002). Salários do Novo Caged: confirmar se há dado oficial agregado | C | 1–2 |
+| CNAE (subclasses, divisões, grau de risco) | 1.427 | API IBGE/CONCLA (1.332 subclasses e 87 divisões reconhecidas), Anexo V do Decreto 3.048 (RAT) e NR-04 | P | 1 |
+| CBO | 2.690 | MTE (CBO 2002), seis CSVs oficiais reconhecidos, 2.694 ocupações distintas. | V | 1–2 |
 | Natureza jurídica | 92 | CONCLA/IBGE | C | 1 |
 
 ### Grupo 4 — Documentos fiscais
@@ -321,7 +321,7 @@ O usuário juntou o inventário em `Fontes/` e `inventario/` na raiz do projeto.
 |---|---|---|
 | **1. Fundação + Mercadorias** | Monorepo, núcleo de vigência, base SQLite, orquestrador, robô e publicação; design system Órbita; capa, busca, páginas gerais; todas as seções do Grupo 1; verificação de cobertura; prévia **privada** na Cloudflare | Você aprova o esboço da capa e da ficha NCM; prévia no ar com acesso restrito (Cloudflare Access) |
 | 2. Operações e tributação | Grupo 2 (inclui cCredPres e Imposto Seletivo 2027) | build e validação locais; prévia adiada até autorização |
-| 3. Serviços e atividades | Grupo 3 (ISS pela fonte oficial da NFS-e Nacional; planilha manual só para os municípios sem registro) | prévia atualizada |
+| 3. Serviços e atividades | Grupo 3 (ISS pela fonte oficial da NFS-e Nacional; planilha manual só para os municípios sem registro) | build e validação locais; prévia adiada até autorização |
 | 4. Documentos fiscais | Grupo 4 | prévia atualizada |
 | 5. Estaduais e arrecadação | Grupo 5 (inclui planilha manual de ICMS-ST) | prévia atualizada |
 | 6. Lançamento | Domínio `indagatrix.com.br`, termos e privacidade seus, orçamentos e cobertura verdes em tudo, abertura pública | consulta jurídica feita; cobertura sem ausentes não justificados |

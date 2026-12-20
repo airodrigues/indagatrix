@@ -7,7 +7,7 @@ Instruções para qualquer agente de IA que trabalhe neste repositório (Claude 
 O Indagatrix é um portal público de consulta fiscal com uma página por código oficial (NCM, CEST, CFOP, LC 116, CNAE etc.). Os dados vêm de fontes oficiais do governo, versionados com vigência e proveniência. O site é estático (Astro), publicado na Cloudflare. Um robô diário abre pull requests com as mudanças, que só vão ao ar depois da aprovação do usuário.
 
 - Design completo: `docs/superpowers/specs/2026-12-19-indagatrix-portal-design.md`
-- Plano em execução: `docs/superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md`
+- Plano em execução: `docs/superpowers/plans/2026-12-19-plano-3-servicos-atividades.md`
 
 ## 2. Ordem de leitura ao começar
 
@@ -35,9 +35,9 @@ O Indagatrix é um portal público de consulta fiscal com uma página por códig
 
 ## 4. Como trabalhar
 
-- **Execução nativa:** você mesmo implementa, tarefa por tarefa. Não dispare subagentes para implementar nem para revisar cada tarefa. A única exceção é uma revisão independente na tarefa de fechamento de cada plano (Tarefa 12 do Plano 2).
+- **Execução nativa:** você mesmo implementa, tarefa por tarefa. Não dispare subagentes para implementar nem para revisar cada tarefa. A única exceção é uma revisão independente na tarefa de fechamento de cada plano (Tarefa 15 do Plano 3).
 - **TDD:** teste que falha, implementação mínima, teste que passa, commit. Um commit por tarefa ou passo de commit do plano, com mensagem no padrão `tipo(área): descrição` em português.
-- **Branch:** o Plano 2 é executado na branch `plano-2`, a partir do fechamento local de `plano-1`. Não reescreva histórico (sem `--force`, `rebase` de commits publicados ou `reset --hard`). Faça commit só do que você mudou. Preserve o trabalho de outros agentes.
+- **Branch:** o Plano 3 é executado na branch `plano-3`, a partir do fechamento local de `plano-2`. Não reescreva histórico (sem `--force`, `rebase` de commits publicados ou `reset --hard`). Faça commit só do que você mudou. Preserve o trabalho de outros agentes.
 - **Ao pegar uma tarefa**, registre em `docs/SPRINT_ATUAL.md`: agente, data e tarefa "em andamento".
 - **Ao terminar uma tarefa ou encerrar a sessão**, atualize `docs/SPRINT_ATUAL.md` com o estado real, usando este vocabulário:
 

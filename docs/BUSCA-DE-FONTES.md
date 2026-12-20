@@ -49,15 +49,14 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| ⚪ | LC 116 | Texto da lista anexa | item, subitem, descrição | Planalto (F084, timeout). Salvar a página pelo navegador |
-| ⚪ | NBS 2.0 | Planilha da NBS | código, descrição, notas | MDIC (F167) |
-| ⚪ | Correlação LC 116 × NBS × cIndOp × cClassTrib | Anexo VIII em planilha | as quatro colunas | NFS-e, RTC (F051) |
-| ⚪ | cTribNac | Lista de serviço nacional | código, descrição, item da LC 116, local de incidência | NFS-e (F068) |
-| ⚪ | CNAE 2.3 | — | — | **[eu]**, pela API do IBGE (`servicodados.ibge.gov.br`) |
-| ⚪ | Natureza jurídica | — | — | **[eu]**, pela API do IBGE; se não der, CONCLA pelo navegador |
-| ⚪ | RAT e grau de risco | Anexo V do Decreto 3.048 + NR-04 | CNAE, RAT, grau de risco | Planalto (F199, timeout) |
-| ⚪ | CBO 2002 | Arquivos de download | código, título, família, sinônimos | MTE (F195) |
-| ⚪ | Códigos de serviço municipais | Tabela de cada cidade que entrar | código municipal, item da LC 116, alíquota | Prefeituras (F133, F177, F178, F190, F192…) |
+| 🔴 | LC 116 | Texto consolidado da lista anexa e atos de alteração | item, subitem, descrição, vigência | Planalto (F084, ECONNRESET); Câmara dos Deputados como alternativa oficial |
+| 🔴 | NBS 2.0 | Tabela consolidada da NBS e notas explicativas | código, hierarquia, descrição, notas, atos de 2026 | MDIC (F167, página normativa obtida), com Anexo B da NFS-e reconhecido como complemento |
+| 🔴 | CNAE | Confirmação da versão e atos da estrutura da API | versão da CNAE, alterações, vigência | CONCLA; API IBGE já obtida com 1.332 subclasses distintas |
+| 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |
+| 🔴 | RAT e grau de risco | Anexo V atualizado do Decreto 3.048 + NR-04 | CNAE, RAT, grau de risco, vigência | Planalto (F199, timeout), Ministério do Trabalho (NR-04) |
+| 🔴 | Códigos de serviço municipais | Tabelas completas e vigentes de SP e BH, confirmação das demais versões | código municipal, item da LC 116, alíquota, ato | Prefeituras (F133, F134, F177, F178, F190, F192 e PDFs locais) |
+
+Fonte já obtida e aguardando a tarefa de importação: Anexos A/B/VIII da NFS-e de produção, cadastro IBGE de municípios, adesão e ZIP de ISS da NFS-e Nacional, estrutura CNAE da API e seis CSVs CBO do MTE. Ver [reconhecimento inicial e medidas](fontes/reconhecimento-plano-3.md).
 
 ## Grupo 4 — Documentos fiscais (plano 4)
 

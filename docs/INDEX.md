@@ -2,7 +2,7 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
-**Etapa atual:** Plano 2 (Operações e tributação), fechado e validado no PC local em 19/12/2026. Próximo plano: Serviços e atividades (Plano 3), a iniciar. Consulte a sprint e o histórico do Plano 1 para as pendências de cobertura e o relatório `saida/cobertura.md` para os códigos ausentes.
+**Etapa atual:** Plano 3 (Serviços e atividades), desenvolvimento e validação no PC local. Os Planos 1 e 2 estão fechados localmente; as suas 1.158 ausências de cobertura continuam pendentes. Consulte as sprints arquivadas e o relatório `saida/cobertura.md` para as pendências anteriores.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|
@@ -13,7 +13,10 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 | Plano 1 | [`superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md`](superpowers/plans/2026-12-19-plano-1-fundacao-mercadorias.md) | Tarefas da fundação + Grupo 1 (Mercadorias) |
 | Sprint arquivada do Plano 1 | [`SPRINT_PLANO_1.md`](SPRINT_PLANO_1.md) | Fechamento local, pendências e decisões do Plano 1 |
 | Plano 2 | [`superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md`](superpowers/plans/2026-12-19-plano-2-operacoes-tributacao.md) | Tarefas do Grupo 2 (Operações e tributação) |
+| Sprint arquivada do Plano 2 | [`SPRINT_PLANO_2.md`](SPRINT_PLANO_2.md) | Fechamento local, pendências e decisões do Plano 2 |
 | Reconhecimento inicial do Plano 2 | [`fontes/reconhecimento-plano-2.md`](fontes/reconhecimento-plano-2.md) | Inventário, arquivos oficiais, campos e medições preliminares |
+| Plano 3 | [`superpowers/plans/2026-12-19-plano-3-servicos-atividades.md`](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md) | Tarefas do Grupo 3 (Serviços e atividades) |
+| Reconhecimento inicial do Plano 3 | [`fontes/reconhecimento-plano-3.md`](fontes/reconhecimento-plano-3.md) | Inventário, arquivos oficiais, ISS, chaves e medições preliminares |
 | Arquitetura | [`ARQUITETURA.md`](ARQUITETURA.md) | Pacotes, fluxo de dados, decisões técnicas tomadas na execução |
 | Dados e vigência | [`DADOS.md`](DADOS.md) | Tabelas existentes, modelo de vigência, regras de validação |
 | Fontes oficiais | [`FONTES.md`](FONTES.md) | Situação de cada fonte, mapa do inventário F001–F200 e restrições de acesso; fichas detalhadas em `fontes/<id>.md` |

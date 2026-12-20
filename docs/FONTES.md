@@ -79,14 +79,15 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 2 | cBenef | F048 e sete portais estaduais | V para DF, ES, GO, PR, RS, SC e SP (2.838 códigos distintos). RJ sem fonte, bloqueio de acesso. Ver [ficha cBenef](fontes/cbenef.md). |
 | 2 | cCredPres | F058 | V (13 códigos e 26 pares por tributo importados e validados) |
 | 2 | Imposto Seletivo 2027 | F045, Lei 15.588/2026, IT 2026.004 | V (83 parâmetros legais, 149 produtos/EXTIPI, 5 CST e 39 classificações; efeitos a partir de 02/02/2027) |
-| 3 | LC 116 | F084 | ✗ Planalto |
-| 3 | NBS | F167 | P |
-| 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | P |
-| 3 | cTribNac | F068, F191 | P |
-| 3 | ISS por município | F127, F128, F193 | **V** (abaixo). F193 é a API de parâmetros municipais |
+| 3 | LC 116 | F084 | ✗ Planalto (ECONNRESET em 19/12/2026); buscar o texto legal oficial consolidado na Tarefa 2 |
+| 3 | NBS | F167, F016 | P (normativos MDIC localizados; Anexo B da NFS-e reconhecido; falta validar a nomenclatura consolidada e notas) |
+| 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | V no reconhecimento: Anexo VIII v01.02.00, 1.611 linhas preenchidas; validação detalhada na Tarefa 5 |
+| 3 | cTribNac | F016 (produção), F068 e F191 | V no reconhecimento: Anexo B v1.01, 338 códigos distintos, correspondência integral com inventário normalizado |
+| 3 | Municípios e adesão | API IBGE de localidades, F016 (Anexo A), F128 | V no reconhecimento: 5.571 IDs IBGE, 5.570 no Anexo A e 5.571 adesões sem ID IBGE; conferir 13 variantes de grafia |
+| 3 | ISS por município | F127, F128, F193 | V no reconhecimento: arquivo com 1.919.368 linhas em 5.341 municípios; F193 é a API de parâmetros municipais |
 | 3 | Códigos municipais e CNAE × LC 116 por cidade | F033, F133, F134, F138–F141, F175–F183, F190, F192 | P (vários PDFs baixados); F133 ✗ (403) |
-| 3 | CNAE | F044 | ✗ CONCLA (403) |
-| 3 | CBO | F195 | P |
+| 3 | CNAE | F044, API IBGE de CNAE | V para a estrutura da API (1.332 subclasses, 87 divisões), versão normativa a confirmar; CONCLA F044 retornou 403 |
+| 3 | CBO | F195 | V no reconhecimento: seis CSVs oficiais, 2.694 ocupações e 7.778 linhas de sinônimos |
 | 3 | Natureza jurídica | F198 | ✗ CONCLA (403) |
 | 3 | RAT / grau de risco | F199 | ✗ Planalto |
 | 4 | Rejeições e regras de validação | F106 (NF-e, HTML do MOC de 1,2 MB), F054, F066, F069, F088, F098, F100, F103, F109, F110, F113, F170 | P |
@@ -136,17 +137,16 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | `concla.ibge.gov.br` (3), `cff.svrs.rs.gov.br` (1), `prefeitura.sp.gov.br` (1) | HTTP 403 | testar outro `User-Agent` e a API oficial do IBGE (`servicodados.ibge.gov.br`); se persistir, roda local ou entra como planilha manual |
 | `antigo.sefa.pa.gov.br` (1) | HTTP 410 | endereço extinto: localizar o novo |
 
-## Já conferidas antes do plano 1 (Grupo 3, para o plano 3)
+## Fontes nacionais do Grupo 3 (reconhecimento inicial)
 
 - **Alíquotas de ISSQN da NFS-e Nacional**
   - Página: `https://www.gov.br/nfse/pt-br/biblioteca/aliquotas`. Há um só arquivo, a extração de 03/09/2026: `https://www.gov.br/nfse/pt-br/biblioteca/aliquotas/aliquotas-municipios-20260903-extr1.zip/@@download/file` (página conferida em 19/12/2026).
   - Formato: um CSV por UF + um TXT com tudo. UTF-8 com BOM, separador `;`, CRLF, decimal com vírgula.
   - Colunas: `codigo_ibge, uf, nome_municipio, codigo_servico, incidencia, aliquota, dt_ini, dt_fim`.
   - Medição: 1.919.368 linhas de dados; 5.341 municípios (a página diz 5.571); 26 UFs, **sem DF**; 333 códigos de serviço; 160.779 linhas com `dt_fim`. A coluna `incidencia` foi igual a `codigo_servico` em 100% das linhas.
-  - Municípios sem registro (cruzamento por UF + nome com o cadastro de adesão): cerca de 230. Desses, 26 têm convênio não ativo; o resto é conveniado ativo sem alíquota cadastrada, Brasília inclusive.
-  - **Para o plano 3:** a fonte traz o próprio histórico (várias versões por município + serviço, com `dt_ini` e `dt_fim`) e o zip tem 278 MB. O `aplicarColeta` supõe uma linha por chave em cada coleta, então a chave (ex.: `codigo_ibge+codigo_servico+dt_ini`) e o armazenamento precisam ser decididos no reconhecimento.
-  - Uma cópia de trabalho está em `C:\Users\airod\Downloads\aliquotas-municipios-20260903-extr1.zip`.
+  - Municípios sem registro (cruzamento pelo código IBGE): 230. A situação de adesão tem correspondência nominal para esses municípios: 26 com convênio não ativo e 204 ativos, Brasília inclusive.
+  - O ZIP mede 18,7 MB compactado e 290,8 MB descompactado (CSV e TXT). A chave candidata por município, serviço, incidência e início é única na extração; há históricos sobrepostos e intervalos invertidos. As medições, decisões preliminares sobre partições e inconsistências e o caminho dos arquivos locais estão no [reconhecimento do Plano 3](fontes/reconhecimento-plano-3.md).
 - **Cadastro de adesão à NFS-e Nacional**
   - Origem: `https://www.gov.br/nfse/pt-br/municipios/monitoramento-adesoes/municipios-aderentes-20261124.xlsx`.
   - Conteúdo: 5.571 municípios com região, UF, nome, CNPJ, situação no convênio, adesão ao ambiente, ao emissor e ao MAN, população, publicação e início de vigência. Não tem alíquotas.
-  - Uso: cadastro-base dos municípios e explicação para os que não têm alíquota.
+  - Uso: estado de adesão associado ao cadastro oficial de municípios do IBGE para explicar as lacunas da fonte de alíquotas. A planilha não informa o código IBGE; há 13 grafias que exigem conferência oficial.
