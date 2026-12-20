@@ -118,7 +118,7 @@ jobs:
           fi
       - name: Guardar resumo e logs
         if: always() && steps.coleta.outputs.resumo == 'true'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: resumo-atualizacao
           path: |
