@@ -49,7 +49,7 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🔴 | NBS 2.0 | Tabela consolidada da NBS e notas explicativas | código, hierarquia, descrição, notas, atos de 2026 | MDIC (F167, página normativa obtida), com Anexo B da NFS-e reconhecido como complemento |
+| — | NBS 2.0 | — | — | CSV MDIC e dois anexos oficiais obtidos e importados. Retificação de 2026 registrada nas páginas do MDIC; cópia direta do DOU indisponível. Ver [ficha NBS/NEBS](fontes/mdic-nbs.md). |
 | 🔴 | CNAE | Confirmação da versão e atos da estrutura da API | versão da CNAE, alterações, vigência | CONCLA; API IBGE já obtida com 1.332 subclasses distintas |
 | 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |
 | 🔴 | RAT e grau de risco | Anexo V atualizado do Decreto 3.048 + NR-04 | CNAE, RAT, grau de risco, vigência | Planalto (F199, timeout), Ministério do Trabalho (NR-04) |

@@ -14,7 +14,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 |---|---|---|---|---|
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 19/12/2026 | Plano detalhado, inventário, fontes e medições iniciais de ISS, NFS-e, CNAE e CBO. |
 | 2 | Lista de serviços da LC 116 | validado | Codex, 19/12/2026 | 248 redações legais (40 itens, 200 subitens vigentes, 8 encerradas) e cinco vetos documentais; 6 testes novos. |
-| 3 | NBS 2.0 | pendente | — | Hierarquia, notas e confronto com Anexo B. |
+| 3 | NBS 2.0 | validado | Codex, 19/12/2026 | 1.237 registros NBS (920 completos) e 913 textos NEBS, com ato, vigência e hierarquia; 3 testes novos. |
 | 4 | cTribNac da NFS-e Nacional | pendente | — | Anexo B de produção. |
 | 5 | Correlação LC 116, NBS, cIndOp e cClassTrib | pendente | — | Anexo VIII e relações NBS da LC 214. |
 | 6 | Municípios e adesão à NFS-e | pendente | — | Chave IBGE e variantes de denominação. |
@@ -30,7 +30,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 
 ## Próximo passo
 
-Tarefa 3 — NBS 2.0. Reconhecer a publicação oficial do MDIC e as alterações de setembro de 2026, com hierarquia e notas explicativas; confrontar com a lista técnica do Anexo B da NFS-e, seguindo o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
+Tarefa 4 — cTribNac da NFS-e Nacional. Usar a aba `LISTA.SERV.NAC.` do Anexo B de produção e conferir o cadastro nacional de alíquotas, seguindo o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
 ## Pendências preservadas dos planos anteriores
 
@@ -42,7 +42,7 @@ Tarefa 3 — NBS 2.0. Reconhecer a publicação oficial do MDIC e as alteraçõe
 ## Pendências do Plano 3
 
 - LC 116: texto legal e atos obtidos na Câmara. Os 200 subitens vigentes coincidem com os destinos do inventário. O código técnico `99.01` da NFS-e fica separado da lista legal. As fichas serão implementadas na Tarefa 13. Ver [ficha da fonte](fontes/camara-lc116.md).
-- NBS: o Anexo B de produção está disponível; três códigos do inventário faltam na aba NBS (`104022900`, `104032900`, `109044000`) e o marcador `999999999` requer análise. Confirmar a nomenclatura e notas oficiais MDIC e as resoluções de setembro de 2026, antes de definir a cobertura definitiva. Nenhuma exclusão aprovada.
+- NBS: os 920 códigos completos e 25 capítulos do inventário foram encontrados na fonte oficial. Os três códigos ausentes no Anexo B (`104022900`, `104032900`, `109044000`) constam do Anexo I; `99999` e `999999999` são marcadores exclusivos da fonte técnica. Há 194 serviços sem nota direta. A retificação de 03/11/2026 foi conferida pelas páginas oficiais do MDIC; o endereço direto do DOU devolveu página genérica. Fichas e cobertura nas Tarefas 13 e 14. Nenhuma exclusão aprovada. Ver [ficha NBS/NEBS](fontes/mdic-nbs.md).
 - Municípios: API IBGE com 5.571 IDs; Anexo A com 5.570, sem Boa Esperança do Norte (`5101837`). A planilha de adesão tem 13 grafias sem associação nominal inequívoca, pendentes de conferência oficial. O ZIP nacional contém 5.341 IDs com registros, faltam 230 municípios (204 conveniados ativos, 26 não ativos). Modelo de reserva na Tarefa 7.
 - ISS: 1.919.368 linhas confirmadas, 856 intervalos invertidos e 33 grupos com redações simultaneamente vigentes (32 com alíquotas distintas em 19/12/2026). Preservar as divergências do documento, sem eleger uma taxa. Medir importação, partições e tamanho real do site no decorrer do plano.
 - Códigos municipais: validar por cidade os atos e tabelas efetivamente vigentes. F133 (SP) retornou 403 no inventário e F192 (BH) não contém a tabela completa no HTML salvo.
@@ -67,6 +67,14 @@ Tarefa 3 — NBS 2.0. Reconhecer a publicação oficial do MDIC e as alteraçõe
 - `pnpm importar --fonte camara-lc116 --local` → 248 redações legais e cinco vetos documentais incluídos, sem rejeições. Repetido com `--forcar` → sem mudança. `pnpm base` → exit 0; `node saida/auditar-plano3-t2.mjs` → exit 0, seis hashes individuais, 1.994 comparações independentes dos arquivos e do SQLite sem divergências. 240 linhas legais vigentes (40 itens e 200 subitens), oito encerradas, zero intervalos invertidos e zero chaves vigentes duplicadas; cinco vetos em tabela própria. `PRAGMA quick_check` → `ok`. Os 200 destinos de subitem correspondem integralmente ao inventário, e o Anexo B contém ainda o código técnico `99.01`.
 - `pnpm cobertura` no build do fechamento do Plano 2 → exit 1 esperado, relatório idêntico ao anterior, 1.158 ausentes sem exclusão aprovada. Os registros em `_fontes.json` e diffs de atualização anteriores foram conferidos individualmente (nenhum modificado). As fichas e a cobertura do Grupo 3 ficam nas Tarefas 13 e 14.
 - Atualizados os dois CSVs, metadados, atualização do dia, `DADOS.md`, `FONTES.md`, `BUSCA-DE-FONTES.md`, spec, registro de erros, ficha LC 116 e sprint. Nenhuma execução de CI remota ou publicação. Próximo passo: Tarefa 3.
+
+### 19/12/2026 — Codex — Tarefa 3
+
+- Conferidos o CSV do MDIC, os Anexos I e II da Receita Federal e os atos de 2018, 2019 e 2026. Os três textos retificados das resoluções do Comitê de 22/09/2026 tratam da revisão administrativa da nomenclatura, e o endereço direto do DOU de 03/11/2026 retornou página genérica. Início efetivo em 01/01/2019, sem encerramento declarado. Ver [ficha NBS/NEBS](fontes/mdic-nbs.md).
+- TDD: a suíte dirigida falhou com a ausência do importador e passou após implementação; o teste do cadastro das planilhas manuais foi atualizado para incluir NEBS. Foram tratados os zeros de níveis sem desdobramento, dois desvios de redação CSV frente ao Anexo I e o vínculo das notas com códigos abreviados. Transcrição estruturada do Anexo II com referência de página, planilha e modelo (auxílio local PyMuPDF). Sem dependência nova no projeto.
+- `pnpm importar --fonte 'mdic-nbs,rfb-nebs-manual' --local` → 1.237 NBS e 913 NEBS incluídos sem rejeições; repetição `--forcar` → sem mudança em ambas as fontes. Coleta offline com as duas fixtures em `.brutos/reconhecimento-nbs/dados-teste` → 4 códigos e 1 nota, exit 0.
+- `pnpm test` → exit 0, 37 arquivos/144 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. `pnpm base` → exit 0. Conferência local do CSV oficial, da transcrição e do SQLite → 14.137 comparações de campos/controles sem divergência, 1.237 códigos e 913 notas vigentes, pais e vínculos existentes, `PRAGMA quick_check` = `ok`. Todos os 920 códigos completos e 25 capítulos do inventário têm origem oficial confirmada.
+- `pnpm cobertura` no build do fechamento do Plano 2 → exit 1 esperado, 1.158 ausências e relatório idêntico byte a byte ao fechamento anterior. Os estados e diffs dos dados anteriores foram confrontados individualmente e estão intactos. Nenhuma exclusão, CI remota ou publicação Cloudflare. Os documentos de dados, fontes, busca de fontes, spec, erros e sprint foram atualizados, além da ficha NBS/NEBS. Próximo passo: Tarefa 4.
 
 ## Recomendações
 

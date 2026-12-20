@@ -13,6 +13,7 @@ import { importadorCamaraIs2027 } from './fontes/camara-is-2027.ts';
 import { importadoresCbenefXlsx, importadorCbenefGo } from './fontes/cbenef.ts';
 import { manuaisCbenef, importadoresCbenefManuais } from './fontes/cbenef-manual.ts';
 import { importadorCamaraLc116 } from './fontes/camara-lc116.ts';
+import { importadorMdicNbs, importadorRfbNebs, manualNebs } from './fontes/mdic-nbs.ts';
 import { importadorGecexCorrelacao } from './fontes/gecex-correlacao.ts';
 import { importadorSecexProducaoNacional } from './fontes/secex-producao-nacional.ts';
 import { importadorAtributosDuimp } from './fontes/siscomex-atributos-duimp.ts';
@@ -26,7 +27,7 @@ import { manuaisDoGrupo1 } from './manuais.ts';
 import type { Importador } from './tipos.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
-export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef];
+export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs];
 
 /** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
-export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib, importadorNfseCindop, importadorSvrsCcredPres, importadorCamaraLc214Anexos, importadorCamaraIs2027, importadorNfeNcmIs, importadorNfeCclassTribIs, ...importadoresCbenefXlsx, importadorCbenefGo, ...importadoresCbenefManuais, importadorCamaraLc116];
+export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib, importadorNfseCindop, importadorSvrsCcredPres, importadorCamaraLc214Anexos, importadorCamaraIs2027, importadorNfeNcmIs, importadorNfeCclassTribIs, ...importadoresCbenefXlsx, importadorCbenefGo, ...importadoresCbenefManuais, importadorCamaraLc116, importadorMdicNbs, importadorRfbNebs];

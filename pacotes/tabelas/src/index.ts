@@ -366,10 +366,26 @@ export const registroMedicamento = definir({
   chave: (r) => r.registro,
 });
 
+export const NIVEIS_NBS = { 3: 'capitulo', 5: 'posicao', 6: 'subposicao1', 7: 'subposicao2', 8: 'item', 9: 'subitem' } as const;
+const codigoNbs = z.string().regex(/^1(?:0[1-9]|1\d|2[0-6])(?:\d{2,6})?$/);
+export const nbs = definir({
+  nome: 'nbs',
+  campos: ['codigo', 'codigo_fonte', 'nivel', 'tipo_registro', 'pai', 'secao', 'descricao', 'descricao_csv', 'situacao', 'inicio', 'url_fonte'] as const,
+  chave: (r) => `${r.codigo}+${r.inicio}`,
+  formas: { codigo: codigoNbs, nivel: z.enum(Object.values(NIVEIS_NBS)), tipo_registro: z.enum(['hierarquia', 'servico']), pai: z.union([codigoNbs, z.literal('')]), secao: ROMANO, situacao: z.enum(['normal', 'reservado']) },
+});
+
+export const nebs = definir({
+  nome: 'nebs',
+  campos: ['codigo', 'codigo_fonte', 'escopo', 'texto', 'pagina_inicio', 'pagina_fim', 'url_fonte'] as const,
+  chave: (r) => `${r.escopo}+${r.codigo}`,
+  formas: { escopo: z.enum(['codigo', 'secao', 'geral']), pagina_inicio: digitos(1, 4), pagina_fim: digitos(1, 4) },
+});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs,
 ];
