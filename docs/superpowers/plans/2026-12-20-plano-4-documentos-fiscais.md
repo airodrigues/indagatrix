@@ -57,6 +57,7 @@
 ## Tarefa 10 — Referências transversais de DF-e e RTC
 
 - Índice de cStat por código com relações documentais comprovadas por DF-e; agregar somente registros oficiais importados, sem presumir que uma mensagem vale para todos os documentos. Listas de Ajustes SINIEF e NTs por documento com identificação, data, publicação, URL e assunto oficial, sem textos explicativos próprios. Tags RTC: apresentar referências expressas dos leiautes de cada família. Reconhecer catálogo oficial de códigos de erro da Calculadora de Tributos da Receita Federal (F185), sem construir ou executar calculadora. Preparar modelo manual se a documentação oficial de códigos não estiver disponível.
+- Execução local: 1.214 cStat, 14.443 referências documentais, 300 tags RTC com grafia original, 9.011 ocorrências, 68 Ajustes SINIEF e 172 referências de NTs. A consulta oficial da Receita confirmou 51 códigos, incluindo todos os 50 destinos do inventário. Cobertura direta 763/763 dos cStat e 134/135 das tags RTC; `refdfe` fica pendente de fonte. Ver [ficha](../../fontes/dfe-rtc-transversal.md).
 
 ## Tarefa 11 — DeRE
 

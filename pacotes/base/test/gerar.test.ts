@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
 import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, cnae, cnaeRat, cnaeGrauRisco } from '@indagatrix/tabelas';
 import { nfeCampoXml, nfeCampoLeiaute, nfeCronograma, nfeDominio } from '@indagatrix/tabelas';
+import { nfeMensagem, nfeRegra, dfeMensagem, cteMensagem } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -22,6 +23,33 @@ const tipi: DefinicaoTabela<Tipi> = {
 
 const ctl = (chave: string, extra: Record<string, string> = {}) => ({
   chave, vigencia_inicio: '', vigencia_fim: '', ato: '', visto_em: '2026-12-01', visto_ate: '', fonte: 'f', ...extra,
+});
+
+test('referências transversais preservam família, modelo e contexto tributário', () => {
+  const raiz=mkdtempSync(join(tmpdir(),'indagatrix-transversal-'));
+  const gravar=(def: typeof nfeMensagem | typeof nfeRegra | typeof dfeMensagem | typeof cteMensagem | typeof nfeCampoXml, arquivo:string, linhas:Record<string,string>[]) =>
+    escreverCsv(join(raiz,arquivo),[...CAMPOS_CONTROLE,...def.campos],linhas);
+  gravar(nfeMensagem,'nfe_mensagem.csv',[{...ctl('m'),cstat:'123',mensagem:'MOC'}]);
+  gravar(nfeRegra,'nfe_regra.csv',[{...ctl('r'),cstat:'123',modelos:'65',mensagem:'Regra NFC-e'}]);
+  gravar(cteMensagem,'cte_mensagem.csv',[{...ctl('c'),cstat:'123',modelos:'57/67',mensagem:'CT-e'}]);
+  gravar(dfeMensagem,'dfe_mensagem-nfsvia.csv',[{...ctl('v'),documento:'nfsvia',cstat:'123',mensagem:'Erro da Via'}]);
+  gravar(dfeMensagem,'dfe_mensagem-bpe.csv',[{...ctl('b'),documento:'bpe',modelo:'63',cstat:'123',mensagem:'BP-e'}]);
+  gravar(nfeCampoXml,'nfe_campo_xml-010i.csv',[
+    {...ctl('i'),tag:'CST',caminho:'/NFe/imposto/ICMS/CST',natureza:'elemento'},
+    {...ctl('t'),tag:'CST',caminho:'/NFe/imposto/IBSCBS/CST',natureza:'elemento'},
+  ]);
+  const saida=join(raiz,'base.sqlite');
+  gerarBase({dadosDir:raiz,saida,hoje:'2026-12-20',tabelas:[nfeMensagem,nfeRegra,dfeMensagem,cteMensagem,nfeCampoXml]});
+  const db=new DatabaseSync(saida);
+  expect(db.prepare('SELECT documento, modelos, chave_origem FROM dfe_cstat_referencia ORDER BY chave_origem').all()).toEqual([
+    {documento:'bpe',modelos:'63',chave_origem:'b'},
+    {documento:'cte',modelos:'57/67',chave_origem:'c'},
+    {documento:'nfe',modelos:'',chave_origem:'m'},
+    {documento:'nfe',modelos:'65',chave_origem:'r'},
+  ]);
+  expect(db.prepare('SELECT cstat FROM dfe_cstat').all()).toEqual([{cstat:'123'}]);
+  expect(db.prepare('SELECT tag,chave_origem FROM rtc_tag_referencia').all()).toEqual([{tag:'CST',chave_origem:'t'}]);
+  db.close();
 });
 
 test('NF-e resolve caminho XML exato, evento expresso e código de município', () => {

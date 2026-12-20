@@ -28,6 +28,7 @@ Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributa�
 - 2026-12-20 · NFGas/NFAg: reutilização dos extratores documentais e XSD com modelos 76/75 e partições próprias. As relações de serviços SVRS preservam o ambiente publicado, sem atribuir ambiente aos ZIPs que não o declaram. Ver [ficha NFGas/NFAg](fontes/nfgas-nfag-moc.md).
 - 2026-12-20 · DC-e/NF-e ABI: modelos 99/77 e partições próprias, com as duas planilhas de domínios da NF-e ABI incluídas na coleta integral da família para preservar histórico e evitar substituição cruzada de partições. O pacote de distribuição da DC-e tem entrada independente. Ver [ficha DC-e/NF-e ABI](fontes/dce-nfabi-moc.md).
 - 2026-12-20 · NFS-e: as partições Nacional, Via e ABRASF 2.04 distinguem os padrões e os ambientes, com código de retorno alfanumérico textual e modelo numérico vazio. Os XLSX, catálogos, mensagens primárias e XSD usam a identidade documental; as tabelas municipais do Grupo 3 permanecem separadas. Ver [ficha NFS-e](fontes/nfse-documentacao.md).
+- 2026-12-20 · Referências transversais: as visões SQLite `dfe_cstat_referencia`, `dfe_cstat`, `rtc_tag_referencia` e `rtc_tag` derivam diretamente das regras, mensagens e XSD versionados, com identidade de origem e escopo documental. Atos SINIEF, índices de NTs e erros oficiais RTC possuem coleções próprias. Ver [ficha](fontes/dfe-rtc-transversal.md).
 
 Formato: data · decisão · justificativa.
 

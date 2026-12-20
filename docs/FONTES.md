@@ -110,8 +110,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | NFS-e Nacional, Via e ABRASF 2.04 | F016/F123/F051/F068/F113/F170, portais oficiais | V: 3.354 regras, 3.521 mensagens, 12.385 ocorrências XML. 1.088/1.089 destinos de erro Nacional/ABRASF, 72/72 Via, 649/649 tags Nacional e 38/38 Via. Padrões independentes. [Ficha](fontes/nfse-documentacao.md). |
 | 4 | NF-e/NFC-e: leiaute e XSD | MOC online PR, SVRS e NTs RTC | V: leiaute e pacotes 010i/010c, 1.243 linhas documentais e 2.431 ocorrências estruturais. 622/622 nomes do inventário na base. [Ficha de leiaute](fontes/nfe-leiaute.md). |
 | 4 | NTs, leiautes e XSD dos demais DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123, F016, F051 | V: documentos e pacotes reconhecidos nas Tarefas 3–9; diferenças e dependências históricas descritas nas respectivas fichas. |
-| 4 | Ajustes SINIEF | F005, F034 | P: índices oficiais reconhecidos. |
-| 4 | RTC, códigos de erro | F185, API oficial | P: OpenAPI e consulta de exemplo de código obtidas; lista integral a conferir. |
+| 4 | Ajustes SINIEF e NTs | F005, F034, F051, portais oficiais DF-e | V: 46 Ajustes de 2026, 22 históricos e 172 referências de NTs. [Ficha](fontes/dfe-rtc-transversal.md). |
+| 4 | RTC, códigos de erro | F185, API oficial | V: 50/50 códigos do inventário e VAL-001, consultados individualmente. A API não oferece enumeração integral. [Ficha](fontes/dfe-rtc-transversal.md). |
 | 4 | DeRE | F007, F008 | P: três PDFs v1.4.0 e XSD de produção obtidos. |
 | 4 | eSocial | F075 | P: 29 tabelas oficiais S-1.3 NT 08/2026 reconhecidas. |
 | 4 | EFD-Reinf | F079 | P: ZIP de tabelas de 15/01/2026 obtido. |

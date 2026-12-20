@@ -74,6 +74,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `dfe_referencia` | `dfe_referencia-<documento>.csv` | documento+edição+página+seção+linha | fontes de regras e nfse-abrasf-erros | 4599 | tabelas auxiliares, cronogramas, ambientes, domínios, referências e hashes primários |
 | `dfe_entrada_xml` | `dfe_entrada_xml-<pacote>.csv` | pacote+entrada | mdfe-xsd-*, bpe-xsd-*, nf3e-xsd-*, nfcom-xsd-*, nfgas-xsd-*, nfag-xsd-*, dce-xsd-*, nfabi-xsd-*, nfse-xsd-*, nfsvia-xsd-*, nfse-abrasf-xsd-* | 732 | 730 entradas extraídas, duas lacunas históricas e irregularidade de validação estrita ABRASF documentada |
 | `dfe_campo_xml` | `dfe_campo_xml-<pacote>.csv` | pacote+entrada+caminho+namespace+identidade de contexto | mesmas fontes XSD | 65259 | ocorrências declaradas, 50 partições de pacotes oficiais |
+| `dfe_ato` | `dfe_ato-sinief.csv`, `dfe_ato-nt.csv` | tipo+documento+identificação+URL | confaz-sinief-dfe, dfe-indices-nts | 245 | 73 vínculos de 68 Ajustes SINIEF e 172 referências de NTs |
+| `rtc_erro` | `rtc_erro.csv` | código | rfb-erros-rtc | 51 | títulos e descrições oficiais por código |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

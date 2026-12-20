@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { efetivo, lerCsv, lerFontes, type Controle, type Data, type DefinicaoTabela, type Diff } from '@indagatrix/nucleo';
 import { colunasVersionadas, ddlVersionada, DDL_GERAL, id, lit } from './esquema.ts';
+import { criarReferenciasTransversais } from './dfe-transversal.ts';
 
 export interface OpcoesBase {
   dadosDir: string;
@@ -176,6 +177,9 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('dfe_campo_leiaute')) db.exec('CREATE INDEX dfe_campo_leiaute_tag ON dfe_campo_leiaute (documento,campo,variante)');
     if (vistas.has('dfe_evento')) db.exec('CREATE INDEX dfe_evento_codigo ON dfe_evento (documento,evento)');
     if (vistas.has('dfe_entrada_xml')) db.exec('CREATE INDEX dfe_entrada_xml_estado ON dfe_entrada_xml (documento,estado)');
+    if (vistas.has('dfe_ato')) db.exec('CREATE INDEX dfe_ato_documento ON dfe_ato (documento,tipo,publicacao)');
+    if (vistas.has('rtc_erro')) db.exec('CREATE INDEX rtc_erro_codigo ON rtc_erro (codigo)');
+    criarReferenciasTransversais(db, vistas);
     if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
       SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d
       LEFT JOIN municipio_vigente m ON m.codigo_ibge=d.codigo WHERE d.tabela='cmun'`);

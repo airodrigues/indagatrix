@@ -21,7 +21,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 7 | NFGas e NFAg | validado | Codex, 20/12/2026 | 1.200 regras (619 primárias), 1.200 mensagens e 8.790 ocorrências XSD. 452/452 códigos com mensagem e 623/623 tags. |
 | 8 | DC-e e NF-e ABI | validado | Codex, 20/12/2026 | 1.099 regras (573 primárias), 1.170 mensagens, 2.183 ocorrências XSD; 354/354 códigos, 116/116 tags DC-e e duas edições dos domínios ABI. |
 | 9 | NFS-e Nacional e NFS-e Via | validado | Codex, 20/12/2026 | 3.354 regras, 3.521 mensagens, 12.385 ocorrências XSD; 1.088/1.089 destinos de erro NFS-e e 72/72 Via, 687/687 tags e 16/16 eventos. ABRASF independente. |
-| 10 | Referências transversais de DF-e e RTC | pendente | — | cStat, atos/NTs, tags RTC e erros oficiais. |
+| 10 | Referências transversais de DF-e e RTC | validado | Codex, 20/12/2026 | 1.214 códigos cStat, 14.443 referências, 68 Ajustes SINIEF, 172 NTs, 300 tags RTC e 51 erros. 763/763 cStat, 134/135 tags e 50/50 erros do inventário. |
 | 11 | DeRE | pendente | — | Versões, campos, codTrib, erros, eventos e tabelas. |
 | 12 | eSocial | pendente | — | Tabelas oficiais do leiaute. |
 | 13 | EFD-Reinf e EFD ICMS/IPI | pendente | — | Naturezas e códigos de ajuste. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 10 — Referências transversais de DF-e e RTC: índice cStat, atos/NTs, tags RTC e erros oficiais da calculadora. Começar pelas fontes reconhecidas em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 11 — DeRE. Conferir as fontes F007/F008 e os arquivos oficiais das versões 1.4.0 e anteriores, incluindo produção, restrita, campos, codTrib, mensagens, eventos e tabelas. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -121,6 +121,15 @@ Tarefa 10 — Referências transversais de DF-e e RTC: índice cStat, atos/NTs, 
 - A biblioteca independente xmlschema confirmou as 24 entradas Nacional/Via em modo estrito, caminhos e multiplicidades coincidentes. ABRASF 2.04 tem minOccurs/maxOccurs indevidos na declaração global CompNfse. Em modo lax, a expansão independente das 25 raízes no arquivo recuperou as mesmas 7.057 ocorrências. Os brutos e a DTD externa do XMLDSig permanecem identificados por hash.
 - `pnpm test` → 57 arquivos, 237 testes passaram. TDD com falha inicial pela falta de códigos alfanuméricos e famílias. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências existentes dos Planos 1/2. Nenhum dado ou rota do Grupo 3 foi alterado.
 - Atualizados DADOS, FONTES, ARQUITETURA, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha NFS-e](fontes/nfse-documentacao.md), plano e sprint. Coletas, desenvolvimento e testes no PC local. Próxima tarefa: referências transversais de DF-e e RTC.
+
+### 20/12/2026 — Codex — Integração da Tarefa 9 e Tarefa 10
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. As referências remotas `main` e `plano-4` foram confirmadas em `eb94594cade12f5161711da45b3777f54e42df7b`. GitHub Actions desativado pela API.
+- Índice cStat derivado de mensagens e regras importadas, com modelo, estado, edição e chave de origem. São 1.214 códigos e 14.443 referências. A coleção de tags RTC tem 300 grafias e 9.011 ocorrências XSD com contexto de caminho, pacote e documento.
+- F005/F034: 46 Ajustes SINIEF de 2026 e 22 históricos nos portais de legislação dos DF-e, com 73 vínculos. SVRS e SE/CGNFS-e: 172 referências de NTs. A data de ato e o rótulo de criação foram recuperados em cinco NTs NFS-e/Via cuja publicação segue sem data explícita. A NT Via 010 tem publicação em 02/10/2026. F185: 51 erros consultados por GET, incluindo o exemplo VAL-001 da OpenAPI. A API não fornece enumeração integral dos códigos.
+- `pnpm importar --fonte confaz-sinief-dfe,dfe-indices-nts,rfb-erros-rtc --forcar --local --dados saida/tarefa10-plano4/validacao/dados` → três fontes ok. Complemento de datas com recoleta `dfe-indices-nts` na pasta `validacao-nt/dados` → ok. Repetição isolada dos três brutos aceitos com metadados anteriores e em ordem inversa → três fontes sem mudança, zero rejeições, alterações ou exclusões. Os CSVs resultantes coincidem byte a byte com as coletas oficiais.
+- `pnpm test` → 58 arquivos, 242 testes passaram. TDD com falhas iniciais pelas visões e extratores ausentes. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. Confronto SQLite com o inventário: 763/763 cStat, 50/50 erros RTC e 134/135 tags. O destino `refdfe` fica pendente de fonte para a Tarefa 16, com `refDFeAnt` identificado separadamente. Relatório em `saida/tarefa10-plano4/cobertura-final.json`. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
+- Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha transversal DF-e/RTC](fontes/dfe-rtc-transversal.md), plano e sprint. Desenvolvimento, importações e testes no PC local. A Tarefa 10 permanece na branch `plano-4`, com a integração das rotas prevista na Tarefa 15. Próximo passo: Tarefa 11, DeRE.
 
 ## Recomendações
 

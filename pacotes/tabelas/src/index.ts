@@ -702,6 +702,20 @@ export const dfeEntradaXml = {...definir({nome:'dfe_entrada_xml',
   chave:r=>JSON.stringify([r.pacote,r.entrada]),formas:{documento:documentosTransporte,modelo:formasDfe.modelo,pacote:pacoteTransporte,entrada:z.string().min(1),
     estado:z.enum(['extraida','dependencia-ausente']),url_fonte:z.url()}}),...particaoXsdTransporte('dfe_entrada_xml')};
 
+const tipoAtoDfe = z.enum(['sinief','nt']);
+export const dfeAto = {...definir({nome:'dfe_ato',
+  campos:['tipo','documento','identificacao','data_ato','publicacao','publicacao_fonte','assunto','url_fonte','url_indice'] as const,
+  chave:r=>JSON.stringify([r.tipo,r.documento,r.identificacao,r.url_fonte]),
+  formas:{tipo:tipoAtoDfe,documento:z.enum(['','nfe','nfce','cte','cte-os','gtve',...documentosTransporte.options]),
+    identificacao:z.string().min(1),data_ato:z.union([z.iso.date(),z.literal('')]),
+    publicacao:z.union([z.iso.date(),z.literal('')]),assunto:z.string().min(1),url_fonte:z.url(),url_indice:z.url()}}),
+  arquivo:(r:{tipo?:string})=>`dfe_ato-${tipoAtoDfe.parse(r.tipo)}.csv`,arquivos:['dfe_ato-sinief.csv','dfe_ato-nt.csv']};
+
+export const rtcErro = definir({nome:'rtc_erro',
+  campos:['codigo','titulo','descricao','url_fonte'] as const,
+  chave:r=>r.codigo,
+  formas:{codigo:z.string().regex(/^(?:CAL|REG|VAL)-\d{3}$/),titulo:z.string().min(1),descricao:z.string().min(1),url_fonte:z.url()}});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -709,5 +723,5 @@ export const todas = [
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
   isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma, nfeCampoXml, nfeCampoLeiaute, nfeDominio,
   cteRegra, cteMensagem, cteEvento, cteCampoLeiaute, cteReferencia, cteCampoXml,
-  dfeRegra, dfeMensagem, dfeEvento, dfeCampoLeiaute, dfeReferencia, dfeCampoXml,dfeEntradaXml,
+  dfeRegra, dfeMensagem, dfeEvento, dfeCampoLeiaute, dfeReferencia, dfeCampoXml,dfeEntradaXml,dfeAto,rtcErro,
 ];

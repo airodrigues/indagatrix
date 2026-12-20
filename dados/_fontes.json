@@ -251,6 +251,18 @@
     "ultimo_hash": "6bddd69c537441eceeb15fd16e160e6bcd60124ef251425a559b8f70dab98f27",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cvsn_70"
   },
+  "confaz-sinief-dfe": {
+    "formato": "html",
+    "id": "confaz-sinief-dfe",
+    "nome": "Ajustes SINIEF 2026 e legislação dos portais DF-e",
+    "orgao": "CONFAZ / SVRS",
+    "registros": 73,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "8821d0ef04cf41e0fe3dfa48d327f976c6ea36c6046e408a53b357e3e140d0f5",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2026/2026"
+  },
   "cte-moc": {
     "formato": "json",
     "id": "cte-moc",
@@ -370,6 +382,18 @@
     "ultima_mudanca": "2026-12-20",
     "ultimo_hash": "0249cbe22b37468babda8ab8e30e9a1b6c9fff22b7b0c41ed5de22745f443ad7",
     "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_100_BT2024.001_SVD_v1.00.zip"
+  },
+  "dfe-indices-nts": {
+    "formato": "html",
+    "id": "dfe-indices-nts",
+    "nome": "Índices oficiais de Notas Técnicas dos DF-e",
+    "orgao": "SVRS / SE-CGNFS-e",
+    "registros": 172,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "3e1e7964f42f342eb47109f52ab037b7b85f62618939144e491ba1e43c694847",
+    "url": "https://dfe-portal.svrs.rs.gov.br"
   },
   "gecex-correlacao": {
     "formato": "xlsx",
@@ -1758,6 +1782,18 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "26d65bc202dfbdaa63a1919dd2dcab5324e0273c5cb17b5f29e4c932c5760b33",
     "url": "https://www.gov.br/mme/pt-br/arquivos/do-11-02-2010-s1.pdf/@@download/file"
+  },
+  "rfb-erros-rtc": {
+    "formato": "json",
+    "id": "rfb-erros-rtc",
+    "nome": "Descrições de erros da Calculadora RTC (observabilidade)",
+    "orgao": "Receita Federal",
+    "registros": 51,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "d377d495bf9bf3a66fdbc2f07f4f1ed3dc0b536207eba3882140bd7da5a7499e",
+    "url": "https://consumo.tributos.gov.br/servico/calcular-tributos-consumo/api/calculadora/observabilidade/erros"
   },
   "rfb-nebs-manual": {
     "formato": "xlsx",
