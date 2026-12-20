@@ -1,0 +1,2780 @@
+[
+  {
+    "id": "MOC_MDFe_VisaoGeral_v3.00b.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=1&nomeArquivo=MOC_MDFe_VisaoGeral_v3.00b.pdf",
+    "hash": "f8501acf8880c6b6705d286ee56acf59657de491c92e9d45aba7c666119932d7",
+    "titulo": "MOC MDFe 3.00b Visão Geral",
+    "documento": "mdfe",
+    "publicacao": "07/12/2022",
+    "mensagens": []
+  },
+  {
+    "id": "MOC_MDFe_Anexo I_Leiaute e Regras Validação_v3.00b.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=1&nomeArquivo=MOC_MDFe_Anexo+I_Leiaute+e+Regras+Valida%C3%A7%C3%A3o_v3.00b.pdf",
+    "hash": "823ca492144eb928821c8ac6d5440f7625397d7b90a770003256559c6d6abe78",
+    "titulo": "MOC MDFe 3.00b Anexo I - Leiaute e Regras de Validação",
+    "documento": "mdfe",
+    "publicacao": "07/12/2022",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2026_001.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2026_001.pdf",
+    "hash": "cf1ecb48d9c1baf9c541d5cf5edee4e44a7b88abdeb3c9d877af5519ae58b1da",
+    "titulo": "Nota Técnica 2026.001",
+    "documento": "mdfe",
+    "publicacao": "29/05/2026",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2022_02_PAA_v1.02.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2022_02_PAA_v1.02.pdf",
+    "hash": "913828cfcf1c5bd450fdf2c02e488e0b8e6a4e2398ac0510887e5c11b475a023",
+    "titulo": "Nota Técnica 2022.002 v1.02 - PAA",
+    "documento": "mdfe",
+    "publicacao": "25/04/2026",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2025_001_1.03.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2025_001_1.03.pdf",
+    "hash": "c4b32be94eb484e7806daa280abba88738e156955a941a4ad6fe07b551f28037",
+    "titulo": "Nota Técnica 2025.001 v1.03",
+    "documento": "mdfe",
+    "publicacao": "21/08/2025",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2024_002_CTeSimplificado_v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2024_002_CTeSimplificado_v1.01.pdf",
+    "hash": "e32f0ef55f4b6d0e0ebe9a45662de853c27b9e6bdd74000562106243537d171a",
+    "titulo": "Nota Técnica 2024.002 v1.01",
+    "documento": "mdfe",
+    "publicacao": "16/08/2024",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2024_001_v1.02.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2024_001_v1.02.pdf",
+    "hash": "8c4dc7667260605575fd8fc1660f3ea630b0988245bddd7b4d70d6fb3c0a3a81",
+    "titulo": "Nota Técnica 2024.001 v1.02",
+    "documento": "mdfe",
+    "publicacao": "12/03/2024",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2023_02_v1.00.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2023_02_v1.00.pdf",
+    "hash": "d93be6a0b8bff1797f030a2f817f78c9dd24c4b02fd3ca14d4c7573dab51d108",
+    "titulo": "Nota Técnica 2023.002 - Integração com InfraSA",
+    "documento": "mdfe",
+    "publicacao": "11/08/2023",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2023_01_v1.00.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2023_01_v1.00.pdf",
+    "hash": "8331d2d62494f68989619d74dff3d0f9d3284d31408f72d509a249d531519d54",
+    "titulo": "Nota Técnica 2023.001",
+    "documento": "mdfe",
+    "publicacao": "23/03/2023",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_NotaTecnica_2015_002_WS_Distribuicao_DFE_v1.03.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_NotaTecnica_2015_002_WS_Distribuicao_DFE_v1.03.pdf",
+    "hash": "37b5f94e07911391e2908d2d51d03a4edae2a2cb8bc1c10503687f5d48af2213",
+    "titulo": "Nota Técnica 2015.002 - WS Distribuição Interessados - 1.03",
+    "documento": "mdfe",
+    "publicacao": "30/03/2022",
+    "mensagens": [
+      {
+        "cstat": "108",
+        "tipo": "resultado",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Serviço Paralisado Momentaneamente (curto prazo)"
+      },
+      {
+        "cstat": "109",
+        "tipo": "resultado",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Serviço Paralisado sem Previsão"
+      },
+      {
+        "cstat": "137",
+        "tipo": "resultado",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Nenhum documento localizado"
+      },
+      {
+        "cstat": "138",
+        "tipo": "resultado",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Documento localizado"
+      },
+      {
+        "cstat": "214",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Tamanho da mensagem excedeu o limite estabelecido"
+      },
+      {
+        "cstat": "215",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Falha no schema XML"
+      },
+      {
+        "cstat": "239",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Cabeçalho - Versão do arquivo XML não suportada"
+      },
+      {
+        "cstat": "242",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Elemento mdfeCabecMsg inexistente no SOAP Header"
+      },
+      {
+        "cstat": "243",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: XML Malformado"
+      },
+      {
+        "cstat": "252",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Ambiente informado diverge do Ambiente de recebimento"
+      },
+      {
+        "cstat": "280",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor inválido"
+      },
+      {
+        "cstat": "281",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor Data Validade"
+      },
+      {
+        "cstat": "283",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor - erro Cadeia de Certificação"
+      },
+      {
+        "cstat": "284",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor revogado"
+      },
+      {
+        "cstat": "285",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor difere ICP-Brasil"
+      },
+      {
+        "cstat": "286",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor erro no acesso a LCR"
+      },
+      {
+        "cstat": "287",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Certificado Transmissor sem CNPJ ou CPF"
+      },
+      {
+        "cstat": "402",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: XML da área de dados com codificação diferente de UTF-8"
+      },
+      {
+        "cstat": "404",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Uso de prefixo de namespace não permitido"
+      },
+      {
+        "cstat": "409",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Campo cUF inexistente no elemento mdfeCabecMsg do SOAP Header"
+      },
+      {
+        "cstat": "410",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: UF informada no campo cUF não é atendida pelo Web Service"
+      },
+      {
+        "cstat": "411",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Campo versaoDados inexistente no elemento mdfeCabecMsg do SOAP Header"
+      },
+      {
+        "cstat": "489",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: CNPJ informado inválido (DV ou zeros)"
+      },
+      {
+        "cstat": "490",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: CPF informado inválido (DV ou zeros)"
+      },
+      {
+        "cstat": "491",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: CNPJ-Base consultado difere do CNPJ-Base do Certificado Digital"
+      },
+      {
+        "cstat": "492",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: CPF consultado difere do CPF do Certificado Digital"
+      },
+      {
+        "cstat": "493",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Número do NSU informado superior ao maior NSU da base de dados do Ambiente Nacional"
+      },
+      {
+        "cstat": "598",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Usar somente o namespace padrao do MDF-e"
+      },
+      {
+        "cstat": "599",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Não é permitida a presença de caracteres de edição no início/fim da mensagem ou entre as tags da mensagem"
+      },
+      {
+        "cstat": "678",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: Consumo indevido"
+      },
+      {
+        "cstat": "730",
+        "tipo": "motivo",
+        "pagina": "21",
+        "secao": "5 Tabela de Códigos e Descrições de Mensagens de Erros",
+        "variante": "",
+        "mensagem": "Rejeição: NSU solicitado muito antigo [NSUMin: 999999999999999]"
+      }
+    ]
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2020_002_NFF_1.05.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2020_002_NFF_1.05.pdf",
+    "hash": "92613b9b09cd3d357f69578dba21edee9722ad955edd206639e6dc060add9b61",
+    "titulo": "Nota Técnica 2020.002 NFF (Versão 1.05)",
+    "documento": "mdfe",
+    "publicacao": "07/07/2021",
+    "mensagens": [
+      {
+        "cstat": "900",
+        "tipo": "motivo",
+        "pagina": "11",
+        "secao": "9 Mensagens de Rejeição",
+        "variante": "",
+        "mensagem": "Rejeição: MDF-e do Regime Especial da Nota fiscal fácil deve ser transmitido exclusivamente pelo e-CNPJ da SVRS"
+      },
+      {
+        "cstat": "901",
+        "tipo": "motivo",
+        "pagina": "11",
+        "secao": "9 Mensagens de Rejeição",
+        "variante": "",
+        "mensagem": "Rejeição: MDF-e do Regime Especial da Nota fiscal fácil deve ser assinado exclusivamente pelo e-CNPJ da SVRS"
+      },
+      {
+        "cstat": "902",
+        "tipo": "motivo",
+        "pagina": "11",
+        "secao": "9 Mensagens de Rejeição",
+        "variante": "",
+        "mensagem": "Rejeição: Grupo de informações do pedido de emissão da NFF deve ser preenchido apenas para forma de emissão NFF"
+      },
+      {
+        "cstat": "903",
+        "tipo": "motivo",
+        "pagina": "11",
+        "secao": "9 Mensagens de Rejeição",
+        "variante": "",
+        "mensagem": "Rejeição: Lote de MDF-e não pode conter MDF-e do Regime Especial da Nota Fiscal Fácil"
+      },
+      {
+        "cstat": "904",
+        "tipo": "motivo",
+        "pagina": "11",
+        "secao": "9 Mensagens de Rejeição",
+        "variante": "",
+        "mensagem": "Rejeição: Evento de emitente do MDF-e do Regime Especial da Nota fiscal fácil deve ser transmitido exclusivamente pelo e-CNPJ da SVRS"
+      }
+    ]
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2020_001_MDFe Integrado_v1.04.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2020_001_MDFe+Integrado_v1.04.pdf",
+    "hash": "906b0ff1afffc4127c9a7665c94b6a6f5b7e8829ae92b3eb0f0861cc339a3f86",
+    "titulo": "Nota Técnica 2020.001 - MDF-e Integrado (v 1.04)",
+    "documento": "mdfe",
+    "publicacao": "23/03/2020",
+    "mensagens": [
+      {
+        "cstat": "203",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Emissor não habilitado para emissão do MDF-e"
+      },
+      {
+        "cstat": "218",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: MDF-e já está cancelado na base de dados da SEFAZ. [nProt:999999999999999][dhCanc: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "222",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Protocolo de Autorização de Uso difere do cadastrado"
+      },
+      {
+        "cstat": "249",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: UF da Chave de Acesso diverge da UF autorizadora"
+      },
+      {
+        "cstat": "636",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: O número sequencial do evento é maior que o permitido"
+      },
+      {
+        "cstat": "722",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: MDF-e deve ser do modal rodoviário para o evento Pagamento de MDF-e"
+      },
+      {
+        "cstat": "723",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: O tipo do proprietário do MDF-e deve ser do tipo TAC Agregado"
+      },
+      {
+        "cstat": "724",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Grupo de informações do pagamento a prazo deve ser informado"
+      },
+      {
+        "cstat": "725",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Grupo produto predominante deve ser informado para modal rodoviário"
+      },
+      {
+        "cstat": "726",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: O grupo de informações da carga lotação deve ser informado"
+      },
+      {
+        "cstat": "727",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: CNPJ/CPF do responsável pelo pagamento do frete inválido"
+      },
+      {
+        "cstat": "728",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: CNPJ da instituição de pagamento eletrônico do frete inválido"
+      },
+      {
+        "cstat": "729",
+        "tipo": "motivo",
+        "pagina": "14",
+        "secao": "6 Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Grupo de informações do pagamento a prazo não deve ser informado"
+      }
+    ]
+  },
+  {
+    "id": "MOC_BPe_VisaoGeral_v1.00b.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=1&nomeArquivo=MOC_BPe_VisaoGeral_v1.00b.pdf",
+    "hash": "bfa96ed9a3b5633ec2082d00a4058db1a282ada45e471479206ed2629221d147",
+    "titulo": "MOC BP-e 1.00b - Visão Geral",
+    "documento": "bpe",
+    "publicacao": "13/06/2019",
+    "mensagens": [
+      {
+        "cstat": "100",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Autorizado o uso do BP-e"
+      },
+      {
+        "cstat": "101",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Cancelamento de BP-e homologado"
+      },
+      {
+        "cstat": "102",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Substituição de BP-e homologada"
+      },
+      {
+        "cstat": "107",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Serviço em Operação"
+      },
+      {
+        "cstat": "108",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Serviço Paralisado Momentaneamente (curto prazo)"
+      },
+      {
+        "cstat": "109",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Serviço Paralisado sem Previsão"
+      },
+      {
+        "cstat": "134",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Evento registrado com alerta para situação"
+      },
+      {
+        "cstat": "135",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Evento registrado e vinculado a BP-e"
+      },
+      {
+        "cstat": "136",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Evento registrado, mas não vinculado a BP-e"
+      },
+      {
+        "cstat": "137",
+        "tipo": "resultado",
+        "pagina": "50",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Nenhum documento localizado"
+      },
+      {
+        "cstat": "138",
+        "tipo": "resultado",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Documento localizado"
+      },
+      {
+        "cstat": "150",
+        "tipo": "resultado",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Autorizado o uso do BP-e, autorização fora do prazo"
+      },
+      {
+        "cstat": "203",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Emissor não habilitado para emissão do BP-e"
+      },
+      {
+        "cstat": "204",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Duplicidade de BP-e [nProt:999999999999999][dhAut: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "205",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Emitente em situação irregular perante o Fisco"
+      },
+      {
+        "cstat": "207",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ do emitente inválido"
+      },
+      {
+        "cstat": "209",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do emitente inválida"
+      },
+      {
+        "cstat": "211",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Dados de identificação do passageiro devem ser informados para interestadual"
+      },
+      {
+        "cstat": "212",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data/hora de emissão BP-e posterior a data/hora de recebimento"
+      },
+      {
+        "cstat": "213",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ-Base do Emitente difere do CNPJ-Base do Certificado Digital"
+      },
+      {
+        "cstat": "214",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Tamanho da mensagem excedeu o limite estabelecido"
+      },
+      {
+        "cstat": "215",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Falha no schema XML"
+      },
+      {
+        "cstat": "216",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Chave de Acesso difere da cadastrada"
+      },
+      {
+        "cstat": "217",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e não consta na base de dados da SEFAZ"
+      },
+      {
+        "cstat": "218",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e já está cancelado na base de dados da SEFAZ. [nProt:999999999999999][dhCanc: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "219",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data-hora do embarque não pode ser superior a 1 ano da data de emissão"
+      },
+      {
+        "cstat": "220",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Vedado cancelamento de BP-e com data/hora de embarque maior que data/hora atual"
+      },
+      {
+        "cstat": "221",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Prazo para geração do evento de não embarque superior ao limite tolerado em relação a data- hora do embarque"
+      },
+      {
+        "cstat": "222",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Protocolo de Autorização de Uso difere do cadastrado"
+      },
+      {
+        "cstat": "223",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ do transmissor do arquivo difere do CNPJ do transmissor da consulta"
+      },
+      {
+        "cstat": "224",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e já está substituído na base de dados da SEFAZ. [nProt:999999999999999][dhSubst: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "226",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código da UF do Emitente diverge da UF autorizadora"
+      },
+      {
+        "cstat": "227",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Erro na composição do Campo ID"
+      },
+      {
+        "cstat": "228",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e com Data-Hora de Emissão muito atrasada"
+      },
+      {
+        "cstat": "229",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do emitente não informada"
+      },
+      {
+        "cstat": "230",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do emitente não cadastrada"
+      },
+      {
+        "cstat": "231",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do emitente não vinculada ao CNPJ"
+      },
+      {
+        "cstat": "233",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código da UF do emitente difere da Sigla da UF do Emitente"
+      },
+      {
+        "cstat": "234",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Evento de não embarque deve ser posterior a data-hora do embarque"
+      },
+      {
+        "cstat": "235",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Prazo para alteração de poltrona excedido"
+      },
+      {
+        "cstat": "236",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Chave de Acesso inválida [Motivo: XXXXXXXXX]"
+      },
+      {
+        "cstat": "237",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Poltrona indicada na alteração deve ser diferente da declarada no BP-e"
+      },
+      {
+        "cstat": "239",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Versão informada para o BP-e não suportada"
+      },
+      {
+        "cstat": "240",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Cancelamento - Irregularidade Fiscal do Emitente"
+      },
+      {
+        "cstat": "243",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: XML Mal Formado"
+      },
+      {
+        "cstat": "244",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Falha na descompactação da área de dados"
+      },
+      {
+        "cstat": "247",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Sigla da UF do Emitente diverge da UF autorizadora"
+      },
+      {
+        "cstat": "249",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: UF da Chave de Acesso diverge da UF autorizadora"
+      },
+      {
+        "cstat": "252",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Ambiente informado diverge do Ambiente de recebimento"
+      },
+      {
+        "cstat": "253",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Digito Verificador da chave de acesso composta inválido"
+      },
+      {
+        "cstat": "254",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data-hora do embarque deve ser maior ou igual data de emissão"
+      },
+      {
+        "cstat": "280",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor inválido"
+      },
+      {
+        "cstat": "281",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor Data Validade"
+      },
+      {
+        "cstat": "282",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor sem CNPJ"
+      },
+      {
+        "cstat": "283",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor - erro Cadeia de Certificação"
+      },
+      {
+        "cstat": "284",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor revogado"
+      },
+      {
+        "cstat": "285",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor difere ICP-Brasil"
+      },
+      {
+        "cstat": "286",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor erro no acesso a LCR"
+      },
+      {
+        "cstat": "287",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Transmissor sem CNPJ ou CPF"
+      },
+      {
+        "cstat": "290",
+        "tipo": "motivo",
+        "pagina": "51",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura inválido"
+      },
+      {
+        "cstat": "291",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura Data Validade"
+      },
+      {
+        "cstat": "292",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura sem CNPJ"
+      },
+      {
+        "cstat": "293",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura - erro Cadeia de Certificação"
+      },
+      {
+        "cstat": "294",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura revogado"
+      },
+      {
+        "cstat": "295",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura difere ICP-Brasil"
+      },
+      {
+        "cstat": "296",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Certificado Assinatura erro no acesso a LCR"
+      },
+      {
+        "cstat": "297",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Assinatura difere do calculado"
+      },
+      {
+        "cstat": "298",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Assinatura difere do padrão do Projeto"
+      },
+      {
+        "cstat": "401",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor de desconto deve ser informado quando indicado o tipo de benefício"
+      },
+      {
+        "cstat": "402",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: XML da área de dados com codificação diferente de UTF-8"
+      },
+      {
+        "cstat": "403",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor pago difere do Valor Total menos o desconto concedido"
+      },
+      {
+        "cstat": "404",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Uso de prefixo de namespace não permitido"
+      },
+      {
+        "cstat": "405",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Município de início da viagem inexistente"
+      },
+      {
+        "cstat": "406",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Município de fim da viagem inexistente"
+      },
+      {
+        "cstat": "407",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município diverge da UF do Emitente do BP-e"
+      },
+      {
+        "cstat": "408",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Município do Emitente inexistente"
+      },
+      {
+        "cstat": "409",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município diverge da UF de início da viagem do BP-e"
+      },
+      {
+        "cstat": "410",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município diverge da UF de fim da viagem do BP-e"
+      },
+      {
+        "cstat": "411",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município inválido para viagem ao exterior"
+      },
+      {
+        "cstat": "412",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Documento autorizado ao XML duplicado no BP-e"
+      },
+      {
+        "cstat": "413",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Consulta a uma Chave de Acesso muito antiga"
+      },
+      {
+        "cstat": "414",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O Termo de Autorização de Serviço Regular (TAR) deve ser informado para modal rodoviário"
+      },
+      {
+        "cstat": "415",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data e Justificativa de entrada em contingência não devem ser informadas para tipo de emissão igual a Normal."
+      },
+      {
+        "cstat": "416",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data e Justificativa de entrada em contingência devem ser informadas"
+      },
+      {
+        "cstat": "417",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data de entrada em contingência posterior ou igual a data de emissão."
+      },
+      {
+        "cstat": "418",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: UF do Emitente não permite emissão Off-line"
+      },
+      {
+        "cstat": "419",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Viagem sem conexão com trecho inválido"
+      },
+      {
+        "cstat": "420",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Viagem com conexão com um dos trechos inválido"
+      },
+      {
+        "cstat": "421",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Ano do BP-e informado na chave de acesso inválido"
+      },
+      {
+        "cstat": "422",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ do comprador inválido"
+      },
+      {
+        "cstat": "423",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CPF do comprador inválido"
+      },
+      {
+        "cstat": "424",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município diverge da UF de localização comprador"
+      },
+      {
+        "cstat": "425",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Município do comprador inexistente"
+      },
+      {
+        "cstat": "426",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município inválido para comprador residente no exterior"
+      },
+      {
+        "cstat": "427",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do comprador inválida"
+      },
+      {
+        "cstat": "428",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do comprador não cadastrada"
+      },
+      {
+        "cstat": "429",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do comprador não vinculada ao CNPJ"
+      },
+      {
+        "cstat": "430",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do Comprador não informada"
+      },
+      {
+        "cstat": "431",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ da Agência inválido"
+      },
+      {
+        "cstat": "432",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município diverge da UF de localização da Agência"
+      },
+      {
+        "cstat": "433",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Município da Agência inexistente"
+      },
+      {
+        "cstat": "434",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor total do bilhete superior ao limite permitido (R$ 999.999,99)"
+      },
+      {
+        "cstat": "435",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor do imposto não corresponde à base de cálculo X alíquota"
+      },
+      {
+        "cstat": "436",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor da soma dos componentes não corresponde ao valor total do bilhete"
+      },
+      {
+        "cstat": "437",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Descrição do Tipo do desconto deve ser informada"
+      },
+      {
+        "cstat": "438",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e com somatório dos pagamentos diferente do total pago"
+      },
+      {
+        "cstat": "439",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Grupo BP-e de Substituição deve ser informado para o BP-e de Substituição"
+      },
+      {
+        "cstat": "440",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Grupo BP-e de Substituição não deve informado para o BP-e Normal"
+      },
+      {
+        "cstat": "449",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e a ser substituído inexistente"
+      },
+      {
+        "cstat": "450",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e substituído com diferença de Chave de Acesso [chBPe: 99999999999999999999999999999999999999999999] [nProt:999999999999999][dhAut: AAAA-MM-DDTHH:MM:SS TZD]"
+      },
+      {
+        "cstat": "451",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e a ser substituído deve estar na situação Autorizado o Uso"
+      },
+      {
+        "cstat": "452",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e a ser substituído não pode ter sido substituído anteriormente"
+      },
+      {
+        "cstat": "453",
+        "tipo": "motivo",
+        "pagina": "52",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e a ser substituído com data/hora de embarque anterior a data-hora atual sem evento de Não Embarque associado"
+      },
+      {
+        "cstat": "454",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ do emitente do BP-e substituto deve ser igual ao informado no BP-e substituído"
+      },
+      {
+        "cstat": "455",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do emitente do BP-e substituto deve ser igual à informada no BP-e substituído"
+      },
+      {
+        "cstat": "456",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ/CPF do comprador do BP-e substituto deve ser igual ao informado no BP-e substituído"
+      },
+      {
+        "cstat": "457",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: IE do comprador do BP-e substituto deve ser igual à informada no BP-e substituído"
+      },
+      {
+        "cstat": "458",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: UF e Município de início e fim da viagem do BP-e substituto devem ser iguais aos informados no BP-e substituído"
+      },
+      {
+        "cstat": "459",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Não é permitido transferir titularidade de BP-e com desconto/benefício concedido no bilhete"
+      },
+      {
+        "cstat": "460",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Passageiro do BP-e substituto deve ser igual ao informado no BP-e substituído para operação de remarcação"
+      },
+      {
+        "cstat": "461",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Passageiro do BP-e substituto deve ser diferente ao informado no BP-e substituído para operação de transferência"
+      },
+      {
+        "cstat": "462",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data/hora do embarque do BP-e substituto deve ser diferente do informado no BP-e substituído para operação de remarcação"
+      },
+      {
+        "cstat": "463",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data/hora do embarque do BP-e substituto deve ser igual ao informado no BP-e substituído para operação de transferência"
+      },
+      {
+        "cstat": "464",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Data/hora do embarque e Passageiro do BP-e substituto devem ser diferentes aos informados no BP-e substituído em operação de transferência e remarcação"
+      },
+      {
+        "cstat": "465",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A autorização do BP-e de substituição deve ocorrer em até 1 ano da data de autorização do BP-e Normal originalmente autorizado"
+      },
+      {
+        "cstat": "466",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ autorizado para download inválido"
+      },
+      {
+        "cstat": "467",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CPF autorizado para download inválido"
+      },
+      {
+        "cstat": "475",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Não informados os dados do cartão de crédito/débito nas formas de pagamento"
+      },
+      {
+        "cstat": "477",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Pagamento com cartão de crédito em sistema de automação não integrado"
+      },
+      {
+        "cstat": "478",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Não informados os dados da operação de pagamento por cartão de crédito / débito"
+      },
+      {
+        "cstat": "479",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Endereço do site da UF da Consulta via QR Code diverge do previsto"
+      },
+      {
+        "cstat": "481",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Parâmetro chave de acesso do QR Code divergente do BP-e"
+      },
+      {
+        "cstat": "482",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Parâmetro sign não informado no QR Code para emissão em contingência"
+      },
+      {
+        "cstat": "484",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A data-hora da conexão deve ser informada para viagem conexão"
+      },
+      {
+        "cstat": "485",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A data-hora da conexão não deve ser informada para viagem normal ou trecho inicial"
+      },
+      {
+        "cstat": "486",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A data-hora da conexão deve ser maior que a data-hora do embarque"
+      },
+      {
+        "cstat": "487",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O BP-e de substituto de transferência deve informar os dados do passageiro"
+      },
+      {
+        "cstat": "488",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Parâmetro sign não deve ser informado no QR Code para emissão Normal"
+      },
+      {
+        "cstat": "491",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A identificação do passageiro é obrigatória na substituição por transferência"
+      },
+      {
+        "cstat": "492",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CPF do Passageiro do BP-e substituto deve ser igual ao informado no BP-e substituído para operação de remarcação"
+      },
+      {
+        "cstat": "493",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Documento do Passageiro do BP-e substituto deve ser igual ao informado no BP-e substituído para operação de remarcação"
+      },
+      {
+        "cstat": "494",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CPF do Passageiro do BP-e substituto deve ser diferente ao informado no BP-e substituído para operação de transferência"
+      },
+      {
+        "cstat": "495",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Documento do Passageiro do BP-e substituto deve ser diferente ao informado no BP-e substituído para operação de transferência"
+      },
+      {
+        "cstat": "496",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Assinatura do QR-Code difere do calculado"
+      },
+      {
+        "cstat": "497",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CPF do passageiro inválido"
+      },
+      {
+        "cstat": "498",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Tipo de serviço inválido para o modal de transporte"
+      },
+      {
+        "cstat": "499",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor do imposto superior ao valor do BP-e"
+      },
+      {
+        "cstat": "500",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O tipo desconto deve ser informado"
+      },
+      {
+        "cstat": "501",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Valor do BP-e sem desconto deve ser maior que zero"
+      },
+      {
+        "cstat": "502",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ da credenciadora do cartão inválido"
+      },
+      {
+        "cstat": "503",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código de Município inválido para Agência do exterior"
+      },
+      {
+        "cstat": "504",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Cancelamento não permitido, BP-e possui evento de não embarque"
+      },
+      {
+        "cstat": "505",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: UF de início da viagem deve ser igual a UF do emitente do BP-e"
+      },
+      {
+        "cstat": "506",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e Normal com data de validade diferente de 1 ano da data de emissão"
+      },
+      {
+        "cstat": "507",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: BP-e Substituição com data de validade diferente do BP-e Normal"
+      },
+      {
+        "cstat": "508",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Chave de acesso do BP-e substituído inválida [Motivo: XXXXXXXXXXX]"
+      },
+      {
+        "cstat": "510",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ do responsável técnico inválido (zerado ou dígito inválido)"
+      },
+      {
+        "cstat": "511",
+        "tipo": "motivo",
+        "pagina": "53",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Código do desconto deve ser informado para tipo 99 - Outros"
+      },
+      {
+        "cstat": "539",
+        "tipo": "motivo",
+        "pagina": "53-54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Duplicidade de BP-e, com diferença na Chave de Acesso [chBPe: 99999999999999999999999999999999999999999999] [nProt:999999999999999] [dhAut: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "598",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Usar somente o namespace padrão do BP-e"
+      },
+      {
+        "cstat": "599",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Não é permitida a presença de caracteres de edição no início/fim da mensagem ou entre as tags da mensagem"
+      },
+      {
+        "cstat": "600",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Chave de Acesso difere da existente em BD"
+      },
+      {
+        "cstat": "627",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: CNPJ do autor do evento inválido"
+      },
+      {
+        "cstat": "628",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Erro Atributo ID do evento não corresponde à concatenação dos campos (“ID” + tpEvento + chBPe + nSeqEvento)"
+      },
+      {
+        "cstat": "629",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O tpEvento informado inválido"
+      },
+      {
+        "cstat": "630",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Falha no Schema XML específico para o evento"
+      },
+      {
+        "cstat": "631",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Duplicidade de evento [nProt:999999999999999][dhRegEvento: AAAA-MM-DDTHH:MM:SS TZD]"
+      },
+      {
+        "cstat": "632",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O autor do evento diverge do emissor do BP-e"
+      },
+      {
+        "cstat": "633",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O autor do evento não é um órgão autorizado a gerar o evento"
+      },
+      {
+        "cstat": "634",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A data do evento não pode ser menor que a data de emissão do BP-e"
+      },
+      {
+        "cstat": "635",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A data do evento não pode ser maior que a data do processamento"
+      },
+      {
+        "cstat": "636",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: O número sequencial do evento é maior que o permitido"
+      },
+      {
+        "cstat": "637",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: A data do evento não pode ser menor que a data de autorização do BP-e"
+      },
+      {
+        "cstat": "638",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Conexão não permitida para o modal"
+      },
+      {
+        "cstat": "639",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: As informações da travessia devem ser preenchidas para modal Aquaviário e tipo de serviço Travessia"
+      },
+      {
+        "cstat": "678",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Uso Indevido"
+      },
+      {
+        "cstat": "679",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Obrigatória as informações do responsável técnico"
+      },
+      {
+        "cstat": "680",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Obrigatória a informação do identificador do CSRT e do Hash do CSRT"
+      },
+      {
+        "cstat": "681",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Alteração de Poltrona não permitida, BP-e possui evento de não embarque"
+      },
+      {
+        "cstat": "682",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Usuário não possui autorização para desconto no Bilhete de Passagem"
+      },
+      {
+        "cstat": "997",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: XML do BP-e referenciado indisponível no momento da validação (Existem situações em que o ambiente de autorização trabalha com um banco de dados separado para o arquivo XML)"
+      },
+      {
+        "cstat": "999",
+        "tipo": "motivo",
+        "pagina": "54",
+        "secao": "8.2 Mensagens de Erro",
+        "variante": "regular",
+        "mensagem": "Rejeição: Erro não catalogado (informar a msg de erro capturado no tratamento da exceção)"
+      }
+    ]
+  },
+  {
+    "id": "MOC_BPe_Anexo I_Leiaute_v1.00b.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=1&nomeArquivo=MOC_BPe_Anexo+I_Leiaute_v1.00b.pdf",
+    "hash": "04932dbaf4d0c6bafc18f4d21cc1c155af55b2faeb1edee26b86230c78dfdc83",
+    "titulo": "MOC BP-e 1.00b - Leiaute",
+    "documento": "bpe",
+    "publicacao": "13/06/2019",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Técnica_2026_006 v1.00.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_T%C3%A9cnica_2026_006+v1.00.pdf",
+    "hash": "097082b33fcbc5db50cbb108ba3b53fd18b93d2f5d31950ca27f582721475a18",
+    "titulo": "Nota Tecnica 2026.006 Evento de Embarque v1.00",
+    "documento": "bpe",
+    "publicacao": "04/12/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2026_005_SN_v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2026_005_SN_v1.01.pdf",
+    "hash": "ac3460535dedf139d66358028ead91abf026e1ce0b404598eb857db101470c97",
+    "titulo": "Nota Técnica 2026.005 - Simples Nacional v1.01",
+    "documento": "bpe",
+    "publicacao": "02/12/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2026_004_v1.02.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2026_004_v1.02.pdf",
+    "hash": "c9617544d2429eab6e73235bfa802489530d4b573c19c317a585409580affe04",
+    "titulo": "Nota Técnica 2026.004 RTC v1.02",
+    "documento": "bpe",
+    "publicacao": "02/12/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2025_002_BPeTA_v2.00.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2025_002_BPeTA_v2.00.pdf",
+    "hash": "cbb6cda211d91c017f42c40fd71302bfc20a2fbe3317a7967d8fb5f88198579e",
+    "titulo": "Nota Técnica 2025.002 v2.00 - BPe Transporte Aéreo",
+    "documento": "bpe",
+    "publicacao": "25/08/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2026_002 v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2026_002+v1.01.pdf",
+    "hash": "41a1ffbd52be79cbad4b687578162ca0918b0895ad74801f0d2fe6ae149925bc",
+    "titulo": "Nota Técnica 2026.002 RTC v1.01",
+    "documento": "bpe",
+    "publicacao": "01/08/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2025_001_RTC_v1.14a.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2025_001_RTC_v1.14a.pdf",
+    "hash": "f850d08ddbb97f4ca9116761f411efa8d3f7d4e46413cb3a9aea1e2030782050",
+    "titulo": "Nota Técnica 2025.001 - RTC v1.14a",
+    "documento": "bpe",
+    "publicacao": "12/03/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2026_001_RTC_VinculacaoPgto_v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2026_001_RTC_VinculacaoPgto_v1.01.pdf",
+    "hash": "97fca1505aed85ff98056a914d40f98f75041e1839da4135d65a8df133de9202",
+    "titulo": "Nota Técnica 2026.001 - RTC Vinculação Pagamento v1.01",
+    "documento": "bpe",
+    "publicacao": "02/03/2026",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2024_001_v1.00.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2024_001_v1.00.pdf",
+    "hash": "b8ccd2428d4188a6acfdae27fee84dfea107b9b6a8d398b3f1f9263476425b7d",
+    "titulo": "Nota Técnica 2024.001",
+    "documento": "bpe",
+    "publicacao": "16/01/2024",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2021_001_v1.02.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2021_001_v1.02.pdf",
+    "hash": "fac8a7dfb0d67bba38c601178a96cf3609d103de8eef1e99fbbdfa610a11fb73",
+    "titulo": "Nota Técnica 2021.001 [v1.02]",
+    "documento": "mdfe",
+    "publicacao": "27/05/2021",
+    "mensagens": []
+  },
+  {
+    "id": "MDFe_Nota_Tecnica_2021_002_v1.03.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=3&nomeArquivo=MDFe_Nota_Tecnica_2021_002_v1.03.pdf",
+    "hash": "30fb76f057934d6218c2c573302b8ac76408e5f75cab3b74e7b4b800a7728735",
+    "titulo": "Nota Técnica 2021.002 (V1.03)",
+    "documento": "mdfe",
+    "publicacao": "27/05/2021",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2022_001 v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2022_001+v1.01.pdf",
+    "hash": "565e1c1c79cacb1e825fdb3b02d4ef058172d1323a271ea7e8e9e8c03473416b",
+    "titulo": "Nota Técnica 2022.001 V1.01",
+    "documento": "bpe",
+    "publicacao": "24/10/2022",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_NT 2020.002 BPeTM_v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_NT+2020.002+BPeTM_v1.01.pdf",
+    "hash": "1084e474136b25fdc8ecad756ee7738af50495ac547ea2f2459db3771eb1bd37",
+    "titulo": "Nota Técnica 2020.002 - BP-e Transporte Metropolitano v1.01",
+    "documento": "bpe",
+    "publicacao": "21/09/2022",
+    "mensagens": [
+      {
+        "cstat": "108",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Serviço Paralisado Momentaneamente (curto prazo)"
+      },
+      {
+        "cstat": "109",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Serviço Paralisado sem Previsão"
+      },
+      {
+        "cstat": "203",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Emissor não habilitado para emissão do BP-e"
+      },
+      {
+        "cstat": "204",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Duplicidade de BP-e [nProt:999999999999999][dhAut: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "205",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Emitente em situação irregular perante o Fisco"
+      },
+      {
+        "cstat": "207",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: CNPJ do emitente inválido"
+      },
+      {
+        "cstat": "209",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: IE do emitente inválida"
+      },
+      {
+        "cstat": "212",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Data/hora de emissão BP-e posterior a data/hora de recebimento"
+      },
+      {
+        "cstat": "213",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: CNPJ-Base do Emitente difere do CNPJ-Base do Certificado Digital"
+      },
+      {
+        "cstat": "214",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Tamanho da mensagem excedeu o limite estabelecido"
+      },
+      {
+        "cstat": "215",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Falha no schema XML"
+      },
+      {
+        "cstat": "218",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: BP-e já está cancelado na base de dados da SEFAZ. [nProt:999999999999999][dhCanc: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "220",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Vedado cancelamento de BP-e com data/hora de embarque maior que data/hora atual"
+      },
+      {
+        "cstat": "222",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Protocolo de Autorização de Uso difere do cadastrado"
+      },
+      {
+        "cstat": "224",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: BP-e já está substituído na base de dados da SEFAZ. [nProt:999999999999999][dhSubst: AAAA-MM-DDTHH:MM:SS TZD]."
+      },
+      {
+        "cstat": "226",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Código da UF do Emitente diverge da UF autorizadora"
+      },
+      {
+        "cstat": "227",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Erro na composição do Campo ID"
+      },
+      {
+        "cstat": "228",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: BP-e com Data-Hora de Emissão muito atrasada"
+      },
+      {
+        "cstat": "229",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: IE do emitente não informada"
+      },
+      {
+        "cstat": "230",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: IE do emitente não cadastrada"
+      },
+      {
+        "cstat": "231",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: IE do emitente não vinculada ao CNPJ"
+      },
+      {
+        "cstat": "233",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Código da UF do emitente difere da Sigla da UF do Emitente"
+      },
+      {
+        "cstat": "239",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Versão informada para o BP-e não suportada"
+      },
+      {
+        "cstat": "240",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Cancelamento - Irregularidade Fiscal do Emitente"
+      },
+      {
+        "cstat": "243",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: XML Mal Formado"
+      },
+      {
+        "cstat": "244",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Falha na descompactação da área de dados"
+      },
+      {
+        "cstat": "247",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Sigla da UF do Emitente diverge da UF autorizadora"
+      },
+      {
+        "cstat": "249",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: UF da Chave de Acesso diverge da UF autorizadora"
+      },
+      {
+        "cstat": "252",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Ambiente informado diverge do Ambiente de recebimento"
+      },
+      {
+        "cstat": "253",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Digito Verificador da chave de acesso composta inválido"
+      },
+      {
+        "cstat": "280",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor inválido"
+      },
+      {
+        "cstat": "281",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor Data Validade"
+      },
+      {
+        "cstat": "282",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor sem CNPJ"
+      },
+      {
+        "cstat": "283",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor - erro Cadeia de Certificação"
+      },
+      {
+        "cstat": "284",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor revogado"
+      },
+      {
+        "cstat": "285",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor difere ICP-Brasil"
+      },
+      {
+        "cstat": "286",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Transmissor erro no acesso a LCR"
+      },
+      {
+        "cstat": "290",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura inválido"
+      },
+      {
+        "cstat": "291",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura Data Validade"
+      },
+      {
+        "cstat": "292",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura sem CNPJ"
+      },
+      {
+        "cstat": "293",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura - erro Cadeia de Certificação"
+      },
+      {
+        "cstat": "294",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura revogado"
+      },
+      {
+        "cstat": "295",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura difere ICP-Brasil"
+      },
+      {
+        "cstat": "296",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Certificado Assinatura erro no acesso a LCR"
+      },
+      {
+        "cstat": "297",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Assinatura difere do calculado"
+      },
+      {
+        "cstat": "298",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Assinatura difere do padrão do Projeto"
+      },
+      {
+        "cstat": "402",
+        "tipo": "motivo",
+        "pagina": "12",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: XML da área de dados com codificação diferente de UTF-8"
+      },
+      {
+        "cstat": "404",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Uso de prefixo de namespace não permitido"
+      },
+      {
+        "cstat": "405",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Município de início da viagem inexistente"
+      },
+      {
+        "cstat": "407",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Código de Município diverge da UF do Emitente do BP-e"
+      },
+      {
+        "cstat": "408",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Município do Emitente inexistente"
+      },
+      {
+        "cstat": "412",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Documento autorizado ao XML duplicado no BP-e"
+      },
+      {
+        "cstat": "414",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O Termo de Autorização de Serviço Regular (TAR) deve ser informado para modal rodoviário"
+      },
+      {
+        "cstat": "415",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Data e Justificativa de entrada em contingência não devem ser informadas para tipo de emissão igual a Normal."
+      },
+      {
+        "cstat": "416",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Data e Justificativa de entrada em contingência devem ser informadas"
+      },
+      {
+        "cstat": "417",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Data de entrada em contingência posterior ou igual a data de emissão."
+      },
+      {
+        "cstat": "418",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: UF do Emitente não permite emissão Off-line"
+      },
+      {
+        "cstat": "421",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Ano do BP-e informado na chave de acesso inválido"
+      },
+      {
+        "cstat": "434",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Valor total do bilhete superior ao limite permitido (R$ 999.999,99)"
+      },
+      {
+        "cstat": "435",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Valor do imposto não corresponde à base de cálculo X alíquota"
+      },
+      {
+        "cstat": "466",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: CNPJ autorizado para download inválido"
+      },
+      {
+        "cstat": "467",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: CPF autorizado para download inválido"
+      },
+      {
+        "cstat": "510",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: CNPJ do responsável técnico inválido (zerado ou dígito inválido)"
+      },
+      {
+        "cstat": "539",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Duplicidade de BP-e, com diferença na Chave de Acesso"
+      },
+      {
+        "cstat": "598",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Usar somente o namespace padrão do BP-e"
+      },
+      {
+        "cstat": "599",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Não é permitida a presença de caracteres de edição no início/fim da mensagem ou entre as tags da mensagem"
+      },
+      {
+        "cstat": "636",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O número sequencial do evento é maior que o permitido"
+      },
+      {
+        "cstat": "679",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Obrigatória as informações do responsável técnico"
+      },
+      {
+        "cstat": "680",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Obrigatória a informação do identificador do CSRT e do Hash do CSRT"
+      },
+      {
+        "cstat": "693",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Código de Município do início da viagem diverge da UF do início da viagem do BP-e TM"
+      },
+      {
+        "cstat": "694",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Código de Município do final da viagem diverge da UF do final da viagem do BP-e TM"
+      },
+      {
+        "cstat": "695",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Contador final deve ser maior que o contador inicial"
+      },
+      {
+        "cstat": "696",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: A soma dos componentes diverge da soma do total de BP-e TM"
+      },
+      {
+        "cstat": "697",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O valor do ICMS não pode ser superior ao valor da soma dos BP-e TM"
+      },
+      {
+        "cstat": "698",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: A quantidade total de passagens diverge da soma dos totais das passagens informadas"
+      },
+      {
+        "cstat": "699",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O valor total de passagens diverge da soma dos valores das passagens informadas"
+      },
+      {
+        "cstat": "700",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O valor total da BC diverge da soma dos valores de BC informadas"
+      },
+      {
+        "cstat": "701",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O valor total de ICMS diverge da soma dos valores de ICMS informadas"
+      },
+      {
+        "cstat": "702",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: O BP-e substituído não pode ser do tipo Transporte Metropolitano"
+      },
+      {
+        "cstat": "703",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Tipo de evento inválido para BP-e TM"
+      },
+      {
+        "cstat": "704",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Vedado cancelamento de BP-e com data/hora maior que 168 horas da autorização"
+      },
+      {
+        "cstat": "707",
+        "tipo": "motivo",
+        "pagina": "13",
+        "secao": "5 Mensagens de Erro",
+        "variante": "tm",
+        "mensagem": "Rejeição: Município de fim da viagem inexistente"
+      }
+    ]
+  },
+  {
+    "id": "BPe_Nota_Tecnica_2021_001.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_Nota_Tecnica_2021_001.pdf",
+    "hash": "e7a6d780c84df5fa2ea02fc7048e09d80f01cabd52a4ff62d1a02729658a5263",
+    "titulo": "Nota Técnica 2021.001",
+    "documento": "bpe",
+    "publicacao": "26/01/2021",
+    "mensagens": []
+  },
+  {
+    "id": "BPe_NT 2020.001 Evento Excesso Bagagem_v1.01.pdf",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=3&nomeArquivo=BPe_NT+2020.001+Evento+Excesso+Bagagem_v1.01.pdf",
+    "hash": "bc0341c2a63de18859e4d94e708df8b571ed6283ead269f0a32cc6f657d7b2c7",
+    "titulo": "Nota Técnica 2020.001 - Evento Excesso de Bagagem [v1.01]",
+    "documento": "bpe",
+    "publicacao": "20/07/2020",
+    "mensagens": [
+      {
+        "cstat": "705",
+        "tipo": "motivo",
+        "pagina": "4",
+        "secao": "3 Novas Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Excesso de bagagem não permitido, BP-e possui evento de não embarque"
+      },
+      {
+        "cstat": "706",
+        "tipo": "motivo",
+        "pagina": "4",
+        "secao": "3 Novas Mensagens de Erro",
+        "variante": "",
+        "mensagem": "Rejeição: Prazo excedido para evento excesso de bagagem"
+      }
+    ]
+  }
+]

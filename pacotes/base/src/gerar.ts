@@ -170,6 +170,12 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('cte_campo_xml')) db.exec('CREATE INDEX cte_campo_xml_tag ON cte_campo_xml (tag,modelos); CREATE INDEX cte_campo_xml_evento ON cte_campo_xml (evento)');
     if (vistas.has('cte_campo_leiaute')) db.exec('CREATE INDEX cte_campo_leiaute_campo ON cte_campo_leiaute (campo,modelos)');
     if (vistas.has('cte_evento')) db.exec('CREATE INDEX cte_evento_codigo ON cte_evento (evento)');
+    if (vistas.has('dfe_regra')) db.exec('CREATE INDEX dfe_regra_cstat ON dfe_regra (documento,cstat,variante); CREATE INDEX dfe_regra_evento ON dfe_regra (documento,evento)');
+    if (vistas.has('dfe_mensagem')) db.exec('CREATE INDEX dfe_mensagem_cstat ON dfe_mensagem (documento,cstat,variante)');
+    if (vistas.has('dfe_campo_xml')) db.exec('CREATE INDEX dfe_campo_xml_tag ON dfe_campo_xml (documento,tag,variante); CREATE INDEX dfe_campo_xml_evento ON dfe_campo_xml (documento,evento)');
+    if (vistas.has('dfe_campo_leiaute')) db.exec('CREATE INDEX dfe_campo_leiaute_tag ON dfe_campo_leiaute (documento,campo,variante)');
+    if (vistas.has('dfe_evento')) db.exec('CREATE INDEX dfe_evento_codigo ON dfe_evento (documento,evento)');
+    if (vistas.has('dfe_entrada_xml')) db.exec('CREATE INDEX dfe_entrada_xml_estado ON dfe_entrada_xml (documento,estado)');
     if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
       SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d
       LEFT JOIN municipio_vigente m ON m.codigo_ibge=d.codigo WHERE d.tabela='cmun'`);

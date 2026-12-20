@@ -657,6 +657,46 @@ export const cteCampoXml = { ...definir({ nome:'cte_campo_xml',
   arquivo:(r:{pacote?:string})=>`cte_campo_xml-${z.enum(pacotesCteXml).parse(r.pacote)}.csv`,
   arquivos:pacotesCteXml.map(p=>`cte_campo_xml-${p}.csv`) };
 
+const documentosTransporte = z.enum(['mdfe','bpe']);
+const origemDfe = ['documento','modelo','variante','edicao_fonte','tipo_edicao','pagina','secao','linha_fonte','evento','situacao_documental','url_fonte'] as const;
+const formasDfe = { documento:documentosTransporte,modelo:z.enum(['58','63']),variante:z.string(),tipo_edicao:z.enum(['consolidacao','documento-primario']),
+  pagina:z.string().min(1),secao:z.string().min(1),linha_fonte:z.string().min(1),evento:z.string().regex(/^\d{0,6}$/),
+  situacao_documental:z.enum(['publicada','tachada','parcialmente-tachada','revogada']),url_fonte:z.url() };
+const chaveDfe = (r:{documento:string;edicao_fonte:string;pagina:string;secao:string;linha_fonte:string}) => JSON.stringify([r.documento,r.edicao_fonte,r.pagina,r.secao,r.linha_fonte]);
+const particaoDfe = (nome:string) => ({
+  arquivo:(r:{documento?:string})=>`${nome}-${documentosTransporte.parse(r.documento)}.csv`,
+  arquivos:documentosTransporte.options.map(d=>`${nome}-${d}.csv`),
+});
+export const dfeRegra = {...definir({nome:'dfe_regra',
+  campos:[...origemDfe,'codigo_regra','cstat','cstat_fonte','regra','aplicacao','efeito','mensagem','contexto','trechos_tachados'] as const,
+  chave:chaveDfe,formas:{...formasDfe,cstat:z.union([codigoCstat,z.literal('')]),regra:z.string().min(1)}}),...particaoDfe('dfe_regra')};
+export const dfeMensagem = {...definir({nome:'dfe_mensagem',
+  campos:[...origemDfe,'cstat','tipo','mensagem','codigo_regra'] as const,
+  chave:r=>JSON.stringify([chaveDfe(r),r.cstat]),formas:{...formasDfe,cstat:codigoCstat,tipo:z.enum(['regra','resultado','motivo']),mensagem:z.string().min(1)}}),...particaoDfe('dfe_mensagem')};
+export const dfeEvento = {...definir({nome:'dfe_evento',
+  campos:[...origemDfe,'titulo','schema_fonte','autor','meio','local_evento','exige_documento','contexto'] as const,
+  chave:r=>JSON.stringify([chaveDfe(r),r.evento]),formas:{...formasDfe,evento:digitos(6,6),titulo:z.string().min(1)}}),...particaoDfe('dfe_evento')};
+export const dfeCampoLeiaute = {...definir({nome:'dfe_campo_leiaute',
+  campos:[...origemDfe,'numero','campo','nivel','pai','descricao','ele','tipo','ocorrencia','tamanho','dominio','expressao','observacao'] as const,
+  chave:chaveDfe,formas:{...formasDfe,campo:z.string().min(1)}}),...particaoDfe('dfe_campo_leiaute')};
+export const dfeReferencia = {...definir({nome:'dfe_referencia',
+  campos:[...origemDfe,'tipo','codigo','descricao','dados_fonte'] as const,
+  chave:chaveDfe,formas:{...formasDfe,tipo:z.string().min(1),codigo:z.string().min(1)}}),...particaoDfe('dfe_referencia')};
+
+const pacotesTransporte = ['mdfe-300b','mdfe-2023-002','mdfe-2024-001','mdfe-2024-002','mdfe-2025-001','mdfe-distribuicao','bpe-100b','bpe-2020-001','bpe-2020-002',
+  'bpe-2021-001','bpe-2024-001','bpe-2025-001','bpe-2026-001','bpe-2026-002','bpe-2026-004','bpe-2026-005','bpe-2026-006'] as const;
+const pacoteTransporte = z.enum(pacotesTransporte);
+const particaoXsdTransporte=(nome:string)=>({arquivo:(r:{pacote?:string})=>`${nome}-${pacoteTransporte.parse(r.pacote)}.csv`,arquivos:pacotesTransporte.map(p=>`${nome}-${p}.csv`)});
+export const dfeCampoXml = {...definir({nome:'dfe_campo_xml',campos:[...nfeCampoXml.campos,'documento','modelo','variante'] as const,
+  chave:r=>JSON.stringify([r.pacote,r.entrada,r.caminho,r.namespace,r.natureza,createHash('sha256').update(JSON.stringify([r.namespace_caminho,r.compositores])).digest('hex')]),
+  formas:{pacote:pacoteTransporte,documento:documentosTransporte,modelo:formasDfe.modelo,variante:z.string(),entrada:z.string().min(1),
+    caminho:z.string().startsWith('/'),tag:z.string().min(1),natureza:z.enum(['elemento','atributo','curinga']),
+    min_ocorre:z.string().regex(/^\d+$/),max_ocorre:z.string().regex(/^(?:\d+|unbounded)$/),url_fonte:z.url()}}),...particaoXsdTransporte('dfe_campo_xml')};
+export const dfeEntradaXml = {...definir({nome:'dfe_entrada_xml',
+  campos:['documento','modelo','variante','pacote','publicacao','notas_tecnicas','entrada','evento','versao_entrada','estado','observacao','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.pacote,r.entrada]),formas:{documento:documentosTransporte,modelo:formasDfe.modelo,pacote:pacoteTransporte,entrada:z.string().min(1),
+    estado:z.enum(['extraida','dependencia-ausente']),url_fonte:z.url()}}),...particaoXsdTransporte('dfe_entrada_xml')};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -664,4 +704,5 @@ export const todas = [
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
   isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma, nfeCampoXml, nfeCampoLeiaute, nfeDominio,
   cteRegra, cteMensagem, cteEvento, cteCampoLeiaute, cteReferencia, cteCampoXml,
+  dfeRegra, dfeMensagem, dfeEvento, dfeCampoLeiaute, dfeReferencia, dfeCampoXml,dfeEntradaXml,
 ];

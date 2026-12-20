@@ -32,6 +32,7 @@
 ## Tarefa 5 — MDF-e e BP-e
 
 - Portais SVRS F003/F036/F038/F054/F088/F089. Extrair MOC e leiautes/regras, versões, mensagens, NTs e XSD. A página oferece arquivos por chamada `download_arquivo_estatico`; interpretar somente parâmetros oficiais reconhecidos e validar o download. Preservar distinção entre MOC original, alteração de NT, produção e homologação.
+- Resultado registrado na [ficha MDF-e e BP-e](../../fontes/mdfe-bpe-moc.md), incluindo cobertura integral dos nomes e códigos do inventário e as duas lacunas em schemas históricos.
 
 ## Tarefa 6 — NF3e e NFCom
 

@@ -1,0 +1,155 @@
+[
+  {
+    "pacote": "mdfe-2025-001",
+    "documento": "mdfe",
+    "arquivo": "PL_MDFe_300b_NT012025_1.04.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFe_300b_NT012025_1.04.zip",
+    "publicacao": "2026-04-25",
+    "notas_tecnicas": "Schemas NT 2025.001 v 1.04",
+    "hash_reconhecimento": "fc53c880bd757d5b03b79de15dd7687259dfbfa38fed85e9ebb9c638b93854cc"
+  },
+  {
+    "pacote": "mdfe-2024-002",
+    "documento": "mdfe",
+    "arquivo": "PL_MDFe_300b_NT022024_1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFe_300b_NT022024_1.02.zip",
+    "publicacao": "2024-08-16",
+    "notas_tecnicas": "Schemas NT 2024.002 v1.01",
+    "hash_reconhecimento": "a6aea11af5bd1db2c43439c29d4eeeefa0cada613e542cf1bfaeeeaa2ac0f1fd"
+  },
+  {
+    "pacote": "mdfe-2024-001",
+    "documento": "mdfe",
+    "arquivo": "PL_MDFe_300b_NT012024_v1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFe_300b_NT012024_v1.02.zip",
+    "publicacao": "2024-03-12",
+    "notas_tecnicas": "Schemas NT 2024.001 v1.02",
+    "hash_reconhecimento": "1a359885c0f62c046a0d1d8fcc72a0a4ab554d3dcca56e93c36db65a885e8ade"
+  },
+  {
+    "pacote": "mdfe-2023-002",
+    "documento": "mdfe",
+    "arquivo": "PL_MDFe_300b_NT022023.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFe_300b_NT022023.zip",
+    "publicacao": "2023-08-11",
+    "notas_tecnicas": "Schemas NT 2023.002 - Integração InfraSA",
+    "hash_reconhecimento": "affaf4a2dcafb00cc6db42be577145141f92a4d95cad978ca8961abecca57bf6"
+  },
+  {
+    "pacote": "mdfe-300b",
+    "documento": "mdfe",
+    "arquivo": "PL_MDFe_300b.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFe_300b.zip",
+    "publicacao": "2022-12-12",
+    "notas_tecnicas": "Schemas da versão 3.00b do MDFe",
+    "hash_reconhecimento": "bfb192ab1b97f48efadb51a735274b1da134b0733430b38ba47f369e0ff5a48d"
+  },
+  {
+    "pacote": "bpe-2026-006",
+    "documento": "bpe",
+    "arquivo": "PL_BPE_100b_NT2026.006 RTC Confirmação Embarque.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPE_100b_NT2026.006+RTC+Confirma%C3%A7%C3%A3o+Embarque.zip",
+    "publicacao": "2026-12-17",
+    "notas_tecnicas": "Schemas NT 2026.006 Confirmação do Embarque",
+    "hash_reconhecimento": "ebf518d1f245605f9d19f73f0baa718b9df46ce60cfc56692b3b9a84ed1a2e14"
+  },
+  {
+    "pacote": "bpe-2026-005",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT2026.005 RTC SN_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2026.005+RTC+SN_1.01.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Schemas NT 2026.005 SN 1.01",
+    "hash_reconhecimento": "20f09b2cd5b52de1843b5ecc0261188daae63ceeffe59d260b2df3c89d4cb486"
+  },
+  {
+    "pacote": "bpe-2026-004",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT2026.004 RTC 1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2026.004+RTC+1.02.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Schemas NT 2026.004 v1.02",
+    "hash_reconhecimento": "f2f464729a2073a936e047e212e13891bffb151d07ce72afaa337719a96608ab"
+  },
+  {
+    "pacote": "bpe-2026-002",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT2026.002 RTC_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2026.002+RTC_1.01.zip",
+    "publicacao": "2026-06-22",
+    "notas_tecnicas": "Schemas NT 2026.002",
+    "hash_reconhecimento": "a06daec0a2fff38acd0b115d7ef5f9e4efcc10ae0d55307b6c73e1417d8f662e"
+  },
+  {
+    "pacote": "bpe-2026-001",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT2026.001 RTC_VincPgto_v1.01b_corr.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2026.001+RTC_VincPgto_v1.01b_corr.zip",
+    "publicacao": "2026-06-16",
+    "notas_tecnicas": "Schemas NT 2026.001 RTC Vinculação Pagamento v1.01b_corr",
+    "hash_reconhecimento": "2c05de3c7379c41a9cff1126a2feaa2f01624c555b9aa48d1546387bd354dfb7"
+  },
+  {
+    "pacote": "bpe-2025-001",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT2025.001 RTC_1.14a_corr.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2025.001+RTC_1.14a_corr.zip",
+    "publicacao": "2026-05-20",
+    "notas_tecnicas": "Schemas NT 2025.001 - RTC  v1.14a",
+    "hash_reconhecimento": "8cee0fd6171439a20cd378522a3e1bc73270e2b2a58e19113b12f96f09dad99f"
+  },
+  {
+    "pacote": "bpe-2024-001",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT012024.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT012024.zip",
+    "publicacao": "2024-01-16",
+    "notas_tecnicas": "Schemas NT 2024.001",
+    "hash_reconhecimento": "83323dd8069c6ca6d93248d8c2825af8287652241c9bb15aa616d772333fce9c"
+  },
+  {
+    "pacote": "bpe-2021-001",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT012021_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT012021_1.01.zip",
+    "publicacao": "2022-09-21",
+    "notas_tecnicas": "Schemas NT 2021.001 [v1.01]",
+    "hash_reconhecimento": "1fc29faf7cee02aa135d0af3ec25662e8e172c884f10ef1e30896a303df9b193"
+  },
+  {
+    "pacote": "bpe-2020-001",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT012020_v1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT012020_v1.01.zip",
+    "publicacao": "2020-07-20",
+    "notas_tecnicas": "Schemas NT 2020.001 - Evento Excesso de Bagagem [v1.01]",
+    "hash_reconhecimento": "7cbdafbca74f316da210f7acd3c2ba5dadd2e365b4fbfe0691f3d56b7279191d"
+  },
+  {
+    "pacote": "bpe-2020-002",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b_NT022020.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT022020.zip",
+    "publicacao": "2020-07-20",
+    "notas_tecnicas": "Schemas da NT 2020.002 - BP-e TM [atualização]",
+    "hash_reconhecimento": "3f67feeff10c66f0a61cd526bb1f39ac97ac2852cb576acc70ae258fca4ef8d8"
+  },
+  {
+    "pacote": "bpe-100b",
+    "documento": "bpe",
+    "arquivo": "PL_BPe_100b.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b.zip",
+    "publicacao": "2019-06-13",
+    "notas_tecnicas": "Schemas BP-e versão 1.00b",
+    "hash_reconhecimento": "6aef1fbdb98a5cb8c19c690b28f2f565f40ab44b3bd0ccf5e40dedd7f34cca6f"
+  },
+  {
+    "pacote": "mdfe-distribuicao",
+    "documento": "mdfe",
+    "arquivo": "PL_MDFeDistDFe_100.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFeDistDFe_100.zip",
+    "publicacao": "2016-03-23",
+    "notas_tecnicas": "NT 2015.002 - Distribuição aos Atores (v1.00b)",
+    "hash_reconhecimento": "2dc8844ca085da8b7ebfab631425a3542b45f75e632af58e95350d2d77ee8725"
+  }
+]
