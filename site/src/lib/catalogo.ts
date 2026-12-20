@@ -21,6 +21,8 @@ export function catalogo(): { nome: string; href: string; info: string; ok: bool
     ['NESH', '/nesh/', n('nesh'), 'posições'],
     ['Zona Franca de Manaus', '/zona-franca/', n('zfm'), 'itens'],
     ['DIRBI', '/dirbi/', n('dirbi'), 'benefícios'],
+    ['ISS por município', '/iss/', n('municipio'), 'localidades'],
+    ['Códigos municipais e CTISS', '/nfse/', n('servico_municipal'), 'registros vigentes ou observados'],
   ];
   const operacoes = Object.entries(ROOTS).map(([raiz, r]) => {
     const total = resumoRaiz(raiz).reduce((s, x) => s + x.total, 0);

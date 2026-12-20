@@ -3,3 +3,4 @@ playwright-report/
 .teste/
 dist-teste/
 public/busca/
+public/dados/iss/

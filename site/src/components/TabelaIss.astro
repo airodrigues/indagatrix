@@ -1,0 +1,56 @@
+---
+import { nomeArquivoIss, TAMANHO_ISS, type DadosMunicipioIss } from '@indagatrix/base';
+import { ESTADOS_ISS, dataIss, percentualIss, estadoIssTexto, origemIssTexto } from '../lib/iss-apresentacao.ts';
+import { data } from '../lib/formato.ts';
+interface Props { codigo: string; dados: DadosMunicipioIss; servicos: Record<string, string> }
+const { codigo, dados, servicos } = Astro.props;
+const estado = dados.resumo.vigentes ? 'vigente' : 'todos';
+const lista = estado === 'todos' ? dados.linhas : dados.linhas.filter(l => l.estado === estado);
+const linhas = lista.slice(0, TAMANHO_ISS);
+const url = `/dados/iss/${nomeArquivoIss(codigo)}`;
+---
+<section class="cartao tabela-iss" aria-labelledby="titulo-aliquotas" data-iss data-codigo={codigo} data-url={url} data-tamanho={TAMANHO_ISS} data-total={lista.length}>
+  <h2 id="titulo-aliquotas">Alíquotas por serviço</h2>
+  <p class="mudo">{dados.resumo.servicosVigentes.toLocaleString('pt-BR')} códigos de serviço vigentes · {dados.resumo.vigentes.toLocaleString('pt-BR')} redações vigentes · {dados.resumo.total.toLocaleString('pt-BR')} registros no histórico.</p>
+  {dados.resumo.semAliquota > 0 && <p>{dados.resumo.semAliquota} redações vigentes têm alíquota vazia na fonte.</p>}
+  {dados.resumo.conflitos > 0 && <p class="aviso">{dados.resumo.conflitos} grupos de serviço e incidência têm redações simultaneamente vigentes. Todas são exibidas.</p>}
+  <div class="filtros-iss">
+    <label for="iss-filtro">Serviço, código ou descrição</label>
+    <input id="iss-filtro" type="search" data-filtro disabled />
+    <label for="iss-estado">Situação da redação</label>
+    <select id="iss-estado" data-estado disabled>
+      <option value="todos" selected={estado === 'todos'}>Histórico integral</option>
+      {Object.entries(ESTADOS_ISS).map(([v, nome]) => <option value={v} selected={estado === v}>{nome}</option>)}
+    </select>
+  </div>
+  <div class="rolagem" role="region" aria-label="Tabela de alíquotas de ISS" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Serviço</th><th scope="col">Incidência</th><th scope="col">Tributação nacional</th><th scope="col">Alíquota</th><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">Situação</th><th scope="col">Origem e observação</th></tr></thead>
+      <tbody data-linhas>{linhas.map(l => <tr>
+        <td class="codigo">{l.codigo_servico}</td><td class="codigo">{l.incidencia || 'Não informada'}</td>
+        <td>{servicos[l.ctribnac] ? <><a class="codigo" href={`/ctribnac/${l.ctribnac}`}>{l.ctribnac}</a> — {servicos[l.ctribnac]}</> : l.ctribnac || l.descricao || 'Não informado'}</td>
+        <td>{percentualIss(l)}</td><td>{dataIss(l.dt_ini)}</td><td>{dataIss(l.dt_fim)}</td><td>{estadoIssTexto(l)}</td>
+        <td>{origemIssTexto(l)}{l.referencia_fonte && <> · {/^(https?):\/\//i.test(l.referencia_fonte) ? <a href={l.referencia_fonte} rel="external">Referência municipal</a> : l.referencia_fonte}</>}<br /><span class="mudo">Observado em {data(l.visto_em)}{l.visto_ate && ` até ${data(l.visto_ate)}`}</span></td>
+      </tr>)}</tbody>
+    </table>
+  </div>
+  <p data-info role="status">{lista.length ? `Mostrando 1–${linhas.length} de ${lista.length.toLocaleString('pt-BR')} registros.` : 'Nenhum registro para esta situação.'}</p>
+  <nav aria-label="Páginas das alíquotas" class="paginacao-iss">
+    <button type="button" data-anterior disabled>‹ Anterior</button>
+    <button type="button" data-proxima disabled>Próxima ›</button>
+  </nav>
+  <p><a href={url}>Dados integrais da partição IBGE (JSON)</a></p>
+</section>
+<script>
+  import { instalarTabelaIss } from '../lib/iss-cliente.ts';
+  document.querySelectorAll<HTMLElement>('[data-iss]').forEach(instalarTabelaIss);
+</script>
+<style>
+  .tabela-iss { margin-top: var(--espaco); }
+  .filtros-iss { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 1rem 0; }
+  .filtros-iss input, .filtros-iss select, button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: .5rem; border-radius: var(--raio-pequeno); }
+  .filtros-iss input { min-width: 10rem; max-width: 100%; }
+  .rolagem { overflow-x: auto; }
+  .paginacao-iss { display: flex; gap: 1rem; }
+  button:disabled { opacity: .65; }
+</style>

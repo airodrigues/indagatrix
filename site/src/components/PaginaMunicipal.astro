@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Celula from './Celula.astro';
+import FaltaDeDado from './FaltaDeDado.astro';
+import Paginacao from './Paginacao.astro';
+import { CIDADES_MUNICIPAIS, TAMANHO_MUNICIPAL, ancoraCodigo, baseMunicipal, caminhoCodigoMunicipal, caminhoIss, caminhoPagina } from '@indagatrix/base';
+import { municipios, registrosMunicipais, correlacoesMunicipais, situacaoMunicipal, type RotaMunicipal } from '../lib/municipios.ts';
+import { linkFicha } from '../lib/operacoes.ts';
+import { aliquota, data } from '../lib/formato.ts';
+interface Props { r: RotaMunicipal }
+const { r } = Astro.props;
+const c = r.cidade;
+const colecao = c?.colecao ?? r.colecao;
+const nomeColecao = colecao === 'ctiss' ? 'CTISS' : 'Códigos de serviço';
+const titulo = c ? `${nomeColecao} — ${c.nome}${r.codigo ? ` — ${r.codigo}` : ''}${r.tipo === 'correlacoes' ? ' — correlações oficiais' : ''}` : r.colecao ? nomeColecao : 'Códigos municipais da NFS-e';
+const descricao = c ? `Códigos de serviço e correspondências da fonte oficial do município de ${c.nome}.` : 'Catálogos de códigos de serviço municipais e CTISS com fontes e atos oficiais.';
+const base = c ? baseMunicipal(c) : '';
+const grupos = c ? [...Map.groupBy(registrosMunicipais(c), l => l.codigo!)] : [];
+const indicePorCodigo = new Map(grupos.map(([codigo], i) => [codigo, i]));
+const quantidade = grupos.length;
+const relacoes = c ? correlacoesMunicipais(c, r.tipo === 'codigo' ? r.codigo : undefined) : [];
+const primeiraRelacao = new Map<string, number>();
+for (const [i, l] of relacoes.entries()) if (!primeiraRelacao.has(l.codigo!)) primeiraRelacao.set(l.codigo!, i);
+const inicio = (r.pagina - 1) * TAMANHO_MUNICIPAL;
+const registros = c && r.tipo === 'codigo' ? registrosMunicipais(c, r.codigo).slice(inicio, inicio + TAMANHO_MUNICIPAL) : [];
+const lista = r.tipo === 'cidade' ? grupos.slice(inicio, inicio + TAMANHO_MUNICIPAL) : [];
+const relacoesPagina = r.tipo === 'correlacoes' || r.tipo === 'codigo' ? relacoes.slice(inicio, inicio + TAMANHO_MUNICIPAL) : [];
+const inicioRelacaoPagina = new Set<string>();
+const detalhes = registros[0] ?? (r.codigo ? grupos.find(([codigo]) => codigo === r.codigo)?.[1][0] : undefined);
+const termo = c && r.codigo ? { codigo: r.codigo, nome: detalhes?.descricao ?? titulo, conjunto: `${nomeColecao} ${c.nome}`, urlConjunto: base } : undefined;
+const favorito = c && r.codigo ? { codigo: `${base.slice(1)}/${r.codigo}`, titulo } : undefined;
+const municipio = c ? municipios().find(m => m.codigo_ibge === c.ibge) : undefined;
+const migalhas = [{ nome: 'Tabelas', url: '/tabelas' }, { nome: 'Códigos municipais', url: '/nfse/' }, ...(colecao ? [{ nome: nomeColecao, url: `/nfse/${colecao}` }] : []), ...(c ? [{ nome: c.nome, url: base }] : []), ...(r.tipo === 'correlacoes' ? [{ nome: 'Correlações', url: `${base}/correlacoes` }] : []), ...(r.codigo ? [{ nome: r.codigo, url: `${base}/${encodeURIComponent(r.codigo)}` }] : []), ...(r.pagina > 1 ? [{ nome: `Página ${r.pagina}`, url: r.caminho }] : [])];
+const tipo = (t?: string) => ({ prestado: 'Serviço prestado', tomado: 'Serviço tomado', ctiss: 'CTISS' })[t ?? ''] ?? t ?? 'Não informado';
+const periodo = (l: Record<string, string>) => `${situacaoMunicipal(l)} · ${l.vigencia_inicio ? data(l.vigencia_inicio) : 'início não informado'}${l.vigencia_fim ? ` a ${data(l.vigencia_fim)}` : ''}`;
+const item = (l: Record<string, string>) => l.lc116_codigo ? linkFicha('lc116', l.lc116_codigo.replace(/^0/, '').replace('.', '-'), l.item_lista_fonte || l.lc116_codigo) : l.item_lista_fonte || 'Não informado';
+const codigoHref = (codigo: string) => c ? caminhoCodigoMunicipal(c, codigo, indicePorCodigo.get(codigo) ?? 0) : '';
+const relacaoHref = (codigo: string) => caminhoPagina(`${base}/correlacoes`, Math.floor(primeiraRelacao.get(codigo)! / TAMANHO_MUNICIPAL) + 1) + `#${encodeURIComponent(`relacao-${codigo}`)}`;
+const basePagina = r.tipo === 'codigo' ? `${base}/${encodeURIComponent(r.codigo!)}` : r.tipo === 'correlacoes' ? `${base}/correlacoes` : base;
+---
+<Base titulo={`${titulo}${r.pagina > 1 ? ` — página ${r.pagina}` : ''}`} {descricao} {migalhas} {termo} {favorito}>
+  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((l, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{l.nome}</span> : <a href={l.url}>{l.nome}</a>}</>)}</nav>
+  <p class="rotulo">Serviços e atividades</p>
+  <h1>{titulo}</h1>
+  <p class="mudo">{descricao}</p>
+  {r.tipo === 'indice' && <ul class="grade grupos"><li class="cartao"><a href="/nfse/codigo-de-servico">Códigos municipais de serviço</a></li><li class="cartao"><a href="/nfse/ctiss">CTISS</a></li><li class="cartao"><a href="/ctribnac/">cTribNac — tributação nacional</a></li></ul>}
+  {r.tipo === 'colecao' && <ul class="grade grupos">{CIDADES_MUNICIPAIS.filter(x => x.colecao === colecao).map(x => <li class="cartao"><a href={baseMunicipal(x)}>{x.nome}</a></li>)}</ul>}
+  {c && <nav aria-label="Consultas municipais" class="filtros">{r.tipo !== 'cidade' && <a href={base}>Catálogo de {c.nome}</a>}{relacoes.length && r.tipo !== 'correlacoes' ? <a href={`${base}/correlacoes`}>Correlações oficiais</a> : null}{municipio && <a href={caminhoIss(municipio)}>ISSQN e adesão NFS-e</a>}</nav>}
+  {c && r.tipo === 'cidade' && <>
+    <p>{quantidade.toLocaleString('pt-BR')} códigos publicados, incluindo históricos.</p>
+    {lista.length ? <div class="rolagem" role="region" aria-label="Catálogo de códigos municipais" tabindex="0"><table>
+      <thead><tr><th scope="col">Código</th><th scope="col">Descrição oficial e tipo</th><th scope="col">Item LC 116</th><th scope="col">Alíquota</th><th scope="col">Vigência</th><th scope="col">Ato e fonte</th><th scope="col">Observações</th></tr></thead>
+      <tbody>{lista.map(([codigo, linhas]) => linhas.map((l, i) => <tr id={i === 0 ? ancoraCodigo(codigo) : undefined}>
+        <td class="codigo">{c.fichas ? <a href={codigoHref(codigo)}>{codigo}</a> : codigo}</td>
+        <td>{l.descricao}<br /><span class="mudo">{tipo(l.tabela)}</span></td><td><Celula c={item(l)} /></td><td>{l.aliquota ? aliquota(l.aliquota) : 'Não informada'}</td><td>{periodo(l)}</td>
+        <td>{l.ato || 'Ato não informado'}{l.url_fonte && <> · <a href={l.url_fonte} rel="external">Documento oficial</a></>}</td>
+        <td>{[l.natureza, l.base_calculo, l.periodo_apuracao, l.observacao].filter(Boolean).join(' · ') || 'Não informadas'}{i === 0 && primeiraRelacao.has(codigo) && <><br /><a href={relacaoHref(codigo)}>Correlações</a></>}</td>
+      </tr>))}</tbody>
+    </table></div> : <FaltaDeDado motivo="Nenhum código municipal disponível nas fontes importadas." />}
+  </>}
+  {r.tipo === 'codigo' && <>
+    {registros.map(l => <section class="cartao bloco"><h2>{tipo(l.tabela)} — {situacaoMunicipal(l)}</h2><p>{l.descricao}</p>
+      <dl class="campos"><dt>Item da lista</dt><dd><Celula c={item(l)} /></dd><dt>Alíquota</dt><dd>{l.aliquota ? aliquota(l.aliquota) : 'Não informada'}</dd><dt>Natureza</dt><dd>{l.natureza || 'Não informada'}</dd><dt>Base de cálculo</dt><dd>{l.base_calculo || 'Não informada'}</dd><dt>Período de apuração</dt><dd>{l.periodo_apuracao || 'Não informado'}</dd><dt>Vigência</dt><dd>{periodo(l)}</dd><dt>Versão</dt><dd>{l.versao_fonte || 'Não informada'}</dd><dt>Ato</dt><dd>{l.ato || 'Não informado'}</dd><dt>Fonte</dt><dd>{l.url_fonte ? <a href={l.url_fonte} rel="external">Documento oficial</a> : 'Não informada'}</dd><dt>Conferido em</dt><dd>{data(l.visto_em!)}</dd><dt>Observação</dt><dd>{l.observacao || 'Não informada'}</dd></dl>
+    </section>)}
+    {relacoes.length === 0 && <FaltaDeDado motivo="Nenhuma correlação de código municipal disponível nas fontes importadas." />}
+  </>}
+  {relacoesPagina.length > 0 && <section class="cartao bloco"><h2>Correlações oficiais ({relacoes.length.toLocaleString('pt-BR')})</h2><p class="mudo">Mostrando {inicio + 1}–{inicio + relacoesPagina.length} de {relacoes.length.toLocaleString('pt-BR')} registros.</p><div class="rolagem" role="region" aria-label="Correlações municipais" tabindex="0"><table>
+    <thead><tr><th scope="col">Código municipal</th><th scope="col">CNAE na fonte</th><th scope="col">Código nacional</th><th scope="col">cTribNac</th><th scope="col">Descrição do destino</th><th scope="col">Alíquota</th><th scope="col">Vigência</th><th scope="col">Ato e fonte</th></tr></thead>
+    <tbody>{relacoesPagina.map(l => { const codigo = l.codigo!; const primeiro = !inicioRelacaoPagina.has(codigo); inicioRelacaoPagina.add(codigo); return <tr id={primeiro ? `relacao-${codigo}` : undefined}>
+      <td>{indicePorCodigo.has(codigo) ? <a class="codigo" href={codigoHref(codigo)}>{codigo}</a> : <span class="codigo">{codigo}</span>}<br /><span class="mudo">{tipo(l.tabela)}</span></td>
+      <td>{l.cnae ? <Celula c={linkFicha('cnae', l.cnae, l.cnae_fonte || l.cnae)} /> : l.cnae_fonte || 'Não informado'}</td><td>{l.codigo_nacional || 'Não informado'}</td><td>{l.ctribnac ? <Celula c={linkFicha('ctribnac', l.ctribnac)} /> : 'Não informado'}</td>
+      <td>{l.descricao_destino || 'Não informada'}</td><td>{l.aliquota ? aliquota(l.aliquota) : 'Não informada'}</td><td>{periodo(l)}</td>
+      <td>{l.ato || 'Ato não informado'}{l.url_fonte && <> · <a href={l.url_fonte} rel="external">Fonte</a></>}</td>
+    </tr>; })}</tbody></table></div></section>}
+  {r.paginas > 1 && <Paginacao base={basePagina} pagina={r.pagina} paginas={r.paginas} />}
+</Base>
+<style>
+  .migalhas { font-size: .9rem; margin: 0 0 .8rem; }
+  .grupos { list-style: none; padding: 0; }
+  .filtros { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: .8rem 0; }
+  .bloco { margin-top: var(--espaco); }
+  .rolagem { overflow-x: auto; }
+  td { overflow-wrap: anywhere; }
+  .campos { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: .4rem 1rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .campos { grid-template-columns: 1fr; } .campos dd { margin-bottom: .5rem; } }
+</style>

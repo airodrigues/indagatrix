@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, termos, type Resultado } from '@indagatrix/nucleo/busca';
 import { caminhoOperacao, GRUPOS_FICHAS, sqlOperacoes } from './operacoes.ts';
+import { ALIASES_ISS, CIDADES_MUNICIPAIS, SQL_CODIGOS_MUNICIPAIS, SQL_MUNICIPIOS, baseMunicipal, caminhoCodigoMunicipal, caminhoIss, type MunicipioPublico, type CodigoMunicipalPublico } from './municipios.ts';
 export { normalizar, radical } from '@indagatrix/nucleo/busca';
 
 // Uma entrada por destino. Nas fichas com vários itens, todas as descrições participam da busca.
@@ -56,6 +57,33 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
   for (const { codigo, atividades } of db.prepare("SELECT codigo, atividades FROM cnae_vigente WHERE atividades <> ''").iterate() as Iterable<{ codigo: string; atividades: string }>) {
     const ficha = fichas.get(`/cnae/${codigo.toLowerCase()}`);
     if (ficha) for (const titulo of JSON.parse(atividades) as string[]) for (const t of termos(titulo)) ficha.palavras.add(t);
+  }
+  const ufs = new Map<string, MunicipioPublico>();
+  for (const municipio of db.prepare(SQL_MUNICIPIOS).iterate() as Iterable<MunicipioPublico>) {
+    const c = municipio.codigo_ibge;
+    const u = caminhoIss(municipio);
+    const d = `${municipio.nome} — ${municipio.uf}`;
+    fichas.set(u, { c, t: 'ISS por município', d, u, palavras: new Set(termos(`ISS ${municipio.nome} ${municipio.uf} ${c} ${ALIASES_ISS[c] ?? ''}`)) });
+    ufs.set(municipio.uf, municipio);
+  }
+  for (const [uf, municipio] of ufs) {
+    const c = municipio.codigo_ibge.slice(0, 2);
+    const u = `/iss/${uf.toLowerCase()}`;
+    const d = municipio.nome_uf;
+    fichas.set(u, { c, t: 'ISS por UF', d, u, palavras: new Set(termos(`ISS ${uf} ${d} ${c}`)) });
+  }
+  const porCidade = Map.groupBy(db.prepare(SQL_CODIGOS_MUNICIPAIS).all() as unknown as CodigoMunicipalPublico[], l => l.codigo_ibge);
+  for (const cidade of CIDADES_MUNICIPAIS) {
+    const u = baseMunicipal(cidade);
+    const t = cidade.colecao === 'ctiss' ? 'CTISS' : 'Código de serviço';
+    fichas.set(u, { c: cidade.ibge, t, d: cidade.nome, u, palavras: new Set(termos(`${t} ${cidade.nome} ${cidade.ibge}`)) });
+    const grupos = Map.groupBy(porCidade.get(cidade.ibge) ?? [], l => l.codigo);
+    for (const [indice, [codigo, registros]] of [...grupos].entries()) {
+      const u = caminhoCodigoMunicipal(cidade, codigo, indice);
+      const d = registros[0]!.descricao;
+      const palavras = new Set(termos(`${t} ${cidade.nome} ${codigo} ${registros.map(l => l.descricao).join(' ')}`));
+      fichas.set(u, { c: codigo, t: `${t} ${cidade.nome}`, d: d.length > 90 ? d.slice(0, 89) + '…' : d, u, palavras });
+    }
   }
   const prioridade = (t: string) => t === 'NCM' ? 0 : t === 'CEST' ? 1 : 2;
   const ordenadas = [...fichas.values()].sort((a, b) =>

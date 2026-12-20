@@ -1,0 +1,8 @@
+---
+import PaginaIss from '../../components/PaginaIss.astro';
+import { caminhosAstroIss, type RotaIss } from '../../lib/municipios.ts';
+export function getStaticPaths() { return caminhosAstroIss(); }
+const { r } = Astro.props as { r: RotaIss };
+if (r.tipo === 'alias' && r.destino) return Astro.redirect(r.destino, 301);
+---
+<PaginaIss {r} />

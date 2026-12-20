@@ -2,15 +2,48 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { gerarBaseTeste, DIR_TESTE, BASE_TESTE } from './base-teste.ts';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { gerarIndice, normalizar, radical } from '@indagatrix/base';
+import { gerarIndice, gerarDadosIss, normalizar, radical } from '@indagatrix/base';
 import { buscar } from '../src/lib/busca-cliente.ts';
 import { secao } from '../src/lib/secoes.ts';
 import { abrirBase, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
 import { catalogo } from '../src/lib/catalogo.ts';
 import { fichaOperacao, gruposDaRaiz, rotasOperacao } from '../src/lib/operacoes.ts';
 import { caminhosDaSecao } from '../src/lib/sitemap.ts';
+import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('ISS preserva vigências concorrentes, alíquota vazia, histórico e precedência nacional', () => {
+  const ro = fichaIss('1100015');
+  expect(ro.resumo).toMatchObject({ total: 69, vigentes: 65, conflitos: 1, semAliquota: 1 });
+  expect(ro.linhas.some(l => l.estado === 'intervalo-invertido')).toBe(true);
+  expect(ro.linhas.some(l => l.estado === 'reserva-suplantada')).toBe(true);
+  expect(fichaIss('2400208').resumo.vigentes).toBe(1);
+  expect(fichaIss('3550308').resumo.total).toBe(0);
+  const dir = join(DIR_TESTE, 'dados-iss');
+  const db = abrirBase(BASE_TESTE);
+  expect(gerarDadosIss(db, dir).linhas).toBe(70);
+  db.close();
+  const arquivo = JSON.parse(readFileSync(join(dir, '1100.json'), 'utf8'));
+  expect(arquivo.municipios['1100015'].linhas).toHaveLength(69);
+});
+
+test('rotas municipais e busca preservam a identidade IBGE, o código local e o alias oficial', async () => {
+  expect(rotasIss().find(r => r.caminho === '/iss/rn/acu')?.destino).toBe('/iss/rn/assu');
+  expect(caminhosDaSecao('iss')).toContain('/iss/rn/assu');
+  expect(caminhosDaSecao('iss')).not.toContain('/iss/rn/acu');
+  const municipais = rotasMunicipais().map(r => r.caminho);
+  expect(municipais).toContain('/nfse/codigo-de-servico/sao-paulo/01015');
+  expect(municipais).toContain('/nfse/ctiss/belo-horizonte');
+  expect(municipais).toContain('/nfse/ctiss/belo-horizonte/correlacoes');
+  const destino = join(DIR_TESTE, 'busca-municipal');
+  const db = abrirBase(BASE_TESTE); gerarIndice(db, destino); db.close();
+  const ler = async (arquivo: string) => JSON.parse(readFileSync(join(destino, arquivo), 'utf8'));
+  expect((await buscar('ISS Assu', ler)).map(r => r.u)).toContain('/iss/rn/assu');
+  expect((await buscar('ISS São Paulo', ler)).map(r => r.u)).toEqual(expect.arrayContaining(['/iss/sp/sao-paulo', '/iss/sp']));
+  expect((await buscar('01015', ler)).map(r => r.u)).toContain('/nfse/codigo-de-servico/sao-paulo/01015');
+  expect((await buscar('0101-0/01-88', ler)).map(r => r.u)).toContain('/nfse/ctiss/belo-horizonte#codigo-0101-0%2F01-88');
+});
 
 test('Grupo 3 compartilha caminhos do catálogo, fichas, sitemap e busca', async () => {
   const exemplos = { lc116: '/lc116/1-01', nbs: '/nbs/101011100', ctribnac: '/ctribnac/010101', cnae: '/cnae/0111301', cbo: '/cbo/010105', 'natureza-juridica': '/natureza-juridica/230-5' } as const;

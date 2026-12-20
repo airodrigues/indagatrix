@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { gerarIndice } from '@indagatrix/base';
+import { gerarIndice, gerarDadosIss } from '@indagatrix/base';
 import { abrirBase } from './src/lib/dados.ts';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +14,8 @@ export default defineConfig({
         try {
           const { arquivos, bytes } = gerarIndice(db, fileURLToPath(new URL('busca/', config.publicDir)));
           logger.info(`${arquivos} arquivos, ${bytes} bytes`);
+          const iss = gerarDadosIss(db, fileURLToPath(new URL('dados/iss/', config.publicDir)));
+          logger.info(`ISS: ${iss.linhas} registros em ${iss.arquivos} arquivos, maior ${iss.maxBytes} bytes`);
         } finally {
           db.close();
         }

@@ -2,6 +2,7 @@ import { consultar } from './dados.ts';
 import { POR_PAGINA, SECOES } from './secoes.ts';
 import { SECOES_SITE, SITE } from './seo.ts';
 import { ROOTS, rotasOperacao } from './operacoes.ts';
+import { rotasIss, rotasMunicipais } from './municipios.ts';
 
 const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
 
@@ -14,6 +15,8 @@ export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
     return [`/${id}/`, ...Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/${id}/pagina/${i + 2}`), ...s.fichas().map((f) => `/${id}/${f.codigo}`)];
   };
   switch (secao) {
+    case 'iss': return rotasIss().filter(r => r.tipo !== 'alias').map(r => r.caminho);
+    case 'nfse': return rotasMunicipais().map(r => r.caminho);
     case 'ncm':
       return ['/ncm/', ...col('SELECT DISTINCT codigo FROM ncm WHERE length(codigo) = 2 ORDER BY codigo', 'codigo').map((c) => `/ncm/capitulo/${c}`),
         ...col('SELECT numero FROM secao_vigente ORDER BY capitulo_inicio', 'numero').map((n) => `/secao/${n}`),

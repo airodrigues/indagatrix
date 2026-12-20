@@ -137,6 +137,29 @@ export function gerarBaseTeste(): string {
   op('cnae-rat', 'cnae_rat', [{ ...ctl('0111301+2020-07-01', { fonte: 'camara-rat', vigencia_inicio: '2020-07-01' }), codigo: '0111301', aliquota: '3', inicio: '2020-07-01' }]);
   op('cnae_grau_risco', 'cnae_grau_risco', [{ ...ctl('01113+2022-11-09', { fonte: 'manual-cnae-nr04', vigencia_inicio: '2022-11-09' }), codigo: '01113', grau_risco: '3', inicio: '2022-11-09', descricao: 'Cultivo de cereais' }]);
   op('natureza_juridica', 'natureza_juridica', [{ ...ctl('2305+2021', { fonte: 'manual-natureza-juridica', vigencia_inicio: '2021-11-17' }), codigo: '2305', codigo_formatado: '230-5', grupo: '2', descricao_grupo: 'Entidades Empresariais', descricao: 'Empresa Individual de Responsabilidade Limitada', versao_fonte: '2021', data_transformacao_eireli: '2021-08-27', data_atualizacao_cnpj: '2022-12-10', url_situacao_cnpj: 'https://exemplo.gov.br/drei' }]);
+  const localidades = [
+    ['1100015', 'Alta Floresta D\'Oeste', 'RO', 'Rondônia', 'alta-floresta-d-oeste'],
+    ['2400208', 'Assu', 'RN', 'Rio Grande do Norte', 'assu'],
+    ['3550308', 'São Paulo', 'SP', 'São Paulo', 'sao-paulo'],
+    ['3304557', 'Rio de Janeiro', 'RJ', 'Rio de Janeiro', 'rio-de-janeiro'],
+    ['3106200', 'Belo Horizonte', 'MG', 'Minas Gerais', 'belo-horizonte'],
+    ['2927408', 'Salvador', 'BA', 'Bahia', 'salvador'],
+  ];
+  op('municipio', 'municipio', localidades.map(([codigo_ibge, nome, uf, nome_uf, slug]) => ({ ...ctl(codigo_ibge!, { fonte: 'ibge-municipios' }), codigo_ibge: codigo_ibge!, nome: nome!, uf: uf!, nome_uf: nome_uf!, codigo_uf: codigo_ibge!.slice(0, 2), slug: slug!, chave_indice: `${uf!.toLowerCase()}/${slug}`, url_fonte: 'https://exemplo.gov.br/ibge' })));
+  op('nfse_adesao', 'nfse_adesao', localidades.map(([codigo_ibge, nome, uf]) => ({ ...ctl(codigo_ibge!, { fonte: 'nfse-adesao' }), codigo_ibge: codigo_ibge!, nome_fonte: nome!, uf_fonte: uf!, status_convenio: 'Conveniado Ativo', aderente_ambiente_nacional: 'sim', aderente_emissor_nacional: 'nao', data_fonte: '2026-11-24', url_fonte: 'https://exemplo.gov.br/adesao' })));
+  const linhaIss = (codigo_servico: string, inicio: string, aliquota: string, fim = '', situacao_fonte = 'normal') => ({ ...ctl(`1100015+${codigo_servico}+${inicio}`, { fonte: 'nfse-iss-ro', vigencia_inicio: inicio.slice(0, 10), vigencia_fim: fim.slice(0, 10) }), codigo_ibge: '1100015', uf: 'RO', nome_municipio: 'Alta Floresta D\'Oeste', codigo_servico, incidencia: codigo_servico, ctribnac: '010101', aliquota, aliquota_fonte: aliquota, dt_ini: inicio, dt_fim: fim, situacao_fonte });
+  op('issqn-ro', 'issqn', [
+    ...Array.from({ length: 64 }, (_, i) => linhaIss(`01.01.01.${String(i).padStart(3, '0')}`, '2026-01-01T00:00:00', i === 0 ? '' : '5')),
+    linhaIss('01.01.01.001', '2026-02-01T00:00:00', '2'),
+    linhaIss('01.01.01.001', '2025-01-01T00:00:00', '3', '2025-12-31T00:00:00'),
+    linhaIss('01.01.01.002', '2027-01-01T00:00:00', '4'),
+    linhaIss('01.01.01.003', '2026-08-01T00:00:00', '4', '2026-07-01T00:00:00', 'intervalo-invertido'),
+  ]);
+  op('issqn_manual', 'issqn_manual', ['1100015','2400208'].map(codigo_ibge => ({ ...ctl(`${codigo_ibge}+teste`, { fonte: 'manual-issqn_manual', vigencia_inicio: '2026-01-01', ato: 'Ato municipal de teste' }), codigo_ibge, uf: codigo_ibge.startsWith('11') ? 'RO' : 'RN', codigo_servico: '01.01.01.000', incidencia: '01.01.01.000', ctribnac: '010101', aliquota: '2', inicio: '2026-01-01', descricao: 'Alíquota manual de teste', referencia_fonte: 'https://exemplo.gov.br/ato' })));
+  op('servico-municipal-3550308', 'servico_municipal', [{ ...ctl('3550308+prestado+01015+', { fonte: 'manual-servico-municipal-3550308', ato: 'IN de teste' }), codigo_ibge: '3550308', tabela: 'prestado', codigo: '01015', descricao: 'Obras hidráulicas', lc116_codigo: '01.01', aliquota: '5', url_fonte: 'https://exemplo.gov.br/sp' }]);
+  op('servico-municipal-3106200', 'servico_municipal', [{ ...ctl('3106200+ctiss+0101-0/01-88+', { fonte: 'manual-servico-municipal-3106200', ato: 'Portaria de teste' }), codigo_ibge: '3106200', tabela: 'ctiss', codigo: '0101-0/01-88', descricao: 'Análise de sistemas', lc116_codigo: '01.01', aliquota: '2.5', url_fonte: 'https://exemplo.gov.br/bh' }]);
+  op('servico-municipal-relacao-3550308', 'servico_municipal_relacao', [{ ...ctl('3550308+prestado+01015++010101+', { fonte: 'manual-servico-municipal-relacao-3550308' }), codigo_ibge: '3550308', tabela: 'prestado', codigo: '01015', ctribnac: '010101', codigo_nacional: '01.01.01.000', descricao_destino: 'Análise de sistemas', url_fonte: 'https://exemplo.gov.br/sp' }]);
+  op('servico-municipal-relacao-3106200', 'servico_municipal_relacao', [{ ...ctl('3106200+ctiss+0101-0/01-88+6201-5/01-00', { fonte: 'manual-servico-municipal-relacao-3106200' }), codigo_ibge: '3106200', tabela: 'ctiss', codigo: '0101-0/01-88', cnae_fonte: '6201-5/01-00', descricao_destino: 'Desenvolvimento de programas', url_fonte: 'https://exemplo.gov.br/bh' }]);
   const f = (id: string, nome: string, situacao: EstadoFonte['situacao'] = 'ok'): EstadoFonte => ({ id, nome, orgao: 'Órgão', url: `https://exemplo.gov.br/${id}`, formato: 'x', ultimo_hash: 'h', ultima_coleta: '2026-12-19', ultima_mudanca: '2026-12-19', situacao, registros: 1 });
   gravarFontes(dados, {
     'siscomex-ncm': f('siscomex-ncm', 'Nomenclatura Comum do Mercosul'), 'camex-tec': f('camex-tec', 'Tarifa Externa Comum'), 'confaz-cest': f('confaz-cest', 'CEST'),
@@ -144,7 +167,7 @@ export function gerarBaseTeste(): string {
     'gecex-lessin': f('gecex-lessin', 'LESSIN'), 'secex-producao-nacional': f('secex-producao-nacional', 'Produção nacional'), 'gecex-regime-tarifario': f('gecex-regime-tarifario', 'Regimes'),
     'siscomex-atributos-duimp': f('siscomex-atributos-duimp', 'Atributos'), 'gecex-correlacao': f('gecex-correlacao', 'Correlação'), 'mdic-antidumping': { ...f('mdic-antidumping', 'Defesa comercial', 'falhou'), mensagem: 'falha ao baixar: HTTP 503' }, 'anvisa-cmed': f('anvisa-cmed', 'CMED'),
     'manual-monofasico_ncm': f('manual-monofasico_ncm', 'Planilha manual de teste'), 'manual-zfm': f('manual-zfm', 'Planilha manual de teste'),
-    ...Object.fromEntries(['confaz-cfop','confaz-cst','svrs-cclasstrib','nfse-cindop','svrs-ccredpres','camara-lc214-anexos','nfe-ncmis','nfe-cclasstribis','camara-is-2027','sefaz-sp-cbenef','camara-lc116','mdic-nbs','rfb-nebs-manual','nfse-ctribnac','nfse-correlacao','mte-cbo','ibge-cnae','camara-rat','manual-cnae-nr04','manual-natureza-juridica'].map(id => [id, f(id, id)])),
+    ...Object.fromEntries(['confaz-cfop','confaz-cst','svrs-cclasstrib','nfse-cindop','svrs-ccredpres','camara-lc214-anexos','nfe-ncmis','nfe-cclasstribis','camara-is-2027','sefaz-sp-cbenef','camara-lc116','mdic-nbs','rfb-nebs-manual','nfse-ctribnac','nfse-correlacao','mte-cbo','ibge-cnae','camara-rat','manual-cnae-nr04','manual-natureza-juridica','ibge-municipios','nfse-adesao','nfse-iss-ro','manual-issqn_manual','manual-servico-municipal-3550308','manual-servico-municipal-3106200','manual-servico-municipal-relacao-3550308','manual-servico-municipal-relacao-3106200'].map(id => [id, f(id, id)])),
   });
   mkdirSync(join(dados, '_atualizacoes'));
   writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }] }));
