@@ -1,0 +1,146 @@
+[
+  {
+    "pacote": "nf3e-2026-004",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_NT2026.004 RTC_1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2026.004+RTC_1.02.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Schemas NT 2026.004 RTC v1.02",
+    "hash_reconhecimento": "a4849898e2b43a8e742afeda752378a9354af334880a4485b50c777e254a0836"
+  },
+  {
+    "pacote": "nf3e-2026-002",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_NT2026.002 RTC_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2026.002+RTC_1.01.zip",
+    "publicacao": "2026-06-29",
+    "notas_tecnicas": "Schemas NT 2026.002 RTC",
+    "hash_reconhecimento": "f49f717af7c6e0529780b16d9ac1deb8cefe5b5874a7747f7ef104439fdc380c"
+  },
+  {
+    "pacote": "nf3e-2026-001",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_NT2026_001 - RTC_VincPgto_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2026_001+-+RTC_VincPgto_1.01.zip",
+    "publicacao": "2026-03-13",
+    "notas_tecnicas": "Schemas NT 2026.001 RTC Vinculação Pagamento v1.01",
+    "hash_reconhecimento": "aabdbbec938439f8a252a5d758ec0cf8a526faaa7231a2245bbeb01576fae724"
+  },
+  {
+    "pacote": "nf3e-2025-001",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_NT2025_001 - RTC_1.14.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2025_001+-+RTC_1.14.zip",
+    "publicacao": "2026-03-13",
+    "notas_tecnicas": "Schemas NT 2025.001 RTC 1.14",
+    "hash_reconhecimento": "f9af19c9f9a677421399763a4111356b74a74bdddcbb62a62c61a1de9f95aa1d"
+  },
+  {
+    "pacote": "nf3e-2024-001",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_NT2024_001.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2024_001.zip",
+    "publicacao": "2024-01-16",
+    "notas_tecnicas": "Schemas NT 2024.001",
+    "hash_reconhecimento": "170d2d76ecc16b50d67089bdc37614e3c47a1f85303197a57ce104197122f227"
+  },
+  {
+    "pacote": "nf3e-2023-001",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_NT2023_001_v1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2023_001_v1.01.zip",
+    "publicacao": "2023-05-04",
+    "notas_tecnicas": "Schemas NT 2023.001 v1.01",
+    "hash_reconhecimento": "1ed526a9fcb96c8be6f71f6a4dff4bbb4c570de967cfcf3f7dacad12116d26dd"
+  },
+  {
+    "pacote": "nf3e-100a",
+    "documento": "nf3e",
+    "arquivo": "PL_NF3E_1.00a_rev.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_rev.zip",
+    "publicacao": "2021-10-14",
+    "notas_tecnicas": "Schemas XML NF3e - Pacote de Liberação 1.00a (revisão)",
+    "hash_reconhecimento": "e22cfd34d5365fd18fc84ae23a0786efa0c2381c4a92a83d7531a30ff960773d"
+  },
+  {
+    "pacote": "nfcom-2026-005",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2026.005 RTC SN 1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2026.005+RTC+SN+1.01.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Schemas NT 2026.005 SN 1.01",
+    "hash_reconhecimento": "a0452b68f0735c4c6d1419f1a7905b15b6c60f2b92f8bbfe3dfc86457350b755"
+  },
+  {
+    "pacote": "nfcom-2026-004",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2026.004 RTC_1.02.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2026.004+RTC_1.02.zip",
+    "publicacao": "2026-12-02",
+    "notas_tecnicas": "Nota Técnica 2026.004 RTC v1.02",
+    "hash_reconhecimento": "84f8ab9c54f8b027ad3e66f5c2fbf43c1eff81efaef03521721d5697358b5d7b"
+  },
+  {
+    "pacote": "nfcom-2026-002",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2026.002 RTC_1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2026.002+RTC_1.01.zip",
+    "publicacao": "2026-06-29",
+    "notas_tecnicas": "Schemas NT 2026.002 RTC",
+    "hash_reconhecimento": "87f0cc6c30a2d724756bbd8b31ce813ef715d1e8f1b2e8bc4cd87f9c75cd0ed2"
+  },
+  {
+    "pacote": "nfcom-2025-001",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2025.001 RTC_1.14_corr.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2025.001+RTC_1.14_corr.zip",
+    "publicacao": "2026-05-12",
+    "notas_tecnicas": "Schemas NT 2025.001 - RTC 1.14 correção",
+    "hash_reconhecimento": "18a3e0a322ca5c71733c956e068c5677dc098353dd2a0bb38dae439655d9109e"
+  },
+  {
+    "pacote": "nfcom-2026-001",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2026.001 RTC_VincPgto_1.01_corr.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2026.001+RTC_VincPgto_1.01_corr.zip",
+    "publicacao": "2026-05-12",
+    "notas_tecnicas": "Schemas NT 2026.001 RTC Vinculação Pagamento v1.01 - correção",
+    "hash_reconhecimento": "0f94bf8addb87da8d086c900c3a963d8706e729a441d113218e718badd34a0f2"
+  },
+  {
+    "pacote": "nfcom-2024-002",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2024002_rev1.00.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2024002_rev1.00.zip",
+    "publicacao": "2024-10-16",
+    "notas_tecnicas": "Schemas da NT 2024.002 [rev 1.00]",
+    "hash_reconhecimento": "c9a2f903e64f0019542be025220fc4f2fe83052eff525a244e9f2de956f40279"
+  },
+  {
+    "pacote": "nfcom-2024-001",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2024001.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2024001.zip",
+    "publicacao": "2024-01-16",
+    "notas_tecnicas": "Schemas NT 2024.001",
+    "hash_reconhecimento": "07f3a2e3f4bc38ebd7e2c6ad475ced4a4907089ca5e4c7c5358d96124e2660da"
+  },
+  {
+    "pacote": "nfcom-2023-002",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2023002_Rev1.01.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2023002_Rev1.01.zip",
+    "publicacao": "2024-01-03",
+    "notas_tecnicas": "Schemas da NT 2023.002 [Revisão 1.01]",
+    "hash_reconhecimento": "2b3430c398c78f237b336c5ef7eceb1829b7254392290257c19f4063368a7afa"
+  },
+  {
+    "pacote": "nfcom-2023-001",
+    "documento": "nfcom",
+    "arquivo": "PL_NFCOM_1.00_NT2023001.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2023001.zip",
+    "publicacao": "2023-07-24",
+    "notas_tecnicas": "Schemas NFCom 1.00a - NT 2023.001",
+    "hash_reconhecimento": "eec1829332cb16a5a8c4207f6a8487dc8a23b938f8af73d96a1449d675473d8b"
+  }
+]

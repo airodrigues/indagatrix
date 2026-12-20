@@ -50,6 +50,8 @@ import { importadorCteMoc } from './fontes/cte-moc.ts';
 import { importadoresCteXsd } from './fontes/cte-xsd.ts';
 import { importadoresMocTransporte } from './fontes/mdfe-bpe-moc.ts';
 import { importadoresXsdTransporte } from './fontes/mdfe-bpe-xsd.ts';
+import { importadoresMocEnergiaComunicacao } from './fontes/nf3e-nfcom-moc.ts';
+import { importadoresXsdEnergiaComunicacao } from './fontes/nf3e-nfcom-xsd.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
@@ -58,3 +60,4 @@ export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFed
 export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib, importadorNfseCindop, importadorSvrsCcredPres, importadorCamaraLc214Anexos, importadorCamaraIs2027, importadorNfeNcmIs, importadorNfeCclassTribIs, ...importadoresCbenefXlsx, importadorCbenefGo, ...importadoresCbenefManuais, importadorCamaraLc116, importadorMdicNbs, importadorRfbNebs, importadorNfseCtribnac, importadorNfseCorrelacao, importadorIbgeMunicipios, importadorNfseMunicipios, importadorNfseAdesao, ...importadoresIss, importadorIssManual, importadorSpCorrelacao, ...importadoresServicosMunicipais, importadorIbgeCnae, importadorCamaraRat, importadorRatHistorico, importadorNr04, importadorMteCbo, importadorNaturezaJuridica, importadorNfeMoc, importadorNfeNtComplementares, ...importadoresNfeXsd, importadorNfeLeiaute, importadorNfeDominios, importadorNfeVisaoGeral];
 importadores.push(importadorCteMoc, ...importadoresCteXsd);
 importadores.push(...importadoresMocTransporte,...importadoresXsdTransporte);
+importadores.push(...importadoresMocEnergiaComunicacao,...importadoresXsdEnergiaComunicacao);

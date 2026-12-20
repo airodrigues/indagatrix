@@ -37,6 +37,7 @@
 ## Tarefa 6 — NF3e e NFCom
 
 - Portais SVRS F098/F099/F103–F105. Reconhecer MOCs, anexos I, regras, leiautes e schemas, incluindo alterações RTC e eventos. Validar códigos repetidos e caminhos das tags por documento e versão.
+- Resultado registrado na [ficha NF3e e NFCom](../../fontes/nf3e-nfcom-moc.md), com 836 regras de publicações primárias, os cronogramas técnicos, cobertura dos cStat e a divergência de nome XML para a Tarefa 16.
 
 ## Tarefa 7 — NFGas e NFAg
 
