@@ -2,7 +2,7 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
-**Etapa atual:** Planos 1, 2 e 3 fechados localmente. Próxima etapa: Plano 4 (Documentos fiscais). As 1.158 ausências de cobertura dos Planos 1 e 2 continuam pendentes. Consulte as sprints e, no PC, o relatório `saida/cobertura.md` para as pendências de cobertura e das fontes. CI remota e publicação Cloudflare permanecem adiadas.
+**Etapa atual:** Plano 4 (Documentos fiscais) em andamento, na branch `plano-4`. Planos 1, 2 e 3 fechados e integrados à `main`. As 1.158 ausências de cobertura dos Planos 1 e 2 continuam pendentes. Consulte as sprints e, no PC, o relatório `saida/cobertura.md` para as pendências de cobertura e das fontes. CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|
@@ -16,7 +16,10 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 | Sprint arquivada do Plano 2 | [`SPRINT_PLANO_2.md`](SPRINT_PLANO_2.md) | Fechamento local, pendências e decisões do Plano 2 |
 | Reconhecimento inicial do Plano 2 | [`fontes/reconhecimento-plano-2.md`](fontes/reconhecimento-plano-2.md) | Inventário, arquivos oficiais, campos e medições preliminares |
 | Plano 3 | [`superpowers/plans/2026-12-19-plano-3-servicos-atividades.md`](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md) | Tarefas do Grupo 3 (Serviços e atividades) |
+| Sprint arquivada do Plano 3 | [`SPRINT_PLANO_3.md`](SPRINT_PLANO_3.md) | Fechamento local, pendências e decisões do Plano 3 |
 | Reconhecimento inicial do Plano 3 | [`fontes/reconhecimento-plano-3.md`](fontes/reconhecimento-plano-3.md) | Inventário, arquivos oficiais, ISS, chaves e medições preliminares |
+| Plano 4 | [`superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md`](superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md) | Tarefas do Grupo 4 (Documentos fiscais) |
+| Reconhecimento inicial do Plano 4 | [`fontes/reconhecimento-plano-4.md`](fontes/reconhecimento-plano-4.md) | Inventário, fontes oficiais, formatos, versões e orçamento de arquivos |
 | Arquitetura | [`ARQUITETURA.md`](ARQUITETURA.md) | Pacotes, fluxo de dados, decisões técnicas tomadas na execução |
 | Dados e vigência | [`DADOS.md`](DADOS.md) | Tabelas existentes, modelo de vigência, regras de validação |
 | Fontes oficiais | [`FONTES.md`](FONTES.md) | Situação de cada fonte, mapa do inventário F001–F200 e restrições de acesso; fichas detalhadas em `fontes/<id>.md` |

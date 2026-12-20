@@ -63,16 +63,19 @@ ISSQN nacional importado e validado; a reserva para 230 municípios aguarda atos
 
 ## Grupo 4 — Documentos fiscais (plano 4)
 
+O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os portais e já obteve brutos representativos. Os arquivos indicados abaixo ainda precisam ser completados ou confrontados para a importação; a busca prossegue nas tarefas do plano.
+
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| ⚪ | Rejeições de cada DF-e | Manual ou anexo de **regras de validação** de cada documento: CT-e, CT-e OS, GTV-e, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, DC-e, NF-e ABI, NFS-e Nacional, NFS-e Via | código, mensagem, regra, campo, seção | Portais de cada DF-e (F054, F066, F069, F088, F098, F100, F103, F109, F110, F113). NF-e: **[eu]** (F106) |
-| ⚪ | Tags e campos XML | Pacotes XSD vigentes de cada DF-e | os XSD | Mesmos portais (F014, F038, F067, F070, F089, F099, F102, F105, F112, F114, F123) |
-| ⚪ | DeRE | Leiaute 1.4.0 e tabelas | campos, códigos, erros, eventos | CGIBS (F007, F008) |
-| ⚪ | eSocial | Anexo I dos leiautes (tabelas) | tabelas 01 a 31 | gov.br/esocial (F075) |
-| ⚪ | EFD-Reinf | Tabelas (natureza de rendimento) | código, descrição, vigência | SPED (F079) |
-| ⚪ | EFD ICMS/IPI | Tabela 5.1.1 de cada UF | código de ajuste, descrição, vigência | SPED, tabelas externas (F011) |
-| ⚪ | DCTFWeb | MIT, leiaute do JSON | campos | RFB (F077) |
-| ⚪ | Tabelas menores da NF-e | cMun, tPag, tBand, cEnq, prefixos GS1, RECOPI, veículos | código, descrição | Portal NF-e. Bloqueia robôs; baixar pelo navegador |
+| 🔴 | Rejeições de cada DF-e | MOCs, anexos e NTs de NF-e/NFC-e, CT-e, CT-e OS, GTV-e, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, DC-e, NF-e ABI, NFS-e Nacional e Via | código, mensagem, regra, campo, seção, modelo, edição | **[eu]** MOC online PR e portais SVRS; F106 e PDFs primários NF-e/CT-e/NF-e ABI obtidos. |
+| 🔴 | Tags e campos XML de todos os DF-e | Pacotes XSD e leiautes por documento, edição e ambiente | XSD, caminhos, tipos, restrições | **[eu]** Mesmos portais; pacotes NF-e, NF-e ABI, NFS-e e Via já obtidos. |
+| 🔴 | cStat, atos, NTs e RTC | Ajustes SINIEF, NTs e catálogos/documentação RTC | identificadores, relações expressas, mensagens, vigência | **[eu]** F005, F034, F051, F185; API de erros reconhecida, lista integral a conferir. |
+| 🔴 | DeRE | Leiautes, anexos e XSD de produção e restrita | campos, códigos, erros, eventos, versão | **[eu]** CGIBS (F007, F008); PDFs 1.4.0 e pacote produção obtidos. |
+| 🔴 | eSocial | Tabelas publicadas por edição do leiaute | códigos, vínculos, datas | **[eu]** gov.br/esocial (F075), 29 tabelas reconhecidas. |
+| 🔴 | EFD-Reinf | Tabelas (natureza de rendimento) | código, descrição, vigência | **[eu]** SPED (F079), ZIP obtido. |
+| 🔴 | EFD ICMS/IPI | Tabela 5.1.1 genérica e das 27 UFs | código de ajuste, descrição, vigência, UF | SPED, tabelas externas (F011); índice obtido, arquivos a identificar. |
+| 🔴 | DCTFWeb | MIT, leiaute e esquema do JSON | campos, tipos, domínios | **[eu]** RFB (F077), PDFs obtidos. |
+| 🔴 | Tabelas menores da NF-e | cMun, tPag, tBand, cEnq, prefixos GS1, RECOPI, veículos | código, descrição | Portal NF-e (bloqueio automatizado), alternativas oficiais SVRS/IBGE a conferir. |
 
 ## Grupo 5 — Estaduais e arrecadação (plano 5)
 

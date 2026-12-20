@@ -6,7 +6,7 @@ import { parseArgs } from 'node:util';
 import { load } from 'cheerio';
 import { operacoes, servicos } from './verificar-cobertura.ts';
 
-const LIMITES = { arquivos: 70_000, busca: 2_000, gzip: 60_000, nos: 1500 };
+export const LIMITES = { arquivos: 90_000, busca: 2_000, gzip: 60_000, nos: 1500 };
 const FIXAS = ['/', '/ncm/22030000', '/cest/0302100', '/tipi', '/atualizacoes'];
 const FICHA = /^\/(?:ncm\/\d{8}|cest\/\d{7}|(?:lessin|producao-nacional|regime-tarifario|duimp|correlacao-ncm|antidumping|medicamentos|nesh|dirbi|monofasico|zona-franca)\/[^/]+)$/;
 const LIMITE_ARQUIVO_BYTES = 25 * 1024 * 1024;

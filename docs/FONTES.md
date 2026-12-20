@@ -101,21 +101,24 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | CBO | F195 | V: seis CSVs oficiais, 2.694 ocupações e 7.778 sinônimos importados, filiação conferida. Ver [ficha CBO](fontes/mte-cbo.md). |
 | 3 | Natureza jurídica | F198 | V: índice HTML retorna 403; estruturas PDF oficiais e atos obtidos, transcritos e conferidos. [Ficha](fontes/ibge-natureza-juridica.md). |
 | 3 | RAT / grau de risco | F199, Câmara e MTE | V: Anexo V (1.332 vigentes e 1.301 históricos) e NR-04 (673 classes), validados em 20/12/2026. Ver [ficha](fontes/cnae-rat-risco.md). |
-| 4 | Rejeições e regras de validação | F106 (NF-e, HTML do MOC de 1,2 MB), F054, F066, F069, F088, F098, F100, F103, F109, F110, F113, F170 | P |
-| 4 | NTs, leiautes e XSD dos DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123 | P |
-| 4 | Ajustes SINIEF | F005, F034 | P |
-| 4 | DeRE | F007, F008 | P |
-| 4 | eSocial | F075 | P |
-| 4 | EFD-Reinf | F079 | P |
-| 4 | EFD ICMS/IPI por UF | F011 | P |
-| 4 | DCTFWeb (MIT) | F077 | P |
-| 4 | NF-e ABI (domínios) | F108 | ✗ Portal NF-e |
+| 4 | Rejeições e regras de validação | F106, F054, F066, F069, F088, F098, F100, F103, F109, F110, F113; MOC online PR e SVRS | P: HTML de regras reconhecido e MOCs primários de NF-e, CT-e e NF-e ABI baixados; importação pendente. F170 (ABRASF) é outro leiaute. |
+| 4 | NTs, leiautes e XSD de todos os DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123, F016, F051 | P: índices reconhecidos; alguns pacotes oficiais já obtidos (NF-e, NF-e ABI, NFS-e Nacional e Via). |
+| 4 | Ajustes SINIEF | F005, F034 | P: índices oficiais reconhecidos. |
+| 4 | RTC, códigos de erro | F185, API oficial | P: OpenAPI e consulta de exemplo de código obtidas; lista integral a conferir. |
+| 4 | DeRE | F007, F008 | P: três PDFs v1.4.0 e XSD de produção obtidos. |
+| 4 | eSocial | F075 | P: 29 tabelas oficiais S-1.3 NT 08/2026 reconhecidas. |
+| 4 | EFD-Reinf | F079 | P: ZIP de tabelas de 15/01/2026 obtido. |
+| 4 | EFD ICMS/IPI por UF | F011 | P: índice oficial reconhecido; arquivos das 27 UFs a localizar. |
+| 4 | DCTFWeb (MIT) | F077 | P: PDFs de leiaute e esquema JSON obtidos. |
+| 4 | NF-e ABI (domínios) | F108, F014 | P: F108 indisponível, MOC Anexo I e XSD obtidos no portal oficial NF-e ABI SVRS. |
 | 4 | Tabelas menores da NF-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos) | F059, F082, F092–F094, F053, F107 | ✗ Portal NF-e |
 | 5 | MVA / ICMS-ST | F095, F096, F040, F042, F122 | P |
 | 5 | GNRE | F076 | P |
 | 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |
 | 5 | Simples Nacional (anexos) | F118, F019 | ✗ Planalto / DOU |
 | 5 | FCP por UF | F081, F159 | ✗ Portal NF-e / P |
+
+Os formatos, edições, endereços e medições preliminares do Grupo 4 estão no [reconhecimento inicial do Plano 4](fontes/reconhecimento-plano-4.md). As fontes reconhecidas ainda serão validadas após a extração nas tarefas correspondentes.
 
 ### Fontes candidatas fora do catálogo (decisão do usuário em `SPRINT_ATUAL.md`)
 

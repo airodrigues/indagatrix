@@ -189,7 +189,7 @@ Metas:
 - a primeira busca baixa menos de 300 KB;
 - o índice inteiro ocupa no máximo **2.000 arquivos**.
 
-**Orçamento de arquivos por versão:** no máximo 70 mil na primeira publicação. A conta é ~50 mil páginas, mais os sitemaps, a busca, os recursos e as imagens por seção. Assim sobra folga até o limite de 100 mil. O CI conta os arquivos e falha acima do orçamento.
+**Orçamento de arquivos por versão:** no máximo 90 mil na primeira publicação (decisão do usuário de 20/12/2026, na abertura do Plano 4, após o build de 69.094 arquivos do Plano 3). A margem ante o [limite de 100 mil arquivos do Workers Paid](https://developers.cloudflare.com/workers/platform/limits/#static-assets) é de 10 mil arquivos. O verificador conta todos os arquivos e falha acima do orçamento. As fichas permanecem estáticas.
 
 ### 5.7 Design [minha decisão; o layout das páginas passa por você]
 
@@ -285,16 +285,17 @@ O usuário aprovou a inclusão de cCredPres e Imposto Seletivo 2027 no Plano 2 e
 ### Grupo 4 — Documentos fiscais
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |
 |---|---|---|---|---|
-| Rejeições/cStat de NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, GTV-e, DC-e, NFS-e (Nacional), NFS-e Via | ~6.500 | Manuais de orientação e Notas Técnicas de cada documento (Portal NF-e, CT-e, MDF-e etc.), regras de validação | C | 2 |
-| Tags/campos XML (NF-e, NFS-e, RTC) | ~1.400 | Leiautes nos manuais e NTs | C | 2 |
+| Rejeições/cStat de NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, GTV-e, DC-e, NFS-e (Nacional), NFS-e Via, NF-e ABI | ~6.500 | Manuais de orientação e Notas Técnicas de cada documento (Portal NF-e, CT-e, MDF-e etc.), regras de validação | C | 2 |
+| Tags/campos XML de todos os DF-e, incluindo RTC | ~4.300 | Leiautes nos manuais, NTs e XSDs oficiais; escopo ampliado por decisão do usuário em 20/12/2026 | C | 2 |
 | DeRE (campos, codTrib, erros, eventos, tabelas) | 1.524 | Leiaute e tabelas oficiais da DeRE | C | 2 |
 | Erros da Calculadora de Tributos (RTC) | 50 | Documentação oficial da RTC | C | 2 |
 | eSocial (afastamento, categoria, desligamento, FPAS, rubrica) | 412 | Tabelas do leiaute do eSocial | C | 1–2 |
 | EFD-Reinf (natureza de rendimento) | 303 | Tabelas da EFD-Reinf | C | 1–2 |
 | EFD ICMS/IPI (tabela 5.1.1 por UF) | 27 | Tabelas de ajuste das UFs (Portal SPED) | C | 2 |
-| Ajustes SINIEF e NTs por documento (lista de atos) | ~769, **sem os textos explicativos** | CONFAZ, portais dos DF-e | C | 2 |
+| Índice transversal cStat | 764 destinos no inventário | Regras e mensagens oficiais de cada DF-e | C | 2 |
+| Ajustes SINIEF e NTs por documento (lista de atos) | Conforme as publicações oficiais | CONFAZ, portais dos DF-e | C | 2 |
 | DCTFWeb (MIT, leiaute) | 1 | Leiaute oficial da RFB | C | 2 |
-| NF-e ABI (domínios) | 252 | Leiaute oficial | C | 2 |
+| NF-e ABI (domínios) | Conforme o leiaute oficial | Leiaute oficial | C | 2 |
 
 ### Grupo 5 — Estaduais e arrecadação
 | Seção | Páginas | Fonte oficial | Sit. | Dific. |
@@ -322,7 +323,7 @@ O usuário juntou o inventário em `Fontes/` e `inventario/` na raiz do projeto.
 | **1. Fundação + Mercadorias** | Monorepo, núcleo de vigência, base SQLite, orquestrador, robô e publicação; design system Órbita; capa, busca, páginas gerais; todas as seções do Grupo 1; verificação de cobertura; prévia **privada** na Cloudflare | Você aprova o esboço da capa e da ficha NCM; prévia no ar com acesso restrito (Cloudflare Access) |
 | 2. Operações e tributação | Grupo 2 (inclui cCredPres e Imposto Seletivo 2027) | build e validação locais; prévia adiada até autorização |
 | 3. Serviços e atividades | Grupo 3 (ISS pela fonte oficial da NFS-e Nacional; planilha manual só para os municípios sem registro) | build e validação locais; prévia adiada até autorização |
-| 4. Documentos fiscais | Grupo 4 | prévia atualizada |
+| 4. Documentos fiscais | Grupo 4 (inclui tags XML de todos os DF-e) | build e validação locais; prévia adiada até autorização |
 | 5. Estaduais e arrecadação | Grupo 5 (inclui planilha manual de ICMS-ST) | prévia atualizada |
 | 6. Lançamento | Domínio `indagatrix.com.br`, termos e privacidade seus, orçamentos e cobertura verdes em tudo, abertura pública | consulta jurídica feita; cobertura sem ausentes não justificados |
 

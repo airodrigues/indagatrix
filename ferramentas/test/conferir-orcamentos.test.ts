@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync, truncateSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
-import { conferir, amostra } from '../conferir-orcamentos.ts';
+import { conferir, amostra, LIMITES } from '../conferir-orcamentos.ts';
 
 let dist: string;
 beforeEach(() => { dist = mkdtempSync(join(tmpdir(), 'orcamentos-')); });
@@ -13,6 +13,10 @@ function arquivo(nome: string, texto = '') {
   mkdirSync(join(caminho, '..'), { recursive: true });
   writeFileSync(caminho, texto, 'utf8');
 }
+
+test('usa os orçamentos aprovados para o Plano 4', () => {
+  expect(LIMITES).toEqual({ arquivos: 90_000, busca: 2_000, gzip: 60_000, nos: 1500 });
+});
 
 test('relata cada limite ultrapassado e sai com código 1', () => {
   arquivo('index.html', '<main>' + '<span>x</span>'.repeat(1500) + '</main>');
