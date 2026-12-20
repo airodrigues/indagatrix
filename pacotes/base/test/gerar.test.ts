@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
-import { cst, cclasstrib, lc214Relacao } from '@indagatrix/tabelas';
+import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -51,6 +51,57 @@ test('relaciona somente NCMs vigentes existentes e classificações da mesma red
       { chave: 'prefixo', ncm: '10062020', permissao: 'VEDADO' },
     ]);
     expect(db.prepare('SELECT count(*) n FROM lc214_relacao').get()?.n).toBe(6);
+  } finally { db.close(); }
+});
+
+test('relaciona NBS completos da LC 214 somente por identidade vigente e conserva variantes e condições', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-nbs-'));
+  escreverCsv(join(raiz, 'nbs.csv'), [...CAMPOS_CONTROLE, ...nbs.campos], [
+    { ...ctl('115021000'), codigo: '115021000', codigo_fonte: '1.1502.10.00', tipo_registro: 'servico' },
+    { ...ctl('11502'), codigo: '11502', codigo_fonte: '1.1502', tipo_registro: 'hierarquia' },
+    { ...ctl('115022000', { vigencia_fim: '2026-12-01' }), codigo: '115022000', codigo_fonte: '1.1502.20.00', tipo_registro: 'servico' },
+  ]);
+  escreverCsv(join(raiz, 'cclasstrib.csv'), [...CAMPOS_CONTROLE, ...cclasstrib.campos], [{ ...ctl('200043+2026-01-01'), codigo: '200043', inicio: '2026-01-01' }]);
+  const rel = (chave: string, codigo: string, extra = {}) => ({ ...ctl(chave), codigo, tipo_codigo: 'NBS', cclasstrib: '200043', inicio_classificacao: '2026-01-01', permissao: '', condicao: '', ...extra });
+  escreverCsv(join(raiz, 'lc214_relacao.csv'), [...CAMPOS_CONTROLE, ...lc214Relacao.campos], [
+    rel('completo', '115021000', { condicao: 'Condição oficial' }), rel('pontuado', '1.1502.10.00', { permissao: 'VEDADO' }), rel('prefixo', '11502'),
+    rel('ausente', '115029999'), rel('encerrado', '115022000'), rel('outra-redacao', '115021000', { inicio_classificacao: '2025-01-01' }), rel('ncm', '115021000', { tipo_codigo: 'NCM' }),
+  ]);
+  const saida = join(raiz, 'base.sqlite');
+  gerarBase({ dadosDir: raiz, saida, hoje: '2026-12-19', tabelas: [nbs, cclasstrib, lc214Relacao] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT chave,nbs,permissao,condicao FROM lc214_relacao_nbs_vigente ORDER BY chave').all()).toEqual([
+      { chave: 'completo', nbs: '115021000', permissao: '', condicao: 'Condição oficial' },
+      { chave: 'pontuado', nbs: '115021000', permissao: 'VEDADO', condicao: '' },
+    ]);
+    expect(db.prepare('SELECT count(*) n FROM lc214_relacao').get()?.n).toBe(7);
+  } finally { db.close(); }
+});
+
+test('mantém todas as correlações referenciais e resolve somente destinos vigentes existentes', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-correlacao-'));
+  escreverCsv(join(raiz, 'lc116.csv'), [...CAMPOS_CONTROLE, ...lc116.campos], [{ ...ctl('01.01'), codigo: '01.01' }]);
+  escreverCsv(join(raiz, 'ctribnac.csv'), [...CAMPOS_CONTROLE, ...ctribnac.campos], [{ ...ctl('990101'), codigo: '990101' }]);
+  escreverCsv(join(raiz, 'nbs.csv'), [...CAMPOS_CONTROLE, ...nbs.campos], [{ ...ctl('115021000'), codigo: '115021000', tipo_registro: 'servico' }]);
+  escreverCsv(join(raiz, 'cindop.csv'), [...CAMPOS_CONTROLE, ...cindop.campos], [{ ...ctl('050101'), codigo: '050101' }]);
+  escreverCsv(join(raiz, 'cclasstrib.csv'), [...CAMPOS_CONTROLE, ...cclasstrib.campos], [{ ...ctl('000001'), codigo: '000001', ind_nfse: 'nao' }]);
+  escreverCsv(join(raiz, 'nfse_correlacao.csv'), [...CAMPOS_CONTROLE, ...nfseCorrelacao.campos], [
+    { ...ctl('legal-1'), lc116_codigo: '01.01', nbs: '115021000', cindop: '050101', cclasstrib: '000001' },
+    { ...ctl('legal-2'), lc116_codigo: '01.01', nbs: '115021000', cindop: '050101', cclasstrib: '200043' },
+    { ...ctl('tecnico'), ctribnac_codigo: '990101' },
+    { ...ctl('ausente'), ctribnac_codigo: '990501', nbs: '110031000', cindop: '100999', cclasstrib: '200999' },
+  ]);
+  const saida = join(raiz, 'base.sqlite');
+  gerarBase({ dadosDir: raiz, saida, hoje: '2026-12-19', tabelas: [lc116, ctribnac, nbs, cindop, cclasstrib, nfseCorrelacao] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT chave,lc116_destino,ctribnac_destino,nbs_destino,cindop_destino,cclasstrib_destino FROM nfse_correlacao_destinos_vigentes ORDER BY chave').all()).toEqual([
+      { chave: 'ausente', lc116_destino: '', ctribnac_destino: '', nbs_destino: '', cindop_destino: '', cclasstrib_destino: '' },
+      { chave: 'legal-1', lc116_destino: '01.01', ctribnac_destino: '', nbs_destino: '115021000', cindop_destino: '050101', cclasstrib_destino: '000001' },
+      { chave: 'legal-2', lc116_destino: '01.01', ctribnac_destino: '', nbs_destino: '115021000', cindop_destino: '050101', cclasstrib_destino: '' },
+      { chave: 'tecnico', lc116_destino: '', ctribnac_destino: '990101', nbs_destino: '', cindop_destino: '', cclasstrib_destino: '' },
+    ]);
   } finally { db.close(); }
 });
 

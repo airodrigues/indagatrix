@@ -50,6 +50,27 @@ export function gerarBase(o: OpcoesBase): void {
         JOIN ncm_vigente n ON length(n.codigo) = 8 AND n.codigo LIKE r.codigo || '%'
         WHERE r.tipo_codigo = 'NCM'`);
     }
+    if (['lc214_relacao', 'cclasstrib', 'nbs'].every((t) => vistas.has(t))) {
+      // A NBS deve corresponder à identidade completa publicada, inclusive a forma pontuada.
+      db.exec(`CREATE VIEW lc214_relacao_nbs_vigente AS
+        SELECT r.*, n.codigo AS nbs
+        FROM lc214_relacao_vigente r
+        JOIN cclasstrib_vigente c ON c.codigo = r.cclasstrib AND c.inicio = r.inicio_classificacao
+        JOIN nbs_vigente n ON n.tipo_registro = 'servico' AND length(n.codigo) = 9
+          AND (r.codigo = n.codigo OR r.codigo = n.codigo_fonte)
+        WHERE r.tipo_codigo = 'NBS'`);
+    }
+    if (['nfse_correlacao', 'lc116', 'ctribnac', 'nbs', 'cindop', 'cclasstrib'].every(t => vistas.has(t))) {
+      // A existência de um destino permite a referência documental, sem deduzir aplicabilidade.
+      db.exec(`CREATE VIEW nfse_correlacao_destinos_vigentes AS
+        SELECT r.*,
+          CASE WHEN r.lc116_codigo <> '' AND EXISTS (SELECT 1 FROM lc116_vigente l WHERE l.codigo = r.lc116_codigo) THEN r.lc116_codigo ELSE '' END AS lc116_destino,
+          CASE WHEN r.ctribnac_codigo <> '' AND EXISTS (SELECT 1 FROM ctribnac_vigente t WHERE t.codigo = r.ctribnac_codigo) THEN r.ctribnac_codigo ELSE '' END AS ctribnac_destino,
+          CASE WHEN r.nbs <> '' AND EXISTS (SELECT 1 FROM nbs_vigente n WHERE n.codigo = r.nbs AND n.tipo_registro = 'servico') THEN r.nbs ELSE '' END AS nbs_destino,
+          CASE WHEN r.cindop <> '' AND EXISTS (SELECT 1 FROM cindop_vigente i WHERE i.codigo = r.cindop) THEN r.cindop ELSE '' END AS cindop_destino,
+          CASE WHEN r.cclasstrib <> '' AND EXISTS (SELECT 1 FROM cclasstrib_vigente c WHERE c.codigo = r.cclasstrib) THEN r.cclasstrib ELSE '' END AS cclasstrib_destino
+        FROM nfse_correlacao_vigente r`);
+    }
     if (vistas.has('is_ncm')) db.exec('CREATE INDEX is_ncm_codigo ON is_ncm (ncm)');
 
     const dirAt = join(o.dadosDir, '_atualizacoes');

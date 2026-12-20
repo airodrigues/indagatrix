@@ -58,6 +58,8 @@ As condições, exceções, observações e descrições são mantidas como publ
 
 ## Vínculo à base e validação
 
+Na Tarefa 5 do Plano 3, `lc214_relacao_nbs_vigente` passou a resolver 241 das 277 relações NBS com 178 códigos completos vigentes e a mesma redação da cClassTrib. As 36 relações restantes referenciam doze códigos ausentes da nomenclatura oficial NBS 2.0 importada. Os registros e os campos de condições, permissões, exceções e observações da SVRS permanecem preservados. A visão NCM continua com as 4.160 correspondências anteriores. Ver [ficha de correlação](nfse-correlacao.md).
+
 `lc214_relacao_ncm_vigente` cruza as relações vigentes apenas com a redação vigente de cClassTrib e os NCMs completos vigentes existentes, aceitando prefixos NCM oficialmente informados. O resultado mantém a permissão/vedação e as condições. A ficha deverá apresentar o contexto e o dispositivo legal aplicável, pois a relação técnica pode ser parcial ou condicional.
 
 Em 19/12/2026 há 4.449 relações vigentes, 35 classificações distintas, zero relações órfãs da classificação e 4.160 correspondências NCM na visão. As 12 relações NCM restantes citam cinco códigos ausentes inclusive na base histórica (`02071400`, `07129010`, `28273998`, `30024993`, `90219089`). Eles permanecem em texto, pendentes da conferência de cobertura. Os 277 registros NBS ficam em seu domínio próprio.

@@ -12,6 +12,8 @@ Só aprendizados reutilizáveis. Formato: **problema** · causa raiz · correç�
 
 ## Deste projeto
 
+- **Identidades técnicas e indicadores divergentes na correlação NFS-e** (19/12/2026) · O Anexo VIII oferece uma correlação inicial e utiliza identidades técnicas com seis dígitos, algumas ausentes do cadastro nacional, além de combinações com indicadores NFS-e divergentes entre os catálogos. Preservar as associações textuais e a origem, resolver links apenas quando o destino oficial existir e conservar as condições e permissões da fonte correspondente. Ver `fontes/nfse-correlacao.md`.
+
 - **Identidade nacional da NFS-e perde zero inicial em números do Excel** (19/12/2026) · O Anexo B usa código numérico com formato de seis dígitos e inclui cabeçalhos com célula de código vazia. Recuperar zeros pela largura publicada e confrontar a concatenação de item, subitem e desdobro; os cabeçalhos com desdobro zero ficam em tabela própria. Conferir também os slugs de cinco dígitos e os códigos de alíquota de nove dígitos pela identidade oficial. Ver `fontes/nfse-ctribnac.md`.
 
 - **Zeros finais da NBS representam ausência de desdobramento** (19/12/2026) · A posição sem desdobramento recebe zeros até nove dígitos, e o cabeçalho da NEBS pode abreviá-los. A primeira extração exigiu uma posição intermediária inexistente. Determinar o nível pelo último dígito significativo após a posição, conferir o pai no nível anterior publicado e mapear a nota abreviada somente para a identidade exata ou o código completo oficial correspondente. Separar o tipo de registro do nível efetivo. Ver `fontes/mdic-nbs.md`.

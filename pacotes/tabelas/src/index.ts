@@ -400,10 +400,30 @@ export const nebs = definir({
   formas: { escopo: z.enum(['codigo', 'secao', 'geral']), pagina_inicio: digitos(1, 4), pagina_fim: digitos(1, 4) },
 });
 
+const seisOpcional = z.union([digitos(6, 6), z.literal('')]);
+/** Relações referenciais do Anexo VIII, inclusive variantes e destinos ausentes. */
+export const nfseCorrelacao = definir({
+  nome: 'nfse_correlacao',
+  campos: ['item_fonte', 'tipo_item', 'lc116_codigo', 'ctribnac_codigo', 'descricao_item', 'nbs_fonte', 'nbs', 'descricao_nbs',
+    'atividade_sn_fonte', 'atividade_sn', 'descricao_atividade_sn', 'cindop_fonte', 'cindop', 'local_incidencia_ibs',
+    'cclasstrib_fonte', 'cclasstrib', 'nome_cclasstrib', 'variante', 'linhas_fonte', 'versao_fonte', 'data_fonte', 'url_fonte'] as const,
+  chave: (r) => `${r.item_fonte}+${r.nbs}+${r.cindop}+${r.cclasstrib}+${r.variante}`,
+  formas: { tipo_item: z.enum(['lc116', 'tecnico']), lc116_codigo: z.string().regex(/^(?:\d{2}\.\d{2})?$/), ctribnac_codigo: seisOpcional,
+    nbs: z.string().regex(/^(?:\d{9})?$/), cindop: seisOpcional, cclasstrib: seisOpcional,
+    atividade_sn: z.string().regex(/^(?:\d{2})?$/), variante: z.string().regex(/^[0-9a-f]{64}$/) },
+});
+
+export const nfseCorrelacaoRegra = definir({
+  nome: 'nfse_correlacao_regra',
+  campos: ['onerosa', 'adquirente_exterior', 'cindop', 'cindop_fonte', 'celula_fonte', 'titulo', 'versao_fonte', 'data_fonte', 'url_fonte'] as const,
+  chave: (r) => `${r.onerosa}+${r.adquirente_exterior}+${r.cindop}`,
+  formas: { onerosa: z.enum(['sim', 'nao']), adquirente_exterior: z.enum(['sim', 'nao']), cindop: digitos(6, 6), celula_fonte: z.string().regex(/^[BCEF]\d+$/) },
+});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra,
 ];

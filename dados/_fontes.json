@@ -317,6 +317,18 @@
     "ultimo_hash": "95f30a44ee94adeea57fb92f3a0337b1e62fdc106f393e73894087889be9e5aa",
     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc"
   },
+  "nfse-correlacao": {
+    "formato": "xlsx",
+    "id": "nfse-correlacao",
+    "nome": "Correlação de serviços — Anexo VIII da NFS-e RTC",
+    "orgao": "SE/CGNFS-e",
+    "registros": 1621,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "12cc80bc92687856b47e961b98cdbaa3f8cae568c099b3ef71994e73482ac7d0",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc"
+  },
   "nfse-ctribnac": {
     "formato": "xlsx",
     "id": "nfse-ctribnac",
