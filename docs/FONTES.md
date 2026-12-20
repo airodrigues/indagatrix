@@ -42,6 +42,9 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | manual-servico-municipal-<IBGE> | servico_municipal | V (3.176 registros de SP, RJ, BH e Salvador) | qualquer | [ficha serviços municipais](fontes/servicos-municipais.md) |
 | manual-servico-municipal-relacao-<IBGE> | servico_municipal_relacao | V (8.706 relações BH e 779 Salvador); modelos para relações pendentes | qualquer | [ficha serviços municipais](fontes/servicos-municipais.md) |
 | ibge-cnae | cnae | V (cinco endpoints, 2.398 códigos, CNAE 2.0/Subclasses 2.3) | qualquer | [ficha CNAE](fontes/ibge-cnae.md) |
+| camara-rat | cnae_rat | V (Anexo V consolidado, 1.332 subclasses vigentes) | qualquer | [ficha RAT e NR-04](fontes/cnae-rat-risco.md) |
+| manual-cnae-rat-2010 | cnae_rat | V (Anexo V, Decreto 6.957/2009, 1.301 redações encerradas) | qualquer | [ficha RAT e NR-04](fontes/cnae-rat-risco.md) |
+| manual-cnae-nr04 | cnae_grau_risco | V (NR-04, 673 classes e GRs) | qualquer | [ficha RAT e NR-04](fontes/cnae-rat-risco.md) |
 
 Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
@@ -95,7 +98,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | CNAE | F044, API IBGE de CNAE | V: CNAE 2.0 e Subclasses 2.3, 2.398 códigos dos cinco níveis confirmados na publicação oficial; F044 substituído pela API. Ver [ficha](fontes/ibge-cnae.md). |
 | 3 | CBO | F195 | V no reconhecimento: seis CSVs oficiais, 2.694 ocupações e 7.778 linhas de sinônimos |
 | 3 | Natureza jurídica | F198 | ✗ CONCLA (403) |
-| 3 | RAT / grau de risco | F199 | ✗ Planalto |
+| 3 | RAT / grau de risco | F199, Câmara e MTE | V: Anexo V (1.332 vigentes e 1.301 históricos) e NR-04 (673 classes), validados em 20/12/2026. Ver [ficha](fontes/cnae-rat-risco.md). |
 | 4 | Rejeições e regras de validação | F106 (NF-e, HTML do MOC de 1,2 MB), F054, F066, F069, F088, F098, F100, F103, F109, F110, F113, F170 | P |
 | 4 | NTs, leiautes e XSD dos DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123 | P |
 | 4 | Ajustes SINIEF | F005, F034 | P |

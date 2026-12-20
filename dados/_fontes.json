@@ -47,6 +47,18 @@
     "ultimo_hash": "dc87a43e7a4c293bc3c47817754286438db33a7c42472eb0400258e7707a2bde",
     "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
   },
+  "camara-rat": {
+    "formato": "html",
+    "id": "camara-rat",
+    "nome": "RAT — Anexo V do Decreto nº 3.048/1999 consolidado",
+    "orgao": "Presidência da República / Câmara dos Deputados",
+    "registros": 1332,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "05ac349e3c3b408c2d66bf2c34789f880e02147d82f5c9916565d7348f2af042",
+    "url": "https://www2.camara.leg.br/legin/fed/decret/1999/decreto-3048-6-maio-1999-368532-normaatualizada-pe.html"
+  },
   "camex-tec": {
     "formato": "xlsx",
     "id": "camex-tec",
@@ -216,6 +228,30 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "3a848eb76fa05fdd9d01204765d1394e7447c5b5416adea5a833a12716bd9f2f",
     "url": "dados/manuais/cbenef-sc.xlsx"
+  },
+  "manual-cnae-nr04": {
+    "formato": "xlsx",
+    "id": "manual-cnae-nr04",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 673,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "55221bd78cabac03c3370446b4c037bb511c8a1887f5ebfb8896a2fc46da81c8",
+    "url": "dados/manuais/cnae-nr04.xlsx"
+  },
+  "manual-cnae-rat-2010": {
+    "formato": "xlsx",
+    "id": "manual-cnae-rat-2010",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 1301,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "4d654f1c99a78dca87f244a1db4c1a3e3ee0cdfde35dc57996a0382ca5650e6a",
+    "url": "dados/manuais/cnae-rat-2010.xlsx"
   },
   "manual-issqn_manual": {
     "formato": "xlsx",

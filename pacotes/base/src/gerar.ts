@@ -136,6 +136,19 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('servico_municipal_relacao')) {
       db.exec('CREATE INDEX servico_municipal_relacao_codigo ON servico_municipal_relacao (codigo_ibge, tabela, codigo)');
     }
+    if (['cnae', 'cnae_rat', 'cnae_grau_risco'].every(t => vistas.has(t))) {
+      db.exec(`CREATE VIEW cnae_riscos_vigentes AS
+        SELECT c.codigo, c.nivel, c.pai,
+          coalesce(r.codigo, '') AS rat_codigo, coalesce(r.aliquota, '') AS rat_aliquota,
+          coalesce(r.inicio, '') AS rat_inicio, coalesce(r.url_fonte, '') AS rat_url_fonte, coalesce(r.url_ato, '') AS rat_url_ato,
+          coalesce(g.codigo, '') AS nr04_codigo, coalesce(g.grau_risco, '') AS nr04_grau,
+          coalesce(g.inicio, '') AS nr04_inicio, coalesce(g.url_fonte, '') AS nr04_url_fonte, coalesce(g.url_ato, '') AS nr04_url_ato
+        FROM cnae_vigente c
+        LEFT JOIN cnae_rat_vigente r ON c.nivel = 'subclasse' AND r.codigo = c.codigo
+        LEFT JOIN cnae_vigente p ON c.nivel = 'subclasse' AND p.nivel = 'classe' AND p.codigo = c.pai
+        LEFT JOIN cnae_grau_risco_vigente g ON g.codigo = CASE WHEN c.nivel = 'classe' THEN c.codigo ELSE p.codigo END
+        WHERE c.nivel IN ('classe', 'subclasse');`);
+    }
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

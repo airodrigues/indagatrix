@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
-import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal } from '@indagatrix/tabelas';
+import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, cnae, cnaeRat, cnaeGrauRisco } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -174,6 +174,40 @@ test('preserva códigos municipais encerrados sem data declarada no histórico, 
   try {
     expect(db.prepare('SELECT codigo FROM servico_municipal_vigente').all()).toEqual([{ codigo: '01.01.01' }]);
     expect(db.prepare('SELECT count(*) n FROM servico_municipal').get()?.n).toBe(2);
+  } finally { db.close(); }
+});
+
+test('RAT usa a subclasse exata e a NR-04 usa a classe publicada, sem preencher ausências ou aplicar versão encerrada', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-cnae-riscos-'));
+  escreverCsv(join(raiz, 'cnae.csv'), [...CAMPOS_CONTROLE, ...cnae.campos], [
+    { ...ctl('022'), codigo: '022', nivel: 'grupo', pai: '02' },
+    { ...ctl('02209'), codigo: '02209', nivel: 'classe', pai: '022' },
+    { ...ctl('0220901'), codigo: '0220901', nivel: 'subclasse', pai: '02209' },
+    { ...ctl('0220902'), codigo: '0220902', nivel: 'subclasse', pai: '02209' },
+    { ...ctl('0111301'), codigo: '0111301', nivel: 'subclasse', pai: '01113' },
+  ]);
+  escreverCsv(join(raiz, 'cnae-rat-2010.csv'), [...CAMPOS_CONTROLE, ...cnaeRat.campos], [
+    { ...ctl('0220901+2010-01-01', { vigencia_inicio: '2010-01-01', vigencia_fim: '2020-06-30' }), codigo: '0220901', aliquota: '2', inicio: '2010-01-01', fim: '2020-06-30' },
+  ]);
+  escreverCsv(join(raiz, 'cnae-rat.csv'), [...CAMPOS_CONTROLE, ...cnaeRat.campos], [
+    { ...ctl('0220901+2020-07-01', { vigencia_inicio: '2020-07-01' }), codigo: '0220901', aliquota: '3', inicio: '2020-07-01' },
+    { ...ctl('0111301+2020-07-01', { vigencia_inicio: '2020-07-01' }), codigo: '0111301', aliquota: '1', inicio: '2020-07-01' },
+  ]);
+  escreverCsv(join(raiz, 'cnae_grau_risco.csv'), [...CAMPOS_CONTROLE, ...cnaeGrauRisco.campos], [
+    { ...ctl('02209+2022-11-09', { vigencia_inicio: '2022-11-09' }), codigo: '02209', grau_risco: '4', inicio: '2022-11-09' },
+    { ...ctl('01113+2022-11-09', { vigencia_inicio: '2022-11-09' }), codigo: '01113', grau_risco: '3', inicio: '2022-11-09' },
+  ]);
+  const saida = join(raiz, 'base.sqlite');
+  gerarBase({ dadosDir: raiz, saida, hoje: '2026-12-19', tabelas: [cnae, cnaeRat, cnaeGrauRisco] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT codigo, rat_aliquota, nr04_codigo, nr04_grau FROM cnae_riscos_vigentes ORDER BY codigo').all()).toEqual([
+      { codigo: '0111301', rat_aliquota: '1', nr04_codigo: '', nr04_grau: '' },
+      { codigo: '02209', rat_aliquota: '', nr04_codigo: '02209', nr04_grau: '4' },
+      { codigo: '0220901', rat_aliquota: '3', nr04_codigo: '02209', nr04_grau: '4' },
+      { codigo: '0220902', rat_aliquota: '', nr04_codigo: '02209', nr04_grau: '4' },
+    ]);
+    expect(db.prepare('SELECT count(*) n FROM cnae_rat WHERE codigo = ?').get('0220901')?.n).toBe(2);
   } finally { db.close(); }
 });
 

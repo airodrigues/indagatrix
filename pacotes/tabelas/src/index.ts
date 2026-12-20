@@ -517,10 +517,28 @@ export const cnae = { ...definir({
   },
 }), preservarVigenciaDeclarada: true };
 
+const camposRisco = ['codigo', 'codigo_fonte', 'descricao', 'inicio', 'fim', 'versao_fonte', 'url_fonte', 'url_ato'] as const;
+const formasRisco = { descricao: z.string().min(1), inicio: z.iso.date(), fim: z.union([z.iso.date(), z.literal('')]), url_fonte: z.url(), url_ato: z.url() };
+
+/** Anexo V do RPS: alíquota percentual publicada por subclasse. */
+export const cnaeRat = {
+  ...definir({ nome: 'cnae_rat', campos: [...camposRisco, 'aliquota'] as const,
+    chave: r => `${r.codigo}+${r.inicio}`, formas: { ...formasRisco, codigo: digitos(7, 7), codigo_fonte: z.string().regex(/^\d{4}-\d\/\d{2}$/), versao_fonte: z.enum(['2.0', '2.3']), aliquota: z.enum(['1', '2', '3']) } }),
+  arquivo: (r: { inicio: string }) => r.inicio === '2010-01-01' ? 'cnae-rat-2010.csv' : 'cnae-rat.csv',
+  arquivos: ['cnae-rat.csv', 'cnae-rat-2010.csv'], preservarVigenciaDeclarada: true,
+};
+
+/** Anexo I da NR-04: grau de risco publicado por classe. */
+export const cnaeGrauRisco = {
+  ...definir({ nome: 'cnae_grau_risco', campos: [...camposRisco, 'grau_risco'] as const,
+    chave: r => `${r.codigo}+${r.inicio}`, formas: { ...formasRisco, codigo: digitos(5, 5), codigo_fonte: z.string().regex(/^\d{2}\.\d{2}-\d$/), versao_fonte: z.literal('2.0'), grau_risco: z.enum(['1', '2', '3', '4']) } }),
+  preservarVigenciaDeclarada: true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco,
 ];
