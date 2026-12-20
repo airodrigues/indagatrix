@@ -2,7 +2,7 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
-**Etapa atual:** Plano 3 (Serviços e atividades), desenvolvimento e validação no PC local. Os Planos 1 e 2 estão fechados localmente; as suas 1.158 ausências de cobertura continuam pendentes. Consulte as sprints arquivadas e o relatório `saida/cobertura.md` para as pendências anteriores.
+**Etapa atual:** Plano 3 (Serviços e atividades), desenvolvimento e validação no PC ou no Codex Cloud autorizado pelo usuário. Os Planos 1 e 2 estão fechados localmente; as suas 1.158 ausências de cobertura continuam pendentes. Consulte as sprints arquivadas e, no PC, o relatório `saida/cobertura.md` para as pendências anteriores.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|

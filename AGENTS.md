@@ -31,7 +31,7 @@ O Indagatrix é um portal público de consulta fiscal com uma página por códig
 6. **Ponto de controle do Plano 1 (Tarefa 9):** os esboços da capa e da ficha NCM foram aprovados em 19/12/2026. Preserve o design aprovado.
 7. **`Fontes/` e `inventario/` são locais e nunca entram no git.** São o inventário do usuário: endereços oficiais e cópias baixadas. Os textos descritivos ali vêm do cadastro do site original. Use só os endereços e os arquivos oficiais, nunca as descrições. O mapa de uso está em `docs/FONTES.md`.
 8. **Segredos** (tokens Cloudflare, chaves R2) nunca entram em arquivo versionado, documentação, log ou mensagem de commit.
-9. **Etapa local (decisão do usuário em 19/12/2026):** desenvolvimento, testes e commits do plano são feitos no PC. GitHub Actions permanece desativado e a publicação Cloudflare fica adiada até autorização explícita do usuário. Não dispare workflows remotos nem habilite endereços do Worker nesta etapa.
+9. **Etapa de desenvolvimento (decisões do usuário em 19/12/2026):** desenvolvimento, testes e commits do plano podem ser feitos no PC ou no Codex Cloud, autorizado após a Tarefa 6 do Plano 3. GitHub Actions permanece desativado e a publicação Cloudflare fica adiada até autorização explícita do usuário. Não dispare workflows remotos nem habilite endereços do Worker nesta etapa. A cobertura contra o inventário privado permanece no PC.
 
 ## 4. Como trabalhar
 
@@ -59,7 +59,7 @@ O Indagatrix é um portal público de consulta fiscal com uma página por códig
   O teste é este: outra sessão precisa conseguir retomar só pelo repositório e pela documentação.
 - **Ao fim de um assunto**, sugira ao usuário abrir uma sessão nova para o próximo.
 
-## 5. Ambiente (Windows)
+## 5. Ambiente (Windows no PC, Linux no Codex Cloud)
 
 - Node 26 LTS e pnpm 12. Comandos: `pnpm install`, `pnpm test`, `pnpm verificar`, `pnpm importar [--fonte id] [--forcar] [--local]`, `pnpm base`, `pnpm site:dev`, `pnpm site:build`, `pnpm cobertura`, `pnpm orcamentos`, `pnpm modelos`.
 - **Encoding:** todo arquivo de texto em UTF-8 sem BOM, com fim de linha LF. Leia e grave bytes com codificação explícita no Node. Nunca use PowerShell para converter ou gravar texto (`Set-Content`, `Out-File`, `Invoke-WebRequest` + `WriteAllText`), porque isso corrompe acentos.

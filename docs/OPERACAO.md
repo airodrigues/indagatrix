@@ -2,7 +2,7 @@
 
 O fluxo (robô diário, PR, merge e publicação, build diário de vigência) está na spec, seção 5.4, e no plano, Tarefa 16. Este arquivo guarda os **passos operacionais** e o **estado da infraestrutura**. Nunca registre valores de segredos aqui.
 
-**Decisão do usuário (19/12/2026):** desenvolvimento e testes inteiramente no PC até nova autorização de publicação. GitHub Actions foi desativado no repositório e o CI que ainda rodava foi cancelado. O Worker mantém os endereços desativados. Os passos de ativação abaixo ficam reservados à etapa de publicação.
+**Decisões do usuário (19/12/2026):** desenvolvimento e testes no PC até a Tarefa 6 do Plano 3; a partir desse marco, o usuário autorizou a sincronização com o GitHub e o desenvolvimento e testes no Codex Cloud. GitHub Actions foi desativado no repositório e o CI que ainda rodava foi cancelado. O Worker mantém os endereços desativados. Os passos de ativação abaixo ficam reservados à etapa de publicação.
 
 ## Estado da infraestrutura
 
@@ -31,6 +31,13 @@ Na raiz do repositório, com Node e pnpm do projeto:
 - `pnpm site:dev` serve o site no próprio PC para navegar e desenvolver.
 - `pnpm test`, `pnpm verificar` e `pnpm --filter @indagatrix/site e2e` verificam a implementação.
 - `pnpm site:build`, `pnpm orcamentos` e `pnpm cobertura` conferem a versão estática. A cobertura pode falhar pelas ausências ainda pendentes de aprovação.
+
+## Retomada no Codex Cloud
+
+- Repositório privado `airodrigues/indagatrix`, branch de trabalho `plano-3`. Escolha essa branch para continuar a Tarefa 7 do Plano 3.
+- Ambiente Linux, Node 26 e `pnpm@12.18.0` (conforme `package.json`). Instale com `pnpm install --frozen-lockfile`; execute `pnpm test` e `pnpm verificar` no ambiente de desenvolvimento.
+- `Fontes/`, `inventario/`, `.brutos/` e `saida/` são locais e não serão transferidos pelo Git. Obtenha os arquivos oficiais necessários pelos endereços versionados nas fichas de fontes e confira os hashes disponíveis. Preserve as 1.158 ausências anteriores; a cobertura real contra o inventário privado só pode ser conferida no PC.
+- GitHub Actions permanece desativado. O ambiente não precisa de credenciais Cloudflare ou R2 para o desenvolvimento. A publicação permanece adiada.
 
 ## Rotina futura do usuário
 

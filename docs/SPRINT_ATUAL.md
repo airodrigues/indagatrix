@@ -1,10 +1,10 @@
 # Sprint atual — Plano 3: Serviços e atividades
 
-**Branch:** `plano-3` · **Ambiente:** PC local.
+**Branch:** `plano-3` · **Ambiente:** PC até a Tarefa 6; retomada autorizada no Codex Cloud.
 
 **Plano:** [tarefas 1 a 15](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
-O escopo inclui LC 116, NBS, cTribNac, correlações oficiais com cIndOp/cClassTrib, municípios e adesão, alíquotas ISSQN (com modelo manual de reserva), códigos municipais e CTISS, CNAE, RAT/grau de risco, CBO e natureza jurídica. Todo desenvolvimento, coleta, teste, build e commit ocorre no PC. CI remota e publicação Cloudflare seguem adiadas.
+O escopo inclui LC 116, NBS, cTribNac, correlações oficiais com cIndOp/cClassTrib, municípios e adesão, alíquotas ISSQN (com modelo manual de reserva), códigos municipais e CTISS, CNAE, RAT/grau de risco, CBO e natureza jurídica. O trabalho ocorreu no PC até a Tarefa 6; o usuário autorizou a continuidade do desenvolvimento no Codex Cloud. CI no GitHub e publicação Cloudflare seguem adiadas.
 
 Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas decisões estão preservados, respectivamente nos commits locais `8a9f9f2` e `0fe5a5b`.
 
@@ -32,6 +32,8 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 
 Tarefa 7 — ISSQN nacional, vigência e modelo de reserva. Importar a extração nacional de 03/09/2026 por UF, preservando registros históricos, inconsistências, conflitos e lacunas, seguindo o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
+A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no-codex-cloud). Baixe a [extração oficial](https://www.gov.br/nfse/pt-br/biblioteca/aliquotas/aliquotas-municipios-20260903-extr1.zip/@@download/file) e confronte o SHA-256 `1519370b7c31ad9814a17875d6ead90f4e5c400217ac0f59e1a7276b6de24a56` registrado no reconhecimento. A cobertura que exige o inventário privado permanece pendente de conferência no PC.
+
 ## Pendências preservadas dos planos anteriores
 
 - Cobertura do Plano 1: 496 ausências (42 antidumping, 191 LESSIN, 212 DIRBI, 44 TIPI e 7 TEC). Permanecem também as pendências de fontes, registros Anvisa, seção III e canal de contato enumeradas no [Plano 1](SPRINT_PLANO_1.md).
@@ -52,6 +54,12 @@ Tarefa 7 — ISSQN nacional, vigência e modelo de reserva. Importar a extraçã
 - As diferenças deste reconhecimento preliminar não entram ainda no relatório global. A Tarefa 14 apurará cobertura contra dados oficiais e fichas efetivamente geradas.
 
 ## Registro de sessões
+
+### 19/12/2026 — Codex — Sincronização e retomada na nuvem
+
+- Autorizada pelo usuário a integração do trabalho até a Tarefa 6 do Plano 3 na `main`, o envio ao GitHub e a configuração do Codex Cloud para retomar na `plano-3`. As revisões de `plano-1` e `plano-2` são ancestrais de `plano-3`; a integração é por avanço direto do histórico.
+- Repetidos no PC `pnpm test` → 40 arquivos/161 testes, exit 0; `pnpm verificar` → exit 0; `git diff --check` → exit 0. GitHub Actions conferido pela API como desativado. Nenhuma publicação Cloudflare. As 1.158 ausências anteriores continuam pendentes; os arquivos do inventário e relatórios locais permanecem no PC.
+- Atualizados `AGENTS.md`, `INDEX.md`, `OPERACAO.md` e esta sprint com a autorização e as condições de retomada. Próximo passo: Tarefa 7.
 
 ### 19/12/2026 — Codex — Tarefa 1
 
