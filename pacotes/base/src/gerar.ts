@@ -165,6 +165,11 @@ export function gerarBase(o: OpcoesBase): void {
       SELECT x.chave AS chave_xsd, x.evento, c.* FROM nfe_campo_xml_vigente x
       JOIN nfe_cronograma_vigente c ON c.tipo='evento' AND c.codigo=x.evento WHERE x.evento<>''`);
     if (vistas.has('nfe_dominio')) db.exec('CREATE INDEX nfe_dominio_codigo ON nfe_dominio (tabela,codigo,subcodigo)');
+    if (vistas.has('cte_regra')) db.exec('CREATE INDEX cte_regra_cstat ON cte_regra (cstat,modelos); CREATE INDEX cte_regra_evento ON cte_regra (evento)');
+    if (vistas.has('cte_mensagem')) db.exec('CREATE INDEX cte_mensagem_cstat ON cte_mensagem (cstat,modelos)');
+    if (vistas.has('cte_campo_xml')) db.exec('CREATE INDEX cte_campo_xml_tag ON cte_campo_xml (tag,modelos); CREATE INDEX cte_campo_xml_evento ON cte_campo_xml (evento)');
+    if (vistas.has('cte_campo_leiaute')) db.exec('CREATE INDEX cte_campo_leiaute_campo ON cte_campo_leiaute (campo,modelos)');
+    if (vistas.has('cte_evento')) db.exec('CREATE INDEX cte_evento_codigo ON cte_evento (evento)');
     if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
       SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d
       LEFT JOIN municipio_vigente m ON m.codigo_ibge=d.codigo WHERE d.tabela='cmun'`);

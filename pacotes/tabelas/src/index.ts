@@ -625,10 +625,43 @@ export const nfeDominio = { ...definir({ nome: 'nfe_dominio',
 }), arquivo: (r: { tabela?: string }) => `nfe_dominio-${z.enum(dominiosNfe).parse(r.tabela)}.csv`,
   arquivos: dominiosNfe.map(t => `nfe_dominio-${t}.csv`), preservarVigenciaDeclarada: true };
 
+const origemCte = ['edicao_fonte','pagina','secao','linha_fonte','modelos','modelo_fonte','evento','situacao_documental','url_fonte'] as const;
+const formasCte = { pagina:z.string().min(1), secao:z.string().min(1), linha_fonte:z.string().min(1),
+  modelos:z.string().regex(/^(?:57|64|67|57\/64|57\/67|64\/67|57\/64\/67)?$/),
+  cstat:z.union([codigoCstat,z.literal('')]), evento:z.string().regex(/^\d{0,6}$/),
+  situacao_documental:z.enum(['publicada','tachada','parcialmente-tachada','revogada']), url_fonte:z.url() };
+const chaveCte = (r: { pagina:string; secao:string; linha_fonte:string }) => JSON.stringify([r.pagina,r.secao,r.linha_fonte]);
+
+export const cteRegra = definir({ nome:'cte_regra',
+  campos:[...origemCte,'codigo_regra','regra','aplicacao','cstat','efeito','mensagem','contexto','trechos_tachados'] as const,
+  chave:chaveCte, formas:{...formasCte,regra:z.string().min(1)} });
+export const cteMensagem = definir({ nome:'cte_mensagem',
+  campos:[...origemCte,'cstat','tipo','mensagem','codigo_regra'] as const,
+  chave:r=>JSON.stringify([chaveCte(r),r.cstat]), formas:{...formasCte,cstat:codigoCstat,mensagem:z.string().min(1),tipo:z.enum(['regra','resultado','motivo'])} });
+export const cteEvento = definir({ nome:'cte_evento',
+  campos:[...origemCte,'titulo','schema_fonte','autor','meio','local_evento','exige_documento','contexto'] as const,
+  chave:chaveCte, formas:{...formasCte,evento:digitos(6,6),titulo:z.string().min(1)} });
+export const cteCampoLeiaute = definir({ nome:'cte_campo_leiaute',
+  campos:[...origemCte,'numero','campo','nivel','pai','descricao','ele','tipo','ocorrencia','tamanho','dominio','expressao','observacao'] as const,
+  chave:chaveCte, formas:{...formasCte,campo:z.string().min(1)} });
+export const cteReferencia = definir({ nome:'cte_referencia',
+  campos:[...origemCte,'tipo','codigo','descricao','dados_fonte'] as const,
+  chave:chaveCte, formas:{...formasCte,tipo:z.string().min(1),codigo:z.string().min(1)} });
+
+const pacotesCteXml = ['PL_CTe_400','NT2026.001-1.01c-corr2','NT2026.002-1.01-corr2','NT2026.004-1.02','NT2026.005-1.01'] as const;
+export const cteCampoXml = { ...definir({ nome:'cte_campo_xml',
+  campos:[...nfeCampoXml.campos,'modelos'] as const,
+  chave:r=>JSON.stringify([r.pacote,r.entrada,r.caminho,r.namespace,r.natureza,createHash('sha256').update(JSON.stringify([r.namespace_caminho,r.compositores])).digest('hex')]),
+  formas:{pacote:z.enum(pacotesCteXml),modelos:formasCte.modelos,entrada:z.string().min(1),caminho:z.string().startsWith('/'),tag:z.string().min(1),
+    natureza:z.enum(['elemento','atributo','curinga']),min_ocorre:z.string().regex(/^\d+$/),max_ocorre:z.string().regex(/^(?:\d+|unbounded)$/),url_fonte:z.url()} }),
+  arquivo:(r:{pacote?:string})=>`cte_campo_xml-${z.enum(pacotesCteXml).parse(r.pacote)}.csv`,
+  arquivos:pacotesCteXml.map(p=>`cte_campo_xml-${p}.csv`) };
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
   isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma, nfeCampoXml, nfeCampoLeiaute, nfeDominio,
+  cteRegra, cteMensagem, cteEvento, cteCampoLeiaute, cteReferencia, cteCampoXml,
 ];

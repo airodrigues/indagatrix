@@ -67,7 +67,8 @@ O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os port
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🔴 | Rejeições dos demais DF-e | MOCs, anexos e NTs de CT-e, CT-e OS, GTV-e, MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, DC-e, NF-e ABI, NFS-e Nacional e Via | código, mensagem, regra, campo, seção, modelo, edição | **[eu]** MOC online PR e portais SVRS; PDFs primários CT-e/NF-e ABI obtidos. NF-e/NFC-e já importadas e conferidas na [ficha](fontes/nfe-moc.md). |
+| ✅ | CT-e, CT-e OS e GTV-e | MOC on-line PR, NTs e cinco pacotes SVRS | cStat, mensagem, regra, evento, leiaute e XSD | Importados e conferidos; diferenças de escopo e nome XML registradas na [ficha](fontes/cte-moc.md). |
+| 🔴 | Rejeições dos demais DF-e | MOCs, anexos e NTs de MDF-e, BP-e, NF3e, NFCom, NFGas, NFAg, DC-e, NF-e ABI, NFS-e Nacional e Via | código, mensagem, regra, campo, seção, modelo, edição | **[eu]** MOC online PR e portais SVRS; PDF primário NF-e ABI obtido. NF-e/NFC-e já importadas e conferidas na [ficha](fontes/nfe-moc.md). |
 | 🔴 | Tags e campos XML dos demais DF-e | Pacotes XSD e leiautes por documento, edição e ambiente | XSD, caminhos, tipos, restrições | **[eu]** Mesmos portais; pacotes NF-e ABI, NFS-e e Via já obtidos. NF-e/NFC-e já importadas e conferidas na [ficha](fontes/nfe-leiaute.md). |
 | 🔴 | cStat, atos, NTs e RTC | Ajustes SINIEF, NTs e catálogos/documentação RTC | identificadores, relações expressas, mensagens, vigência | **[eu]** F005, F034, F051, F185; API de erros reconhecida, lista integral a conferir. |
 | 🔴 | DeRE | Leiautes, anexos e XSD de produção e restrita | campos, códigos, erros, eventos, versão | **[eu]** CGIBS (F007, F008); PDFs 1.4.0 e pacote produção obtidos. |

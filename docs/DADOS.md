@@ -61,6 +61,12 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `nfe_campo_xml` | `nfe_campo_xml-010i.csv`, `nfe_campo_xml-010c.csv` | pacote+entrada+caminho+namespace+identidade de contexto | nfe-xsd-010i, nfe-xsd-010c | 2431 | ocorrências, atributos e escolhas de dois pacotes oficiais, 22 entradas |
 | `nfe_campo_leiaute` | `nfe_campo_leiaute.csv` | edição+seção+número+ID+campo+linha | nfe-leiaute | 1243 | linhas documentais do MOC (inclui sequências e restrições) |
 | `nfe_dominio` | `nfe_dominio-<tabela>.csv` | tabela+código+subcódigo+início+fim | nfe-dominios, nfe-visao-geral | 7473 | 15 domínios auxiliares oficiais, incluindo 5.571 cMun |
+| `cte_regra` | `cte_regra.csv` | página+seção+linha documental | cte-moc | 960 | regras dos modelos 57/67/64, inclusive revogadas e NT primária |
+| `cte_mensagem` | `cte_mensagem.csv` | página+seção+linha+cStat | cte-moc | 984 | mensagens, motivos e resultados documentais |
+| `cte_evento` | `cte_evento.csv` | página+seção+linha documental | cte-moc | 48 | 32 tipos de evento e 16 especificações, com autor, ambiente e modelo |
+| `cte_campo_leiaute` | `cte_campo_leiaute.csv` | página+seção+linha documental | cte-moc | 1781 | número, nível, pai e propriedades publicadas |
+| `cte_referencia` | `cte_referencia.csv` | página+seção+linha documental | cte-moc | 911 | tabelas auxiliares, grupos, expressões, domínios e histórico técnico |
+| `cte_campo_xml` | `cte_campo_xml-<pacote>.csv` | pacote+entrada+caminho+namespace+identidade de contexto | cte-xsd-* | 16784 | 199 entradas nos cinco pacotes oficiais |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

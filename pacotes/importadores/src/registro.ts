@@ -46,9 +46,12 @@ import { importadorNfeNtComplementares } from './fontes/nfe-nt-complementares.ts
 import { importadoresNfeXsd } from './fontes/nfe-xsd.ts';
 import { importadorNfeLeiaute } from './fontes/nfe-leiaute.ts';
 import { importadorNfeDominios, importadorNfeVisaoGeral } from './fontes/nfe-dominios.ts';
+import { importadorCteMoc } from './fontes/cte-moc.ts';
+import { importadoresCteXsd } from './fontes/cte-xsd.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
 
 /** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
 export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib, importadorNfseCindop, importadorSvrsCcredPres, importadorCamaraLc214Anexos, importadorCamaraIs2027, importadorNfeNcmIs, importadorNfeCclassTribIs, ...importadoresCbenefXlsx, importadorCbenefGo, ...importadoresCbenefManuais, importadorCamaraLc116, importadorMdicNbs, importadorRfbNebs, importadorNfseCtribnac, importadorNfseCorrelacao, importadorIbgeMunicipios, importadorNfseMunicipios, importadorNfseAdesao, ...importadoresIss, importadorIssManual, importadorSpCorrelacao, ...importadoresServicosMunicipais, importadorIbgeCnae, importadorCamaraRat, importadorRatHistorico, importadorNr04, importadorMteCbo, importadorNaturezaJuridica, importadorNfeMoc, importadorNfeNtComplementares, ...importadoresNfeXsd, importadorNfeLeiaute, importadorNfeDominios, importadorNfeVisaoGeral];
+importadores.push(importadorCteMoc, ...importadoresCteXsd);

@@ -27,6 +27,7 @@
 ## Tarefa 4 — CT-e, CT-e OS e GTV-e
 
 - Manuais oficiais, leiautes, regras, NTs e pacotes XSD de cada documento. Determinar quais regras e schemas são compartilhados e quais são específicos; registrar modelo, eventos e ambiente. Comparar cStat e tags do inventário; preparar importadores/fixtures e validar com o bruto. Conferir especialmente a disponibilidade oficial de GTV-e.
+- Resultado documentado na [ficha CT-e, CT-e OS e GTV-e](../../fontes/cte-moc.md), incluindo os destinos históricos e a discrepância entre nome de arquivo de schema e raiz XML para a Tarefa 16.
 
 ## Tarefa 5 — MDF-e e BP-e
 
