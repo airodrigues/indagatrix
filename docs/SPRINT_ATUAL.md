@@ -50,7 +50,12 @@ Tarefa 2 — NF-e e NFC-e: cStat, mensagens e regras. Começar pelo MOC F106, An
 - Reconhecimento validado no PC: 12.266 destinos selecionados (12.265 novos), incluindo 2.874 destinos XML adicionais dos demais documentos. Resultado indicativo de 81.359 arquivos a partir do build de 69.094, com 8.641 de margem até o orçamento. Foram obtidos 33 brutos oficiais representativos e reconhecidas fontes existentes, incluindo MOC 7.00 e XSD NF-e no SVRS. Evidências em [reconhecimento inicial](fontes/reconhecimento-plano-4.md), com manifesto e inventário locais em `saida/tarefa1-plano4/`. Nenhuma importação de dados fiscais foi feita nesta abertura.
 - TDD local do orçamento: teste novo falhou inicialmente porque o limite não era exportado; ajustado para a decisão de 90.000 arquivos. `pnpm test` → 46 arquivos, 203 testes passaram. `pnpm verificar` e tsc do site → exit 0.
 - `pnpm cobertura` → exit 1 pelas mesmas 1.158 ausências sem justificativa, relatório reproduzido byte a byte em relação ao encerramento do Plano 3. `pnpm orcamentos` → exit 0 no build preservado, 69.094 arquivos, 2.000 de busca, 95 rotas de amostra. O site e os dados não foram alterados; build completo e Playwright serão executados nas tarefas de validação do Grupo 4.
-- Atualizados AGENTS, INDEX, FONTES, BUSCA-DE-FONTES, spec, plano, reconhecimento e sprint, com arquivo de sprint do Plano 3 preservado. Próxima tarefa: NF-e e NFC-e. Plano 4 permanece no PC local.
+- Atualizados AGENTS, INDEX, FONTES, BUSCA-DE-FONTES, spec, plano, reconhecimento e sprint, com arquivo de sprint do Plano 3 preservado. Próxima tarefa: NF-e e NFC-e. Plano 4 iniciado no PC local.
+
+### 20/12/2026 — Codex — Conferência de integração com a main
+
+- `git fetch origin`, `git branch --merged origin/main` e `git branch --no-merged origin/main` confirmaram os fechamentos dos Planos 1, 2 e 3 na main, e somente a Tarefa 1 do Plano 4 (`a8bf4aa`) fora dela. A main local e a remota coincidiam. A branch remota `plano-1` estava um commit atrás da local e `plano-2` ainda existia apenas no PC.
+- Usuário autorizou integrar todas as tarefas concluídas e enviar ao GitHub. Sincronização das referências dos quatro planos e main, por avanço rápido, com retorno à branch `plano-4` para a Tarefa 2. A validação da Tarefa 1 está registrada acima; esta sessão altera apenas o registro da integração. GitHub Actions confirmado desativado pela API.
 
 ## Recomendações
 
