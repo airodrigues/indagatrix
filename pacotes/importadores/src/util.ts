@@ -1,5 +1,6 @@
 import { inflateRawSync } from 'node:zlib';
 import ExcelJS from 'exceljs';
+import * as cheerio from 'cheerio';
 import { baixarUrl, type OpcoesBaixar } from './bruto.ts';
 import type { Bruto } from './tipos.ts';
 
@@ -7,6 +8,22 @@ export const soDigitos = (s: string) => s.replace(/\D/g, '');
 
 /** Espaços (inclusive NBSP e quebras) normalizados para um espaço. */
 export const limpar = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').trim();
+
+/** Links de conteúdo do portal gov.br, inclusive blocos HTML serializados pelo Volto. */
+export function linksDaPaginaGovBr(html: string): string[] {
+  const $ = cheerio.load(html);
+  const links = $('a[href]').map((_, e) => $(e).attr('href')!).get();
+  for (const e of $('script').toArray()) {
+    const script = $(e).html() ?? '';
+    if (!/^\s*window\.__data\s*=/.test(script)) continue;
+    // O estado do Volto contém JavaScript não JSON. Só os literais de string dos blocos HTML são lidos.
+    for (const m of script.matchAll(/"html"\s*:\s*("(?:[^"\\]|\\[\s\S])*")/g)) {
+      const fragmento = cheerio.load(JSON.parse(m[1]!) as string);
+      links.push(...fragmento('a[href]').map((_, a) => fragmento(a).attr('href')!).get());
+    }
+  }
+  return links;
+}
 
 /** Valor de célula do exceljs como texto: datas em AAAA-MM-DD, fórmulas pelo resultado, rich text concatenado. */
 export function textoCelula(v: ExcelJS.CellValue): string {

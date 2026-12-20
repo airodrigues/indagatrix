@@ -1,10 +1,9 @@
-import * as cheerio from 'cheerio';
 import type ExcelJS from 'exceljs';
 import type { Coletado } from '@indagatrix/nucleo';
 import { cindop } from '@indagatrix/tabelas';
 import { baixarUrl } from '../bruto.ts';
 import type { Importador } from '../tipos.ts';
-import { lerXlsx, limpar, textoCelula } from '../util.ts';
+import { lerXlsx, limpar, linksDaPaginaGovBr, textoCelula } from '../util.ts';
 
 export const PAGINA_CINDOP = 'https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc';
 const NOME_ARQUIVO = /^\/nfse\/pt-br\/biblioteca\/documentacao-tecnica\/rtc\/anexovii-indop_ibscbs_v(\d{1,3})-(\d{1,3})-(\d{1,3})(?:-nt\d+)?\.xlsx(?:\/@@download\/file)?\/?$/i;
@@ -22,19 +21,8 @@ function arquivoOficial(href: string) {
 
 /** Lê os links publicados na documentação RTC, inclusive no HTML serializado do portal gov.br. */
 export function localizarCindop(html: string) {
-  const $ = cheerio.load(html);
-  const links = $('a[href]').map((_, e) => $(e).attr('href')!).get();
-  for (const e of $('script').toArray()) {
-    const script = $(e).html() ?? '';
-    if (!/^\s*window\.__data\s*=/.test(script)) continue;
-    // O estado do Volto contém JavaScript não JSON. Só os literais de string dos blocos HTML são lidos.
-    for (const m of script.matchAll(/"html"\s*:\s*("(?:[^"\\]|\\[\s\S])*")/g)) {
-      const fragmento = cheerio.load(JSON.parse(m[1]!) as string);
-      links.push(...fragmento('a[href]').map((_, a) => fragmento(a).attr('href')!).get());
-    }
-  }
   const arquivos = new Map<string, NonNullable<ReturnType<typeof arquivoOficial>>>();
-  for (const link of links) {
+  for (const link of linksDaPaginaGovBr(html)) {
     const arquivo = arquivoOficial(link);
     if (arquivo) arquivos.set(arquivo.url, arquivo);
   }

@@ -15,7 +15,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 19/12/2026 | Plano detalhado, inventário, fontes e medições iniciais de ISS, NFS-e, CNAE e CBO. |
 | 2 | Lista de serviços da LC 116 | validado | Codex, 19/12/2026 | 248 redações legais (40 itens, 200 subitens vigentes, 8 encerradas) e cinco vetos documentais; 6 testes novos. |
 | 3 | NBS 2.0 | validado | Codex, 19/12/2026 | 1.237 registros NBS (920 completos) e 913 textos NEBS, com ato, vigência e hierarquia; 3 testes novos. |
-| 4 | cTribNac da NFS-e Nacional | pendente | — | Anexo B de produção. |
+| 4 | cTribNac da NFS-e Nacional | validado | Codex, 19/12/2026 | 338 códigos nacionais e 242 grupos importados; confronto com alíquotas e inventário; 4 testes novos. |
 | 5 | Correlação LC 116, NBS, cIndOp e cClassTrib | pendente | — | Anexo VIII e relações NBS da LC 214. |
 | 6 | Municípios e adesão à NFS-e | pendente | — | Chave IBGE e variantes de denominação. |
 | 7 | ISSQN nacional, vigência e modelo de reserva | pendente | — | Partições por UF, histórico e conflitos. |
@@ -30,7 +30,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 
 ## Próximo passo
 
-Tarefa 4 — cTribNac da NFS-e Nacional. Usar a aba `LISTA.SERV.NAC.` do Anexo B de produção e conferir o cadastro nacional de alíquotas, seguindo o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
+Tarefa 5 — Correlação LC 116, NBS, cIndOp e cClassTrib. Reconhecer o Anexo VIII da NFS-e e vincular as relações NBS da LC 214 já importadas, seguindo o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
 ## Pendências preservadas dos planos anteriores
 
@@ -43,6 +43,7 @@ Tarefa 4 — cTribNac da NFS-e Nacional. Usar a aba `LISTA.SERV.NAC.` do Anexo B
 
 - LC 116: texto legal e atos obtidos na Câmara. Os 200 subitens vigentes coincidem com os destinos do inventário. O código técnico `99.01` da NFS-e fica separado da lista legal. As fichas serão implementadas na Tarefa 13. Ver [ficha da fonte](fontes/camara-lc116.md).
 - NBS: os 920 códigos completos e 25 capítulos do inventário foram encontrados na fonte oficial. Os três códigos ausentes no Anexo B (`104022900`, `104032900`, `109044000`) constam do Anexo I; `99999` e `999999999` são marcadores exclusivos da fonte técnica. Há 194 serviços sem nota direta. A retificação de 03/11/2026 foi conferida pelas páginas oficiais do MDIC; o endereço direto do DOU devolveu página genérica. Fichas e cobertura nas Tarefas 13 e 14. Nenhuma exclusão aprovada. Ver [ficha NBS/NEBS](fontes/mdic-nbs.md).
+- cTribNac: todos os 338 destinos de inventário correspondem ao Anexo B v1.01. Os 333 códigos da extração de alíquotas existem no cadastro; cinco códigos nacionais estão sem registro nessa extração (`110501`, `141403`, `141404`, `200102`, `990101`). A série 99 fica separada da identidade legal, e as oito referências adicionais das NTs que faltam na planilha de produção (`990201`, `990301`–`990305`, `990401`, `990501`) permanecem documentadas para a Tarefa 5. As fichas/avaliação de cobertura ficam nas Tarefas 13 e 14. Ver [ficha cTribNac](fontes/nfse-ctribnac.md).
 - Municípios: API IBGE com 5.571 IDs; Anexo A com 5.570, sem Boa Esperança do Norte (`5101837`). A planilha de adesão tem 13 grafias sem associação nominal inequívoca, pendentes de conferência oficial. O ZIP nacional contém 5.341 IDs com registros, faltam 230 municípios (204 conveniados ativos, 26 não ativos). Modelo de reserva na Tarefa 7.
 - ISS: 1.919.368 linhas confirmadas, 856 intervalos invertidos e 33 grupos com redações simultaneamente vigentes (32 com alíquotas distintas em 19/12/2026). Preservar as divergências do documento, sem eleger uma taxa. Medir importação, partições e tamanho real do site no decorrer do plano.
 - Códigos municipais: validar por cidade os atos e tabelas efetivamente vigentes. F133 (SP) retornou 403 no inventário e F192 (BH) não contém a tabela completa no HTML salvo.
@@ -75,6 +76,14 @@ Tarefa 4 — cTribNac da NFS-e Nacional. Usar a aba `LISTA.SERV.NAC.` do Anexo B
 - `pnpm importar --fonte 'mdic-nbs,rfb-nebs-manual' --local` → 1.237 NBS e 913 NEBS incluídos sem rejeições; repetição `--forcar` → sem mudança em ambas as fontes. Coleta offline com as duas fixtures em `.brutos/reconhecimento-nbs/dados-teste` → 4 códigos e 1 nota, exit 0.
 - `pnpm test` → exit 0, 37 arquivos/144 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. `pnpm base` → exit 0. Conferência local do CSV oficial, da transcrição e do SQLite → 14.137 comparações de campos/controles sem divergência, 1.237 códigos e 913 notas vigentes, pais e vínculos existentes, `PRAGMA quick_check` = `ok`. Todos os 920 códigos completos e 25 capítulos do inventário têm origem oficial confirmada.
 - `pnpm cobertura` no build do fechamento do Plano 2 → exit 1 esperado, 1.158 ausências e relatório idêntico byte a byte ao fechamento anterior. Os estados e diffs dos dados anteriores foram confrontados individualmente e estão intactos. Nenhuma exclusão, CI remota ou publicação Cloudflare. Os documentos de dados, fontes, busca de fontes, spec, erros e sprint foram atualizados, além da ficha NBS/NEBS. Próximo passo: Tarefa 4.
+
+### 19/12/2026 — Codex — Tarefa 4
+
+- Reconhecidos os índices de produção e homologação, o Anexo B v1.01 de 22/01/2026, a listagem pública F191 e as NTs 007/009 para a série 99. O download de produção coincidiu byte a byte com o reconhecimento da Tarefa 1. A listagem F191 tem 335 códigos, enquanto o Anexo B tem 338, dos quais 337 associados à LC 116 e um técnico. Os 41 itens e 201 subitens sem código nacional têm tabela própria, com referências legais para os 240 cabeçalhos pertinentes. Oito outros identificadores técnicos citados nas NTs ainda não constam do Anexo B. Ver [ficha cTribNac](fontes/nfse-ctribnac.md).
+- TDD: o teste dirigido falhou na ausência do importador. Quatro testes passaram depois da implementação, cobrindo zeros, níveis, relação à LC 116, série 99, mesclas, ausência de pais, duplicatas, cabeçalhos e localização da versão de produção. A leitura de links do Gov.br foi reutilizada do cIndOp. A vigência efetiva segue observação, pois o Anexo B não indica datas individuais.
+- `pnpm importar --fonte nfse-ctribnac --local` → 338 cTribNac e 242 grupos incluídos sem rejeições. Repetido com `--forcar` → sem mudança. `pnpm importar --fonte nfse-ctribnac --offline --local --dados .brutos/reconhecimento-ctribnac/dados-teste` → 5 códigos e 6 grupos, exit 0.
+- `pnpm test` → exit 0, 38 arquivos/148 testes. `pnpm verificar` e `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` → exit 0. `pnpm base` → exit 0. `node saida/auditar-plano3-t4.mjs` → exit 0, 9.280 comparações de campos e controles sem divergência, nenhum pai ou referência legal ausente, `PRAGMA quick_check` = `ok`. Todos os 338 destinos de inventário (118 de cinco dígitos) encontrados. Confrontadas 1.919.368 linhas de alíquotas com 333 códigos distintos, todos presentes no cadastro, e cinco códigos nacionais sem linha no ZIP.
+- `pnpm cobertura` no build do fechamento do Plano 2 → exit 1 esperado, relatório idêntico byte a byte e 1.158 ausências preservadas. Metadados e diffs anteriores conferidos individualmente. Atualizados os CSVs, documentação de dados, fontes, busca, spec, erros, ficha cTribNac e sprint. Nenhuma execução de CI remota ou publicação na Cloudflare. Próximo passo: Tarefa 5.
 
 ## Recomendações
 

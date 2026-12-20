@@ -317,6 +317,18 @@
     "ultimo_hash": "95f30a44ee94adeea57fb92f3a0337b1e62fdc106f393e73894087889be9e5aa",
     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc"
   },
+  "nfse-ctribnac": {
+    "formato": "xlsx",
+    "id": "nfse-ctribnac",
+    "nome": "cTribNac — Anexo B de produção da NFS-e",
+    "orgao": "SE/CGNFS-e",
+    "registros": 580,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-19",
+    "ultima_mudanca": "2026-12-19",
+    "ultimo_hash": "e74b0be8ad204e458932efb1716225a3fb5703a84e5475ce5c4c6789d1c61b1a",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
+  },
   "rfb-cst-manual": {
     "formato": "xlsx",
     "id": "rfb-cst-manual",

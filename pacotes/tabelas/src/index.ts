@@ -91,6 +91,24 @@ export const lc116Veto = definir({
   },
 });
 
+const tipoCtribnac = z.enum(['servico', 'tecnico']);
+const grupoCtribnac = z.string().regex(/^\d{2}(?:\.\d{2})?$/);
+
+/** Apenas códigos completos da lista nacional; os cabeçalhos não possuem cTribNac. */
+export const ctribnac = definir({
+  nome: 'ctribnac',
+  campos: ['codigo', 'codigo_fonte', 'item', 'subitem', 'desdobro_nacional', 'pai', 'lc116_codigo', 'tipo_registro', 'descricao', 'versao_fonte', 'data_fonte', 'url_fonte'] as const,
+  chave: (r) => r.codigo,
+  formas: { codigo: digitos(6, 6), codigo_fonte: digitos(1, 6), item: digitos(2, 2), subitem: digitos(2, 2), desdobro_nacional: digitos(2, 2), pai: grupoCtribnac, lc116_codigo: z.union([grupoCtribnac, z.literal('')]), tipo_registro: tipoCtribnac, descricao: z.string().min(1) },
+});
+
+export const ctribnacGrupo = definir({
+  nome: 'ctribnac_grupo',
+  campos: ['codigo', 'nivel', 'item', 'subitem', 'pai', 'lc116_codigo', 'tipo_registro', 'descricao', 'versao_fonte', 'data_fonte', 'url_fonte'] as const,
+  chave: (r) => r.codigo,
+  formas: { codigo: grupoCtribnac, nivel: z.enum(['item', 'subitem']), item: digitos(2, 2), subitem: digitos(2, 2), pai: z.union([grupoCtribnac, z.literal('')]), lc116_codigo: z.union([grupoCtribnac, z.literal('')]), tipo_registro: tipoCtribnac, descricao: z.string().min(1) },
+});
+
 const sistemasCst = z.enum(['icms', 'csosn', 'ipi', 'pis', 'cofins', 'ibs-cbs']);
 const arquivoCst = (sistema: string) => `cst-${sistemasCst.parse(sistema)}.csv`;
 
@@ -387,5 +405,5 @@ export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo,
 ];

@@ -82,7 +82,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | LC 116 | F084, Câmara dos Deputados (texto original, consolidado, LC 157/2016, LC 183/2021, veto e LC 214) | V: 248 redações legais e cinco vetos documentais importados. Planalto havia retornado ECONNRESET; ver [ficha LC 116](fontes/camara-lc116.md). |
 | 3 | NBS | F167, F016 | V: 1.237 registros de nomenclatura e 913 notas do Anexo II importados. Anexo B técnico diverge em três códigos completos e dois marcadores; retificação conferida pelo MDIC. Ver [ficha NBS/NEBS](fontes/mdic-nbs.md). |
 | 3 | Correlação LC 116 × NBS × cIndOp × cClassTrib | F051 | V no reconhecimento: Anexo VIII v01.02.00, 1.611 linhas preenchidas; validação detalhada na Tarefa 5 |
-| 3 | cTribNac | F016 (produção), F068 e F191 | V no reconhecimento: Anexo B v1.01, 338 códigos distintos, correspondência integral com inventário normalizado |
+| 3 | cTribNac | F016 (produção), F068 e F191 | V: Anexo B v1.01, 338 códigos e 242 grupos importados; inventário coberto integralmente. Cinco códigos sem registro de alíquota no ZIP e oito referências técnicas da série 99 ausentes do Anexo B. Ver [ficha cTribNac](fontes/nfse-ctribnac.md). |
 | 3 | Municípios e adesão | API IBGE de localidades, F016 (Anexo A), F128 | V no reconhecimento: 5.571 IDs IBGE, 5.570 no Anexo A e 5.571 adesões sem ID IBGE; conferir 13 variantes de grafia |
 | 3 | ISS por município | F127, F128, F193 | V no reconhecimento: arquivo com 1.919.368 linhas em 5.341 municípios; F193 é a API de parâmetros municipais |
 | 3 | Códigos municipais e CNAE × LC 116 por cidade | F033, F133, F134, F138–F141, F175–F183, F190, F192 | P (vários PDFs baixados); F133 ✗ (403) |

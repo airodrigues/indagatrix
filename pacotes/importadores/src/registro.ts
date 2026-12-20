@@ -14,6 +14,7 @@ import { importadoresCbenefXlsx, importadorCbenefGo } from './fontes/cbenef.ts';
 import { manuaisCbenef, importadoresCbenefManuais } from './fontes/cbenef-manual.ts';
 import { importadorCamaraLc116 } from './fontes/camara-lc116.ts';
 import { importadorMdicNbs, importadorRfbNebs, manualNebs } from './fontes/mdic-nbs.ts';
+import { importadorNfseCtribnac } from './fontes/nfse-ctribnac.ts';
 import { importadorGecexCorrelacao } from './fontes/gecex-correlacao.ts';
 import { importadorSecexProducaoNacional } from './fontes/secex-producao-nacional.ts';
 import { importadorAtributosDuimp } from './fontes/siscomex-atributos-duimp.ts';
@@ -30,4 +31,4 @@ import type { Importador } from './tipos.ts';
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs];
 
 /** Importadores registrados (fontes oficiais + manuais), na ordem do plano. */
-export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib, importadorNfseCindop, importadorSvrsCcredPres, importadorCamaraLc214Anexos, importadorCamaraIs2027, importadorNfeNcmIs, importadorNfeCclassTribIs, ...importadoresCbenefXlsx, importadorCbenefGo, ...importadoresCbenefManuais, importadorCamaraLc116, importadorMdicNbs, importadorRfbNebs];
+export const importadores: Importador[] = [importadorSiscomexNcm, importadorCamexTec, importadorConfazCest, importadorNfeUtrib, importadorGecexLessin, importadorGecexCorrelacao, importadorAtributosDuimp, importadorGecexRegimeTarifario, importadorAnvisaCmed, importadorMdicAntidumping, importadorSecexProducaoNacional, ...manuaisDoGrupo1.map(importadorManual), importadorConfazCfop, importadorConfazCst, importadorRfbCst, importadorSvrsCclassTrib, importadorNfseCindop, importadorSvrsCcredPres, importadorCamaraLc214Anexos, importadorCamaraIs2027, importadorNfeNcmIs, importadorNfeCclassTribIs, ...importadoresCbenefXlsx, importadorCbenefGo, ...importadoresCbenefManuais, importadorCamaraLc116, importadorMdicNbs, importadorRfbNebs, importadorNfseCtribnac];
