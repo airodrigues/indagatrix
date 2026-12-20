@@ -76,7 +76,6 @@ O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os port
 | ✅ | NFS-e ABRASF 2.04 | Catálogo XLS de erros e alertas e XSD ABRASF | códigos, mensagens, observações, tags e estrutura | Padrão independente, 384 códigos e XSD de 25 raízes. [Ficha](fontes/nfse-documentacao.md). |
 | 🔴 | NFS-e: destino genérico código do emissor | Publicação oficial que identifique o destino e seu conteúdo | identidade e fonte | Pendente de conferência na Tarefa 16. |
 | ⚪ | cStat, atos, NTs e RTC | Nome XML `refdfe` a localizar em leiaute oficial | identificação, caminho, edição, URL oficial | F005, F034, F051, F185 conferidas. 763/763 cStat, 134/135 tags RTC e 50/50 erros. A API de erro consulta código individual. [Ficha](fontes/dfe-rtc-transversal.md). |
-| 🔴 | DeRE | Leiautes, anexos e XSD de produção e restrita | campos, códigos, erros, eventos, versão | **[eu]** CGIBS (F007, F008); PDFs 1.4.0 e pacote produção obtidos. |
 | 🔴 | eSocial | Tabelas publicadas por edição do leiaute | códigos, vínculos, datas | **[eu]** gov.br/esocial (F075), 29 tabelas reconhecidas. |
 | 🔴 | EFD-Reinf | Tabelas (natureza de rendimento) | código, descrição, vigência | **[eu]** SPED (F079), ZIP obtido. |
 | 🔴 | EFD ICMS/IPI | Tabela 5.1.1 genérica e das 27 UFs | código de ajuste, descrição, vigência, UF | SPED, tabelas externas (F011); índice obtido, arquivos a identificar. |

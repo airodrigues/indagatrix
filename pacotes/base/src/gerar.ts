@@ -179,6 +179,13 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('dfe_entrada_xml')) db.exec('CREATE INDEX dfe_entrada_xml_estado ON dfe_entrada_xml (documento,estado)');
     if (vistas.has('dfe_ato')) db.exec('CREATE INDEX dfe_ato_documento ON dfe_ato (documento,tipo,publicacao)');
     if (vistas.has('rtc_erro')) db.exec('CREATE INDEX rtc_erro_codigo ON rtc_erro (codigo)');
+    if (vistas.has('dere_campo')) db.exec('CREATE INDEX dere_campo_tag ON dere_campo (tag,versao,evento)');
+    if (vistas.has('dere_codtrib')) db.exec('CREATE INDEX dere_codtrib_codigo ON dere_codtrib (codigo,versao)');
+    if (vistas.has('dere_erro')) db.exec('CREATE INDEX dere_erro_codigo ON dere_erro (codigo,versao)');
+    if (vistas.has('dere_evento')) db.exec('CREATE INDEX dere_evento_codigo ON dere_evento (evento,versao)');
+    if (vistas.has('dere_tabela')) db.exec('CREATE INDEX dere_tabela_codigo ON dere_tabela (tabela,versao)');
+    if (vistas.has('dere_campo_xml')) db.exec('CREATE INDEX dere_campo_xml_tag ON dere_campo_xml (tag,pacote)');
+    if (vistas.has('dere_versao_xml')) db.exec('CREATE INDEX dere_versao_xml_data ON dere_versao_xml (data_indice,esquema)');
     criarReferenciasTransversais(db, vistas);
     if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
       SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d

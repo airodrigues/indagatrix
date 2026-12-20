@@ -1,0 +1,81 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,versao,pagina,url_fonte,tabela,titulo
+"[""1.0.0"",""11""]",,,,2026-12-20,,cgibs-dere,1.0.0,3,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,11,Códigos de Tributação (codTrib)
+"[""1.0.0"",""13""]",,,,2026-12-20,,cgibs-dere,1.0.0,30,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,13,Unidades Federativas (UF)
+"[""1.0.0"",""14""]",,,,2026-12-20,,cgibs-dere,1.0.0,31,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,14,Plano de Contas Referencial – SPED
+"[""1.0.0"",""21""]",,,,2026-12-20,,cgibs-dere,1.0.0,32,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,21,Atividades de Serviços Financeiros
+"[""1.0.0"",""22""]",,,,2026-12-20,,cgibs-dere,1.0.0,33,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,22,Plano de Contas Referencial – COSIF
+"[""1.0.0"",""23""]",,,,2026-12-20,,cgibs-dere,1.0.0,34,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,23,Plano de Contas Referencial – SUSEP
+"[""1.0.0"",""31""]",,,,2026-12-20,,cgibs-dere,1.0.0,35,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,31,Atividades de Planos de Assistência à Saúde
+"[""1.0.0"",""32""]",,,,2026-12-20,,cgibs-dere,1.0.0,36,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,32,Plano de Contas Referencial – ANS
+"[""1.0.0"",""33""]",,,,2026-12-20,,cgibs-dere,1.0.0,37,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,33,Coeficiente de Rateio do Prêmio não Individualizado
+"[""1.0.0"",""41""]",,,,2026-12-20,,cgibs-dere,1.0.0,38,https://www.cgibs.gov.br/upload/arquivos/202606/23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf,41,Atividades de Concursos de Prognósticos
+"[""1.0.1"",""11""]",,,,2026-12-20,,cgibs-dere,1.0.1,3,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,11,Códigos de Tributação (codTrib)
+"[""1.0.1"",""13""]",,,,2026-12-20,,cgibs-dere,1.0.1,45,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,13,Unidades Federativas (UF)
+"[""1.0.1"",""14""]",,,,2026-12-20,,cgibs-dere,1.0.1,46,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,14,Plano de Contas Referencial – SPED
+"[""1.0.1"",""21""]",,,,2026-12-20,,cgibs-dere,1.0.1,47,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,21,Atividades de Serviços Financeiros
+"[""1.0.1"",""22""]",,,,2026-12-20,,cgibs-dere,1.0.1,48,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,22,Plano de Contas Referencial – COSIF
+"[""1.0.1"",""23""]",,,,2026-12-20,,cgibs-dere,1.0.1,49,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,23,Plano de Contas Referencial – SUSEP
+"[""1.0.1"",""31""]",,,,2026-12-20,,cgibs-dere,1.0.1,50,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,31,Atividades de Planos de Assistência à Saúde
+"[""1.0.1"",""32""]",,,,2026-12-20,,cgibs-dere,1.0.1,51,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,32,Plano de Contas Referencial – ANS
+"[""1.0.1"",""33""]",,,,2026-12-20,,cgibs-dere,1.0.1,52,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,33,Coeficiente de Rateio do Prêmio não Individualizado
+"[""1.0.1"",""41""]",,,,2026-12-20,,cgibs-dere,1.0.1,53,https://www.cgibs.gov.br/upload/arquivos/202605/29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf,41,Atividades de Concursos de Prognósticos
+"[""1.1.0"",""11""]",,,,2026-12-20,,cgibs-dere,1.1.0,3,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,11,Códigos de Tributação (codTrib)
+"[""1.1.0"",""12""]",,,,2026-12-20,,cgibs-dere,1.1.0,49,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,12,Códigos de Base de Cálculo (codBC)
+"[""1.1.0"",""12.1""]",,,,2026-12-20,,cgibs-dere,1.1.0,75,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,12.1,Coeficientes de Rateio e Reversão (Auxiliar)
+"[""1.1.0"",""12.2""]",,,,2026-12-20,,cgibs-dere,1.1.0,76,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,12.2,Variáveis para Composição de Bases de Cálculo (Auxiliar)
+"[""1.1.0"",""13""]",,,,2026-12-20,,cgibs-dere,1.1.0,78,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,13,Unidades Federativas (UF)
+"[""1.1.0"",""14""]",,,,2026-12-20,,cgibs-dere,1.1.0,79,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,14,Plano de Contas Referencial – SPED
+"[""1.1.0"",""21""]",,,,2026-12-20,,cgibs-dere,1.1.0,80,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,21,Atividades de Serviços Financeiros
+"[""1.1.0"",""22""]",,,,2026-12-20,,cgibs-dere,1.1.0,81,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,22,Plano de Contas Referencial – COSIF
+"[""1.1.0"",""23""]",,,,2026-12-20,,cgibs-dere,1.1.0,82,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,23,Plano de Contas Referencial – SUSEP
+"[""1.1.0"",""31""]",,,,2026-12-20,,cgibs-dere,1.1.0,83,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,31,Atividades de Planos de Assistência à Saúde
+"[""1.1.0"",""32""]",,,,2026-12-20,,cgibs-dere,1.1.0,84,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,32,Plano de Contas Referencial – ANS
+"[""1.1.0"",""33""]",,,,2026-12-20,,cgibs-dere,1.1.0,85,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,33,Coeficiente de Rateio do Prêmio não Individualizado
+"[""1.1.0"",""41""]",,,,2026-12-20,,cgibs-dere,1.1.0,86,https://www.cgibs.gov.br/upload/arquivos/202606/22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf,41,Atividades de Concursos de Prognósticos
+"[""1.2.0"",""11""]",,,,2026-12-20,,cgibs-dere,1.2.0,3,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,11,Códigos de Tributação (codTrib)
+"[""1.2.0"",""12""]",,,,2026-12-20,,cgibs-dere,1.2.0,62,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,12,Códigos de Base de Cálculo (codBC)
+"[""1.2.0"",""12.1""]",,,,2026-12-20,,cgibs-dere,1.2.0,94,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,12.1,Coeficientes de Rateio e Reversão (Auxiliar)
+"[""1.2.0"",""12.2""]",,,,2026-12-20,,cgibs-dere,1.2.0,95,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,12.2,Variáveis para Composição de Bases de Cálculo (Auxiliar)
+"[""1.2.0"",""13""]",,,,2026-12-20,,cgibs-dere,1.2.0,97,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,13,Unidades Federativas (UF)
+"[""1.2.0"",""14""]",,,,2026-12-20,,cgibs-dere,1.2.0,98,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,14,Plano de Contas Referencial – SPED
+"[""1.2.0"",""15""]",,,,2026-12-20,,cgibs-dere,1.2.0,99,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,15,Tabela de Países
+"[""1.2.0"",""21""]",,,,2026-12-20,,cgibs-dere,1.2.0,105,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,21,Atividades de Serviços Financeiros
+"[""1.2.0"",""22""]",,,,2026-12-20,,cgibs-dere,1.2.0,106,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,22,Plano de Contas Referencial – COSIF
+"[""1.2.0"",""23""]",,,,2026-12-20,,cgibs-dere,1.2.0,107,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,23,Plano de Contas Referencial – SUSEP
+"[""1.2.0"",""24""]",,,,2026-12-20,,cgibs-dere,1.2.0,108,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,24,Plano de Contas Referencial – PREVIC
+"[""1.2.0"",""31""]",,,,2026-12-20,,cgibs-dere,1.2.0,109,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,31,Atividades de Planos de Assistência à Saúde
+"[""1.2.0"",""32""]",,,,2026-12-20,,cgibs-dere,1.2.0,110,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,32,Plano de Contas Referencial – ANS
+"[""1.2.0"",""33""]",,,,2026-12-20,,cgibs-dere,1.2.0,111,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,33,Coeficiente de Rateio do Prêmio não Individualizado
+"[""1.2.0"",""41""]",,,,2026-12-20,,cgibs-dere,1.2.0,112,https://www.cgibs.gov.br/upload/arquivos/202609/05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf,41,Atividades de Concursos de Prognósticos
+"[""1.3.0"",""11""]",,,,2026-12-20,,cgibs-dere,1.3.0,3,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,11,Códigos de Tributação (codTrib)
+"[""1.3.0"",""12""]",,,,2026-12-20,,cgibs-dere,1.3.0,63,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,12,Códigos de Base de Cálculo (codBC)
+"[""1.3.0"",""12.1""]",,,,2026-12-20,,cgibs-dere,1.3.0,94,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,12.1,Coeficientes de Rateio e Reversão (Auxiliar)
+"[""1.3.0"",""12.2""]",,,,2026-12-20,,cgibs-dere,1.3.0,95,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,12.2,Variáveis para Composição de Bases de Cálculo (Auxiliar)
+"[""1.3.0"",""13""]",,,,2026-12-20,,cgibs-dere,1.3.0,97,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,13,Unidades Federativas (UF)
+"[""1.3.0"",""14""]",,,,2026-12-20,,cgibs-dere,1.3.0,98,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,14,Plano de Contas Referencial – SPED
+"[""1.3.0"",""15""]",,,,2026-12-20,,cgibs-dere,1.3.0,99,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,15,Tabela de Países
+"[""1.3.0"",""21""]",,,,2026-12-20,,cgibs-dere,1.3.0,105,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,21,Atividades de Serviços Financeiros
+"[""1.3.0"",""22""]",,,,2026-12-20,,cgibs-dere,1.3.0,106,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,22,Plano de Contas Referencial – COSIF
+"[""1.3.0"",""23""]",,,,2026-12-20,,cgibs-dere,1.3.0,107,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,23,Plano de Contas Referencial – SUSEP
+"[""1.3.0"",""24""]",,,,2026-12-20,,cgibs-dere,1.3.0,108,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,24,Plano de Contas Referencial – PREVIC
+"[""1.3.0"",""25""]",,,,2026-12-20,,cgibs-dere,1.3.0,110,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,25,Plano de Contas Referencial – COFI
+"[""1.3.0"",""31""]",,,,2026-12-20,,cgibs-dere,1.3.0,111,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,31,Atividades de Planos de Assistência à Saúde
+"[""1.3.0"",""32""]",,,,2026-12-20,,cgibs-dere,1.3.0,112,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,32,Plano de Contas Referencial – ANS
+"[""1.3.0"",""33""]",,,,2026-12-20,,cgibs-dere,1.3.0,113,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,33,Coeficiente de Rateio do Prêmio não Individualizado
+"[""1.3.0"",""41""]",,,,2026-12-20,,cgibs-dere,1.3.0,114,https://www.cgibs.gov.br/upload/arquivos/202610/03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf,41,Atividades de Concursos de Prognósticos
+"[""1.4.0"",""11""]",,,,2026-12-20,,cgibs-dere,1.4.0,5,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,11,Códigos de Tributação (codTrib)
+"[""1.4.0"",""12""]",,,,2026-12-20,,cgibs-dere,1.4.0,96,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,12,Códigos de Base de Cálculo (codBC)
+"[""1.4.0"",""12.1""]",,,,2026-12-20,,cgibs-dere,1.4.0,150,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,12.1,Variáveis globais
+"[""1.4.0"",""13""]",,,,2026-12-20,,cgibs-dere,1.4.0,152,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,13,Unidades Federativas (UF)
+"[""1.4.0"",""14""]",,,,2026-12-20,,cgibs-dere,1.4.0,153,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,14,Plano de Contas Referencial – SPED
+"[""1.4.0"",""15""]",,,,2026-12-20,,cgibs-dere,1.4.0,154,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,15,Tabela de Países
+"[""1.4.0"",""17""]",,,,2026-12-20,,cgibs-dere,1.4.0,161,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,17,Documentos Fiscais
+"[""1.4.0"",""21""]",,,,2026-12-20,,cgibs-dere,1.4.0,163,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,21,Atividades de Serviços Financeiros
+"[""1.4.0"",""22""]",,,,2026-12-20,,cgibs-dere,1.4.0,164,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,22,Plano de Contas Referencial – COSIF
+"[""1.4.0"",""23""]",,,,2026-12-20,,cgibs-dere,1.4.0,164,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,23,Plano de Contas Referencial – SUSEP
+"[""1.4.0"",""24""]",,,,2026-12-20,,cgibs-dere,1.4.0,164,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,24,Plano de Contas Referencial – PREVIC
+"[""1.4.0"",""25""]",,,,2026-12-20,,cgibs-dere,1.4.0,164,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,25,Plano de Contas Referencial – COFI
+"[""1.4.0"",""31""]",,,,2026-12-20,,cgibs-dere,1.4.0,165,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,31,Atividades de Planos de Assistência à Saúde
+"[""1.4.0"",""32""]",,,,2026-12-20,,cgibs-dere,1.4.0,166,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,32,Plano de Contas Referencial – ANS
+"[""1.4.0"",""33""]",,,,2026-12-20,,cgibs-dere,1.4.0,167,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,33,Coeficiente de Rateio do Prêmio não Individualizado
+"[""1.4.0"",""41""]",,,,2026-12-20,,cgibs-dere,1.4.0,168,https://www.cgibs.gov.br/upload/arquivos/202612/02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf,41,Atividades de Concursos de Prognósticos

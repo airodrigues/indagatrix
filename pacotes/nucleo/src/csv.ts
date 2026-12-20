@@ -7,7 +7,12 @@ import { stringify } from 'csv-stringify/sync';
 export function lerCsv(caminho: string): Record<string, string>[] {
   if (!existsSync(caminho)) return [];
   const texto = readFileSync(caminho, { encoding: 'utf8' });
-  return parse(texto, { columns: true, bom: true, skip_empty_lines: true }) as Record<string, string>[];
+  return lerCsvTexto(texto);
+}
+
+/** A mesma leitura RFC 4180 para arquivos oficiais recebidos em memória. */
+export function lerCsvTexto(texto: string, delimiter = ','): Record<string, string>[] {
+  return parse(texto, { columns: true, bom: true, skip_empty_lines: true, delimiter }) as Record<string, string>[];
 }
 
 /** Grava CSV RFC 4180 em UTF-8 sem BOM, fim de linha LF; cria as pastas. */

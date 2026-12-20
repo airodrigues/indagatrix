@@ -8,7 +8,7 @@ import publicacoes from './nfse-xsd-publicacoes.json' with {type:'json'};
 
 // As duas cópias conferidas do XMLDSig trazem a declaração DTD de W3C, sem referências a entidades no schema.
 const hashesDsig=new Set(['49848f732663aecb618d72ad6130c5c3240f0a10f3a1a8544b7d48a6c726046f',publicacoes.dependencia.hash]);
-function dsigSemDtd(bytes:Uint8Array):Uint8Array{
+export function dsigSemDtd(bytes:Uint8Array):Uint8Array{
   if(!hashesDsig.has(sha256(bytes)))throw new Error('dependência XMLDSig alterada');
   const original=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const schema=original.replace(/<!DOCTYPE schema[\s\S]*?\]>/,'');

@@ -1,0 +1,11896 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,versao,pagina,url_fonte,evento,titulo,contexto
+"[""1.0.0"",""D-1001""]",,,,2026-12-20,,cgibs-dere,1.0.0,3,https://www.cgibs.gov.br/upload/arquivos/202606/23200912-02-leiautes-da-dere-eventos-v-1-0-0.pdf,D-1001,Informações Do Contribuinte,"1 EVENTO D-1001 – INFORMAÇÕES DO CONTRIBUINTE
+1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1001 – Informações do Contribuinte – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtInfoContrib
+DeRE
+Evento Informações do Contribuinte.
+1-1
+id
+O
+3
+ideEvento
+evtInfoContrib
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtInfoContrib
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoContrib
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoContrib
+evtInfoContrib
+Informações do contribuinte.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+servFinanc
+infoContrib
+Informações de serviços financeiros.
+0-1
+-
+O (se {regTribPrinc} = [1] ou
+se existir {regTribSecund} =
+[1]);
+N (nos demais casos).
+5
+tpAtividades
+servFinanc
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+plAssistSaude
+infoContrib
+Informações de planos de assistência à
+saúde.
+0-1
+-
+O (se {regTribPrinc} = [2] ou
+se existir {regTribSecund} =
+[2]);
+N (nos demais casos).
+5
+tpAtividades
+plAssistSaude
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+prognosticos
+infoContrib
+Informações de concursos de prognósticos.
+0-1
+-
+O (se {regTribPrinc} = [3] ou
+se existir {regTribSecund} =
+[3]);
+N (nos demais casos).
+5
+tpAtividades
+prognosticos
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+5
+UFsCredenc
+prognosticos
+Listagem das Unidades da Federação (UF)
+nas quais o contribuinte possui
+credenciamento para operar.
+0-1
+-
+OC
+"
+"[""1.0.0"",""D-1011""]",,,,2026-12-20,,cgibs-dere,1.0.0,7,https://www.cgibs.gov.br/upload/arquivos/202606/23200912-02-leiautes-da-dere-eventos-v-1-0-0.pdf,D-1011,PLANO GERAL DE CONTAS COMENTADO,"2 EVENTO D-1011 – PLANO GERAL DE CONTAS COMENTADO
+2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1011 – Plano Geral de Contas Comentado – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPGCC
+DeRE
+Evento Plano Geral de Contas Comentado.
+1-1
+id
+O
+3
+ideEvento
+evtPGCC
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPGCC
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPGCC
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoPGCC
+evtPGCC
+Informações do plano geral de contas
+comentado.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoPGCC
+Lista de detalhamentos de informações de
+contas contábeis.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil.
+1-10000
+cCta
+O
+"
+"[""1.0.0"",""D-9001""]",,,,2026-12-20,,cgibs-dere,1.0.0,12,https://www.cgibs.gov.br/upload/arquivos/202606/23200912-02-leiautes-da-dere-eventos-v-1-0-0.pdf,D-9001,RETORNO – EVENTOS DE TABELA,"3 EVENTO D-9001 – RETORNO – EVENTOS DE TABELA
+3.1 Estrutura Hierárquica do Evento (Resumo)
+D-9001 – Retorno – Eventos de Tabela – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTabela
+DeRE
+Retorno de eventos de tabela.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTabela
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTabela
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTabela
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTabela
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+validade do evento.
+1-1
+iniValid, fimValid
+O
+5
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+OC
+3
+extratoEventos
+evtRetornoTabela
+Grupo contendo o ""extrato"" completo das
+vigências ativas para os eventos
+processados da respectiva tabela do
+contribuinte.
+0-1
+-
+OC
+4
+detEvento
+extratoEventos
+Detalhamento do evento constante na
+tabela do contribuinte.
+0-100
+-
+O
+4
+detLacuna
+extratoEventos
+Detalhamento de período descoberto (sem
+cobertura de evento) na linha do tempo.
+0-N
+-
+OC
+"
+"[""1.0.1"",""D-1001""]",,,,2026-12-20,,cgibs-dere,1.0.1,3,https://www.cgibs.gov.br/upload/arquivos/202605/29203411-02-leiautes-da-dere-eventos-v-1-0-1.pdf,D-1001,Informações Do Contribuinte,"1 EVENTO D-1001 – INFORMAÇÕES DO CONTRIBUINTE
+1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1001 – Informações do Contribuinte – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtInfoContrib
+DeRE
+Evento Informações do Contribuinte.
+1-1
+id
+O
+3
+ideEvento
+evtInfoContrib
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtInfoContrib
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoContrib
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoContrib
+evtInfoContrib
+Informações do contribuinte.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+servFinanc
+infoContrib
+Informações de serviços financeiros.
+0-1
+-
+O (se {regTribPrinc} = [1] ou
+se existir {regTribSecund} =
+[1]);
+N (nos demais casos).
+5
+tpAtividades
+servFinanc
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+plAssistSaude
+infoContrib
+Informações de planos de assistência à
+saúde.
+0-1
+-
+O (se {regTribPrinc} = [2] ou
+se existir {regTribSecund} =
+[2]);
+N (nos demais casos).
+5
+tpAtividades
+plAssistSaude
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+prognosticos
+infoContrib
+Informações de concursos de prognósticos.
+0-1
+-
+O (se {regTribPrinc} = [3] ou
+se existir {regTribSecund} =
+[3]);
+N (nos demais casos).
+5
+tpAtividades
+prognosticos
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+5
+UFsCredenc
+prognosticos
+Listagem das Unidades da Federação (UF)
+nas quais o contribuinte possui
+credenciamento para operar.
+0-1
+-
+OC
+"
+"[""1.0.1"",""D-1011""]",,,,2026-12-20,,cgibs-dere,1.0.1,7,https://www.cgibs.gov.br/upload/arquivos/202605/29203411-02-leiautes-da-dere-eventos-v-1-0-1.pdf,D-1011,PLANO GERAL DE CONTAS COMENTADO,"2 EVENTO D-1011 – PLANO GERAL DE CONTAS COMENTADO
+2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1011 – Plano Geral de Contas Comentado – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPGCC
+DeRE
+Evento Plano Geral de Contas Comentado.
+1-1
+id
+O
+3
+ideEvento
+evtPGCC
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPGCC
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPGCC
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoPGCC
+evtPGCC
+Informações do plano geral de contas
+comentado.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoPGCC
+Lista de detalhamentos de informações de
+contas contábeis.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil.
+1-50000
+cCta
+O
+"
+"[""1.0.1"",""D-9001""]",,,,2026-12-20,,cgibs-dere,1.0.1,12,https://www.cgibs.gov.br/upload/arquivos/202605/29203411-02-leiautes-da-dere-eventos-v-1-0-1.pdf,D-9001,RETORNO – EVENTOS DE TABELA,"3 EVENTO D-9001 – RETORNO – EVENTOS DE TABELA
+3.1 Estrutura Hierárquica do Evento (Resumo)
+D-9001 – Retorno – Eventos de Tabela – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTabela
+DeRE
+Retorno de eventos de tabela.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTabela
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTabela
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTabela
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTabela
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+validade do evento.
+1-1
+iniValid, fimValid
+O
+5
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+OC
+3
+extratoEventos
+evtRetornoTabela
+Grupo contendo o ""extrato"" completo das
+vigências ativas para os eventos
+processados da respectiva tabela do
+contribuinte.
+0-1
+-
+OC
+4
+detEvento
+extratoEventos
+Detalhamento do evento constante na
+tabela do contribuinte.
+0-100
+-
+O
+4
+detLacuna
+extratoEventos
+Detalhamento de período descoberto (sem
+cobertura de evento) na linha do tempo.
+0-100
+-
+OC
+"
+"[""1.1.0"",""D-1001""]",,,,2026-12-20,,cgibs-dere,1.1.0,3,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-1001,INFORMAÇÕES DO CONTRIBUINTE,"1.1 EVENTO D-1001 – INFORMAÇÕES DO CONTRIBUINTE
+1.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1001 – Informações do Contribuinte – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtInfoContrib
+DeRE
+Evento Informações do Contribuinte.
+1-1
+id
+O
+3
+ideEvento
+evtInfoContrib
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtInfoContrib
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoContrib
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoContrib
+evtInfoContrib
+Informações do contribuinte.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+servFinanc
+infoContrib
+Informações de serviços financeiros.
+0-1
+-
+O (se {regTribPrinc} = [1] ou
+se existir {regTribSecund} =
+[1]);
+N (nos demais casos).
+5
+tpAtividades
+servFinanc
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+plAssistSaude
+infoContrib
+Informações de planos de assistência à
+saúde.
+0-1
+-
+O (se {regTribPrinc} = [2] ou
+se existir {regTribSecund} =
+[2]);
+N (nos demais casos).
+5
+tpAtividades
+plAssistSaude
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+prognosticos
+infoContrib
+Informações de concursos de prognósticos.
+0-1
+-
+O (se {regTribPrinc} = [3] ou
+se existir {regTribSecund} =
+[3]);
+N (nos demais casos).
+5
+tpAtividades
+prognosticos
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+5
+UFsCredenc
+prognosticos
+Listagem das Unidades da Federação (UF)
+nas quais o contribuinte possui
+credenciamento para operar.
+0-1
+-
+OC
+"
+"[""1.1.0"",""D-1011""]",,,,2026-12-20,,cgibs-dere,1.1.0,7,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-1011,PLANO GERAL DE CONTAS COMENTADO,"1.2 EVENTO D-1011 – PLANO GERAL DE CONTAS COMENTADO
+1.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1011 – Plano Geral de Contas Comentado – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPGCC
+DeRE
+Evento Plano Geral de Contas Comentado.
+1-1
+id
+O
+3
+ideEvento
+evtPGCC
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPGCC
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPGCC
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoPGCC
+evtPGCC
+Informações do plano geral de contas
+comentado.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoPGCC
+Lista de detalhamentos de informações de
+contas contábeis.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil.
+1-50000
+cCta
+O
+"
+"[""1.1.0"",""D-1101""]",,,,2026-12-20,,cgibs-dere,1.1.0,12,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-1101,BALANCETE MENSAL,"2.1 EVENTO D-1101 – BALANCETE MENSAL
+2.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1101 – Balancete Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtBalancete
+DeRE
+Evento Balancete Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtBalancete
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtBalancete
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtBalancete
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoBalancete
+evtBalancete
+Informações do Balancete Mensal.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoBalancete
+Lista de contas do balancete.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil no balancete.
+1-10000
+-
+O
+"
+"[""1.1.0"",""D-1106""]",,,,2026-12-20,,cgibs-dere,1.1.0,16,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-1106,IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS,"2.2 EVENTO D-1106 – IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS
+2.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1106 – Identificação de Aplicações Financeiras – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtAplicResTec
+DeRE
+Evento de identificação e detalhamento de
+aplicações financeiras sobre reserva técnica.
+1-1
+id
+O
+3
+ideEvento
+evtAplicResTec
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtAplicResTec
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAplicResTec
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoAplicResTec
+evtAplicResTec
+Informações de aplicações financeiras sobre
+reserva técnica.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoAplic
+infoAplicResTec
+Detalhamento das informações da aplicação
+financeira sobre reserva técnica.
+0-100
+cCta
+N (se {semAplic} = [1]);
+O (nos demais casos).
+5
+detAtivo
+infoAplic
+Detalhamento do título/ativo.
+1-500
+idAtivo
+O
+"
+"[""1.1.0"",""D-1199""]",,,,2026-12-20,,cgibs-dere,1.1.0,20,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-1199,FECHAMENTO DE EVENTOS MENSAIS,"2.3 EVENTO D-1199 – FECHAMENTO DE EVENTOS MENSAIS
+2.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-1199 – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtFechMensal
+DeRE
+Evento de Fechamento Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtFechMensal
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtFechMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtFechMensal
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoFechamento
+evtFechMensal
+Informações sobre o fechamento da
+apuração mensal e aproveitamento de
+bases de cálculo negativas (BCN).
+0-1
+-
+F
+4
+gUtilizBCN
+infoFechamento
+Grupo de informação de aproveitamento de
+bases de cálculo negativa de períodos
+anteriores.
+0-1
+-
+F
+5
+infoBCN
+gUtilizBCN
+Detalhamento de informações da base de
+cálculo negativa por tipo de serviço.
+1-99
+codBCNRaiz
+O
+5
+detBCNeg
+gUtilizBCN
+Informação individualizada de cada base de
+cálculo negativa a ser aproveitada pelo
+contribuinte.
+0-99
+codBCN
+O (se {metodoAproveit} =
+[1]);
+N (nos demais casos).
+"
+"[""1.1.0"",""D-2101""]",,,,2026-12-20,,cgibs-dere,1.1.0,23,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-2101,DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA PÚBLICA,"2.4 EVENTO D-2101 – DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA
+PÚBLICA
+2.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-2101 – Débito em Operações com Títulos de Dívida com Oferta Pública – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtDebOpOfPublic DeRE
+Evento débito mensal de operações com
+títulos de dívida com oferta pública.
+1-1
+id
+O
+3
+ideEvento
+evtDebOpOfPublic
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtDebOpOfPublic
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtDebOpOfPublic
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoDebOpOfPublic evtDebOpOfPublic
+Informações de títulos de dívida com oferta
+pública.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoTitulo
+infoDebOpOfPublic
+Informações do título de dívida com oferta
+pública.
+0-100
+cCta
+N (se {semTitulos} = [1]);
+O (nos demais casos).
+5
+detTitulo
+infoTitulo
+Detalhamento do título.
+1-500
+idTitulo
+O
+"
+"[""1.1.0"",""D-9001""]",,,,2026-12-20,,cgibs-dere,1.1.0,27,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-9001,RETORNO – EVENTOS DE TABELA,"3.1 EVENTO D-9001 – RETORNO – EVENTOS DE TABELA
+3.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-9001 – Retorno – Eventos de Tabela – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTabela
+DeRE
+Retorno de eventos de tabela.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTabela
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTabela
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTabela
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTabela
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+validade do evento.
+1-1
+iniValid, fimValid
+O
+5
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+OC
+3
+extratoEventos
+evtRetornoTabela
+Grupo contendo o ""extrato"" completo das
+vigências ativas para os eventos
+processados da respectiva tabela do
+contribuinte.
+0-1
+-
+OC
+4
+detEvento
+extratoEventos
+Detalhamento do evento constante na
+tabela do contribuinte.
+0-100
+-
+O
+4
+detLacuna
+extratoEventos
+Detalhamento de período descoberto (sem
+cobertura de evento) na linha do tempo.
+0-100
+-
+OC
+"
+"[""1.1.0"",""D-9101""]",,,,2026-12-20,,cgibs-dere,1.1.0,30,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-9101,RETORNO TOTALIZADOR – BALANCETE MENSAL,"3.2 EVENTO D-9101 – RETORNO TOTALIZADOR – BALANCETE MENSAL
+3.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-9101 – Retorno Totalizador – Balancete Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoBalan
+DeRE
+Retorno do evento Balancete Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoBalan
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoBalan
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoBalan
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoBalan
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoTotBalan
+infoEvento
+Informações de totalizadores do evento D-
+1101 - Balancete Mensal {evtBalancete}.
+0-1
+-
+O (se {tpOper} = [1|2]);
+N (se {tpOper} = [3]).
+5
+gTotalCodTrib
+infoTotBalan
+Totalização de informações por Código de
+Tributação.
+0-999
+codTrib, indTribISS
+OC
+"
+"[""1.1.0"",""D-9106""]",,,,2026-12-20,,cgibs-dere,1.1.0,33,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-9106,RETORNO TOTALIZADOR – IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS,"3.3 EVENTO D-9106 – RETORNO TOTALIZADOR – IDENTIFICAÇÃO DE APLICAÇÕES
+FINANCEIRAS
+3.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-9106 – Retorno Totalizador – Identificação de Aplicações Financeiras – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoAplicFin DeRE
+Retorno do evento Identificação de
+Aplicações Financeiras.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoAplicFin
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoAplicFin
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoAplicFin
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoAplicFin
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoTotAplicFin
+infoEvento
+Informações de totalizadores do evento D-
+1106 - Aplicações Financeiras
+{evtAplicResTec}.
+0-1
+-
+O (se {tpOper} = [1|2]);
+N (se {tpOper} = [3]).
+"
+"[""1.1.0"",""D-9121""]",,,,2026-12-20,,cgibs-dere,1.1.0,36,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-9121,RETORNO TOTALIZADOR – DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA PÚBLICA,"3.4 EVENTO D-9121 – RETORNO TOTALIZADOR – DÉBITO EM OPERAÇÕES COM TÍTULOS
+DE DÍVIDA COM OFERTA PÚBLICA
+3.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-9121 – Retorno Totalizador – Débito em Operações com Títulos de Dívida com Oferta Pública – Estrutura Hierárquica do
+Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTitPub
+DeRE
+Retorno do evento Débito em Operações
+com Títulos de Dívida com Oferta Pública.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTitPub
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTitPub
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTitPub
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTitPub
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoTotTitOfPub
+infoEvento
+Informações de totalizadores do evento D-
+2101 - Débito em Operações com Títulos de
+Dívida com Oferta Pública
+{evtDebOpOferPublica}.
+0-1
+-
+O (se {tpOper} = [1|2]);
+N (se {tpOper} = [3]).
+"
+"[""1.1.0"",""D-9199""]",,,,2026-12-20,,cgibs-dere,1.1.0,39,https://www.cgibs.gov.br/upload/arquivos/202606/22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf,D-9199,RETORNO TOTALIZADOR – FECHAMENTO DE EVENTOS MENSAIS,"3.5 EVENTO D-9199 – RETORNO TOTALIZADOR – FECHAMENTO DE EVENTOS MENSAIS
+3.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-9199 – Retorno Totalizador – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoMensal DeRE
+Retorno totalizador – Fechamento mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoMensal
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoMensal
+Informações de processamento dos
+eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoMensal
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoTotFinanceiro
+infoEvento
+Informações relativas a totalizadores dos
+Serviços Financeiros.
+0-1
+-
+OC
+5
+detBC
+infoTotFinanceiro
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotFinanceiro
+Totalização dos tributos do Regime
+Específico de Serviços Financeiros.
+1-1
+-
+O
+4
+infoTotSaude
+infoEvento
+Informações relativas a totalizadores dos
+Planos de Assistência à Saúde.
+0-1
+-
+OC
+5
+detBC
+infoTotSaude
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotSaude
+Totalização dos tributos do Regime
+Específico de Planos de Assistência à Saúde.
+1-1
+-
+O
+4
+infoTotProg
+infoEvento
+Informações relativas a totalizadores dos
+Concursos de Prognósticos.
+0-1
+-
+OC
+D-9199 – Retorno Totalizador – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+5
+detBC
+infoTotProg
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+gBCIS
+detBC
+Detalhamento da base de cálculo do IS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotProg
+Totalização dos tributos do Regime
+Específico de Concursos de Prognósticos.
+1-1
+-
+O
+4
+totalTributosGeral
+infoEvento
+Totalização dos tributos do declarante.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-1001""]",,,,2026-12-20,,cgibs-dere,1.2.0,4,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1001,INFORMAÇÕES DO CONTRIBUINTE,"1.1 EVENTO D-1001 – INFORMAÇÕES DO CONTRIBUINTE
+1.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1001 – Informações do Contribuinte – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtInfoContrib
+DeRE
+Evento Informações do Contribuinte.
+1-1
+id
+O
+3
+ideEvento
+evtInfoContrib
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtInfoContrib
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoContrib
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoContrib
+evtInfoContrib
+Informações do contribuinte.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+servFinanc
+infoContrib
+Informações de serviços financeiros.
+0-1
+-
+O (se {regTribPrinc} = [1] ou
+se existir {regTribSecund} =
+[1]);
+N (nos demais casos).
+5
+tpAtividades
+servFinanc
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+plAssistSaude
+infoContrib
+Informações de planos de assistência à
+saúde.
+0-1
+-
+O (se {regTribPrinc} = [2] ou
+se existir {regTribSecund} =
+[2]);
+N (nos demais casos).
+5
+tpAtividades
+plAssistSaude
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+prognosticos
+infoContrib
+Informações de concursos de prognósticos.
+0-1
+-
+O (se {regTribPrinc} = [3] ou
+se existir {regTribSecund} =
+[3]);
+N (nos demais casos).
+5
+tpAtividades
+prognosticos
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+5
+UFsCredenc
+prognosticos
+Listagem das Unidades da Federação (UF)
+nas quais o contribuinte possui
+credenciamento para operar.
+0-1
+-
+OC
+"
+"[""1.2.0"",""D-1011""]",,,,2026-12-20,,cgibs-dere,1.2.0,8,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1011,PLANO GERAL DE CONTAS COMENTADO,"1.2 EVENTO D-1011 – PLANO GERAL DE CONTAS COMENTADO
+1.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1011 – Plano Geral de Contas Comentado – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPGCC
+DeRE
+Evento Plano Geral de Contas Comentado.
+1-1
+id
+O
+3
+ideEvento
+evtPGCC
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPGCC
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPGCC
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoPGCC
+evtPGCC
+Informações do plano geral de contas
+comentado.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoPGCC
+Lista de detalhamentos de informações de
+contas contábeis.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil.
+1-150000
+cCta
+O
+"
+"[""1.2.0"",""D-1101""]",,,,2026-12-20,,cgibs-dere,1.2.0,13,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1101,BALANCETE MENSAL,"2.1 EVENTO D-1101 – BALANCETE MENSAL
+2.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1101 – Balancete Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtBalancete
+DeRE
+Evento Balancete Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtBalancete
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtBalancete
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtBalancete
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoBalancete
+evtBalancete
+Informações do Balancete Mensal.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoBalancete
+Lista de contas do balancete.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil no balancete.
+1-90000
+-
+O
+"
+"[""1.2.0"",""D-1106""]",,,,2026-12-20,,cgibs-dere,1.2.0,17,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1106,IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS,"2.2 EVENTO D-1106 – IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS
+2.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1106 – Identificação de Aplicações Financeiras – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtAplicResTec
+DeRE
+Evento de identificação e detalhamento de
+aplicações financeiras sobre reserva técnica.
+1-1
+id
+O
+3
+ideEvento
+evtAplicResTec
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtAplicResTec
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAplicResTec
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoAplicResTec
+evtAplicResTec
+Informações de aplicações financeiras sobre
+reserva técnica.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoAplic
+infoAplicResTec
+Detalhamento das informações da aplicação
+financeira sobre reserva técnica.
+0-100
+cCta
+N (se {semAplic} = [1]);
+O (nos demais casos).
+5
+detAtivo
+infoAplic
+Detalhamento do título/ativo.
+1-500
+idAtivo
+O
+"
+"[""1.2.0"",""D-1121""]",,,,2026-12-20,,cgibs-dere,1.2.0,21,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1121,RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO,"2.3 EVENTO D-1121 – RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO
+2.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-1121 – Relação de Deduções Utilizadas na Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRelDeducoes
+DeRE
+Evento Relação de Deduções Utilizadas na
+Apuração.
+1-1
+id
+O
+3
+ideEvento
+evtRelDeducoes
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtRelDeducoes
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtRelDeducoes
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoDeducoes
+evtRelDeducoes
+Informações das deduções utilizadas na
+apuração.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoDeducao
+infoDeducoes
+Informações da dedução.
+1-50000 chDFe, chDFeRetif,
+CPFAlien
+O
+5
+infoDFe
+infoDeducao
+Informação do documento fiscal.
+0-1
+-
+OC
+5
+infoImovel
+infoDeducao
+Informações de imóvel objeto de
+arrendamento mercantil.
+0-1
+CPFAlien
+OC
+5
+detDeducao
+infoDeducao
+Grupo de informação das deduções.
+1-1
+-
+O
+5
+itemDFe
+infoDeducao
+Relação de itens específicos do documento
+fiscal eletrônico (DFe) utilizados para
+dedução.
+0-998
+-
+O (se OU({perApur} igual ao
+mês/ano de {dtEmi} E {tpDFe}
+= [01; 03; 04] E {vDedTotal} <
+{vOper}) OU ({perApur}
+posterior ao mês/ano de
+{dtEmi} E  {vItemDed} > [0.00]
+E {chDFe} já existir na base
+com detalhamento do grupo
+{itemDFe}));
+N (nos demais casos).
+"
+"[""1.2.0"",""D-1198""]",,,,2026-12-20,,cgibs-dere,1.2.0,27,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1198,REABERTURA DE PERÍODO DE APURAÇÃO,"2.4 EVENTO D-1198 – REABERTURA DE PERÍODO DE APURAÇÃO
+2.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-1198 – Reabertura de Período de Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtReabertMensal
+DeRE
+Evento de Reabertura Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtReabertMensal
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtReabertMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtReabertMensal
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoReabertura
+evtReabertMensal
+Informações do evento de reabertura
+mensal.
+1-1
+nrReciboReab
+O
+"
+"[""1.2.0"",""D-1199""]",,,,2026-12-20,,cgibs-dere,1.2.0,29,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-1199,FECHAMENTO DE EVENTOS MENSAIS,"2.5 EVENTO D-1199 – FECHAMENTO DE EVENTOS MENSAIS
+2.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-1199 – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtFechMensal
+DeRE
+Evento de Fechamento Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtFechMensal
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtFechMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtFechMensal
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoFechamento
+evtFechMensal
+Informações sobre o fechamento da
+apuração mensal e aproveitamento de
+bases de cálculo negativas (BCN).
+0-1
+-
+F
+4
+infoParamFech
+infoFechamento
+Grupo de informações de indicadores de
+não ocorrência ou outras parametrizações
+específicas que qualificam o encerramento
+do período.
+0-1
+-
+OC
+4
+gUtilizBCN
+infoFechamento
+Grupo de informação de aproveitamento de
+bases de cálculo negativa de períodos
+anteriores.
+0-1
+-
+F
+5
+infoBCN
+gUtilizBCN
+Detalhamento de informações da base de
+cálculo negativa por tipo de serviço.
+1-99
+codBCNRaiz
+O
+5
+detBCNeg
+gUtilizBCN
+Informação individualizada de cada base de
+cálculo negativa a ser aproveitada pelo
+contribuinte.
+0-99
+codBCN
+O (se {metodoAproveit} =
+[1]);
+N (nos demais casos).
+"
+"[""1.2.0"",""D-2101""]",,,,2026-12-20,,cgibs-dere,1.2.0,33,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2101,DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA PÚBLICA,"2.6 EVENTO D-2101 – DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA
+PÚBLICA
+2.6.1 Estrutura Hierárquica do Evento (Resumo)
+D-2101 – Débito em Operações com Títulos de Dívida com Oferta Pública – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtDebOpOfPublic DeRE
+Evento débito mensal de operações com
+títulos de dívida com oferta pública.
+1-1
+id
+O
+3
+ideEvento
+evtDebOpOfPublic
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtDebOpOfPublic
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtDebOpOfPublic
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoDebOpOfPublic evtDebOpOfPublic
+Informações de títulos de dívida com oferta
+pública.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoTitulos
+infoDebOpOfPublic
+Informações do título de dívida com oferta
+pública.
+0-1
+-
+N (se {semTitulos} = [1]);
+O (nos demais casos).
+5
+detTitulo
+infoTitulos
+Detalhamento do título.
+1-10000
+idTitulo, cCta
+O
+"
+"[""1.2.0"",""D-2201""]",,,,2026-12-20,,cgibs-dere,1.2.0,37,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2201,SERVIÇOS REMUNERADOS POR PREÇO - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.1 EVENTO D-2201 – SERVIÇOS REMUNERADOS POR PREÇO - IDENTIFICAÇÃO DE
+ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-2201 – Serviços Remunerados por Preço - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura Hierárquica do
+Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtServRemPreco
+DeRE
+Evento de identificação e detalhamento de
+serviços remunerados por preço.
+1-1
+id
+O
+3
+ideEvento
+evtServRemPreco
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtServRemPreco
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtServRemPreco
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtServRemPreco
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+infoDest
+detOper
+Informações do destinatário da operação
+individualizada.
+0-1
+CPFDest, CNPJDest OC (se {codBC} = [3605; 3610;
+3615; 3620; 3625; 3630; 3635;
+3640]);
+N (nos demais casos).
+8
+destExterior
+infoDest
+Identificação do destinatário residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPFDest} e {CNPJDest}
+não informados);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-2202""]",,,,2026-12-20,,cgibs-dere,1.2.0,43,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2202,TARIFAS DO REGIME GERAL - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.2 EVENTO D-2202 – TARIFAS DO REGIME GERAL - IDENTIFICAÇÃO DE ADQUIRENTES
+(LEIAUTE PRELIMINAR)
+3.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-2202 – Tarifas do Regime Geral - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtServRemTarifa
+DeRE
+Evento de identificação e detalhamento de
+tarifas.
+1-1
+id
+O
+3
+ideEvento
+evtServRemTarifa
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtServRemTarifa
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtServRemTarifa
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtServRemTarifa
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+0-1
+-
+OC
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-2211""]",,,,2026-12-20,,cgibs-dere,1.2.0,48,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2211,OPERAÇÕES DE CRÉDITO E VALORES MOBILIÁRIOS (TVM) - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.3 EVENTO D-2211 – OPERAÇÕES DE CRÉDITO E VALORES MOBILIÁRIOS (TVM) -
+IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-2211 – Operações de Crédito e Valores Mobiliários (TVM) - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtOperFinanc
+DeRE
+Evento de identificação e detalhamento de
+operações de crédito e TVM.
+1-1
+id
+O
+3
+ideEvento
+evtOperFinanc
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtOperFinanc
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtOperFinanc
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtOperFinanc
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+1-1
+-
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-2221""]",,,,2026-12-20,,cgibs-dere,1.2.0,53,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2221,"ANTECIPAÇÃO DE RECEBÍVEIS (SECURITIZAÇÃO, FATURIZAÇÃO E ARRANJOS) - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)","3.4 EVENTO D-2221 – ANTECIPAÇÃO DE RECEBÍVEIS (SECURITIZAÇÃO, FATURIZAÇÃO E
+ARRANJOS) - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-2221 – Antecipação de Recebíveis (Securitização, Faturização e Arranjos) - Identificação de Adquirentes (Leiaute
+Preliminar) – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtAntecReceb
+DeRE
+Evento de identificação e detalhamento de
+operações de antecipação de recebíveis.
+1-1
+id
+O
+3
+ideEvento
+evtAntecReceb
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtAntecReceb
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAntecReceb
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtAntecReceb
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+0-1
+-
+O (se {codBC} = [1215; 1220;
+1235; 1240]);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-2231""]",,,,2026-12-20,,cgibs-dere,1.2.0,57,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2231,ARRENDAMENTO MERCANTIL - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.5 EVENTO D-2231 – ARRENDAMENTO MERCANTIL - IDENTIFICAÇÃO DE ADQUIRENTES
+(LEIAUTE PRELIMINAR)
+3.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-2231 – Arrendamento Mercantil - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtArrendMerc
+DeRE
+Evento de identificação e detalhamento das
+operações de arrendamento mercantil.
+1-1
+id
+O
+3
+ideEvento
+evtArrendMerc
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtArrendMerc
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArrendMerc
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArrendMerc
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+0-1
+-
+O (se {codBC} = [1410; 1420;
+1430; 1440; 1450; 1460; 1470;
+1480; 1605; 1610; 1630;
+1640]);
+N (nos demais casos).
+"
+"[""1.2.0"",""D-2241""]",,,,2026-12-20,,cgibs-dere,1.2.0,62,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2241,ARRANJOS DE PAGAMENTO - IDENTIFICAÇÃO DE CREDENCIADOS OU DESTINATÁRIOS DOS SERVIÇOS (LEIAUTE PRELIMINAR),"3.6 EVENTO D-2241 – ARRANJOS DE PAGAMENTO - IDENTIFICAÇÃO DE CREDENCIADOS
+OU DESTINATÁRIOS DOS SERVIÇOS (LEIAUTE PRELIMINAR)
+3.6.1 Estrutura Hierárquica do Evento (Resumo)
+D-2241 – Arranjos de Pagamento - Identificação de Credenciados ou Destinatários dos Serviços (Leiaute Preliminar) –
+Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtArranjoCredDest DeRE
+Evento de identificação e detalhamento de
+operações com identificação de
+credenciados ou destinatários dos serviços
+de arranjos de pagamento
+(estabelecimentos comerciais etc.
+1-1
+id
+O
+3
+ideEvento
+evtArranjoCredDest
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtArranjoCredDest
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArranjoCredDest
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArranjoCredDest
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+-
+O
+8
+gDeducoes
+gBC
+Grupo de informação das deduções
+aplicadas à operação.
+0-1
+-
+OC
+8
+detBC
+gBC
+Grupo de detalhamento da base de cálculo
+do IBS/CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-2242""]",,,,2026-12-20,,cgibs-dere,1.2.0,67,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2242,ARRANJOS DE PAGAMENTO - OPERAÇÕES ENTRE PARTICIPANTES (LEIAUTE PRELIMINAR),"3.7 EVENTO D-2242 – ARRANJOS DE PAGAMENTO - OPERAÇÕES ENTRE PARTICIPANTES
+(LEIAUTE PRELIMINAR)
+3.7.1 Estrutura Hierárquica do Evento (Resumo)
+D-2242 – Arranjos de Pagamento - Operações entre Participantes (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtArranjoPartic
+DeRE
+Evento de identificação e detalhamento de
+operações entre participantes de arranjos de
+pagamento.
+1-1
+id
+O
+3
+ideEvento
+evtArranjoPartic
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtArranjoPartic
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArranjoPartic
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArranjoPartic
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+-
+O
+8
+gDeducoes
+gBC
+Grupo de informação das deduções
+aplicadas à operação.
+0-1
+-
+OC
+8
+detBC
+gBC
+Grupo de detalhamento da base de cálculo
+do IBS/CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-2251""]",,,,2026-12-20,,cgibs-dere,1.2.0,72,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-2251,"SEGUROS, PREVIDÊNCIA COMPLEMENTAR E CAPITALIZAÇÃO - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)","3.8 EVENTO D-2251 – SEGUROS, PREVIDÊNCIA COMPLEMENTAR E CAPITALIZAÇÃO -
+IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.8.1 Estrutura Hierárquica do Evento (Resumo)
+D-2251 – Seguros, Previdência Complementar e Capitalização - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtSegPrevCap
+DeRE
+Evento de identificação e detalhamento de
+operações de seguros, previdência e
+capitalização.
+1-1
+id
+O
+3
+ideEvento
+evtSegPrevCap
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtSegPrevCap
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtSegPrevCap
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtSegPrevCap
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+0-1
+CPF, CNPJ
+F (se {codBC} = [3005; 3010]
+E {indIdentifAdq} = [0]);
+O (nos demais casos).
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV, CNPJPDV
+O (se grupo {infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq, seqRef
+O
+7
+gSemCobSobr
+detOper
+Grupo de informações de seguros de
+ramos elementares e seguros de pessoas
+sem cobertura por sobrevivência.
+0-1
+-
+O (se {codBC} = [3005; 3010;
+3015; 3020]);
+N (nos demais casos).
+7
+gCobSobrPrevComp detOper
+Grupo de informações de seguros de
+pessoas com cobertura por sobrevivência e
+previdência complementar.
+0-1
+-
+O (se {codBC} = [3025;
+3030]);
+N (nos demais casos).
+7
+gCapitalizacao
+detOper
+Identificação de operações de
+capitalização.
+0-1
+-
+O (se {codBC} = [3405;
+3410]);
+N (nos demais casos).
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+0-1
+-
+O (se {codBC} = [3005;
+3010]);
+N (nos demais casos).
+"
+"[""1.2.0"",""D-3201""]",,,,2026-12-20,,cgibs-dere,1.2.0,78,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-3201,PLANOS DE ASSISTÊNCIA À SAÚDE - IDENTIFICAÇÃO DE ADQUIRENTES E BENEFICIÁRIOS (LEIAUTE PRELIMINAR),"3.9 EVENTO D-3201 – PLANOS DE ASSISTÊNCIA À SAÚDE - IDENTIFICAÇÃO DE
+ADQUIRENTES E BENEFICIÁRIOS (LEIAUTE PRELIMINAR)
+3.9.1 Estrutura Hierárquica do Evento (Resumo)
+D-3201 – Planos de Assistência à Saúde - Identificação de Adquirentes e Beneficiários (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPlAssistSaude
+DeRE
+Evento de identificação e detalhamento dos
+adquirentes e beneficiários dos planos de
+assistência à saúde.
+1-1
+id
+O
+3
+ideEvento
+evtPlAssistSaude
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPlAssistSaude
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPlAssistSaude
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtPlAssistSaude
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+1-1
+-
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+-
+O
+8
+detBC
+gBC
+Grupo de detalhamento da base de cálculo
+do IBS/CBS.
+0-1
+-
+O (se {codBC} = [5050]);
+N (nos demais casos).
+8
+gIdBenef
+gBC
+Grupo de identificação dos beneficiários de
+planos de assistência à saúde.
+0-1
+-
+O (se ({tpContrato} = [2; 4])
+OU ({tpContrato} = [3] E
+{codBC} = [5050]));
+N (nos demais casos).
+9
+detBenef
+gIdBenef
+Detalhamento de beneficiários do contrato. 1-20000
+-
+O
+10
+detDependentes
+detBenef
+Detalhamento de beneficiários dependentes
+vinculados.
+0-1
+-
+OC (se {tpContrato} = [4]
+(Plano ou seguro sem valor
+definido por usuário) e
+existirem dependentes
+vinculados ao titular);
+N (nos demais casos).
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+0-1
+-
+O (se {codBC} = [5050]);
+N (nos demais casos).
+"
+"[""1.2.0"",""D-4201""]",,,,2026-12-20,,cgibs-dere,1.2.0,83,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-4201,"CONCURSOS DE PROGNÓSTICOS - DISCRIMINAÇÃO DE APOSTAS, PRÊMIOS E APOSTADORES (LEIAUTE PRELIMINAR)","3.10 EVENTO D-4201 – CONCURSOS DE PROGNÓSTICOS - DISCRIMINAÇÃO DE APOSTAS,
+PRÊMIOS E APOSTADORES (LEIAUTE PRELIMINAR)
+3.10.1 Estrutura Hierárquica do Evento (Resumo)
+D-4201 – Concursos de Prognósticos - Discriminação de Apostas, Prêmios e Apostadores (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtIdApostPrem
+DeRE
+Evento de identificação e detalhamento de
+apostas e prêmios por apostador.
+1-1
+id
+O
+3
+ideEvento
+evtIdApostPrem
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtIdApostPrem
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtIdApostPrem
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtIdApostPrem
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1000 chDeRE, chOperRef
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+0-1
+CPF, CNPJ
+O (se {indApostaPresenc} =
+[0] (Virtual));
+OC (se {indApostaPresenc} =
+[1] (Presencial)).
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV, CNPJPDV
+O (se grupo {infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq, seqRef
+O
+7
+infoAposta
+detOper
+Grupo de detalhamento de informações de
+apostas realizadas, consolidadas
+diariamente para cada apostador.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-9001""]",,,,2026-12-20,,cgibs-dere,1.2.0,87,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9001,RETORNO – EVENTOS DE TABELA,"4.1 EVENTO D-9001 – RETORNO – EVENTOS DE TABELA
+4.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-9001 – Retorno – Eventos de Tabela – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTabela
+DeRE
+Retorno de eventos de tabela.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTabela
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTabela
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTabela
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTabela
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+validade do evento.
+1-1
+iniValid, fimValid
+O
+5
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+OC
+3
+extratoEventos
+evtRetornoTabela
+Grupo contendo o ""extrato"" completo das
+vigências ativas para os eventos
+processados da respectiva tabela do
+contribuinte.
+0-1
+-
+OC
+4
+detEvento
+extratoEventos
+Detalhamento do evento constante na
+tabela do contribuinte.
+0-100
+-
+O
+4
+detLacuna
+extratoEventos
+Detalhamento de período descoberto (sem
+cobertura de evento) na linha do tempo.
+0-100
+-
+OC
+"
+"[""1.2.0"",""D-9101""]",,,,2026-12-20,,cgibs-dere,1.2.0,90,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9101,RETORNO TOTALIZADOR – BALANCETE MENSAL,"4.2 EVENTO D-9101 – RETORNO TOTALIZADOR – BALANCETE MENSAL
+4.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-9101 – Retorno Totalizador – Balancete Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoBalan
+DeRE
+Retorno do evento Balancete Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoBalan
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoBalan
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoBalan
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoBalan
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+4
+infoTotBalan
+infoEvento
+Informações de totalizadores do evento D-
+1101 - Balancete Mensal {evtBalancete}.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+5
+gTotalCodTrib
+infoTotBalan
+Totalização de informações por Código de
+Tributação.
+0-999
+codTrib, indTribISS
+OC
+"
+"[""1.2.0"",""D-9106""]",,,,2026-12-20,,cgibs-dere,1.2.0,93,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9106,RETORNO TOTALIZADOR – IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS,"4.3 EVENTO D-9106 – RETORNO TOTALIZADOR – IDENTIFICAÇÃO DE APLICAÇÕES
+FINANCEIRAS
+4.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-9106 – Retorno Totalizador – Identificação de Aplicações Financeiras – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoAplicFin DeRE
+Retorno do evento Identificação de
+Aplicações Financeiras.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoAplicFin
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoAplicFin
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoAplicFin
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoAplicFin
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+4
+infoTotAplicFin
+infoEvento
+Informações de totalizadores do evento D-
+1106 - Aplicações Financeiras
+{evtAplicResTec}.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+"
+"[""1.2.0"",""D-9112""]",,,,2026-12-20,,cgibs-dere,1.2.0,96,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9112,RETORNO – RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO,"4.4 EVENTO D-9112 – RETORNO – RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO
+4.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-9112 – Retorno – Relação de Deduções Utilizadas na Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoRDed
+DeRE
+Retorno do evento Relação de Deduções
+Utilizadas na Apuração.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoRDed
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoRDed
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoRDed
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoRDed
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+"
+"[""1.2.0"",""D-9121""]",,,,2026-12-20,,cgibs-dere,1.2.0,99,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9121,RETORNO TOTALIZADOR – DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA PÚBLICA,"4.5 EVENTO D-9121 – RETORNO TOTALIZADOR – DÉBITO EM OPERAÇÕES COM TÍTULOS
+DE DÍVIDA COM OFERTA PÚBLICA
+4.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-9121 – Retorno Totalizador – Débito em Operações com Títulos de Dívida com Oferta Pública – Estrutura Hierárquica do
+Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTitPub
+DeRE
+Retorno do evento Débito em Operações
+com Títulos de Dívida com Oferta Pública.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTitPub
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTitPub
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTitPub
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTitPub
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+4
+infoTotTitOfPub
+infoEvento
+Informações de totalizadores do evento D-
+2101 - Débito em Operações com Títulos de
+Dívida com Oferta Pública
+{evtDebOpOferPublica}.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+"
+"[""1.2.0"",""D-9198""]",,,,2026-12-20,,cgibs-dere,1.2.0,102,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9198,RETORNO – REABERTURA DE PERÍODO DE APURAÇÃO,"4.6 EVENTO D-9198 – RETORNO – REABERTURA DE PERÍODO DE APURAÇÃO
+4.6.1 Estrutura Hierárquica do Evento (Resumo)
+D-9198 – Retorno – Reabertura de Período de Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoReabert DeRE
+Retorno – Reabertura de Período de
+Apuração.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoReabert
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoReabert
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoReabert
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoReabert
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+"
+"[""1.2.0"",""D-9199""]",,,,2026-12-20,,cgibs-dere,1.2.0,105,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9199,RETORNO TOTALIZADOR – FECHAMENTO DE EVENTOS MENSAIS,"4.7 EVENTO D-9199 – RETORNO TOTALIZADOR – FECHAMENTO DE EVENTOS MENSAIS
+4.7.1 Estrutura Hierárquica do Evento (Resumo)
+D-9199 – Retorno Totalizador – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoMensal DeRE
+Retorno Totalizador – Fechamento Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoMensal
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoMensal
+Informações de processamento dos
+eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoMensal
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado ao retorno de informações
+complementares relativas ao evento
+processado.
+1-1
+-
+O
+4
+infoTotFinanceiro
+infoEvento
+Informações relativas a totalizadores dos
+Serviços Financeiros.
+0-1
+-
+OC
+5
+detBC
+infoTotFinanceiro
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gCoeficientes
+detBC
+Grupo de detalhamento dos coeficientes de
+rateio e de reversão calculados pelo sistema
+para a formação desta base de cálculo.
+0-1
+-
+OC
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotFinanceiro
+Totalização dos tributos do Regime
+Específico de Serviços Financeiros.
+1-1
+-
+O
+4
+infoTotSaude
+infoEvento
+Informações relativas a totalizadores dos
+Planos de Assistência à Saúde.
+0-1
+-
+OC
+5
+detBC
+infoTotSaude
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+D-9199 – Retorno Totalizador – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotSaude
+Totalização dos tributos do Regime
+Específico de Planos de Assistência à Saúde.
+1-1
+-
+O
+4
+infoTotProg
+infoEvento
+Informações relativas a totalizadores dos
+Concursos de Prognósticos.
+0-1
+-
+OC
+5
+detBC
+infoTotProg
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gCoeficientes
+detBC
+Grupo de detalhamento dos coeficientes de
+rateio e de reversão calculados pelo sistema
+para a formação desta base de cálculo.
+0-1
+-
+OC
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+gBCIS
+detBC
+Detalhamento da base de cálculo do IS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotProg
+Totalização dos tributos do Regime
+Específico de Concursos de Prognósticos.
+1-1
+-
+O
+4
+totalTributosGeral
+infoEvento
+Totalização dos tributos do declarante.
+1-1
+-
+O
+"
+"[""1.2.0"",""D-9209""]",,,,2026-12-20,,cgibs-dere,1.2.0,122,https://www.cgibs.gov.br/upload/arquivos/202609/05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf,D-9209,RETORNO – EVENTOS TRANSACIONAIS,"4.8 EVENTO D-9209 – RETORNO – EVENTOS TRANSACIONAIS
+4.8.1 Estrutura Hierárquica do Evento (Resumo)
+D-9209 – Retorno – Eventos Transacionais – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTransac DeRE
+Evento de retorno e recibo de
+processamento de eventos transacionais.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTransac
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTransac
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTransac
+Informações de processamento dos
+eventos.
+1-1
+-
+O
+3
+infoPlanoSaude
+evtRetornoTransac
+Grupo de retorno do processamento de
+Planos de Assistência à Saúde.
+0-1
+-
+O (se {tpEv} = [D-3201] e
+existir D-3201.{tpContrato} =
+[4]);
+N (nos demais casos).
+4
+detRateioPremio
+infoPlanoSaude
+Grupo de detalhamento do rateio dos
+prêmios, individualizado por beneficiário
+titular.
+1-30000
+-
+O
+"
+"[""1.3.0"",""D-1001""]",,,,2026-12-20,,cgibs-dere,1.3.0,4,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1001,INFORMAÇÕES DO CONTRIBUINTE,"1.1 EVENTO D-1001 – INFORMAÇÕES DO CONTRIBUINTE
+1.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1001 – Informações do Contribuinte – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtInfoContrib
+DeRE
+Evento Informações do Contribuinte.
+1-1
+id
+O
+3
+ideEvento
+evtInfoContrib
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtInfoContrib
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoContrib
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoContrib
+evtInfoContrib
+Informações do contribuinte.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+servFinanc
+infoContrib
+Informações de serviços financeiros.
+0-1
+-
+O (se {regTribPrinc} = [1] ou
+se existir {regTribSecund} =
+[1]);
+N (nos demais casos).
+5
+tpAtividades
+servFinanc
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+plAssistSaude
+infoContrib
+Informações de planos de assistência à
+saúde.
+0-1
+-
+O (se {regTribPrinc} = [2] ou
+se existir {regTribSecund} =
+[2]);
+N (nos demais casos).
+5
+tpAtividades
+plAssistSaude
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+4
+prognosticos
+infoContrib
+Informações de concursos de prognósticos.
+0-1
+-
+O (se {regTribPrinc} = [3] ou
+se existir {regTribSecund} =
+[3]);
+N (nos demais casos).
+5
+tpAtividades
+prognosticos
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+-
+O
+5
+UFsCredenc
+prognosticos
+Listagem das Unidades da Federação (UF)
+nas quais o contribuinte possui
+credenciamento para operar.
+0-1
+-
+OC
+"
+"[""1.3.0"",""D-1011""]",,,,2026-12-20,,cgibs-dere,1.3.0,8,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1011,PLANO GERAL DE CONTAS COMENTADO,"1.2 EVENTO D-1011 – PLANO GERAL DE CONTAS COMENTADO
+1.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1011 – Plano Geral de Contas Comentado – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPGCC
+DeRE
+Evento Plano Geral de Contas Comentado.
+1-1
+id
+O
+3
+ideEvento
+evtPGCC
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPGCC
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPGCC
+Período de validade.
+1-1
+iniValid, fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+F (se {tpOper} = [2]);
+N (nos demais casos).
+3
+infoPGCC
+evtPGCC
+Informações do plano geral de contas
+comentado.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoPGCC
+Lista de detalhamentos de informações de
+contas contábeis.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil.
+1-220000
+cCta
+O
+"
+"[""1.3.0"",""D-1101""]",,,,2026-12-20,,cgibs-dere,1.3.0,14,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1101,BALANCETE MENSAL,"2.1 EVENTO D-1101 – BALANCETE MENSAL
+2.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-1101 – Balancete Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtBalancete
+DeRE
+Evento Balancete Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtBalancete
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtBalancete
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtBalancete
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoBalancete
+evtBalancete
+Informações do Balancete Mensal.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoContas
+infoBalancete
+Lista de contas do balancete.
+1-1
+-
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta
+contábil no balancete.
+1-90000
+cCta
+O
+"
+"[""1.3.0"",""D-1106""]",,,,2026-12-20,,cgibs-dere,1.3.0,18,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1106,IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS,"2.2 EVENTO D-1106 – IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS
+2.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-1106 – Identificação de Aplicações Financeiras – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtAplicResTec
+DeRE
+Evento de identificação e detalhamento de
+aplicações financeiras sobre reserva técnica.
+1-1
+id
+O
+3
+ideEvento
+evtAplicResTec
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtAplicResTec
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAplicResTec
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoAplicResTec
+evtAplicResTec
+Informações de aplicações financeiras sobre
+reserva técnica.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoAplic
+infoAplicResTec
+Detalhamento das informações da aplicação
+financeira sobre reserva técnica.
+0-100
+cCta
+N (se {semAplic} = [1]);
+O (nos demais casos).
+5
+detAtivo
+infoAplic
+Detalhamento do título/ativo.
+1-500
+idAtivo
+O
+"
+"[""1.3.0"",""D-1121""]",,,,2026-12-20,,cgibs-dere,1.3.0,22,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1121,RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO,"2.3 EVENTO D-1121 – RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO
+2.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-1121 – Relação de Deduções Utilizadas na Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRelDeducoes
+DeRE
+Evento Relação de Deduções Utilizadas na
+Apuração.
+1-1
+id
+O
+3
+ideEvento
+evtRelDeducoes
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtRelDeducoes
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtRelDeducoes
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoDeducoes
+evtRelDeducoes
+Informações das deduções utilizadas na
+apuração.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoDeducao
+infoDeducoes
+Informações das operações de dedução por
+documento fiscal eletrônico ou contrato de
+alienação de imóvel.
+1-20000 chDFe, chDFeRetif,
+CPFAlien
+OC
+5
+infoDFe
+infoDeducao
+Informação do documento fiscal eletrônico
+que acobertou a operação de dedução.
+0-1
+chDFe, chDFeRetif
+N (se {infoImovel} for
+informado);
+O (nos demais casos)
+5
+infoImovel
+infoDeducao
+Informações de imóvel objeto de
+arrendamento mercantil adquirido de
+pessoa física não contribuinte (sem emissão
+de DF-e).
+0-1
+CPFAlien
+N (se {infoDFe} for
+informado);
+O (nos demais casos)
+5
+detDeducao
+infoDeducao
+Grupo de detalhamento das informações
+das deduções.
+0-1
+-
+ O (se {tpOper} = [1; 2] ou
+{finEvt} = [1; 2]);
+N (se {finEvt} = [3])
+6
+desdobDeducao
+detDeducao
+Informações de desdobramento de
+deduções por atividade.
+1-10
+tpAtiv, cCta
+O
+7
+itemDFe
+desdobDeducao
+Relação de itens específicos do documento
+fiscal eletrônico vinculados à respectiva
+atividade ({tpAtiv}) utilizados para dedução.
+0-998
+nItem
+O (se OU({perApur} igual ao
+mês/ano de {dtEmi} E {tpDFe}
+= [01; 03; 04; 05] E
+SOMA({vDedTotal}) <
+{vOper}) OU ({perApur}
+posterior ao mês/ano de
+{dtEmi} E  {vItemDed} > [0.00]
+E {chDFe} já existir na base
+com detalhamento do grupo
+{itemDFe}));
+N (nos demais casos).
+"
+"[""1.3.0"",""D-1198""]",,,,2026-12-20,,cgibs-dere,1.3.0,29,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1198,REABERTURA DE PERÍODO DE APURAÇÃO,"2.4 EVENTO D-1198 – REABERTURA DE PERÍODO DE APURAÇÃO
+2.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-1198 – Reabertura de Período de Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtReabertMensal
+DeRE
+Evento de Reabertura Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtReabertMensal
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtReabertMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtReabertMensal
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoReabertura
+evtReabertMensal
+Informações do evento de reabertura
+mensal.
+1-1
+nrReciboReab
+O
+"
+"[""1.3.0"",""D-1199""]",,,,2026-12-20,,cgibs-dere,1.3.0,31,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-1199,FECHAMENTO DE EVENTOS MENSAIS,"2.5 EVENTO D-1199 – FECHAMENTO DE EVENTOS MENSAIS
+2.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-1199 – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtFechMensal
+DeRE
+Evento de Fechamento Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtFechMensal
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtFechMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtFechMensal
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoFechamento
+evtFechMensal
+Informações sobre o fechamento da
+apuração mensal e aproveitamento de
+bases de cálculo negativas (BCN).
+0-1
+-
+F
+4
+infoParamFech
+infoFechamento
+Grupo de informações de indicadores de
+não ocorrência ou outras parametrizações
+específicas que qualificam o encerramento
+do período.
+0-1
+-
+OC
+4
+gUtilizBCN
+infoFechamento
+Grupo de informação de aproveitamento de
+bases de cálculo negativa de períodos
+anteriores.
+0-1
+-
+F
+5
+infoBCN
+gUtilizBCN
+Detalhamento de informações da base de
+cálculo negativa por tipo de serviço.
+1-99
+codBCNRaiz
+O
+5
+detBCNeg
+gUtilizBCN
+Informação individualizada de cada base de
+cálculo negativa a ser aproveitada pelo
+contribuinte.
+0-99
+codBCN
+O (se {metodoAproveit} =
+[1]);
+N (nos demais casos).
+"
+"[""1.3.0"",""D-2101""]",,,,2026-12-20,,cgibs-dere,1.3.0,35,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2101,DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA PÚBLICA,"2.6 EVENTO D-2101 – DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA
+PÚBLICA
+2.6.1 Estrutura Hierárquica do Evento (Resumo)
+D-2101 – Débito em Operações com Títulos de Dívida com Oferta Pública – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtDebOpOfPublic DeRE
+Evento débito mensal de operações com
+títulos de dívida com oferta pública.
+1-1
+id
+O
+3
+ideEvento
+evtDebOpOfPublic
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtDebOpOfPublic
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtDebOpOfPublic
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoDebOpOfPublic evtDebOpOfPublic
+Informações de títulos de dívida com oferta
+pública.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+infoTitulos
+infoDebOpOfPublic
+Informações do título de dívida com oferta
+pública.
+0-1
+-
+N (se {semTitulos} = [1]);
+O (nos demais casos).
+5
+detTitulo
+infoTitulos
+Detalhamento do título.
+1-10000
+idTitulo, cCta
+O
+"
+"[""1.3.0"",""D-2102""]",,,,2026-12-20,,cgibs-dere,1.3.0,39,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2102,IDENTIFICAÇÃO DE COTISTAS DE FUNDOS DE INVESTIMENTO,"2.7 EVENTO D-2102 – IDENTIFICAÇÃO DE COTISTAS DE FUNDOS DE INVESTIMENTO
+2.7.1 Estrutura Hierárquica do Evento (Resumo)
+D-2102 – Identificação de Cotistas de Fundos de Investimento (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtInfoCotistas
+DeRE
+Evento de informações sobre cotistas de
+fundos de investimento.
+1-1
+id
+O
+3
+ideEvento
+evtInfoCotistas
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtInfoCotistas
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoCotistas
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoCotistas
+evtInfoCotistas
+Informações relativas aos fundos de
+investimento, classes e seus cotistas.
+0-1
+-
+N (se {tpOper} = [3]);
+O (nos demais casos).
+4
+classes
+infoCotistas
+Agrupador das classes de fundos de
+investimento informadas no evento.
+1-1
+-
+O
+5
+classe
+classes
+Detalhamento dos dados de cada classe do
+fundo de investimento.
+1-10000
+idClasse
+O
+6
+cotistas
+classe
+Agrupador dos cotistas ou distribuidores
+por conta e ordem vinculados à classe.
+1-1
+-
+O
+7
+cotista
+cotistas
+Detalhamento dos dados de cada cotista
+ou distribuidor por conta e ordem da
+classe.
+1-2000000
+identificacao,
+classificacao
+O
+8
+cotas
+cotista
+Agrupador dos tipos de cotas detidas pelo
+cotista ou distribuidor.
+1-1
+-
+O
+9
+cota
+cotas
+Detalhamento das características,
+quantidade e valor de cada tipo de cota
+detida.
+1-50
+subclasse, tipoCota
+O
+"
+"[""1.3.0"",""D-2201""]",,,,2026-12-20,,cgibs-dere,1.3.0,44,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2201,SERVIÇOS REMUNERADOS POR PREÇO - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.1 EVENTO D-2201 – SERVIÇOS REMUNERADOS POR PREÇO - IDENTIFICAÇÃO DE
+ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-2201 – Serviços Remunerados por Preço - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura Hierárquica do
+Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtServRemPreco
+DeRE
+Evento de identificação e detalhamento de
+serviços remunerados por preço.
+1-1
+id
+O
+3
+ideEvento
+evtServRemPreco
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtServRemPreco
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtServRemPreco
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtServRemPreco
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+infoDest
+detOper
+Informações do destinatário da operação
+individualizada.
+0-1
+CPFDest, CNPJDest OC (se {codBC} = [3605; 3610;
+3615; 3620; 3625; 3630; 3635;
+3640]);
+N (nos demais casos).
+8
+destExterior
+infoDest
+Identificação do destinatário residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPFDest} e {CNPJDest}
+não informados);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-2202""]",,,,2026-12-20,,cgibs-dere,1.3.0,51,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2202,TARIFAS DO REGIME GERAL - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.2 EVENTO D-2202 – TARIFAS DO REGIME GERAL - IDENTIFICAÇÃO DE ADQUIRENTES
+(LEIAUTE PRELIMINAR)
+3.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-2202 – Tarifas do Regime Geral - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtServRemTarifa
+DeRE
+Evento de identificação e detalhamento de
+tarifas.
+1-1
+id
+O
+3
+ideEvento
+evtServRemTarifa
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtServRemTarifa
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtServRemTarifa
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtServRemTarifa
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+0-1
+-
+O (se {CPF} informado);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-2211""]",,,,2026-12-20,,cgibs-dere,1.3.0,56,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2211,OPERAÇÕES DE CRÉDITO E VALORES MOBILIÁRIOS (TVM) - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.3 EVENTO D-2211 – OPERAÇÕES DE CRÉDITO E VALORES MOBILIÁRIOS (TVM) -
+IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-2211 – Operações de Crédito e Valores Mobiliários (TVM) - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtOperFinanc
+DeRE
+Evento de identificação e detalhamento de
+operações de crédito e TVM.
+1-1
+id
+O
+3
+ideEvento
+evtOperFinanc
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtOperFinanc
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtOperFinanc
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtOperFinanc
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+1-1
+-
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-2221""]",,,,2026-12-20,,cgibs-dere,1.3.0,62,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2221,"ANTECIPAÇÃO DE RECEBÍVEIS (SECURITIZAÇÃO, FATURIZAÇÃO E ARRANJOS) - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)","3.4 EVENTO D-2221 – ANTECIPAÇÃO DE RECEBÍVEIS (SECURITIZAÇÃO, FATURIZAÇÃO E
+ARRANJOS) - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-2221 – Antecipação de Recebíveis (Securitização, Faturização e Arranjos) - Identificação de Adquirentes (Leiaute
+Preliminar) – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtAntecReceb
+DeRE
+Evento de identificação e detalhamento de
+operações de antecipação de recebíveis.
+1-1
+id
+O
+3
+ideEvento
+evtAntecReceb
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtAntecReceb
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAntecReceb
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtAntecReceb
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+0-1
+-
+O (se {codBC} = [1215; 1220;
+1235; 1240]);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-2231""]",,,,2026-12-20,,cgibs-dere,1.3.0,68,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2231,ARRENDAMENTO MERCANTIL - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR),"3.5 EVENTO D-2231 – ARRENDAMENTO MERCANTIL - IDENTIFICAÇÃO DE ADQUIRENTES
+(LEIAUTE PRELIMINAR)
+3.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-2231 – Arrendamento Mercantil - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtArrendMerc
+DeRE
+Evento de identificação e detalhamento das
+operações de arrendamento mercantil.
+1-1
+id
+O
+3
+ideEvento
+evtArrendMerc
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtArrendMerc
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArrendMerc
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArrendMerc
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+0-1
+-
+O (se {codBC} = [1410; 1420;
+1430; 1440; 1450; 1460; 1470;
+1480; 1605; 1610; 1630;
+1640]);
+N (nos demais casos).
+"
+"[""1.3.0"",""D-2241""]",,,,2026-12-20,,cgibs-dere,1.3.0,74,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2241,ARRANJOS DE PAGAMENTO - IDENTIFICAÇÃO DE CREDENCIADOS OU DESTINATÁRIOS DOS SERVIÇOS (LEIAUTE PRELIMINAR),"3.6 EVENTO D-2241 – ARRANJOS DE PAGAMENTO - IDENTIFICAÇÃO DE CREDENCIADOS
+OU DESTINATÁRIOS DOS SERVIÇOS (LEIAUTE PRELIMINAR)
+3.6.1 Estrutura Hierárquica do Evento (Resumo)
+D-2241 – Arranjos de Pagamento - Identificação de Credenciados ou Destinatários dos Serviços (Leiaute Preliminar) –
+Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtArranjoCredDest DeRE
+Evento de identificação e detalhamento de
+operações com identificação de
+credenciados ou destinatários dos serviços
+de arranjos de pagamento
+(estabelecimentos comerciais etc.
+1-1
+id
+O
+3
+ideEvento
+evtArranjoCredDest
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtArranjoCredDest
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArranjoCredDest
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArranjoCredDest
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+-
+O
+8
+gDeducoes
+gBC
+Grupo de informação das deduções
+aplicadas à operação.
+0-1
+-
+OC
+8
+detBC
+gBC
+Grupo de detalhamento da base de cálculo
+do IBS/CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-2242""]",,,,2026-12-20,,cgibs-dere,1.3.0,79,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2242,ARRANJOS DE PAGAMENTO - OPERAÇÕES ENTRE PARTICIPANTES (LEIAUTE PRELIMINAR),"3.7 EVENTO D-2242 – ARRANJOS DE PAGAMENTO - OPERAÇÕES ENTRE PARTICIPANTES
+(LEIAUTE PRELIMINAR)
+3.7.1 Estrutura Hierárquica do Evento (Resumo)
+D-2242 – Arranjos de Pagamento - Operações entre Participantes (Leiaute Preliminar) – Estrutura Hierárquica do Evento
+(Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtArranjoPartic
+DeRE
+Evento de identificação e detalhamento de
+operações entre participantes de arranjos de
+pagamento.
+1-1
+id
+O
+3
+ideEvento
+evtArranjoPartic
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtArranjoPartic
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArranjoPartic
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArranjoPartic
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+-
+O
+8
+gDeducoes
+gBC
+Grupo de informação das deduções
+aplicadas à operação.
+0-1
+-
+OC
+8
+detBC
+gBC
+Grupo de detalhamento da base de cálculo
+do IBS/CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-2251""]",,,,2026-12-20,,cgibs-dere,1.3.0,85,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2251,"SEGUROS, PREVIDÊNCIA COMPLEMENTAR E CAPITALIZAÇÃO - IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)","3.8 EVENTO D-2251 – SEGUROS, PREVIDÊNCIA COMPLEMENTAR E CAPITALIZAÇÃO -
+IDENTIFICAÇÃO DE ADQUIRENTES (LEIAUTE PRELIMINAR)
+3.8.1 Estrutura Hierárquica do Evento (Resumo)
+D-2251 – Seguros, Previdência Complementar e Capitalização - Identificação de Adquirentes (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtSegPrevCap
+DeRE
+Evento de identificação e detalhamento de
+operações de seguros, previdência e
+capitalização.
+1-1
+id
+O
+3
+ideEvento
+evtSegPrevCap
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtSegPrevCap
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtSegPrevCap
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtSegPrevCap
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+0-1
+CPF, CNPJ, NIF,
+nrDocIdent
+F (se {codBC} = [3405; 3410] E
+{indIdentifAdq} = [0]);
+O (nos demais casos).
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV, CNPJPDV
+O (se grupo {infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gSemCobert
+detOper
+Grupo de informações de seguros de ramos
+elementares e seguros de pessoas sem
+cobertura por sobrevivência contratados
+por não contribuintes do regime regular do
+IBS e da CBS.
+0-1
+-
+O (se {codBC} = [3015; 3020]);
+N (nos demais casos).
+7
+gComCobertPrev
+detOper
+Grupo de informações de seguros de
+pessoas com cobertura por sobrevivência e
+previdência complementar.
+0-1
+-
+O (se {codBC} = [3025; 3030]);
+N (nos demais casos).
+8
+gIdSegurados
+gComCobertPrev
+Grupo de informação do valor
+individualizado por participante ou
+segurado de apólices ou planos coletivos.
+0-1
+-
+O (se {tpContrato} = [2]);
+N (nos demais casos).
+9
+detSegurado
+gIdSegurados
+Detalhamento individualizado de cada
+participante ou segurado do plano ou
+apólice coletiva.
+1-20000 CPFSeg, CNPJSeg,
+NIFSeg,
+nrDocIdentSeg
+O
+10
+segExterior
+detSegurado
+Identificação do participante/segurado
+residente ou domiciliado no exterior.
+0-1
+-
+O (se {CPFSeg} e {CNPJSeg}
+não informados);
+N (nos demais casos).
+7
+gCapitalizacao
+detOper
+Grupo de informações de operações de
+capitalização.
+0-1
+-
+O (se {codBC} = [3405; 3410]);
+N (nos demais casos).
+"
+"[""1.3.0"",""D-2252""]",,,,2026-12-20,,cgibs-dere,1.3.0,92,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-2252,SEGUROS DE RAMOS ELEMENTARES E DE PESSOAS SEM COBERTURA POR SOBREVIVÊNCIA - IDENTIFICAÇÃO DE ADQUIRENTES CONTRIBUINTES (LEIAUTE PRELIMINAR),"3.9 EVENTO D-2252 – SEGUROS DE RAMOS ELEMENTARES E DE PESSOAS SEM
+COBERTURA POR SOBREVIVÊNCIA - IDENTIFICAÇÃO DE ADQUIRENTES CONTRIBUINTES
+(LEIAUTE PRELIMINAR)
+3.9.1 Estrutura Hierárquica do Evento (Resumo)
+D-2252 – Seguros de Ramos Elementares e de Pessoas sem Cobertura por Sobrevivência - Identificação de Adquirentes
+Contribuintes (Leiaute Preliminar) – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtSegElemSCob
+DeRE
+Evento de identificação e detalhamento de
+operações de seguros de ramos
+elementares e seguros de pessoas sem
+cobertura por sobrevivência contratados por
+contribuintes do regime regular do IBS e da
+CBS.
+1-1
+id
+O
+3
+ideEvento
+evtSegElemSCob
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtSegElemSCob
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtSegElemSCob
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtSegElemSCob
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV, CNPJPDV
+O (se grupo {infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-3201""]",,,,2026-12-20,,cgibs-dere,1.3.0,98,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-3201,PLANOS DE ASSISTÊNCIA À SAÚDE - IDENTIFICAÇÃO DE ADQUIRENTES E BENEFICIÁRIOS (LEIAUTE PRELIMINAR),"3.10 EVENTO D-3201 – PLANOS DE ASSISTÊNCIA À SAÚDE - IDENTIFICAÇÃO DE
+ADQUIRENTES E BENEFICIÁRIOS (LEIAUTE PRELIMINAR)
+3.10.1 Estrutura Hierárquica do Evento (Resumo)
+D-3201 – Planos de Assistência à Saúde - Identificação de Adquirentes e Beneficiários (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtPlAssistSaude
+DeRE
+Evento de identificação e detalhamento dos
+adquirentes e beneficiários dos planos de
+assistência à saúde.
+1-1
+id
+O
+3
+ideEvento
+evtPlAssistSaude
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtPlAssistSaude
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPlAssistSaude
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtPlAssistSaude
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+1-1
+-
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+-
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+-
+O
+8
+detBC
+gBC
+Grupo de detalhamento da base de cálculo
+do IBS/CBS.
+0-1
+-
+O (se {codBC} = [5050]);
+N (nos demais casos).
+8
+gIdBenef
+gBC
+Grupo de identificação dos beneficiários de
+planos de assistência à saúde.
+0-1
+-
+O (se ({tpContrato} = [2; 4])
+OU ({tpContrato} = [3] E
+{codBC} = [5050]));
+N (nos demais casos).
+9
+detBenef
+gIdBenef
+Detalhamento de beneficiários do contrato. 1-20000
+-
+O
+10
+detDependentes
+detBenef
+Detalhamento de beneficiários dependentes
+vinculados.
+0-1
+-
+OC (se {tpContrato} = [4]
+(Plano ou seguro sem valor
+definido por usuário) e
+existirem dependentes
+vinculados ao titular);
+N (nos demais casos).
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+0-1
+-
+O (se {codBC} = [5050]);
+N (nos demais casos).
+"
+"[""1.3.0"",""D-4201""]",,,,2026-12-20,,cgibs-dere,1.3.0,105,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-4201,"CONCURSOS DE PROGNÓSTICOS - DISCRIMINAÇÃO DE APOSTAS, PRÊMIOS E APOSTADORES (LEIAUTE PRELIMINAR)","3.11 EVENTO D-4201 – CONCURSOS DE PROGNÓSTICOS - DISCRIMINAÇÃO DE APOSTAS,
+PRÊMIOS E APOSTADORES (LEIAUTE PRELIMINAR)
+3.11.1 Estrutura Hierárquica do Evento (Resumo)
+D-4201 – Concursos de Prognósticos - Discriminação de Apostas, Prêmios e Apostadores (Leiaute Preliminar) – Estrutura
+Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtIdApostPrem
+DeRE
+Evento de identificação e detalhamento de
+apostas e prêmios por apostador.
+1-1
+id
+O
+3
+ideEvento
+evtIdApostPrem
+Informações de identificação do evento.
+1-1
+-
+O
+3
+ideContrib
+evtIdApostPrem
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtIdApostPrem
+Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtIdApostPrem
+Informações das operações.
+1-1
+-
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+-
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+0-1
+CPF, CNPJ, NIF,
+nrDocIdent
+O (se {indApostaPresenc} =
+[0] (Virtual));
+OC (se {indApostaPresenc} =
+[1] (Presencial)).
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+-
+O (se {CPF} e {CNPJ} não
+informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV, CNPJPDV
+O (se grupo {infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+-
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+infoAposta
+detOper
+Grupo de detalhamento de informações de
+apostas realizadas, consolidadas
+diariamente para cada apostador.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-9001""]",,,,2026-12-20,,cgibs-dere,1.3.0,111,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9001,RETORNO – EVENTOS DE TABELA,"4.1 EVENTO D-9001 – RETORNO – EVENTOS DE TABELA
+4.1.1 Estrutura Hierárquica do Evento (Resumo)
+D-9001 – Retorno – Eventos de Tabela – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTabela
+DeRE
+Retorno de eventos de tabela.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTabela
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTabela
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTabela
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTabela
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+validade do evento.
+1-1
+iniValid, fimValid
+O
+5
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid, fimValid
+OC
+3
+extratoEventos
+evtRetornoTabela
+Grupo contendo o ""extrato"" completo das
+vigências ativas para os eventos
+processados da respectiva tabela do
+contribuinte.
+0-1
+-
+OC
+4
+detEvento
+extratoEventos
+Detalhamento do evento constante na
+tabela do contribuinte.
+0-100
+-
+O
+4
+detLacuna
+extratoEventos
+Detalhamento de período descoberto (sem
+cobertura de evento) na linha do tempo.
+0-100
+-
+OC
+"
+"[""1.3.0"",""D-9101""]",,,,2026-12-20,,cgibs-dere,1.3.0,114,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9101,RETORNO TOTALIZADOR – BALANCETE MENSAL,"4.2 EVENTO D-9101 – RETORNO TOTALIZADOR – BALANCETE MENSAL
+4.2.1 Estrutura Hierárquica do Evento (Resumo)
+D-9101 – Retorno Totalizador – Balancete Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoBalan
+DeRE
+Retorno do evento Balancete Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoBalan
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoBalan
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoBalan
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoBalan
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+4
+infoTotBalan
+infoEvento
+Informações de totalizadores do evento D-
+1101 - Balancete Mensal {evtBalancete}.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+5
+gTotalCodTrib
+infoTotBalan
+Totalização de informações por Código de
+Tributação.
+0-999
+codTrib, indTribISS
+OC
+"
+"[""1.3.0"",""D-9106""]",,,,2026-12-20,,cgibs-dere,1.3.0,117,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9106,RETORNO TOTALIZADOR – IDENTIFICAÇÃO DE APLICAÇÕES FINANCEIRAS,"4.3 EVENTO D-9106 – RETORNO TOTALIZADOR – IDENTIFICAÇÃO DE APLICAÇÕES
+FINANCEIRAS
+4.3.1 Estrutura Hierárquica do Evento (Resumo)
+D-9106 – Retorno Totalizador – Identificação de Aplicações Financeiras – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoAplicFin DeRE
+Retorno do evento Identificação de
+Aplicações Financeiras.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoAplicFin
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoAplicFin
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoAplicFin
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoAplicFin
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+4
+infoTotAplicFin
+infoEvento
+Informações de totalizadores do evento D-
+1106 - Aplicações Financeiras
+{evtAplicResTec}.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+"
+"[""1.3.0"",""D-9109""]",,,,2026-12-20,,cgibs-dere,1.3.0,120,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9109,RETORNO – EVENTOS PERIÓDICOS MENSAIS,"4.4 EVENTO D-9109 – RETORNO – EVENTOS PERIÓDICOS MENSAIS
+4.4.1 Estrutura Hierárquica do Evento (Resumo)
+D-9109 – Retorno – Eventos Periódicos Mensais – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoPMensal
+DeRE
+Evento de retorno e validação do
+processamento de eventos periódicos
+mensais.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoPMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoPMensal
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoPMensal
+Informações de processamento dos
+eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoPMensal
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+"
+"[""1.3.0"",""D-9112""]",,,,2026-12-20,,cgibs-dere,1.3.0,123,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9112,RETORNO – RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO,"4.5 EVENTO D-9112 – RETORNO – RELAÇÃO DE DEDUÇÕES UTILIZADAS NA APURAÇÃO
+4.5.1 Estrutura Hierárquica do Evento (Resumo)
+D-9112 – Retorno – Relação de Deduções Utilizadas na Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoRDed
+DeRE
+Retorno do evento Relação de Deduções
+Utilizadas na Apuração.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoRDed
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoRDed
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoRDed
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoRDed
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+"
+"[""1.3.0"",""D-9121""]",,,,2026-12-20,,cgibs-dere,1.3.0,126,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9121,RETORNO TOTALIZADOR – DÉBITO EM OPERAÇÕES COM TÍTULOS DE DÍVIDA COM OFERTA PÚBLICA,"4.6 EVENTO D-9121 – RETORNO TOTALIZADOR – DÉBITO EM OPERAÇÕES COM TÍTULOS
+DE DÍVIDA COM OFERTA PÚBLICA
+4.6.1 Estrutura Hierárquica do Evento (Resumo)
+D-9121 – Retorno Totalizador – Débito em Operações com Títulos de Dívida com Oferta Pública – Estrutura Hierárquica do
+Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTitPub
+DeRE
+Retorno do evento Débito em Operações
+com Títulos de Dívida com Oferta Pública.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTitPub
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTitPub
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTitPub
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoTitPub
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+4
+infoTotTitOfPub
+infoEvento
+Informações de totalizadores do evento D-
+2101 - Débito em Operações com Títulos de
+Dívida com Oferta Pública
+{evtDebOpOferPublica}.
+0-1
+-
+O (se {tpOper} = [1; 2]);
+N (se {tpOper} = [3]).
+"
+"[""1.3.0"",""D-9198""]",,,,2026-12-20,,cgibs-dere,1.3.0,129,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9198,RETORNO – REABERTURA DE PERÍODO DE APURAÇÃO,"4.7 EVENTO D-9198 – RETORNO – REABERTURA DE PERÍODO DE APURAÇÃO
+4.7.1 Estrutura Hierárquica do Evento (Resumo)
+D-9198 – Retorno – Reabertura de Período de Apuração – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoReabert DeRE
+Retorno – Reabertura de Período de
+Apuração.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoReabert
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoReabert
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoReabert
+Informações de processamento dos eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoReabert
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+"
+"[""1.3.0"",""D-9199""]",,,,2026-12-20,,cgibs-dere,1.3.0,132,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9199,RETORNO TOTALIZADOR – FECHAMENTO DE EVENTOS MENSAIS,"4.8 EVENTO D-9199 – RETORNO TOTALIZADOR – FECHAMENTO DE EVENTOS MENSAIS
+4.8.1 Estrutura Hierárquica do Evento (Resumo)
+D-9199 – Retorno Totalizador – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoMensal DeRE
+Retorno Totalizador – Fechamento Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoMensal
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoMensal
+Informações de processamento dos
+eventos.
+1-1
+-
+O
+3
+infoEvento
+evtRetornoMensal
+Informações do evento processado.
+0-1
+-
+O (se {cdRetorno} = [1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado ao retorno de informações
+complementares relativas ao evento
+processado.
+1-1
+-
+O
+4
+infoTotFinanceiro
+infoEvento
+Informações relativas a totalizadores dos
+Serviços Financeiros.
+0-1
+-
+OC
+5
+detBC
+infoTotFinanceiro
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gCoeficientes
+detBC
+Grupo de detalhamento dos coeficientes de
+rateio e de reversão calculados pelo sistema
+para a formação desta base de cálculo.
+0-1
+-
+OC
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotFinanceiro
+Totalização dos tributos do Regime
+Específico de Serviços Financeiros.
+1-1
+-
+O
+4
+infoTotSaude
+infoEvento
+Informações relativas a totalizadores dos
+Planos de Assistência à Saúde.
+0-1
+-
+OC
+5
+detBC
+infoTotSaude
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+D-9199 – Retorno Totalizador – Fechamento Mensal – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotSaude
+Totalização dos tributos do Regime
+Específico de Planos de Assistência à Saúde.
+1-1
+-
+O
+4
+infoTotProg
+infoEvento
+Informações relativas a totalizadores dos
+Concursos de Prognósticos.
+0-1
+-
+OC
+5
+detBC
+infoTotProg
+Detalhamento da base de cálculo.
+1-100
+-
+O
+6
+gCoeficientes
+detBC
+Grupo de detalhamento dos coeficientes de
+rateio e de reversão calculados pelo sistema
+para a formação desta base de cálculo.
+0-1
+-
+OC
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+-
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da CBS.
+1-1
+-
+O
+6
+gBCIS
+detBC
+Detalhamento da base de cálculo do IS.
+1-1
+-
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de cálculo
+negativas.
+0-1
+-
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de cálculo
+negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo por
+período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotProg
+Totalização dos tributos do Regime
+Específico de Concursos de Prognósticos.
+1-1
+-
+O
+4
+totalTributosGeral
+infoEvento
+Totalização dos tributos do declarante.
+1-1
+-
+O
+"
+"[""1.3.0"",""D-9209""]",,,,2026-12-20,,cgibs-dere,1.3.0,149,https://www.cgibs.gov.br/upload/arquivos/202610/03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf,D-9209,RETORNO – EVENTOS TRANSACIONAIS,"4.9 EVENTO D-9209 – RETORNO – EVENTOS TRANSACIONAIS
+4.9.1 Estrutura Hierárquica do Evento (Resumo)
+D-9209 – Retorno – Eventos Transacionais – Estrutura Hierárquica do Evento (Resumo)
+Nível
+Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+
+Envelope raiz dos eventos da DeRE.
+1-1
+-
+O
+2
+evtRetornoTransac DeRE
+Evento de retorno e recibo de
+processamento de eventos transacionais.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTransac
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTransac
+Situação do processamento do evento.
+1-1
+-
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+-
+O (se {cdRetorno} = [0]);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTransac
+Informações de processamento dos eventos.
+1-1
+-
+O
+"
+"[""1.4.0"",""D-1001""]",,,,2026-12-20,,cgibs-dere,1.4.0,7,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1001,Informações do Contribuinte,"2.1
+D-1001 – Informações do Contribuinte
+Tipo: Tabela · Periodicidade: Eventual · Operações: {tpOper} = [1; 2; 3] · XSD: evtInfoContrib-v1_0_1
+2.1.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtInfoContrib DeRE
+Evento Informações do Contribuinte.
+1-1
+id
+O
+3
+ideEvento
+evtInfoContrib Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtInfoContrib Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtInfoContrib Período de validade.
+1-1
+iniValid,
+fimValid
+O
+4
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid,
+fimValid
+F (se {tpOper} =
+[2]);
+N (nos demais casos).
+3
+infoContrib
+evtInfoContrib Informações do contribuinte.
+0-1
+–
+N (se {tpOper} =
+[3]);
+O (nos demais casos).
+4
+servFinanc
+infoContrib
+Informações de serviços financeiros.
+0-1
+–
+O (se
+{regTribPrinc} =
+[1] ou se existir
+{regTribSecund} =
+[1]);
+N (nos demais casos).
+5
+tpAtividades
+servFinanc
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+–
+O
+4
+plAssistSaude
+infoContrib
+Informações de planos de assistência à
+saúde.
+0-1
+–
+O (se
+{regTribPrinc} =
+[2] ou se existir
+{regTribSecund} =
+[2]);
+N (nos demais casos).
+5
+tpAtividades
+plAssistSaude
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+–
+O
+4
+prognosticos
+infoContrib
+Informações de concursos de prognósticos.
+0-1
+–
+O (se
+{regTribPrinc} =
+[3] ou se existir
+{regTribSecund} =
+[3]);
+N (nos demais casos).
+5
+tpAtividades
+prognosticos
+Lista de atividades realizadas pelo
+contribuinte.
+1-1
+–
+O
+5
+UFsCredenc
+prognosticos
+Listagem das Unidades da Federação (UF)
+nas quais o contribuinte possui
+credenciamento para operar.
+0-1
+–
+OC
+"
+"[""1.4.0"",""D-1011""]",,,,2026-12-20,,cgibs-dere,1.4.0,11,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1011,Plano Geral de Contas Comentado,"2.2
+D-1011 – Plano Geral de Contas Comentado
+Tipo: Tabela · Periodicidade: Eventual · Operações: {tpOper} = [1; 2; 3] · XSD: evtPGCC-v1_0_4
+2.2.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtPGCC
+DeRE
+Evento Plano Geral de Contas Comentado.
+1-1
+id
+O
+3
+ideEvento
+evtPGCC
+Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtPGCC
+Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPGCC
+Período de validade.
+1-1
+iniValid,
+fimValid
+O
+4
+novaValidade idePeriodo Novo período de validade.
+0-1
+iniValid,
+fimValid
+F (se {tpOper} =
+[2]);
+N (nos demais casos).
+3
+infoPGCC
+evtPGCC
+Informações do plano geral de contas
+comentado.
+0-1
+–
+N (se {tpOper} =
+[3]);
+O (nos demais casos).
+4
+infoContas
+infoPGCC
+Lista de detalhamentos de informações de
+contas contábeis.
+1-1
+–
+O
+5
+infoConta
+infoContas Detalhamento de informações da conta contábil.
+1-220000
+cCta
+O
+"
+"[""1.4.0"",""D-1101""]",,,,2026-12-20,,cgibs-dere,1.4.0,17,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1101,Balancete Mensal,"3.1
+D-1101 – Balancete Mensal
+Tipo: Periódico · Periodicidade: Mensal · Operações: {tpOper} = [1; 2; 3] · XSD: evtBalancete-v1_0_1
+3.1.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtBalancete
+DeRE
+Evento Balancete Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtBalancete
+Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtBalancete
+Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtBalancete
+Período de referência das informações do evento.
+1-1
+perApur
+O
+3
+infoBalancete evtBalancete
+Informações do Balancete Mensal.
+0-1
+–
+N (se {tpOper} =
+[3]);
+O (nos demais casos).
+4
+infoContas
+infoBalancete Lista de contas do balancete.
+1-1
+–
+O
+5
+infoConta
+infoContas
+Detalhamento de informações da conta contábil no
+balancete.
+1-90000
+cCta
+O
+"
+"[""1.4.0"",""D-1106""]",,,,2026-12-20,,cgibs-dere,1.4.0,22,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1106,Identificação de Aplicações Financeiras,"3.2
+D-1106 – Identificação de Aplicações Financeiras
+Tipo: Periódico · Periodicidade: Mensal · Operações: {tpOper} = [1; 2; 3] · XSD: evtAplicResTec-v1_0_1
+3.2.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtAplicResTec
+DeRE
+Evento de identificação e detalhamento
+de aplicações financeiras sobre reserva
+técnica.
+1-1
+id
+O
+3
+ideEvento
+evtAplicResTec
+Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtAplicResTec
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAplicResTec
+Período de referência das informações
+do evento.
+1-1
+perApur
+O
+3
+infoAplicResTec evtAplicResTec
+Informações de aplicações financeiras
+sobre reserva técnica.
+0-1
+–
+N (se {tpOper} =
+[3]);
+O (nos demais casos).
+4
+infoAplic
+infoAplicResTec Informações das aplicações financeiras
+garantidoras das provisões ou reservas
+técnicas, por aquisição e por conta.
+0-1
+–
+N (se {semAplic} =
+[1]);
+O (nos demais casos).
+5
+detAtivo
+infoAplic
+Detalhamento de cada aquisição do
+ativo, por conta, com os valores do
+período de apuração.
+1-10000
+idAtivo,
+dtBase, cCta
+O
+"
+"[""1.4.0"",""D-1121""]",,,,2026-12-20,,cgibs-dere,1.4.0,31,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1121,Relação de Deduções Utilizadas na Apuração,"3.3 D-1121 – Relação de Deduções Utilizadas na Apuração
+Tipo: Periódico · Periodicidade: Mensal · Tipos de envio: {tpEnvio} = [1; 2; 3] · XSD: evtRelDeducoes-v0_0_3
+3.3.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRelDeducoes DeRE
+Evento Relação de Deduções Utilizadas na
+Apuração.
+1-1
+id
+O
+3
+ideEvento
+evtRelDeducoes Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtRelDeducoes Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtRelDeducoes Período de referência das informações do
+evento.
+1-1
+–
+O
+3
+infoDeducoes
+evtRelDeducoes Informações das deduções utilizadas na
+apuração.
+1-1
+–
+O
+4
+infoDeducao
+infoDeducoes
+Informações das operações de dedução por
+documento fiscal eletrônico ou por imóvel
+adquirido de pessoa física não contribuinte.
+1-2000
+chDFe,
+CPFAlien,
+idImovel
+O
+5
+infoDFe
+infoDeducao
+Informação do documento fiscal eletrônico
+que acobertou a operação de dedução.
+0-1
+chDFe
+N (se {infoImovel}
+for informado);
+O (nos demais casos).
+5
+infoImovel
+infoDeducao
+Informações de imóvel objeto de
+arrendamento mercantil adquirido de pessoa
+física não contribuinte (sem emissão de DF-
+e).
+0-1
+CPFAlien,
+idImovel
+N (se {infoDFe} for
+informado);
+O (nos demais casos).
+5
+detDeducao
+infoDeducao
+Grupo de detalhamento das informações
+das deduções.
+0-1
+–
+O (se {tpEnvio} =
+[1; 2]);
+N (se {tpEnvio} =
+[3]).
+6
+desdobDeducao
+detDeducao
+Informações de desdobramento de
+deduções por atividade. Permite vincular
+frações de um mesmo documento fiscal a
+atividades distintas do declarante.
+1-10
+tpAtiv, cCta
+O
+"
+"[""1.4.0"",""D-1122""]",,,,2026-12-20,,cgibs-dere,1.4.0,41,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1122,Ajuste de Crédito na Apuração,"3.4 D-1122 – Ajuste de Crédito na Apuração
+Tipo: Periódico · Periodicidade: Eventual · Tipos de envio: {tpEnvio} = [1; 3] · XSD: evtAjusteCred-v0_0_1
+3.4.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtAjusteCred DeRE
+Evento Ajuste de Crédito na Apuração. Pedido do
+adquirente, declarante da DeRE, de apropriação
+ou de estorno de crédito de IBS e de CBS relativo
+a documento fiscal de aquisição, encaminhado
+às apurações assistidas do IBS e da CBS.
+1-1
+id
+O
+3
+ideEvento
+evtAjusteCred Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtAjusteCred Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+exclAjuste
+evtAjusteCred Ocorrências do arquivo identificado em
+{nrReciboExcl} a serem excluídas.
+0-2000 nrLinhaExcl
+O (se {tpEnvio} =
+[3]);
+N (nos demais casos).
+3
+ajuste
+evtAjusteCred Pedidos de ajuste de crédito, um por linha.
+0-2000
+nrLinha
+O (se {tpEnvio} =
+[1]);
+N (nos demais casos).
+"
+"[""1.4.0"",""D-1198""]",,,,2026-12-20,,cgibs-dere,1.4.0,46,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1198,Reabertura de Período de Apuração,"3.5
+D-1198 – Reabertura de Período de Apuração
+Tipo: Reabertura · Periodicidade: Eventual · Operação: {tpOper} = [1] · XSD: evtReabertMensal-v1_0_0
+3.5.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtReabertMensal DeRE
+Evento de Reabertura de Período de Apuração.
+1-1
+id
+O
+3
+ideEvento
+evtReabertMensal Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtReabertMensal Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtReabertMensal Período de referência das informações do evento.
+1-1
+–
+O
+3
+infoReabertura
+evtReabertMensal Informações do evento de reabertura mensal.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-1199""]",,,,2026-12-20,,cgibs-dere,1.4.0,49,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-1199,Fechamento Mensal,"3.6
+D-1199 – Fechamento Mensal
+Tipo: Fechamento · Periodicidade: Mensal · Operação: {tpOper} = [1] · XSD: evtFechMensal-v1_0_1
+3.6.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtFechMensal
+DeRE
+Evento de Fechamento Mensal.
+1-1
+id
+O
+3
+ideEvento
+evtFechMensal
+Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtFechMensal
+Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtFechMensal
+Período de referência das informações do
+evento.
+1-1
+–
+O
+3
+infoFechamento evtFechMensal
+Informações sobre o fechamento da apuração
+mensal e aproveitamento de bases de cálculo
+negativas (BCN).
+0-1
+–
+F
+4
+infoParamFech
+infoFechamento Grupo de informações de indicadores de não
+ocorrência ou outras parametrizações
+específicas que qualificam o encerramento do
+período.
+0-1
+–
+OC
+4
+gUtilizBCN
+infoFechamento Grupo de informação de aproveitamento de
+bases de cálculo negativa de períodos anteriores.
+0-1
+–
+F
+5
+infoBCN
+gUtilizBCN
+Detalhamento de informações da base de cálculo
+negativa por tipo de serviço.
+1-99
+codBCNRaiz
+O
+5
+detBCNeg
+gUtilizBCN
+Informação individualizada de cada base de
+cálculo negativa a ser aproveitada pelo
+contribuinte.
+0-99
+codBCN
+O (se
+{metodoAproveit} =
+[1]);
+N (nos demais casos).
+"
+"[""1.4.0"",""D-2101""]",,,,2026-12-20,,cgibs-dere,1.4.0,53,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2101,Débito em Operações com Títulos de Dívida com Oferta Pública,"3.7
+D-2101 – Débito em Operações com Títulos de Dívida com Oferta
+Pública
+Tipo: Periódico · Periodicidade: Mensal · Operações: {tpOper} = [1; 2; 3] · XSD: evtDebOpOfPublic-v1_0_0
+3.7.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtDebOpOfPublic
+DeRE
+Evento débito mensal de operações
+com títulos de dívida com oferta
+pública.
+1-1
+id
+O
+3
+ideEvento
+evtDebOpOfPublic
+Informações de identificação do
+evento.
+1-1
+–
+O
+3
+ideContrib
+evtDebOpOfPublic
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtDebOpOfPublic
+Período de referência das
+informações do evento.
+1-1
+perApur
+O
+3
+infoDebOpOfPublic evtDebOpOfPublic
+Informações de títulos de dívida com
+oferta pública.
+0-1
+–
+N (se {tpOper} =
+[3]);
+O (nos demais casos).
+4
+infoTitulos
+infoDebOpOfPublic Informações do título de dívida com
+oferta pública.
+0-1
+–
+N (se {semTitulos}
+= [1]);
+O (nos demais casos).
+5
+detTitulo
+infoTitulos
+Detalhamento do título, com os
+valores consolidados do período de
+apuração.
+1-10000
+idTitulo,
+cCta
+O
+"
+"[""1.4.0"",""D-2102""]",,,,2026-12-20,,cgibs-dere,1.4.0,60,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2102,Identificação de Cotistas de Fundos de Investimento,"3.8 D-2102 – Identificação de Cotistas de Fundos de Investimento
+Tipo: Periódico · Periodicidade: Mensal · Operações: {tpOper} = [1; 2; 3] · XSD: evtInfoCotistas-v0_0_2
+3.8.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtInfoCotistas DeRE
+Evento de informações sobre cotistas
+de fundos de investimento,
+transmitido pelos administradores de
+fundos de investimento e pelos
+distribuidores por conta e ordem de
+cotas, para a distribuição do produto
+da arrecadação do IBS e da CBS.
+1-1
+id
+O
+3
+ideEvento
+evtInfoCotistas Informações de identificação do
+evento.
+1-1
+–
+O
+3
+ideContrib
+evtInfoCotistas Informações de identificação do
+contribuinte.
+1-1
+nrInsc,
+tpDeclarante
+O
+3
+idePeriodo
+evtInfoCotistas Período de referência das
+informações do evento.
+1-1
+perApur
+O
+3
+infoCotistas
+evtInfoCotistas Informações relativas aos fundos de
+investimento, classes e seus cotistas.
+0-1
+–
+N (se {tpOper} =
+[3]);
+O (nos demais casos).
+4
+classes
+infoCotistas
+Agrupador das classes de fundos de
+investimento informadas no evento.
+0-1
+–
+N (se {semClasses}
+= [1]);
+O (nos demais casos).
+5
+classe
+classes
+Detalhamento dos dados de cada
+classe do fundo de investimento.
+1-10000
+idClasse
+O
+6
+cotistas
+classe
+Agrupador dos cotistas ou
+distribuidores por conta e ordem
+vinculados à classe.
+1-1
+–
+O
+7
+cotista
+cotistas
+Detalhamento dos dados de cada
+cotista ou distribuidor por conta e
+ordem da classe.
+1-2000000
+–
+O
+8
+cotas
+cotista
+Agrupador dos tipos de cotas detidas
+pelo cotista ou distribuidor.
+1-1
+–
+O
+9
+cota
+cotas
+Detalhamento das características,
+quantidade e valor de cada tipo de
+cota detida.
+1-50
+subclasse,
+tipoCota
+O
+"
+"[""1.4.0"",""D-2201""]",,,,2026-12-20,,cgibs-dere,1.4.0,67,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2201,Serviços Remunerados por Preço - Identificação de Adquirentes (Leiaute Preliminar),"4.1
+D-2201 – Serviços Remunerados por Preço - Identificação de
+Adquirentes (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 21; 31; 41] · XSD: evtServRemPreco-v1_0_0
+4.1.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtServRemPreco DeRE
+Evento de identificação e detalhamento de
+serviços remunerados por preço.
+1-1
+id
+O
+3
+ideEvento
+evtServRemPreco Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtServRemPreco Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtServRemPreco Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtServRemPreco Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq
+O
+7
+infoDest
+detOper
+Informações do destinatário da operação
+individualizada.
+0-1
+CPFDest,
+CNPJDest
+OC (se {codBC} =
+[3605; 3610;
+3615; 3620; 3625;
+3630; 3635;
+3640]);
+N (nos demais casos).
+8
+destExterior
+infoDest
+Identificação do destinatário residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPFDest} e
+{CNPJDest} não
+informados);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do
+IBS e da CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-2202""]",,,,2026-12-20,,cgibs-dere,1.4.0,75,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2202,Tarifas do Regime Geral - Identificação de Adquirentes (Leiaute Preliminar),"4.2 D-2202 – Tarifas do Regime Geral - Identificação de Adquirentes
+(Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtServRemTarifa-v1_0_0
+4.2.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtServRemTarifa DeRE
+Evento de identificação e detalhamento
+de tarifas.
+1-1
+id
+O
+3
+ideEvento
+evtServRemTarifa Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtServRemTarifa Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtServRemTarifa Período de referência das informações
+do evento.
+1-1
+perApur
+O
+3
+infoOper
+evtServRemTarifa Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação
+das partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da transação.
+0-1
+–
+O (se {CPF}
+informado);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do
+IBS e da CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos
+incidentes sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-2211""]",,,,2026-12-20,,cgibs-dere,1.4.0,82,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2211,Operações de Crédito e Valores Mobiliários (TVM) - Identificação de Adquirentes (Leiaute Preliminar),"4.3 D-2211 – Operações de Crédito e Valores Mobiliários (TVM) -
+Identificação de Adquirentes (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtOperFinanc-v1_0_0
+4.3.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtOperFinanc DeRE
+Evento de identificação e detalhamento de
+operações de crédito e TVM.
+1-1
+id
+O
+3
+ideEvento
+evtOperFinanc Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtOperFinanc Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtOperFinanc Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtOperFinanc Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e qualificadores
+específicos da transação.
+1-1
+–
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS e
+da CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-2221""]",,,,2026-12-20,,cgibs-dere,1.4.0,89,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2221,"Antecipação de Recebíveis (Securitização, Faturização e Arranjos) - Identificação de Adquirentes (Leiaute Preliminar)","4.4 D-2221 – Antecipação de Recebíveis (Securitização, Faturização e
+Arranjos) - Identificação de Adquirentes (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtAntecReceb-v1_0_0
+4.4.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtAntecReceb DeRE
+Evento de identificação e detalhamento de
+operações de antecipação de recebíveis.
+1-1
+id
+O
+3
+ideEvento
+evtAntecReceb Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtAntecReceb Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtAntecReceb Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtAntecReceb Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e qualificadores
+específicos da transação.
+0-1
+–
+O (se {codBC} =
+[1215; 1220;
+1235; 1240]);
+N (nos demais casos).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS e
+da CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-2231""]",,,,2026-12-20,,cgibs-dere,1.4.0,95,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2231,Arrendamento Mercantil - Identificação de Adquirentes (Leiaute Preliminar),"4.5 D-2231 – Arrendamento Mercantil - Identificação de Adquirentes
+(Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtArrendMerc-v1_0_0
+4.5.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtArrendMerc DeRE
+Evento de identificação e detalhamento das
+operações de arrendamento mercantil.
+1-1
+id
+O
+3
+ideEvento
+evtArrendMerc Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtArrendMerc Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArrendMerc Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArrendMerc Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS e
+da CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+0-1
+–
+O (se {codBC} =
+[1410; 1420;
+1430; 1440; 1450;
+1460; 1470; 1480;
+1605; 1610; 1630;
+1640]);
+N (nos demais casos).
+"
+"[""1.4.0"",""D-2241""]",,,,2026-12-20,,cgibs-dere,1.4.0,102,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2241,Arranjos de Pagamento - Identificação de Credenciados ou Destinatários dos Serviços (Leiaute Preliminar),"4.6 D-2241 – Arranjos de Pagamento - Identificação de Credenciados ou
+Destinatários dos Serviços (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtArranjoCredDest-v1_0_0
+4.6.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtArranjoCredDest DeRE
+Evento de identificação e
+detalhamento de operações com
+identificação de credenciados ou
+destinatários dos serviços de
+arranjos de pagamento
+(estabelecimentos comerciais etc.).
+1-1
+id
+O
+3
+ideEvento
+evtArranjoCredDest Informações de identificação do
+evento.
+1-1
+–
+O
+3
+ideContrib
+evtArranjoCredDest Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArranjoCredDest Período de referência das
+informações do evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArranjoCredDest Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por
+adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e
+qualificação das partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente
+residente ou domiciliado no
+exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das
+operações por adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de
+cálculo do IBS e da CBS.
+1-1
+–
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+–
+O
+8
+gDeducoes
+gBC
+Grupo de informação das deduções
+aplicadas à operação.
+0-1
+–
+OC
+8
+detBC
+gBC
+Grupo de detalhamento da base de
+cálculo do IBS/CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos
+incidentes sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-2242""]",,,,2026-12-20,,cgibs-dere,1.4.0,109,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2242,Arranjos de Pagamento - Operações entre Participantes (Leiaute Preliminar),"4.7
+D-2242 – Arranjos de Pagamento - Operações entre Participantes
+(Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtArranjoPartic-v1_0_0
+4.7.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtArranjoPartic DeRE
+Evento de identificação e detalhamento
+das operações entre participantes de
+arranjos de pagamento que adotam a
+sistemática da taxa de desconto (MDR)
+cobrada do credenciado (por exemplo, a
+tarifa de intercâmbio paga ao emissor).
+1-1
+id
+O
+3
+ideEvento
+evtArranjoPartic Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtArranjoPartic Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtArranjoPartic Período de referência das informações
+do evento.
+1-1
+perApur
+O
+3
+infoOper
+evtArranjoPartic Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação
+das partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do
+IBS e da CBS.
+1-1
+–
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+–
+O
+8
+gDeducoes
+gBC
+Grupo de informação das deduções
+aplicadas à operação.
+0-1
+–
+OC
+8
+detBC
+gBC
+Grupo de detalhamento da base de
+cálculo do IBS/CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos
+incidentes sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-2251""]",,,,2026-12-20,,cgibs-dere,1.4.0,117,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2251,"Seguros, Previdência Complementar e Capitalização - Identificação de Adquirentes (Leiaute Preliminar)","4.8 D-2251 – Seguros, Previdência Complementar e Capitalização -
+Identificação de Adquirentes (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtSegPrevCap-v1_0_1
+4.8.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtSegPrevCap
+DeRE
+Evento de identificação e detalhamento
+de operações de seguros, previdência e
+capitalização.
+1-1
+id
+O
+3
+ideEvento
+evtSegPrevCap Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtSegPrevCap Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtSegPrevCap Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtSegPrevCap Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+0-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+F (se {codBC} =
+[3405; 3410] E
+{indIdentifAdq} =
+[0]);
+O (nos demais casos).
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV,
+CNPJPDV
+O (se grupo
+{infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq
+O
+7
+gSegPrev
+detOper
+Grupo de informações das operações de
+seguros e de previdência complementar.
+0-1
+–
+O (se {codBC} =
+[3015; 3020;
+3025; 3030]);
+N (nos demais casos).
+8
+gSemCobert
+gSegPrev
+Grupo de informações de seguros de
+ramos elementares e de pessoas sem
+cobertura por sobrevivência sem direito a
+crédito para o adquirente.
+0-1
+–
+O (se {codBC} =
+[3015; 3020]);
+N (nos demais casos).
+8
+gComCobertPrev
+gSegPrev
+Grupo de informações de seguros de
+pessoas com cobertura por sobrevivência
+e previdência complementar.
+0-1
+–
+O (se {codBC} =
+[3025; 3030]);
+N (nos demais casos).
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+8
+gIdSegPartic
+gSegPrev
+Grupo de identificação individualizada dos
+segurados ou participantes, com o valor
+pago por cada um ou a ele atribuído, para
+a distribuição do IBS aos entes do
+domicílio de cada um.
+0-1
+–
+O (se {tpCusteio} =
+[3], ou se
+{tpCusteio} = [2] E
+{codBC} = [3025;
+3030]);
+N (nos demais casos).
+9
+detSegPartic
+gIdSegPartic
+Detalhamento individualizado de cada
+segurado ou participante.
+1-2000
+CPFSegPartic,
+CNPJSegPartic
+,
+NIFSegPartic,
+nrDocIdentSeg
+Partic
+O
+10
+segParticExterior detSegPartic
+Identificação do participante/segurado
+residente ou domiciliado no exterior.
+0-1
+–
+O (se
+{CPFSegPartic} e
+{CNPJSegPartic}
+não informados);
+N (nos demais casos).
+7
+gCapitalizacao
+detOper
+Grupo de informações de operações de
+capitalização.
+0-1
+–
+O (se {codBC} =
+[3405; 3410]);
+N (nos demais casos).
+"
+"[""1.4.0"",""D-2252""]",,,,2026-12-20,,cgibs-dere,1.4.0,130,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-2252,Seguros de Ramos Elementares e de Pessoas sem Cobertura por Sobrevivência - Identificação de Adquirentes Contribuintes (Leiaute Preliminar),"4.9 D-2252 – Seguros de Ramos Elementares e de Pessoas sem Cobertura
+por Sobrevivência - Identificação de Adquirentes Contribuintes
+(Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 21; 31; 41] · XSD: evtSegElemSCob-v1_0_1
+4.9.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtSegElemSCob DeRE
+Evento de identificação e detalhamento de
+operações de seguros de ramos elementares
+e de pessoas sem cobertura por
+sobrevivência contratados por contribuintes
+do regime regular do IBS e da CBS com
+direito à apropriação de crédito.
+1-1
+id
+O
+3
+ideEvento
+evtSegElemSCob Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtSegElemSCob Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtSegElemSCob Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtSegElemSCob Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente:
+o segurado contribuinte do regime regular do
+IBS e da CBS, com direito a crédito, que
+custeia o prêmio.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo do IBS
+e da CBS.
+1-1
+–
+O
+7
+gTributos
+detOper
+Grupo de totalização de tributos incidentes
+sobre a operação.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-3201""]",,,,2026-12-20,,cgibs-dere,1.4.0,136,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-3201,Planos de Assistência à Saúde - Identificação de Adquirentes e Beneficiários (Leiaute Preliminar),"4.10 D-3201 – Planos de Assistência à Saúde - Identificação de
+Adquirentes e Beneficiários (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtPlAssistSaude-v1_0_1
+4.10.1 Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtPlAssistSaude DeRE
+Evento de identificação e detalhamento
+dos adquirentes e beneficiários dos
+planos de assistência à saúde.
+1-1
+id
+O
+3
+ideEvento
+evtPlAssistSaude Informações de identificação do
+evento.
+1-1
+–
+O
+3
+ideContrib
+evtPlAssistSaude Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtPlAssistSaude Período de referência das informações
+do evento.
+1-1
+perApur
+O
+3
+infoOper
+evtPlAssistSaude Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação
+das partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do
+adquirente.
+1-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente
+ou domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações
+por adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da
+operação individualizada.
+1-999
+seq
+O
+7
+qualifOper
+detOper
+Grupo destinado aos atributos e
+qualificadores específicos da
+transação.
+1-1
+–
+O
+8
+gParte
+qualifOper
+Grupo de identificação da parte da
+operação dividida em razão do volume
+da identificação individualizada.
+0-1
+–
+OC (se a operação for
+dividida em partes,
+conforme
+'PARTES_OPERACAO
+');
+N (se {gIdBenef}
+não for informado).
+7
+gBC
+detOper
+Grupo de aferição da base de cálculo
+do IBS e da CBS.
+1-1
+–
+O
+8
+gVOper
+gBC
+Detalhamento do valor da operação.
+1-1
+–
+O
+8
+detBC
+gBC
+Grupo de detalhamento da base de
+cálculo do IBS/CBS.
+0-1
+–
+O (se {codBC} =
+[5050]);
+N (nos demais casos).
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+8
+gIdBenef
+gBC
+Grupo de identificação dos
+beneficiários de planos de assistência à
+saúde.
+0-1
+–
+O (se ({tpContrato}
+= [2; 4]) OU
+({tpContrato} =
+[3] E {codBC} =
+[5050]));
+N (nos demais casos).
+9
+detBenef
+gIdBenef
+Detalhamento de beneficiários do
+contrato.
+1-2000
+–
+O
+10
+detDependentes
+detBenef
+Detalhamento de beneficiários
+dependentes vinculados.
+0-1
+–
+OC (se
+{tpContrato} = [4]
+(Plano ou seguro sem
+valor definido por
+usuário) e existirem
+dependentes
+vinculados ao titular);
+N (nos demais casos).
+7
+gTributos
+detOper
+Grupo de totalização de tributos
+incidentes sobre a operação.
+0-1
+–
+O (se {codBC} =
+[5050]);
+N (nos demais casos).
+"
+"[""1.4.0"",""D-4201""]",,,,2026-12-20,,cgibs-dere,1.4.0,146,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-4201,"Concursos de Prognósticos - Discriminação de Apostas, Prêmios e Apostadores (Leiaute Preliminar)","4.11 D-4201 – Concursos de Prognósticos - Discriminação de Apostas,
+Prêmios e Apostadores (Leiaute Preliminar)
+Tipo: Periódico · Periodicidade: Transacional · Finalidades: {finEvt} = [11; 31; 41] · XSD: evtIdApostPrem-v1_0_0
+4.11.1 Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtIdApostPrem DeRE
+Evento de identificação e detalhamento de
+apostas e prêmios por apostador.
+1-1
+id
+O
+3
+ideEvento
+evtIdApostPrem Informações de identificação do evento.
+1-1
+–
+O
+3
+ideContrib
+evtIdApostPrem Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+idePeriodo
+evtIdApostPrem Período de referência das informações do
+evento.
+1-1
+perApur
+O
+3
+infoOper
+evtIdApostPrem Informações das operações.
+1-1
+–
+O
+4
+gOper
+infoOper
+Grupo de operações por adquirente.
+1-1
+chAgrup
+O
+5
+idePartes
+gOper
+Grupo de identificação e qualificação das
+partes envolvidas.
+1-1
+–
+O
+6
+infoAdq
+idePartes
+Informações de identificação do adquirente.
+0-1
+CPF, CNPJ,
+NIF,
+nrDocIdent
+O (se
+{indApostaPresenc
+} = [0] (Virtual));
+OC (se
+{indApostaPresenc
+} = [1] (Presencial)).
+7
+adqExterior
+infoAdq
+Identificação do adquirente residente ou
+domiciliado no exterior.
+0-1
+–
+O (se {CPF} e {CNPJ}
+não informados);
+N (nos demais casos).
+6
+infoPDV
+idePartes
+Informações do ponto de venda.
+0-1
+CPFPDV,
+CNPJPDV
+O (se grupo
+{infoAdq} não
+informado);
+N (nos demais casos).
+5
+dadosOper
+gOper
+Grupo de informação das operações por
+adquirente.
+1-1
+–
+O
+6
+detOper
+dadosOper
+Detalhamento das informações da operação
+individualizada.
+1-999
+seq
+O
+7
+infoAposta
+detOper
+Grupo de detalhamento de informações de
+apostas realizadas, consolidadas diariamente
+para cada apostador.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-9001""]",,,,2026-12-20,,cgibs-dere,1.4.0,153,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9001,Retorno – Eventos de Tabela,"5.1
+D-9001 – Retorno – Eventos de Tabela
+Tipo: Retorno · XSD: evtRetornoTabela-v1_0_1
+5.1.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoTabela DeRE
+Retorno de eventos de tabela.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTabela Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTabela Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTabela Informações de processamento dos
+eventos.
+1-1
+–
+O
+3
+infoEvento
+evtRetornoTabela Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+validade do evento.
+1-1
+iniValid,
+fimValid
+O
+5
+novaValidade
+idePeriodo
+Novo período de validade.
+0-1
+iniValid,
+fimValid
+OC
+3
+extratoEventos
+evtRetornoTabela Grupo contendo o ""extrato"" completo
+das vigências ativas para os eventos
+processados da respectiva tabela do
+contribuinte.
+0-1
+–
+OC
+4
+detEvento
+extratoEventos
+Detalhamento do evento constante na
+tabela do contribuinte.
+0-100
+–
+OC
+4
+detLacuna
+extratoEventos
+Detalhamento de período descoberto
+(sem cobertura de evento) na linha do
+tempo.
+0-100
+–
+OC
+"
+"[""1.4.0"",""D-9101""]",,,,2026-12-20,,cgibs-dere,1.4.0,157,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9101,Retorno Totalizador – Balancete Mensal,"5.2
+D-9101 – Retorno Totalizador – Balancete Mensal
+Tipo: Retorno · XSD: evtRetornoBalan-v1_0_0
+5.2.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoBalan DeRE
+Retorno do evento Balancete Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoBalan Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoBalan Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoBalan Informações de processamento dos
+eventos.
+1-1
+seqEvento
+O
+3
+infoEvento
+evtRetornoBalan Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas ao
+evento processado.
+0-1
+–
+O (se {tpOper} =
+[1; 2]);
+N (se {tpOper} =
+[3]).
+4
+infoTotBalan
+infoEvento
+Informações de totalizadores do evento D-
+1101 – Balancete Mensal
+({evtBalancete}).
+0-1
+–
+O (se {tpOper} =
+[1; 2]);
+N (se {tpOper} =
+[3]).
+5
+gTotalCodTrib
+infoTotBalan
+Totalização de informações por Código de
+Tributação.
+0-999
+codTrib,
+indTribISS
+OC
+"
+"[""1.4.0"",""D-9106""]",,,,2026-12-20,,cgibs-dere,1.4.0,161,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9106,Retorno Totalizador – Identificação de Aplicações Financeiras,"5.3
+D-9106 – Retorno Totalizador – Identificação de Aplicações
+Financeiras
+Tipo: Retorno · XSD: evtRetornoAplicFin-v1_0_1
+5.3.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoAplicFin DeRE
+Retorno do evento Identificação de
+Aplicações Financeiras.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoAplicFin Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoAplicFin Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoAplicFin Informações de processamento dos
+eventos.
+1-1
+seqEvento
+O
+3
+infoEvento
+evtRetornoAplicFin Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de
+informações complementares relativas
+ao evento processado.
+0-1
+–
+O (se {tpOper} =
+[1; 2]);
+N (se {tpOper} =
+[3]).
+4
+infoTotAplicFin
+infoEvento
+Informações de totalizadores do evento
+D-1106 – Identificação de Aplicações
+Financeiras ({evtAplicResTec}).
+0-1
+–
+O (se {tpOper} =
+[1; 2] e
+{semAplic} não
+informado no evento
+D-1106 de origem);
+N (nos demais casos).
+5
+gTotalCodTrib
+infoTotAplicFin
+Totalização de informações por Código
+de Tributação.
+0-99
+codTrib
+OC
+"
+"[""1.4.0"",""D-9109""]",,,,2026-12-20,,cgibs-dere,1.4.0,165,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9109,Retorno – Eventos Periódicos Mensais,"5.4 D-9109 – Retorno – Eventos Periódicos Mensais
+Tipo: Retorno · XSD: evtRetornoPMensal-v1_0_1
+5.4.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoPMensal DeRE
+Evento de retorno e validação do
+processamento de eventos periódicos
+mensais. É o retorno gerado pelo ambiente
+da DeRE para os eventos periódicos
+mensais que não possuem leiaute de
+retorno específico.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoPMensal Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoPMensal Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoPMensal Informações de processamento dos
+eventos.
+1-1
+seqEvento
+O
+3
+infoEvento
+evtRetornoPMensal Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+"
+"[""1.4.0"",""D-9112""]",,,,2026-12-20,,cgibs-dere,1.4.0,168,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9112,Retorno – Relação de Deduções Utilizadas na Apuração,"5.5
+D-9112 – Retorno – Relação de Deduções Utilizadas na Apuração
+Tipo: Retorno · XSD: evtRetornoRDed-v0_0_2
+5.5.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoRDed DeRE
+Retorno do evento Relação de Deduções
+Utilizadas na Apuração.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoRDed Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoRDed Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-999
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoRDed Informações de processamento dos eventos.
+1-1
+–
+O
+3
+infoEvento
+evtRetornoRDed Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur,
+seqFech
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de informações
+complementares relativas ao evento
+processado.
+0-1
+–
+O (se {tpEnvio} =
+[1; 2]);
+N (se {tpEnvio} =
+[3]).
+"
+"[""1.4.0"",""D-9113""]",,,,2026-12-20,,cgibs-dere,1.4.0,172,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9113,Retorno – Ajuste de Crédito na Apuração,"5.6
+D-9113 – Retorno – Ajuste de Crédito na Apuração
+Tipo: Retorno · XSD: evtRetornoAjusteCred-v0_0_1
+5.6.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoAjusteCr
+ed
+DeRE
+Retorno do evento Ajuste de Crédito na
+Apuração (D-1122).
+1-1
+id
+O
+3
+ideContrib
+evtRetornoAjusteCr
+ed
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoAjusteCr
+ed
+Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-999
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoAjusteCr
+ed
+Informações de processamento dos
+eventos.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-9121""]",,,,2026-12-20,,cgibs-dere,1.4.0,175,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9121,Retorno Totalizador – Débito em Operações com Títulos de Dívida com Oferta Pública,"5.7
+D-9121 – Retorno Totalizador – Débito em Operações com Títulos de
+Dívida com Oferta Pública
+Tipo: Retorno · XSD: evtRetornoTitPub-v1_0_1
+5.7.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoTitPub DeRE
+Retorno do evento Débito em Operações com
+Títulos de Dívida com Oferta Pública.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTitPub Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTitPub Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTitPub Informações de processamento dos eventos.
+1-1
+seqEvento
+O
+3
+infoEvento
+evtRetornoTitPub Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado à prestação de informações
+complementares relativas ao evento
+processado.
+0-1
+–
+O (se {tpOper} =
+[1; 2]);
+N (se {tpOper} =
+[3]).
+4
+infoTotTitOfPub
+infoEvento
+Informações de totalizadores do evento D-
+2101 - Débito em Operações com Títulos de
+Dívida com Oferta Pública
+({evtDebOpOfPublic}).
+0-1
+–
+O (se {tpOper} =
+[1; 2] e
+{semTitulos} não
+informado no evento
+D-2101 de origem);
+N (nos demais casos).
+"
+"[""1.4.0"",""D-9198""]",,,,2026-12-20,,cgibs-dere,1.4.0,179,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9198,Retorno – Reabertura de Período de Apuração,"5.8 D-9198 – Retorno – Reabertura de Período de Apuração
+Tipo: Retorno · XSD: evtRetornoReabert-v1_0_0
+5.8.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoReabert DeRE
+Retorno – Reabertura de Período de
+Apuração.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoReabert Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoReabert Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoReabert Informações de processamento dos
+eventos.
+1-1
+seqEvento
+O
+3
+infoEvento
+evtRetornoReabert Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+"
+"[""1.4.0"",""D-9199""]",,,,2026-12-20,,cgibs-dere,1.4.0,182,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9199,Retorno Totalizador – Fechamento Mensal,"5.9
+D-9199 – Retorno Totalizador – Fechamento Mensal
+Tipo: Retorno · XSD: evtRetornoMensal-v1_2_0
+5.9.1
+Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoMensal
+DeRE
+Retorno Totalizador – Fechamento
+Mensal.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoMensal
+Informações de identificação do
+contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoMensal
+Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoMensal
+Informações de processamento dos
+eventos.
+1-1
+seqEvento
+O
+3
+infoEvento
+evtRetornoMensal
+Informações do evento processado.
+0-1
+–
+O (se {cdRetorno} =
+[1]);
+N (nos demais casos).
+4
+idePeriodo
+infoEvento
+Grupo de identificação do período de
+referência das informações do evento.
+1-1
+perApur
+O
+4
+infoAdic
+infoEvento
+Grupo destinado ao retorno de
+informações complementares relativas
+ao evento processado.
+1-1
+–
+O
+5
+infoRelDedu
+infoAdic
+Resumo da relação de deduções (D-1121)
+considerada na totalização deste
+processamento.
+0-1
+–
+OC
+4
+infoTotFinanceiro
+infoEvento
+Informações relativas a totalizadores dos
+Serviços Financeiros.
+0-1
+–
+OC
+5
+detBC
+infoTotFinanceiro Detalhamento da base de cálculo.
+1-100
+–
+O
+6
+gCoeficientes
+detBC
+Grupo de detalhamento dos coeficientes
+de rateio e de reversão calculados pelo
+sistema para a formação desta base de
+cálculo.
+0-1
+–
+OC
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+–
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da
+CBS.
+1-1
+–
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de
+cálculo negativas.
+0-1
+–
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de
+cálculo negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo
+por período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de
+cálculo negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo
+por período de origem.
+0-100
+codBCN
+OC
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+5
+totalTributos
+infoTotFinanceiro Totalização dos tributos do Regime
+Específico de Serviços Financeiros.
+1-1
+–
+O
+4
+infoTotSaude
+infoEvento
+Informações relativas a totalizadores dos
+Planos de Assistência à Saúde.
+0-1
+–
+OC
+5
+detBC
+infoTotSaude
+Detalhamento da base de cálculo.
+1-100
+–
+O
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+–
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da
+CBS.
+1-1
+–
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de
+cálculo negativas.
+0-1
+–
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de
+cálculo negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo
+por período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de
+cálculo negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo
+por período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotSaude
+Totalização dos tributos do Regime
+Específico de Planos de Assistência à
+Saúde.
+1-1
+–
+O
+4
+infoTotProg
+infoEvento
+Informações relativas a totalizadores dos
+Concursos de Prognósticos.
+0-1
+–
+OC
+5
+detBC
+infoTotProg
+Detalhamento da base de cálculo.
+1-100
+–
+O
+6
+gCoeficientes
+detBC
+Grupo de detalhamento dos coeficientes
+de rateio e de reversão calculados pelo
+sistema para a formação desta base de
+cálculo.
+0-1
+–
+OC
+6
+gBCIBS
+detBC
+Detalhamento da base de cálculo do IBS.
+1-1
+–
+O
+6
+gBCCBS
+detBC
+Detalhamento da base de cálculo da
+CBS.
+1-1
+–
+O
+6
+gBCIS
+detBC
+Detalhamento da base de cálculo do IS.
+1-1
+–
+O
+6
+infoBCN
+detBC
+Grupo de informações de bases de
+cálculo negativas.
+0-1
+–
+OC
+7
+gBCNIBS
+infoBCN
+Grupo de detalhamento de bases de
+cálculo negativas de IBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNIBS
+Detalhamento da composição do saldo
+por período de origem.
+0-100
+codBCN
+OC
+7
+gBCNCBS
+infoBCN
+Grupo de detalhamento de bases de
+cálculo negativas de CBS.
+1-1
+codBCNRaiz
+O
+8
+detBCN
+gBCNCBS
+Detalhamento da composição do saldo
+por período de origem.
+0-100
+codBCN
+OC
+5
+totalTributos
+infoTotProg
+Totalização dos tributos do Regime
+Específico de Concursos de
+Prognósticos.
+1-1
+–
+O
+4
+totalTributosGeral infoEvento
+Totalização dos tributos do declarante.
+1-1
+–
+O
+"
+"[""1.4.0"",""D-9209""]",,,,2026-12-20,,cgibs-dere,1.4.0,204,https://www.cgibs.gov.br/upload/arquivos/202612/02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf,D-9209,Retorno – Eventos Transacionais,"5.10 D-9209 – Retorno – Eventos Transacionais
+Tipo: Retorno · XSD: evtRetornoTransac-v1_0_0
+5.10.1 Estrutura hierárquica (resumo)
+Nível Grupo
+Grupo Pai
+Descrição
+Ocorr
+Chave
+Condição
+1
+DeRE
+–
+Envelope raiz dos eventos da DeRE.
+1-1
+–
+O
+2
+evtRetornoTransac DeRE
+Evento de retorno e recibo de processamento
+de eventos transacionais. Retorno gerado para
+eventos que não exijam um totalizador
+específico de cálculo.
+1-1
+id
+O
+3
+ideContrib
+evtRetornoTransac Informações de identificação do contribuinte.
+1-1
+nrInsc
+O
+3
+ideStatus
+evtRetornoTransac Situação do processamento do evento.
+1-1
+–
+O
+4
+ocorrencias
+ideStatus
+Informações de ocorrências registradas.
+0-10
+–
+O (se {cdRetorno} =
+[0] ou se houver
+aviso);
+F (nos demais casos).
+3
+infoRecEv
+evtRetornoTransac Informações de processamento dos eventos.
+1-1
+–
+O
+"

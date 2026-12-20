@@ -716,6 +716,47 @@ export const rtcErro = definir({nome:'rtc_erro',
   chave:r=>r.codigo,
   formas:{codigo:z.string().regex(/^(?:CAL|REG|VAL)-\d{3}$/),titulo:z.string().min(1),descricao:z.string().min(1),url_fonte:z.url()}});
 
+const origemDere=['versao','pagina','url_fonte'] as const;
+const versaoDere=z.string().regex(/^\d+\.\d+\.\d+$/);
+const eventoDere=z.string().regex(/^D-\d{4}$/);
+const origemDereFormas={versao:versaoDere,pagina:z.string().min(1),url_fonte:z.url()};
+export const dereDocumento=definir({nome:'dere_documento',
+  campos:['titulo','versao','tipo','ambiente','publicacao','paginas','sumario','sha256','url_fonte'] as const,
+  chave:r=>r.url_fonte,formas:{titulo:z.string().min(1),sha256:z.string().regex(/^[a-f0-9]{64}$/),url_fonte:z.url()}});
+export const dereEvento=definir({nome:'dere_evento',campos:[...origemDere,'evento','titulo','contexto'] as const,
+  chave:r=>JSON.stringify([r.versao,r.evento]),formas:{...origemDereFormas,evento:eventoDere,titulo:z.string().min(1)}});
+export const dereCampo=definir({nome:'dere_campo',campos:[...origemDere,'evento','numero','tag','pai','categoria','tipo','ocorrencia','tamanho','decimais','descricao','linha_fonte'] as const,
+  chave:r=>JSON.stringify([r.versao,r.evento,r.numero]),formas:{...origemDereFormas,evento:eventoDere,numero:digitos(1,3),
+    tag:z.string().min(1),categoria:z.enum(['G','E','A','CG','CE']),descricao:z.string().min(1)}});
+export const dereCodtrib={...definir({nome:'dere_codtrib',
+  campos:[...origemDere,'codigo','tipo_registro','titulo','descricao','dispositivo_legal','vigencia','situacao_versao','linha_fonte','url_apoio'] as const,
+  chave:r=>JSON.stringify([r.versao,r.codigo]),formas:{versao:versaoDere,codigo:digitos(1,9),tipo_registro:z.enum(['codigo','agrupador']),
+    titulo:z.string().min(1),url_fonte:z.url(),url_apoio:z.union([z.literal(''),z.url()])}}),preservarVigenciaDeclarada:true};
+export const dereErro=definir({nome:'dere_erro',campos:[...origemDere,'codigo','mensagem'] as const,
+  chave:r=>JSON.stringify([r.versao,r.codigo,r.url_fonte,r.pagina]),formas:{...origemDereFormas,codigo:z.string().regex(/^MS\d{4}$/),mensagem:z.string().min(1)}});
+export const dereRegra=definir({nome:'dere_regra',campos:[...origemDere,'secao','nome','linha_fonte','conteudo','codigos'] as const,
+  chave:r=>JSON.stringify([r.versao,r.url_fonte,r.pagina,r.linha_fonte,r.nome]),formas:{...origemDereFormas,nome:z.string().min(1),conteudo:z.string().min(1)}});
+export const dereTabela=definir({nome:'dere_tabela',campos:[...origemDere,'tabela','titulo'] as const,
+  chave:r=>JSON.stringify([r.versao,r.tabela]),formas:{...origemDereFormas,tabela:z.string().regex(/^\d+(?:\.\d+)?$/),titulo:z.string().min(1)}});
+export const dereTabelaConteudo=definir({nome:'dere_tabela_conteudo',campos:[...origemDere,'tabela','conteudo'] as const,
+  chave:r=>JSON.stringify([r.versao,r.tabela,r.pagina]),formas:{...origemDereFormas,tabela:z.string().regex(/^\d+(?:\.\d+)?$/),conteudo:z.string().min(1)}});
+export const dereCorrespondencia=definir({nome:'dere_correspondencia',
+  campos:['versao_anterior','versao_nova','codigo_anterior','titulo_anterior','situacao','numero_reaproveitado','providencia','codigo_novo','titulo_novo','orientacao','url_fonte'] as const,
+  chave:r=>r.codigo_anterior,formas:{versao_anterior:versaoDere,versao_nova:versaoDere,codigo_anterior:digitos(9,9),
+    codigo_novo:z.string().regex(/^(?:\d{9}(?:;\s*\d{9})*)?$/),url_fonte:z.url()}});
+export const dereCampoXml=definir({nome:'dere_campo_xml',campos:[...nfeCampoXml.campos,'versao_documental'] as const,
+  chave:r=>JSON.stringify([r.pacote,r.entrada,r.caminho,r.namespace,r.natureza,createHash('sha256').update(JSON.stringify([r.namespace_caminho,r.compositores])).digest('hex')]),
+  formas:{pacote:z.string().min(1),entrada:z.string().min(1),tag:z.string().min(1),caminho:z.string().startsWith('/'),
+    min_ocorre:digitos(1,9),max_ocorre:z.string().regex(/^(?:\d+|unbounded)$/),natureza:z.enum(['elemento','atributo','curinga']),url_fonte:z.url()}});
+export const dereEntradaXml=definir({nome:'dere_entrada_xml',
+  campos:['pacote','versao_documental','publicacao','ambiente','entrada','versao_entrada','evento','estado','observacao','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.pacote,r.entrada]),formas:{pacote:z.string().min(1),entrada:z.string().min(1),estado:z.literal('extraida'),url_fonte:z.url()}});
+const versaoMatrizDere=z.union([versaoDere,z.literal('—'),z.literal('–'),z.literal('-')]);
+export const dereVersaoXml=definir({nome:'dere_versao_xml',
+  campos:[...origemDere,'data_indice','esquema','evento','producao','restrita','documentacao'] as const,
+  chave:r=>JSON.stringify([r.data_indice,r.esquema]),formas:{...origemDereFormas,data_indice:z.iso.date(),esquema:z.string().min(1),
+    evento:z.union([eventoDere,z.literal('')]),producao:versaoMatrizDere,restrita:versaoMatrizDere,documentacao:versaoMatrizDere}});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -724,4 +765,5 @@ export const todas = [
   isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma, nfeCampoXml, nfeCampoLeiaute, nfeDominio,
   cteRegra, cteMensagem, cteEvento, cteCampoLeiaute, cteReferencia, cteCampoXml,
   dfeRegra, dfeMensagem, dfeEvento, dfeCampoLeiaute, dfeReferencia, dfeCampoXml,dfeEntradaXml,dfeAto,rtcErro,
+  dereDocumento,dereEvento,dereCampo,dereCodtrib,dereErro,dereRegra,dereTabela,dereTabelaConteudo,dereCorrespondencia,dereCampoXml,dereEntradaXml,dereVersaoXml,
 ];

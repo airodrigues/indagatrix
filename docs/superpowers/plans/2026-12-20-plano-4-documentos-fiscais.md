@@ -62,6 +62,7 @@
 ## Tarefa 11 — DeRE
 
 - Portal CGIBS F007/F008. Conferir manual, leiaute de eventos, anexos de tabelas e regras de validação, schemas de produção e de produção restrita, edição 1.4.0 e anteriores comprovadas, incluindo a correspondência codTrib 1.3.0 → 1.4.0. Modelar campo, codTrib, erro, evento e tabela por identidade oficial, com referências de versão e ambientes; testar códigos de nove dígitos e mensagens alfanuméricas.
+- Execução local: 52 publicações oficiais, seis versões documentais e 232 entradas XSD. Confirmação de 361/361 campos, 810/810 codTrib, 298/298 mensagens, 31/31 eventos e 16/16 tabelas em 1.4.0. Os 759 códigos da versão 1.3.0 têm correspondência oficial. Matriz de versões por ambiente conferida integralmente. Ver [ficha DeRE](../../fontes/dere.md).
 
 ## Tarefa 12 — eSocial
 

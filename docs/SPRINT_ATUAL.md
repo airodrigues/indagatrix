@@ -22,7 +22,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 8 | DC-e e NF-e ABI | validado | Codex, 20/12/2026 | 1.099 regras (573 primárias), 1.170 mensagens, 2.183 ocorrências XSD; 354/354 códigos, 116/116 tags DC-e e duas edições dos domínios ABI. |
 | 9 | NFS-e Nacional e NFS-e Via | validado | Codex, 20/12/2026 | 3.354 regras, 3.521 mensagens, 12.385 ocorrências XSD; 1.088/1.089 destinos de erro NFS-e e 72/72 Via, 687/687 tags e 16/16 eventos. ABRASF independente. |
 | 10 | Referências transversais de DF-e e RTC | validado | Codex, 20/12/2026 | 1.214 códigos cStat, 14.443 referências, 68 Ajustes SINIEF, 172 NTs, 300 tags RTC e 51 erros. 763/763 cStat, 134/135 tags e 50/50 erros do inventário. |
-| 11 | DeRE | pendente | — | Versões, campos, codTrib, erros, eventos e tabelas. |
+| 11 | DeRE | validado | Codex, 20/12/2026 | 52 publicações, seis versões, 759 correspondências, 232 entradas XSD. 361/361 campos, 810/810 codTrib, 298/298 erros, 31/31 eventos e 16/16 tabelas. |
 | 12 | eSocial | pendente | — | Tabelas oficiais do leiaute. |
 | 13 | EFD-Reinf e EFD ICMS/IPI | pendente | — | Naturezas e códigos de ajuste. |
 | 14 | DCTFWeb / MIT | pendente | — | Leiaute e esquema de importação. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 11 — DeRE. Conferir as fontes F007/F008 e os arquivos oficiais das versões 1.4.0 e anteriores, incluindo produção, restrita, campos, codTrib, mensagens, eventos e tabelas. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 12 — eSocial. Conferir as tabelas oficiais F075, edição S-1.3 NT 08/2026, incluindo categorias, naturezas, FPAS, afastamentos, desligamentos, compatibilidades, datas e alíquotas publicadas. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -130,6 +130,15 @@ Tarefa 11 — DeRE. Conferir as fontes F007/F008 e os arquivos oficiais das vers
 - `pnpm importar --fonte confaz-sinief-dfe,dfe-indices-nts,rfb-erros-rtc --forcar --local --dados saida/tarefa10-plano4/validacao/dados` → três fontes ok. Complemento de datas com recoleta `dfe-indices-nts` na pasta `validacao-nt/dados` → ok. Repetição isolada dos três brutos aceitos com metadados anteriores e em ordem inversa → três fontes sem mudança, zero rejeições, alterações ou exclusões. Os CSVs resultantes coincidem byte a byte com as coletas oficiais.
 - `pnpm test` → 58 arquivos, 242 testes passaram. TDD com falhas iniciais pelas visões e extratores ausentes. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. Confronto SQLite com o inventário: 763/763 cStat, 50/50 erros RTC e 134/135 tags. O destino `refdfe` fica pendente de fonte para a Tarefa 16, com `refDFeAnt` identificado separadamente. Relatório em `saida/tarefa10-plano4/cobertura-final.json`. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
 - Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha transversal DF-e/RTC](fontes/dfe-rtc-transversal.md), plano e sprint. Desenvolvimento, importações e testes no PC local. A Tarefa 10 permanece na branch `plano-4`, com a integração das rotas prevista na Tarefa 15. Próximo passo: Tarefa 11, DeRE.
+
+### 20/12/2026 — Codex — Integração da Tarefa 10 e Tarefa 11
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Ambas as referências remotas confirmadas em `57915b8f14bbd51e475d573a390711dad897d804`. GitHub Actions desativado pela API.
+- F007/F008: 52 arquivos oficiais distintos, incluindo manuais, leiautes, anexos, históricos, nota orientativa, 15 ZIPs XSD e correspondência 1.3.0 → 1.4.0. Seis versões documentais transcritas: 4.417 campos, 103 eventos, 7.469 codTrib e agrupadores, 665 mensagens MS, 518 referências de regras, 80 identidades de tabelas e 234 fragmentos documentais. Todos os 759 códigos da versão 1.3.0 e 810 códigos da versão 1.4.0 conferidos com o CSV oficial. As matrizes de 04/12 e 15/12 coincidem integralmente com os 15 XSD de produção e os 26/27 de produção restrita, além dos 33 documentais.
+- `pnpm importar --fonte cgibs-dere --forcar --local --dados saida/tarefa11-plano4/validacao/dados` → fonte ok. Rodada dos brutos aceitos e complementos de documentação, matrizes e vigência, com metadados anteriores à tarefa → 40.045 registros, zero rejeições. Repetição isolada → sem mudança, zero alterações e exclusões. Os CSVs das coleções sem enriquecimento coincidem byte a byte com a coleta inicial.
+- Biblioteca xmlschema: 229/232 entradas validadas em modo estrito, três esquemas históricos 1.0.0 com irregularidades da publicação preservadas e expansão em modo lax. As 25.450 ocorrências dos 232 esquemas coincidem em caminhos, natureza e multiplicidades. Confronto SQLite: 361/361 campos, 810/810 codTrib, 298/298 mensagens, 31/31 eventos e 16/16 tabelas da versão 1.4.0. Relatórios em `saida/tarefa11-plano4/`.
+- TDD com falha inicial pelo importador ausente. `pnpm test` → 59 arquivos, 245 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
+- Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha DeRE](fontes/dere.md), plano e sprint. Desenvolvimento, importações e testes locais. Próximo passo: Tarefa 12 — eSocial.
 
 ## Recomendações
 

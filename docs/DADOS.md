@@ -76,6 +76,18 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `dfe_campo_xml` | `dfe_campo_xml-<pacote>.csv` | pacote+entrada+caminho+namespace+identidade de contexto | mesmas fontes XSD | 65259 | ocorrências declaradas, 50 partições de pacotes oficiais |
 | `dfe_ato` | `dfe_ato-sinief.csv`, `dfe_ato-nt.csv` | tipo+documento+identificação+URL | confaz-sinief-dfe, dfe-indices-nts | 245 | 73 vínculos de 68 Ajustes SINIEF e 172 referências de NTs |
 | `rtc_erro` | `rtc_erro.csv` | código | rfb-erros-rtc | 51 | títulos e descrições oficiais por código |
+| `dere_documento` | `dere_documento.csv` | URL | cgibs-dere | 52 | catálogo oficial, edições, sumários e hashes |
+| `dere_evento` | `dere_evento.csv` | versão+evento | cgibs-dere | 103 | identidade e contexto documental dos eventos |
+| `dere_campo` | `dere_campo.csv` | versão+evento+número | cgibs-dere | 4417 | campos dos leiautes e propriedades |
+| `dere_codtrib` | `dere_codtrib.csv` | versão+código | cgibs-dere | 7469 | códigos e agrupadores, vigência e referência de página |
+| `dere_correspondencia` | `dere_correspondencia.csv` | código anterior | cgibs-dere | 759 | correspondência 1.3.0 → 1.4.0 com destinos múltiplos |
+| `dere_erro` | `dere_erro.csv` | versão+código+URL+página | cgibs-dere | 665 | mensagens MS textuais |
+| `dere_regra` | `dere_regra.csv` | versão+URL+página+linha+nome | cgibs-dere | 518 | referências e condições das regras |
+| `dere_tabela` | `dere_tabela.csv` | versão+número da tabela | cgibs-dere | 80 | catálogo dos domínios |
+| `dere_tabela_conteudo` | `dere_tabela_conteudo.csv` | versão+tabela+página | cgibs-dere | 234 | fragmentos documentais das tabelas de domínio |
+| `dere_entrada_xml` | `dere_entrada_xml.csv` | pacote+entrada | cgibs-dere | 232 | ambientes, versões e observações XSD |
+| `dere_campo_xml` | `dere_campo_xml.csv` | pacote+entrada+caminho+namespace+contexto | cgibs-dere | 25450 | ocorrências XSD dos 15 ZIPs |
+| `dere_versao_xml` | `dere_versao_xml.csv` | data da matriz+esquema | cgibs-dere | 66 | versões oficiais por ambiente em duas datas |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
