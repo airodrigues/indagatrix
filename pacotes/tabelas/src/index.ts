@@ -478,10 +478,37 @@ export const issqnManual = {
   preservarVigenciaDeclarada: true,
 };
 
+export const municipiosServico = ['3550308', '3304557', '3106200', '2927408'] as const;
+const dataMunicipal = z.union([z.iso.date(), z.literal('')]);
+const tipoTabelaMunicipal = z.enum(['prestado', 'tomado', 'ctiss']);
+const codigoMunicipal = z.string().regex(/^\d[\d./-]*$/);
+const camposMunicipais = ['codigo_ibge', 'tabela', 'codigo', 'descricao', 'item_lista_fonte', 'lc116_codigo', 'aliquota', 'aliquota_fonte',
+  'natureza', 'inicio', 'fim', 'observacao', 'versao_fonte', 'url_fonte'] as const;
+const formasMunicipais = {
+  codigo_ibge: z.enum(municipiosServico), tabela: tipoTabelaMunicipal, codigo: codigoMunicipal,
+  descricao: z.string().min(1), lc116_codigo: z.string().regex(/^(?:\d{2}\.\d{2})?$/), aliquota,
+  inicio: dataMunicipal, fim: dataMunicipal, versao_fonte: z.string().min(1), url_fonte: z.url(),
+};
+export const servicoMunicipal = {
+  ...definir({ nome: 'servico_municipal', campos: [...camposMunicipais, 'situacao_fonte', 'base_calculo', 'periodo_apuracao'] as const,
+    chave: r => `${r.codigo_ibge}+${r.tabela}+${r.codigo}+${r.inicio}`, formas: { ...formasMunicipais, situacao_fonte: z.enum(['', 'encerrado']) } }),
+  arquivo: (r: { codigo_ibge: string }) => `servico-municipal-${r.codigo_ibge}.csv`,
+  arquivos: municipiosServico.map(c => `servico-municipal-${c}.csv`),
+  preservarVigenciaDeclarada: true,
+};
+export const servicoMunicipalRelacao = {
+  ...definir({ nome: 'servico_municipal_relacao', campos: [...camposMunicipais, 'cnae_fonte', 'cnae', 'codigo_nacional', 'ctribnac', 'descricao_destino'] as const,
+    chave: r => `${r.codigo_ibge}+${r.tabela}+${r.codigo}+${r.cnae_fonte}+${r.codigo_nacional || r.ctribnac}+${r.inicio}`,
+    formas: { ...formasMunicipais, descricao: z.string(), cnae: z.string().regex(/^(?:\d{7})?$/), codigo_nacional: z.string().regex(/^(?:\d{2}\.\d{2}\.\d{2}\.\d{3})?$/), ctribnac: seisOpcional } }),
+  arquivo: (r: { codigo_ibge: string; cnae_fonte?: string }) => `servico-municipal-relacao-${r.codigo_ibge}${r.codigo_ibge === '3550308' && r.cnae_fonte ? '-cnae' : ''}.csv`,
+  arquivos: [...municipiosServico.map(c => `servico-municipal-relacao-${c}.csv`), 'servico-municipal-relacao-3550308-cnae.csv'],
+  preservarVigenciaDeclarada: true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao,
 ];

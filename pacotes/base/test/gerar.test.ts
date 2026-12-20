@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
-import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual } from '@indagatrix/tabelas';
+import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -157,6 +157,23 @@ test('gera uma única tabela CST a partir de partições independentes, preserva
   const db = new DatabaseSync(saida, { readOnly: true });
   try {
     expect(db.prepare('SELECT sistema,codigo FROM cst_vigente ORDER BY sistema').all()).toEqual([{ sistema: 'ipi', codigo: '01' }, { sistema: 'pis', codigo: '01' }]);
+  } finally { db.close(); }
+});
+
+test('preserva códigos municipais encerrados sem data declarada no histórico, fora do catálogo vigente', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-base-servico-municipal-'));
+  const codigo_ibge = '3304557';
+  const tabela = 'prestado';
+  escreverCsv(join(raiz, servicoMunicipal.arquivo({ codigo_ibge })), [...CAMPOS_CONTROLE, ...servicoMunicipal.campos], [
+    { ...ctl('a'), codigo_ibge, tabela, codigo: '01.01.01', situacao_fonte: '' },
+    { ...ctl('b'), codigo_ibge, tabela, codigo: '07.02.02', situacao_fonte: 'encerrado' },
+  ]);
+  const saida = join(raiz, 'base.sqlite');
+  gerarBase({ dadosDir: raiz, saida, hoje: '2026-12-19', tabelas: [servicoMunicipal] });
+  const db = new DatabaseSync(saida, { readOnly: true });
+  try {
+    expect(db.prepare('SELECT codigo FROM servico_municipal_vigente').all()).toEqual([{ codigo: '01.01.01' }]);
+    expect(db.prepare('SELECT count(*) n FROM servico_municipal').get()?.n).toBe(2);
   } finally { db.close(); }
 });
 

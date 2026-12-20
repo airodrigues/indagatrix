@@ -126,6 +126,16 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('issqn') && vistas.has('municipio')) {
       db.exec(`CREATE VIEW municipio_iss_cobertura AS SELECT m.*, CASE WHEN EXISTS (SELECT 1 FROM issqn n WHERE n.codigo_ibge = m.codigo_ibge AND n.visto_ate = '') THEN 'sim' ELSE 'nao' END AS fonte_nacional FROM municipio_vigente m;`);
     }
+    if (vistas.has('servico_municipal')) {
+      const dia = lit(o.hoje);
+      db.exec(`CREATE INDEX servico_municipal_codigo ON servico_municipal (codigo_ibge, tabela, codigo);
+        DROP VIEW servico_municipal_vigente; DROP VIEW servico_municipal_futuro;
+        CREATE VIEW servico_municipal_vigente AS SELECT * FROM servico_municipal WHERE visto_ate = '' AND situacao_fonte <> 'encerrado' AND efetivo_inicio <= ${dia} AND (efetivo_fim = '' OR efetivo_fim >= ${dia});
+        CREATE VIEW servico_municipal_futuro AS SELECT * FROM servico_municipal WHERE visto_ate = '' AND situacao_fonte <> 'encerrado' AND efetivo_inicio > ${dia} AND (efetivo_fim = '' OR efetivo_fim >= efetivo_inicio);`);
+    }
+    if (vistas.has('servico_municipal_relacao')) {
+      db.exec('CREATE INDEX servico_municipal_relacao_codigo ON servico_municipal_relacao (codigo_ibge, tabela, codigo)');
+    }
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

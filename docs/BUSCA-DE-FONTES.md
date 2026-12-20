@@ -56,7 +56,7 @@ O reconhecimento de 19/12/2026 está em [fontes/reconhecimento-plano-2.md](fonte
 | 🔴 | CNAE | Confirmação da versão e atos da estrutura da API | versão da CNAE, alterações, vigência | CONCLA; API IBGE já obtida com 1.332 subclasses distintas |
 | 🔴 | Natureza jurídica | Tabela CONCLA/IBGE vigente | código, grupos, descrição, ato | **[eu]**, procurar API/arquivo oficial; CONCLA F198 retornou 403 |
 | 🔴 | RAT e grau de risco | Anexo V atualizado do Decreto 3.048 + NR-04 | CNAE, RAT, grau de risco, vigência | Planalto (F199, timeout), Ministério do Trabalho (NR-04) |
-| 🔴 | Códigos de serviço municipais | Tabelas completas e vigentes de SP e BH, confirmação das demais versões | código municipal, item da LC 116, alíquota, ato | Prefeituras (F133, F134, F177, F178, F190, F192 e PDFs locais) |
+| 🟡 | Códigos de serviço municipais | CNAE × ISS (SP), CTISS × CTN (BH), alíquotas de Salvador e eventuais novas edições Rio; atos das cidades adicionais | associação expressa, alíquota e vigência | [Fontes municipais reconhecidas](fontes/servicos-municipais.md) |
 
 ISSQN nacional importado e validado; a reserva para 230 municípios aguarda atos locais oficiais. Ver [ficha ISSQN](fontes/nfse-iss.md). Fontes já obtidas para as próximas tarefas: estrutura CNAE da API e seis CSVs CBO do MTE. Ver [reconhecimento inicial e medidas](fontes/reconhecimento-plano-3.md).
 

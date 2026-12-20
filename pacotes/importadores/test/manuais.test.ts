@@ -28,7 +28,7 @@ async function planilha(caminho: string, cab: string[], linhas: string[][]) {
 
 describe('planilhas manuais registradas', () => {
   test('existem para as tabelas que usam planilhas manuais', () => {
-    expect(manuais.map((m) => m.nomeModelo ?? m.tabela.nome).sort()).toEqual(['antidumping_ncm', 'cbenef-df', 'cbenef-pr', 'cbenef-rj', 'cbenef-sc', 'cst', 'issqn_manual', 'monofasico_ncm', 'nebs', 'nesh', 'tipi', 'zfm']);
+    expect(manuais.map((m) => m.nomeModelo ?? m.tabela.nome).sort()).toEqual(['antidumping_ncm', 'cbenef-df', 'cbenef-pr', 'cbenef-rj', 'cbenef-sc', 'cst', 'issqn_manual', 'monofasico_ncm', 'nebs', 'nesh', 'servico-municipal-2927408', 'servico-municipal-3106200', 'servico-municipal-3304557', 'servico-municipal-3550308', 'servico-municipal-relacao-2927408', 'servico-municipal-relacao-3106200', 'servico-municipal-relacao-3304557', 'servico-municipal-relacao-3550308-cnae', 'tipi', 'zfm']);
   });
 
   test('tipi: "NT" preservado, ex-tarifário em linha própria, NCM inexistente recusado', async () => {

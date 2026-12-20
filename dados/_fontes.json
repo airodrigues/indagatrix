@@ -244,6 +244,78 @@
     "ultimo_hash": "",
     "url": "dados/manuais/nesh.xlsx"
   },
+  "manual-servico-municipal-2927408": {
+    "formato": "xlsx",
+    "id": "manual-servico-municipal-2927408",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 782,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "75b349a6d1d22d99ed3c788bc3b5cec44eb91ccf9611e80bf86368fe254b9e78",
+    "url": "dados/manuais/servico-municipal-2927408.xlsx"
+  },
+  "manual-servico-municipal-3106200": {
+    "formato": "xlsx",
+    "id": "manual-servico-municipal-3106200",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 718,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "e6506923167e71c0d609d82bf962bf291b667ad48283dff4b4deb79ccc0f5625",
+    "url": "dados/manuais/servico-municipal-3106200.xlsx"
+  },
+  "manual-servico-municipal-3304557": {
+    "formato": "xlsx",
+    "id": "manual-servico-municipal-3304557",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 968,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "81e9da1ecfce88671a12bd3af0c77729e57418b2cde3157ac3b8c724a7906e4c",
+    "url": "dados/manuais/servico-municipal-3304557.xlsx"
+  },
+  "manual-servico-municipal-3550308": {
+    "formato": "xlsx",
+    "id": "manual-servico-municipal-3550308",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 708,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "d69358c2e0d543c5634b1711f1dd58ae851bd241e2a7b0c14e80e59f7268773e",
+    "url": "dados/manuais/servico-municipal-3550308.xlsx"
+  },
+  "manual-servico-municipal-relacao-2927408": {
+    "formato": "xlsx",
+    "id": "manual-servico-municipal-relacao-2927408",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 779,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "28fe436138e4a42f185adcf323293465b62b6dfc20e407df1ee0ddfe196bb03c",
+    "url": "dados/manuais/servico-municipal-relacao-2927408.xlsx"
+  },
+  "manual-servico-municipal-relacao-3106200": {
+    "formato": "xlsx",
+    "id": "manual-servico-municipal-relacao-3106200",
+    "nome": "Planilha mantida pelo Indagatrix",
+    "orgao": "Indagatrix",
+    "registros": 8706,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "42d1d91b15d4775be57bc033afec38867055c6e9632efbc9b382e47e7ce17b9e",
+    "url": "dados/manuais/servico-municipal-relacao-3106200.xlsx"
+  },
   "manual-tipi": {
     "formato": "xlsx",
     "id": "manual-tipi",
@@ -822,6 +894,18 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "cfd056f40a0c9b8c0af4cc12bcf3792f89c3a06914b4fb12a6f592baf0e4b495",
     "url": "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json"
+  },
+  "sp-servico-correlacao": {
+    "formato": "xlsx",
+    "id": "sp-servico-correlacao",
+    "nome": "São Paulo — de/para com o ambiente nacional",
+    "orgao": "Secretaria Municipal da Fazenda de São Paulo",
+    "registros": 761,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "aee475ab7a40f2ead7e1917384b1fb25ed2c1879fbc6fb49171f3cabad0be0b3",
+    "url": "https://notadomilhao.sf.prefeitura.sp.gov.br/de_para_unificado_publicacao_contribuintes_in15_2026-2/"
   },
   "svrs-cclasstrib": {
     "formato": "html",
