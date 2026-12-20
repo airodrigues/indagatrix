@@ -71,6 +71,7 @@
 ## Tarefa 15 — Catálogo, fichas, busca e SEO do Grupo 4
 
 - Reutilizar layout Órbita, componentes de origem e histórico, listas paginadas, catálogo e busca. Rotas correspondentes às identidades oficiais e ao inventário (ex.: `/nfe/rejeicoes/<codigo>`, `/nfe/tags-xml/<tag>`, `/nfse/erros/<codigo>`, `/dere/codtrib/<codigo>`, `/esocial/rubrica/<codigo>`, `/efd-reinf/natureza/<codigo>`). Organizar ambiguidades de caminho XML e regras múltiplas na mesma página com navegação integral. Preservar URLs anteriores e links entre documentos/regras apenas com identidade comprovada. Sitemaps e busca usam a mesma enumeração de identidades que as fichas. Testar SEO, navegação por teclado, cinco paletas e dois modos.
+- Priorizar nas fichas de rejeição a pesquisa por código, documento, modelo e mensagem oficial, com todas as condições, exceções, observações, referências e cronogramas documentais disponíveis. Usar os campos reconhecidos em [NF-e/NFC-e](../../fontes/nfe-moc.md) para diferenciar redações anteriores, tachados e implantação técnica quando expressa. O conteúdo demonstrado nas fichas provém das publicações oficiais.
 
 ## Tarefa 16 — Cobertura, acessibilidade e orçamentos locais
 

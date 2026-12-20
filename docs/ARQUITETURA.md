@@ -20,6 +20,7 @@ Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributa�
 ## Decisões tomadas na execução
 
 - 2026-12-20 · ISSQN: uma coleta do ZIP por rodada, validação integral CSV × TXT e fonte independente por UF. A atualização diária de cada partição fica em `_atualizacoes/<data>-issqn-<uf>.json`, sem aumentar o evento comum além do limite por arquivo. A base lê as partições separadamente e a regra de retificação preserva as datas declaradas pelo histórico próprio da fonte.
+- 2026-12-20 · NF-e/NFC-e: `nfe-moc` reúne as páginas documentais da mesma edição em uma coleta integral, e `nfe-nt-complementares` verifica os hashes de PDFs primários antes de aplicar a transcrição conferida. Partições independentes preservam as redações anteriores ao atualizar a consolidação e o cronograma técnico tem tabela própria, com datas sem atribuição de vigência fiscal.
 
 Formato: data · decisão · justificativa.
 

@@ -101,7 +101,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | CBO | F195 | V: seis CSVs oficiais, 2.694 ocupações e 7.778 sinônimos importados, filiação conferida. Ver [ficha CBO](fontes/mte-cbo.md). |
 | 3 | Natureza jurídica | F198 | V: índice HTML retorna 403; estruturas PDF oficiais e atos obtidos, transcritos e conferidos. [Ficha](fontes/ibge-natureza-juridica.md). |
 | 3 | RAT / grau de risco | F199, Câmara e MTE | V: Anexo V (1.332 vigentes e 1.301 históricos) e NR-04 (673 classes), validados em 20/12/2026. Ver [ficha](fontes/cnae-rat-risco.md). |
-| 4 | Rejeições e regras de validação | F106, F054, F066, F069, F088, F098, F100, F103, F109, F110, F113; MOC online PR e SVRS | P: HTML de regras reconhecido e MOCs primários de NF-e, CT-e e NF-e ABI baixados; importação pendente. F170 (ABRASF) é outro leiaute. |
+| 4 | NF-e/NFC-e: cStat, mensagens e regras | F106, MOC Anexo I 7.00, NTs primárias SVRS | V: 1.563 regras, 1.095 mensagens, 220 referências de cronograma e 1.141 códigos distintos. Cobertura dos códigos do inventário integral; [ficha NF-e/NFC-e](fontes/nfe-moc.md). |
+| 4 | Rejeições e regras de validação dos demais DF-e | F054, F066, F069, F088, F098, F100, F103, F109, F110, F113; MOC online PR e SVRS | P: HTML de regras reconhecido e MOCs primários CT-e e NF-e ABI baixados; importação pendente. F170 (ABRASF) é outro leiaute. |
 | 4 | NTs, leiautes e XSD de todos os DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123, F016, F051 | P: índices reconhecidos; alguns pacotes oficiais já obtidos (NF-e, NF-e ABI, NFS-e Nacional e Via). |
 | 4 | Ajustes SINIEF | F005, F034 | P: índices oficiais reconhecidos. |
 | 4 | RTC, códigos de erro | F185, API oficial | P: OpenAPI e consulta de exemplo de código obtidas; lista integral a conferir. |

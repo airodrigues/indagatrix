@@ -1,0 +1,66 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,edicao_fonte,tipo_edicao,pagina,secao,url_fonte,linhas_fonte,variante,codigo_regra,cstat,codigo_evento,modelo_evento_fonte,modelo_fonte,modelos,modelos_tachados,aplicacao,efeito,mensagem,regra,contexto,situacao_documental,trechos_tachados,notas_tecnicas,url_regra
+"[""NT 2023.002 v1.02"",""NT 2023.002 v1.02"",""5.1 Alteração em Regras de Validação (Item 5.3.4 do MOC)"",""I01a"","""",""998"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2023.002 v1.02,documento-primario,NT 2023.002 v1.02,5.1 Alteração em Regras de Validação (Item 5.3.4 do MOC),https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NFe_NT2023.002_v1.02+%28Fim+autoriza%C3%A7%C3%A3o+ass%C3%ADncrona+e+inutiliza%C3%A7%C3%A3o%29.pdf,10,,I01a,998,,,,,,Obrig.,Rej.,Rejeição: Serviço Desativado.,"Se a UF do Pedido for AC, BA ou SP.",5. Serviço: Inutilização (Item 5.3 do MOC),publicada,[],"[""NT 2023.002 v1.02""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NFe_NT2023.002_v1.02+%28Fim+autoriza%C3%A7%C3%A3o+ass%C3%ADncrona+e+inutiliza%C3%A7%C3%A3o%29.pdf#page=10
+"[""NT 2025.002 v1.10"",""NT 2025.002 v1.10"",""8.8.3. Validação das Regras de Negócio – Específicas"",""2P28-10"","""",""1100"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.10,edicao-anterior,NT 2025.002 v1.10,8.8.3. Validação das Regras de Negócio – Específicas,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf,54,,2P28-10,1100,211130,NF-e modelo 55,,,,Obrig.,,Rejeição: A quantidade de consumo não pode ser maior que a quantidade do respectivo item na NFe (qCom),"Se unidade for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gControleEstoque/qImobilizada) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",Evento: Imobilização de Item,publicada,[],"[""NT 2025.002 v1.10""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf#page=54
+"[""NT 2025.002 v1.10"",""NT 2025.002 v1.10"",""8.9.3. Validação das Regras de Negócio – Específicas"",""2P28-10"","""",""1101"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.10,edicao-anterior,NT 2025.002 v1.10,8.9.3. Validação das Regras de Negócio – Específicas,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf,55,,2P28-10,1101,211140,NF-e modelo 55,,,,Obrig.,,Rejeição: A quantidade do item a ser imobilizado não pode ser maior que a quantidade do respectivo item na NFe (qCom),"Se unidade de consumo for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gConsumoComb/qComb) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",Evento: Solicitação de Apropriação de Crédito de Combustível,publicada,[],"[""NT 2025.002 v1.10""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf#page=55
+"[""NT 2025.002 v1.10"",""NT 2025.002 v1.10"",""UB. Informações dos tributos IBS / CBS e Imposto Seletivo"",""UB16-10"",""55/65"",""1104"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.10,edicao-anterior,NT 2025.002 v1.10,UB. Informações dos tributos IBS / CBS e Imposto Seletivo,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf,28,,UB16-10,1104,,,55/65,55/65,,Obrig,,Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999],"Valor da Base de cálculo do IBS e CBS (gIBSCBS/vBC) deve ser igual ao somatório de:
+(+) vProd
+(+) vServ
+(+) vFrete
+(+) vSeg
+(+) vOutro
+(+) vII
+(-) vDesc
+(-) vPIS
+(-) vCOFINS
+(-) vICMS
+(-) vICMSUFDest
+(-) vFCP
+(-) vFCPUFDest
+(-) vICMSMono
+(-) vISSQN
+(+) vIS
+Exceção 1: Não subtrair o valor do PIS por Substituição Tributária (PIST/vPIS) quando compor o valor total da NF-e (se indSomaPISST=1);",,publicada,[],"[""NT 2025.002 v1.10""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf#page=28
+"[""NT 2025.002 v1.34"",""NT 2025.002 v1.34"",""8.7.3. Validação das Regras de Negócio – Específicas"",""2P29-10"","""",""1100"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.34,edicao-anterior,NT 2025.002 v1.34,8.7.3. Validação das Regras de Negócio – Específicas,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf,57,,2P29-10,1100,211130,NF-e modelo 55,,,,Obrig.,,Rejeição: A quantidade de consumo não pode ser maior que a quantidade do respectivo item na NFe (qCom),"Se unidade for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gControleEstoque/qImobilizada) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",Evento: Imobilização de Item,publicada,[],"[""NT 2025.002 v1.34""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf#page=57
+"[""NT 2025.002 v1.34"",""NT 2025.002 v1.34"",""8.8.3. Validação das Regras de Negócio – Específicas"",""2P28-10"","""",""1101"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.34,edicao-anterior,NT 2025.002 v1.34,8.8.3. Validação das Regras de Negócio – Específicas,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf,58,,2P28-10,1101,211140,NF-e modelo 55,,,,Obrig.,,Rejeição: A quantidade do item a ser imobilizado não pode ser maior que a quantidade do respectivo item na NFe (qCom),"Se unidade de consumo for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gConsumoComb/qComb) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",Evento: Solicitação de Apropriação de Crédito de Combustível,publicada,[],"[""NT 2025.002 v1.34""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf#page=58
+"[""NT 2025.002 v1.34"",""NT 2025.002 v1.34"",""UB. Informações dos tributos IBS / CBS e Imposto Seletivo"",""UB16-10"",""55/65"",""1104"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.34,edicao-anterior,NT 2025.002 v1.34,UB. Informações dos tributos IBS / CBS e Imposto Seletivo,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf,32-33,,UB16-10,1104,,,55/65,55/65,,Obrig,,Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999],"Valor da Base de cálculo do IBS e CBS (gIBSCBS/vBC) deve ser igual ao somatório de:
+(+) vProd
+(+) vServ
+(+) vFrete
+(+) vSeg
+(+) vOutro
+(+) vII
+(-) vDesc
+(-) vPIS
+(-) vCOFINS
+(-) vICMS
+(-) vICMSUFDest
+(-) vFCP
+(-) vFCPUFDest
+(-) vICMSMono
+(-) vISSQN
+(+) vIS
+Exceção 1: Não subtrair o valor do PIS por Substituição Tributária (PIST/vPIS) quando compor o valor total da NF-e (se indSomaPISST=1);
+Exceção 2: Não subtrair o valor do COFINS por Substituição Tributária (COFINSST/vCOFINS) quando compor o valor total da NF-e (se indSomaCOFINSST=1).
+Nota: Implementação Futura, aguardando orientação normativa.",,publicada,[],"[""NT 2025.002 v1.34""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf#page=32
+"[""NT 2025.002 v1.53"",""NT 2025.002 v1.53"",""8.6.3. Validação das Regras de Negócio – Específicas"",""2P29-10"","""",""1100"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.53,edicao-anterior,NT 2025.002 v1.53,8.6.3. Validação das Regras de Negócio – Específicas,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf,82,,2P29-10,1100,211130,NF-e modelo 55,,,,Obrig.,,Rejeição: A quantidade imobilizada não pode ser maior que a quantidade do respectivo item na NFe (qCom),"Se unidade for igual a unidade da nota, acessar BD e verificar se a quantidade imobilizada do item informado (tag: gControleEstoque/qImobilizada) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",Evento: Imobilização de Item,publicada,[],"[""NT 2025.002 v1.53""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf#page=82
+"[""NT 2025.002 v1.53"",""NT 2025.002 v1.53"",""8.7.3. Validação das Regras de Negócio – Específicas"",""2P28-10"","""",""1101"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.53,edicao-anterior,NT 2025.002 v1.53,8.7.3. Validação das Regras de Negócio – Específicas,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf,83,,2P28-10,1101,211140,NF-e modelo 55,,,,Obrig.,,Rejeição: A quantidade do item a ser consumido não pode ser maior que a quantidade do respectivo item na NFe (qCom),"Se unidade de consumo for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gConsumoComb/qComb) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",Evento: Solicitação de Apropriação de Crédito de Combustível,publicada,[],"[""NT 2025.002 v1.53""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf#page=83
+"[""NT 2025.002 v1.53"",""NT 2025.002 v1.53"",""UB. Informações dos tributos IBS / CBS e Imposto Seletivo"",""UB16-10"",""55/65"",""1104"",""""]",,,,2026-12-20,,nfe-nt-complementares,NT 2025.002 v1.53,edicao-anterior,NT 2025.002 v1.53,UB. Informações dos tributos IBS / CBS e Imposto Seletivo,https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf,43,,UB16-10,1104,,,55/65,55/65,,Obrig.,,Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999],"Valor da Base de cálculo do IBS e CBS (gIBSCBS/vBC) deve ser igual ao somatório de:
+(+) vProd
+(+) vServ
+(+) vFrete
+(+) vSeg
+(+) vOutro
+(+) vII
+(-) vDesc
+(-) vPIS
+(-) vCOFINS
+(-) vICMS
+(-) vICMSUFDest
+(-) vFCP
+(-) vFCPUFDest
+(-) vICMSMono
+(-) vISSQN
+(+) vIS
+Exceção 1: Não subtrair o valor do PIS por Substituição Tributária (PIST/vPIS) quando compor o valor total da NF-e (se indSomaPISST=1);
+Exceção 2: Não subtrair o valor do COFINS por Substituição Tributária (COFINSST/vCOFINS) quando compor o valor total da NF-e (se indSomaCOFINSST=1).
+Nota: Implementação Futura, aguardando orientação normativa.",,publicada,[],"[""NT 2025.002 v1.53""]",https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf#page=43

@@ -1,0 +1,487 @@
+[
+  {
+    "edicao": "NT 2025.002 v1.61",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.61_RTC_NF-e_IBS_CBS_IS.pdf",
+    "hash": "33ad7fa015878a9e0f1e7a84b93828e5cca39bdc1e87a26249726fa99f7b883f",
+    "grupos": [
+      {
+        "versao": "1.60",
+        "pagina": "6-7",
+        "homologacao": "Até 07/12/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "criadas",
+        "codigos": [
+          "B25.1-30",
+          "UB16a-10",
+          "UB122a-05"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "6-7",
+        "homologacao": "Até 07/12/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "alteradas",
+        "codigos": [
+          "B09-20",
+          "B25-80",
+          "BB05-170",
+          "I08-144",
+          "N12-70",
+          "Q01-20",
+          "S01-20",
+          "UA01-10",
+          "UB13-30",
+          "UB14-70",
+          "UB116-20",
+          "UB18-10",
+          "UB26-10",
+          "UB27-10",
+          "UB35-10",
+          "UB37-10",
+          "UB45-10",
+          "UB46-10",
+          "UB54-10",
+          "UB56-10",
+          "UB56-20",
+          "UB64-10",
+          "UB65-10",
+          "UB66e-10",
+          "UB67-10",
+          "UB68-10",
+          "UB82a-10",
+          "UB95a-20",
+          "UB100-10",
+          "UB106-30",
+          "UB106-31",
+          "VC02-30",
+          "VC02-40",
+          "VC03-10",
+          "W16-10",
+          "YA03-10",
+          "YA03-20",
+          "YA09-10"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "6-7",
+        "homologacao": "Até 07/12/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "removidas",
+        "codigos": [
+          "B25.2-40",
+          "B34-10",
+          "BB02-10",
+          "W35-10"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "6-7",
+        "homologacao": "Até 07/12/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "ajustes de redação, sem alteração no critério de validação",
+        "codigos": [
+          "B10a-30",
+          "B25-60",
+          "B25-100",
+          "N11-10",
+          "UB14-20",
+          "UB14-30",
+          "UB14-50",
+          "UB14-80",
+          "VC02-50",
+          "W59a-10",
+          "W59b-10"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "7",
+        "homologacao": "22/02/2027",
+        "producao": "22/03/2027",
+        "tipo": "regra",
+        "acao": "criadas",
+        "codigos": [
+          "C24-10",
+          "C24-20",
+          "C25-10",
+          "C25-20",
+          "C26-10",
+          "C26-20",
+          "C27-10",
+          "C27-20",
+          "E22-10",
+          "E22-20",
+          "E23-10",
+          "E23-20",
+          "I07-10",
+          "I07-20",
+          "I07-30",
+          "UB16a-20",
+          "UB16a-30",
+          "UB16b-10",
+          "UB16c-10",
+          "UB56a-10",
+          "UB56a-20",
+          "UB118a-20",
+          "UB118a-30",
+          "UB118a-40",
+          "UB122a-10",
+          "VC01-60",
+          "VC02-60",
+          "VC02-70",
+          "VC04-10",
+          "VC04-30",
+          "VC04-32",
+          "VC04-40",
+          "VD01-10",
+          "VD01-20",
+          "VD03-05",
+          "VD03-10",
+          "VD03-20",
+          "VD03-30",
+          "5E17-90"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "7",
+        "homologacao": "22/02/2027",
+        "producao": "22/03/2027",
+        "tipo": "regra",
+        "acao": "alteradas",
+        "codigos": [
+          "B25-50",
+          "C17-30",
+          "I08-140",
+          "I08-141",
+          "UB13-40",
+          "UB13-44",
+          "UB116-10",
+          "UB26-20",
+          "UB45-20",
+          "UB64-20",
+          "UB88a-10",
+          "UB89a-10",
+          "UB91c-10",
+          "UB91e-10",
+          "UB92c-10",
+          "UB93a-10",
+          "UB94a-10",
+          "UB94b-10",
+          "UB98a-10",
+          "UB99a-10",
+          "UB101c-10",
+          "UB102c-10",
+          "UB103a-10",
+          "UB104a-10",
+          "UB104b-10",
+          "UB125-10",
+          "UB126-10",
+          "UB129-10",
+          "UB130-10",
+          "VC01-10",
+          "VC01-20",
+          "VC01-40",
+          "VC01-50",
+          "VC02-20",
+          "VC03-20",
+          "3BA02-70",
+          "11VD03-10",
+          "11VD03-20"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "7",
+        "homologacao": "22/02/2027",
+        "producao": "22/03/2027",
+        "tipo": "regra",
+        "acao": "removidas",
+        "codigos": [
+          "UB16-10",
+          "11BC01-10"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "7",
+        "homologacao": "29/03/2027",
+        "producao": "26/04/2027",
+        "tipo": "regra",
+        "acao": "criadas",
+        "codigos": [
+          "BC01-10",
+          "I17c-10",
+          "UB12-05",
+          "UB18-20",
+          "UB37-20",
+          "UB116-40",
+          "UB118a-10",
+          "UB122-20",
+          "UB122-30",
+          "UB122-40",
+          "UB122a-20",
+          "VC01-70",
+          "VC02-02",
+          "VC02-03",
+          "VC02-72",
+          "VC04-20",
+          "VC04-50",
+          "VC04-60",
+          "3VC02-10",
+          "3VC02-20",
+          "5E17-100"
+        ]
+      },
+      {
+        "versao": "1.60",
+        "pagina": "7",
+        "homologacao": "29/03/2027",
+        "producao": "26/04/2027",
+        "tipo": "regra",
+        "acao": "alteradas",
+        "codigos": [
+          "VB01-05",
+          "VC01-30",
+          "W60-05",
+          "W60-10",
+          "3BA02-20",
+          "3BA02-30"
+        ]
+      },
+      {
+        "versao": "1.61",
+        "pagina": "7",
+        "homologacao": "Imediato",
+        "producao": "Imediato",
+        "tipo": "regra",
+        "acao": "criadas",
+        "codigos": [
+          "UB122-12"
+        ]
+      },
+      {
+        "versao": "1.61",
+        "pagina": "7",
+        "homologacao": "Imediato",
+        "producao": "Imediato",
+        "tipo": "regra",
+        "acao": "alteradas",
+        "codigos": [
+          "N11-10",
+          "N12-110",
+          "UB62-10",
+          "UB89b-10",
+          "UB99b-10",
+          "UB120-20",
+          "W11-10",
+          "W16-10"
+        ]
+      },
+      {
+        "versao": "1.61",
+        "pagina": "7",
+        "homologacao": "Imediato",
+        "producao": "Imediato",
+        "tipo": "regra",
+        "acao": "removidas",
+        "codigos": [
+          "UB62a-10",
+          "UB63-10"
+        ]
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2026.011 v1.00",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.011.v_1_0+_Eventos_RTC.pdf",
+    "hash": "d74a49a2a8260f776ff45bc1f1e0bd2663b76a92f81d1fb8d2c448420e545196",
+    "grupos": [
+      {
+        "versao": "1.00",
+        "pagina": "4",
+        "homologacao": "11/01/2027",
+        "producao": "18/01/2027",
+        "tipo": "evento",
+        "acao": "Criação dos novos Eventos",
+        "codigos": [
+          "211122",
+          "211134",
+          "412150",
+          "412154"
+        ]
+      },
+      {
+        "versao": "1.00",
+        "pagina": "4",
+        "homologacao": "08/03/2027",
+        "producao": "05/04/2027",
+        "tipo": "evento",
+        "acao": "Criação dos novos Eventos",
+        "codigos": [
+          "112124",
+          "112160",
+          "211114",
+          "211118",
+          "211144",
+          "211154",
+          "211158",
+          "211170",
+          "211180",
+          "211190"
+        ]
+      },
+      {
+        "versao": "1.00",
+        "pagina": "4",
+        "homologacao": "08/03/2027",
+        "producao": "05/04/2027",
+        "tipo": "evento",
+        "acao": "Atualização de campos e regras de validação em eventos existentes",
+        "codigos": [
+          "110001",
+          "112110",
+          "112130",
+          "112150",
+          "211110",
+          "211124",
+          "211128",
+          "211130",
+          "211140",
+          "211150",
+          "212120"
+        ]
+      },
+      {
+        "versao": "1.00",
+        "pagina": "4",
+        "homologacao": "08/03/2027",
+        "producao": "05/04/2027",
+        "tipo": "evento",
+        "acao": "Atualização na descrição do evento",
+        "codigos": [
+          "112120",
+          "112140",
+          "211140",
+          "211150",
+          "212110",
+          "412120",
+          "412130"
+        ]
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2026.002 RTC v1.11",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.002_v1.11_DANFE_Simpl_Tp2_Emi_Offline_Autoriz_Alerta.pdf",
+    "hash": "72c033b2c7490710f61488a14d0bb3d7bb54e5345aa8d33d6ff2c270c228f046",
+    "grupos": [
+      {
+        "versao": "1.11",
+        "pagina": "3",
+        "homologacao": "-x-",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "Alteração da data de implantação em produção",
+        "codigos": [
+          "I08-180",
+          "BA02-35",
+          "VC02-40"
+        ]
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2026.008 v1.02",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.008_v1.02_RTC_ValorLiquido.pdf",
+    "hash": "49d4da8503c3e2bb6eee29c010dd9ad2d19baa1d416656687a3e3010e363d12e",
+    "grupos": [
+      {
+        "versao": "1.00",
+        "pagina": "3",
+        "homologacao": "01/02/2027",
+        "producao": "01/03/2027",
+        "tipo": "regra",
+        "acao": "incluída",
+        "codigos": [
+          "NB01-30"
+        ]
+      },
+      {
+        "versao": "1.01",
+        "pagina": "3",
+        "homologacao": "Implementação Futura",
+        "producao": "Implementação Futura",
+        "tipo": "regra",
+        "acao": "alteradas",
+        "codigos": [
+          "VB01-10",
+          "VB01-20"
+        ]
+      },
+      {
+        "versao": "1.02",
+        "pagina": "3",
+        "homologacao": "Até 26/10/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "incluídas (datas ajustadas nas versões 1.01 e 1.02)",
+        "codigos": [
+          "I11c-10",
+          "I11c-20",
+          "NB01-10",
+          "NB01-20",
+          "W01a-10",
+          "W01a-20"
+        ]
+      },
+      {
+        "versao": "1.02",
+        "pagina": "3",
+        "homologacao": "Até 26/10/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "removida (datas ajustadas nas versões 1.01 e 1.02)",
+        "codigos": [
+          "UB16-10"
+        ]
+      },
+      {
+        "versao": "1.02",
+        "pagina": "3",
+        "homologacao": "Até 26/10/2026",
+        "producao": "14/12/2026",
+        "tipo": "regra",
+        "acao": "alterada (datas ajustadas nas versões 1.01 e 1.02)",
+        "codigos": [
+          "B25-80"
+        ]
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2026.009 v.1.00",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT2026.009_v1.00_Alteracao_RV_CFOP.pdf",
+    "hash": "50b7dec40bba8928b4d544feb4fdbd8c8bac16e37c99d926ddb2834cf246f15d",
+    "grupos": [
+      {
+        "versao": "1.00",
+        "pagina": "3",
+        "homologacao": "Até 17/09/2026",
+        "producao": "Até 17/09/2026",
+        "tipo": "regra",
+        "acao": "Alteração da regra de validação",
+        "codigos": [
+          "I08-140"
+        ]
+      }
+    ]
+  }
+]

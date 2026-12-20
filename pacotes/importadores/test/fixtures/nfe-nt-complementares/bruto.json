@@ -1,0 +1,49 @@
+{
+  "documentos": [
+    {
+      "edicao": "NT 2025.002 v1.53",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf",
+      "hash": "d62445d7429806b0403b44818e252fea16107794319a029ac7025017e5f4e34c"
+    },
+    {
+      "edicao": "NT 2025.002 v1.34",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf",
+      "hash": "daf22d54b2a36296bdd6153228777479c0f069f8e2d7d283145233eea4e6b132"
+    },
+    {
+      "edicao": "NT 2025.002 v1.10",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf",
+      "hash": "bdc8a10e5f0eb3f598b14dcc5bd8039cdb964aea69dfb56bfdabc25749faa255"
+    },
+    {
+      "edicao": "NT 2023.002 v1.02",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NFe_NT2023.002_v1.02+%28Fim+autoriza%C3%A7%C3%A3o+ass%C3%ADncrona+e+inutiliza%C3%A7%C3%A3o%29.pdf",
+      "hash": "e375b487fdb38c0f114dbc9fd4a0b109151d0a21e1770d738f5c5f9597758202"
+    },
+    {
+      "edicao": "NT 2025.002 v1.61",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.61_RTC_NF-e_IBS_CBS_IS.pdf",
+      "hash": "33ad7fa015878a9e0f1e7a84b93828e5cca39bdc1e87a26249726fa99f7b883f"
+    },
+    {
+      "edicao": "NT 2026.011 v1.00",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.011.v_1_0+_Eventos_RTC.pdf",
+      "hash": "d74a49a2a8260f776ff45bc1f1e0bd2663b76a92f81d1fb8d2c448420e545196"
+    },
+    {
+      "edicao": "NT 2026.002 RTC v1.11",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.002_v1.11_DANFE_Simpl_Tp2_Emi_Offline_Autoriz_Alerta.pdf",
+      "hash": "72c033b2c7490710f61488a14d0bb3d7bb54e5345aa8d33d6ff2c270c228f046"
+    },
+    {
+      "edicao": "NT 2026.008 v1.02",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2026.008_v1.02_RTC_ValorLiquido.pdf",
+      "hash": "49d4da8503c3e2bb6eee29c010dd9ad2d19baa1d416656687a3e3010e363d12e"
+    },
+    {
+      "edicao": "NT 2026.009 v.1.00",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT2026.009_v1.00_Alteracao_RV_CFOP.pdf",
+      "hash": "50b7dec40bba8928b4d544feb4fdbd8c8bac16e37c99d926ddb2834cf246f15d"
+    }
+  ]
+}

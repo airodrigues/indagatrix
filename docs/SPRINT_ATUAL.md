@@ -13,7 +13,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | # | Tarefa | Estado | Agente / data | Notas |
 |---|---|---|---|---|
 | 1 | Abertura e reconhecimento inicial | validado | Codex, 20/12/2026 | Inventário medido, 33 brutos oficiais obtidos, orçamento atualizado e testes locais conferidos. |
-| 2 | NF-e e NFC-e: cStat, mensagens e regras | pendente | — | MOC, NTs e identidade por modelo/edição. |
+| 2 | NF-e e NFC-e: cStat, mensagens e regras | validado | Codex, 20/12/2026 | 1.563 regras, 1.095 mensagens, 220 referências de cronograma; 1.141/1.141 códigos do inventário. |
 | 3 | NF-e e NFC-e: campos XML e tabelas auxiliares | pendente | — | Leiaute, schemas, domínios oficiais. |
 | 4 | CT-e, CT-e OS e GTV-e | pendente | — | Regras, mensagens, eventos e tags. |
 | 5 | MDF-e e BP-e | pendente | — | MOC, NTs e XSD. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 2 — NF-e e NFC-e: cStat, mensagens e regras. Começar pelo MOC F106, Anexo I 7.00 e NTs aplicáveis, registrados no [reconhecimento](fontes/reconhecimento-plano-4.md).
+Tarefa 3 — NF-e e NFC-e: campos XML e tabelas auxiliares. Começar pelo leiaute MOC, schemas oficiais e NTs registrados no [reconhecimento](fontes/reconhecimento-plano-4.md) e na [ficha NF-e/NFC-e](fontes/nfe-moc.md). As fichas públicas e busca são a Tarefa 15.
 
 ## Pendências preservadas
 
@@ -56,6 +56,14 @@ Tarefa 2 — NF-e e NFC-e: cStat, mensagens e regras. Começar pelo MOC F106, An
 
 - `git fetch origin`, `git branch --merged origin/main` e `git branch --no-merged origin/main` confirmaram os fechamentos dos Planos 1, 2 e 3 na main, e somente a Tarefa 1 do Plano 4 (`a8bf4aa`) fora dela. A main local e a remota coincidiam. A branch remota `plano-1` estava um commit atrás da local e `plano-2` ainda existia apenas no PC.
 - Usuário autorizou integrar todas as tarefas concluídas e enviar ao GitHub. Sincronização das referências dos quatro planos e main, por avanço rápido, com retorno à branch `plano-4` para a Tarefa 2. A validação da Tarefa 1 está registrada acima; esta sessão altera apenas o registro da integração. GitHub Actions confirmado desativado pela API.
+
+### 20/12/2026 — Codex — Tarefa 2 (NF-e e NFC-e)
+
+- O usuário destacou a relevância das pesquisas por rejeição. Foi priorizada a preservação integral da condição, mensagem, exceção, observação, modelo, evento, histórico e cronograma técnico da publicação oficial, para fichas e busca da Tarefa 15. NFS-e fica na Tarefa 9.
+- Coleta de 18 páginas MOC online F106 e serviços/eventos relacionados, consolidado até NT 2025.002-RTC v1.61. Conferidos MOC 7.00 e NTs primárias, incluindo quatro códigos que faltavam na consolidação (998, 1100, 1101 e 1104). Contagens validadas: 1.553 regras e 1.085 mensagens MOC, mais dez redações de regras e dez mensagens primárias. Acrescentadas 220 referências de cronograma técnico por regra/evento; todos os identificadores localizados nas páginas dos PDFs citadas.
+- `pnpm importar --fonte 'nfe-moc,nfe-nt-complementares' --forcar --local` → fontes ok. Importação final com cronogramas reproduzida no PC via orquestrador e os mesmos brutos oficiais, seguida por segunda rodada forçada em ordem inversa → ambas `sem-mudanca`, sem exclusões ou alterações. Cinco CSVs canônicos com 1.563 regras, 1.095 mensagens e 220 referências de cronograma. Comparação brutos/extrator/CSV/SQLite → zero divergências. Os 1.141 códigos do inventário NF-e estão na base (zero ausências e extras); ainda sem geração de fichas do Grupo 4.
+- TDD dos importadores MOC e NTs complementares: testes falharam inicialmente por ausência do importador e depois da nova tabela de cronograma. Fixtures e testes passaram após implementação. `pnpm test` → 48 arquivos, 207 testes passaram; `pnpm verificar` e tsc do site → exit 0. `pnpm base` → exit 0; consulta SQLite confirmou as contagens e a distinção de cStat 1354 entre dois eventos; cStat 1303 associado ao cronograma I07-10 de 22/03/2027 em produção. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores. O build do site e Playwright não foram refeitos nesta tarefa de dados, previstos nas tarefas 15–17.
+- Documentação atualizada em DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha NF-e/NFC-e](fontes/nfe-moc.md) e plano. A base está validada contra as publicações reconhecidas; a data de implantação técnica é separada da vigência fiscal e as redações anteriores ficam identificadas. Desenvolvimento, coletas, importações e testes ocorreram no PC local. Próximo passo: Tarefa 3.
 
 ## Recomendações
 

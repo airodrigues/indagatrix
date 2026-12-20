@@ -151,6 +151,9 @@ export function gerarBase(o: OpcoesBase): void {
     }
     if (vistas.has('cbo')) db.exec('CREATE INDEX cbo_pai ON cbo (pai)');
     if (vistas.has('cbo_sinonimo')) db.exec('CREATE INDEX cbo_sinonimo_codigo ON cbo_sinonimo (codigo)');
+    if (vistas.has('nfe_regra')) db.exec('CREATE INDEX nfe_regra_cstat ON nfe_regra (cstat, tipo_edicao)');
+    if (vistas.has('nfe_mensagem')) db.exec('CREATE INDEX nfe_mensagem_cstat ON nfe_mensagem (cstat, tipo_edicao)');
+    if (vistas.has('nfe_cronograma')) db.exec('CREATE INDEX nfe_cronograma_codigo ON nfe_cronograma (tipo, codigo)');
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

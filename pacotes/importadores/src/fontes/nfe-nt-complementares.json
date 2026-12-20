@@ -1,0 +1,194 @@
+[
+  {
+    "edicao": "NT 2025.002 v1.53",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.53_RTC_NF-e_IBS_CBS_IS.pdf",
+    "hash": "d62445d7429806b0403b44818e252fea16107794319a029ac7025017e5f4e34c",
+    "tipo_edicao": "edicao-anterior",
+    "regras": [
+      {
+        "codigo_regra": "UB16-10",
+        "cstat": "1104",
+        "modelo_fonte": "55/65",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999]",
+        "regra": "Valor da Base de cálculo do IBS e CBS (gIBSCBS/vBC) deve ser igual ao somatório de:\n(+) vProd\n(+) vServ\n(+) vFrete\n(+) vSeg\n(+) vOutro\n(+) vII\n(-) vDesc\n(-) vPIS\n(-) vCOFINS\n(-) vICMS\n(-) vICMSUFDest\n(-) vFCP\n(-) vFCPUFDest\n(-) vICMSMono\n(-) vISSQN\n(+) vIS\nExceção 1: Não subtrair o valor do PIS por Substituição Tributária (PIST/vPIS) quando compor o valor total da NF-e (se indSomaPISST=1);\nExceção 2: Não subtrair o valor do COFINS por Substituição Tributária (COFINSST/vCOFINS) quando compor o valor total da NF-e (se indSomaCOFINSST=1).\nNota: Implementação Futura, aguardando orientação normativa.",
+        "secao": "UB. Informações dos tributos IBS / CBS e Imposto Seletivo",
+        "contexto": "",
+        "paginas": "43",
+        "pagina_mensagem": "43",
+        "mensagem_catalogo": "Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999]",
+        "codigo_evento": "",
+        "modelo_evento_fonte": ""
+      },
+      {
+        "codigo_regra": "2P29-10",
+        "cstat": "1100",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: A quantidade imobilizada não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "regra": "Se unidade for igual a unidade da nota, acessar BD e verificar se a quantidade imobilizada do item informado (tag: gControleEstoque/qImobilizada) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",
+        "secao": "8.6.3. Validação das Regras de Negócio – Específicas",
+        "contexto": "Evento: Imobilização de Item",
+        "paginas": "82",
+        "pagina_mensagem": "82",
+        "mensagem_catalogo": "Rejeição: A quantidade imobilizada não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "codigo_evento": "211130",
+        "modelo_evento_fonte": "NF-e modelo 55"
+      },
+      {
+        "codigo_regra": "2P28-10",
+        "cstat": "1101",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: A quantidade do item a ser consumido não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "regra": "Se unidade de consumo for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gConsumoComb/qComb) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",
+        "secao": "8.7.3. Validação das Regras de Negócio – Específicas",
+        "contexto": "Evento: Solicitação de Apropriação de Crédito de Combustível",
+        "paginas": "83",
+        "pagina_mensagem": "83",
+        "mensagem_catalogo": "Rejeição: A quantidade do item a ser consumido não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "codigo_evento": "211140",
+        "modelo_evento_fonte": "NF-e modelo 55"
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2025.002 v1.34",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.34_RTC_NF-e_IBS_CBS_IS.pdf",
+    "hash": "daf22d54b2a36296bdd6153228777479c0f069f8e2d7d283145233eea4e6b132",
+    "tipo_edicao": "edicao-anterior",
+    "regras": [
+      {
+        "codigo_regra": "UB16-10",
+        "cstat": "1104",
+        "modelo_fonte": "55/65",
+        "aplicacao": "Obrig",
+        "efeito": "",
+        "mensagem": "Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999]",
+        "regra": "Valor da Base de cálculo do IBS e CBS (gIBSCBS/vBC) deve ser igual ao somatório de:\n(+) vProd\n(+) vServ\n(+) vFrete\n(+) vSeg\n(+) vOutro\n(+) vII\n(-) vDesc\n(-) vPIS\n(-) vCOFINS\n(-) vICMS\n(-) vICMSUFDest\n(-) vFCP\n(-) vFCPUFDest\n(-) vICMSMono\n(-) vISSQN\n(+) vIS\nExceção 1: Não subtrair o valor do PIS por Substituição Tributária (PIST/vPIS) quando compor o valor total da NF-e (se indSomaPISST=1);\nExceção 2: Não subtrair o valor do COFINS por Substituição Tributária (COFINSST/vCOFINS) quando compor o valor total da NF-e (se indSomaCOFINSST=1).\nNota: Implementação Futura, aguardando orientação normativa.",
+        "secao": "UB. Informações dos tributos IBS / CBS e Imposto Seletivo",
+        "contexto": "",
+        "paginas": "32-33",
+        "pagina_mensagem": "32",
+        "mensagem_catalogo": "Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999]",
+        "codigo_evento": "",
+        "modelo_evento_fonte": ""
+      },
+      {
+        "codigo_regra": "2P29-10",
+        "cstat": "1100",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: A quantidade de consumo não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "regra": "Se unidade for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gControleEstoque/qImobilizada) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",
+        "secao": "8.7.3. Validação das Regras de Negócio – Específicas",
+        "contexto": "Evento: Imobilização de Item",
+        "paginas": "57",
+        "pagina_mensagem": "57",
+        "mensagem_catalogo": "Rejeição: A quantidade de consumo não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "codigo_evento": "211130",
+        "modelo_evento_fonte": "NF-e modelo 55"
+      },
+      {
+        "codigo_regra": "2P28-10",
+        "cstat": "1101",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: A quantidade do item a ser imobilizado não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "regra": "Se unidade de consumo for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gConsumoComb/qComb) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",
+        "secao": "8.8.3. Validação das Regras de Negócio – Específicas",
+        "contexto": "Evento: Solicitação de Apropriação de Crédito de Combustível",
+        "paginas": "58",
+        "pagina_mensagem": "58",
+        "mensagem_catalogo": "Rejeição: A quantidade do item a ser imobilizado não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "codigo_evento": "211140",
+        "modelo_evento_fonte": "NF-e modelo 55"
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2025.002 v1.10",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NT_2025.002_v1.10_RTC_NF-e_IBS_CBS_IS.pdf",
+    "hash": "bdc8a10e5f0eb3f598b14dcc5bd8039cdb964aea69dfb56bfdabc25749faa255",
+    "tipo_edicao": "edicao-anterior",
+    "regras": [
+      {
+        "codigo_regra": "UB16-10",
+        "cstat": "1104",
+        "modelo_fonte": "55/65",
+        "aplicacao": "Obrig",
+        "efeito": "",
+        "mensagem": "Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999]",
+        "regra": "Valor da Base de cálculo do IBS e CBS (gIBSCBS/vBC) deve ser igual ao somatório de:\n(+) vProd\n(+) vServ\n(+) vFrete\n(+) vSeg\n(+) vOutro\n(+) vII\n(-) vDesc\n(-) vPIS\n(-) vCOFINS\n(-) vICMS\n(-) vICMSUFDest\n(-) vFCP\n(-) vFCPUFDest\n(-) vICMSMono\n(-) vISSQN\n(+) vIS\nExceção 1: Não subtrair o valor do PIS por Substituição Tributária (PIST/vPIS) quando compor o valor total da NF-e (se indSomaPISST=1);",
+        "secao": "UB. Informações dos tributos IBS / CBS e Imposto Seletivo",
+        "contexto": "",
+        "paginas": "28",
+        "pagina_mensagem": "28",
+        "mensagem_catalogo": "Rejeição: Valor da Base de cálculo do IBS e CBS difere do somatório dos valores que a compõem [nItem: 999]",
+        "codigo_evento": "",
+        "modelo_evento_fonte": ""
+      },
+      {
+        "codigo_regra": "2P28-10",
+        "cstat": "1100",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: A quantidade de consumo não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "regra": "Se unidade for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gControleEstoque/qImobilizada) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",
+        "secao": "8.8.3. Validação das Regras de Negócio – Específicas",
+        "contexto": "Evento: Imobilização de Item",
+        "paginas": "54",
+        "pagina_mensagem": "54",
+        "mensagem_catalogo": "Rejeição: A quantidade de consumo não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "codigo_evento": "211130",
+        "modelo_evento_fonte": "NF-e modelo 55"
+      },
+      {
+        "codigo_regra": "2P28-10",
+        "cstat": "1101",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "",
+        "mensagem": "Rejeição: A quantidade do item a ser imobilizado não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "regra": "Se unidade de consumo for igual a unidade da nota, acessar BD e verificar se a quantidade de consumo do item informado (tag: gConsumoComb/qComb) é maior que a quantidade no item da NFe (tag: det/prod/qCom)",
+        "secao": "8.9.3. Validação das Regras de Negócio – Específicas",
+        "contexto": "Evento: Solicitação de Apropriação de Crédito de Combustível",
+        "paginas": "55",
+        "pagina_mensagem": "55",
+        "mensagem_catalogo": "Rejeição: A quantidade do item a ser imobilizado não pode ser maior que a quantidade do respectivo item na NFe (qCom)",
+        "codigo_evento": "211140",
+        "modelo_evento_fonte": "NF-e modelo 55"
+      }
+    ]
+  },
+  {
+    "edicao": "NT 2023.002 v1.02",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFE/DownloadArquivoEstatico/?sistema=NFE&tipoArquivo=3&nomeArquivo=NFe_NT2023.002_v1.02+%28Fim+autoriza%C3%A7%C3%A3o+ass%C3%ADncrona+e+inutiliza%C3%A7%C3%A3o%29.pdf",
+    "hash": "e375b487fdb38c0f114dbc9fd4a0b109151d0a21e1770d738f5c5f9597758202",
+    "tipo_edicao": "documento-primario",
+    "regras": [
+      {
+        "codigo_regra": "I01a",
+        "cstat": "998",
+        "modelo_fonte": "",
+        "aplicacao": "Obrig.",
+        "efeito": "Rej.",
+        "mensagem": "Rejeição: Serviço Desativado.",
+        "regra": "Se a UF do Pedido for AC, BA ou SP.",
+        "secao": "5.1 Alteração em Regras de Validação (Item 5.3.4 do MOC)",
+        "contexto": "5. Serviço: Inutilização (Item 5.3 do MOC)",
+        "paginas": "10",
+        "pagina_mensagem": "12",
+        "mensagem_catalogo": "Rejeição: Serviço Desativado",
+        "codigo_evento": "",
+        "modelo_evento_fonte": ""
+      }
+    ]
+  }
+]

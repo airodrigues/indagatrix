@@ -450,6 +450,18 @@
     "ultimo_hash": "d550237017a76bb4871c0f81c0ca76869ce22014a6868de133e65ef4d4559f6b",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
   },
+  "nfe-moc": {
+    "formato": "json",
+    "id": "nfe-moc",
+    "nome": "MOC online NF-e e NFC-e — regras e mensagens",
+    "orgao": "SEFAZ-PR (MOC nacional)",
+    "registros": 2638,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "bf3c2333ec9a56a94bbff0da7607d8a4887a1e4eef4bef790e476a1c9d928a60",
+    "url": "https://moc.sped.fazenda.pr.gov.br/NFe_NFCe/RegrasDeValida%C3%A7%C3%A3o.html"
+  },
   "nfe-ncmis": {
     "formato": "xlsx",
     "id": "nfe-ncmis",
@@ -461,6 +473,18 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "ea82bb528df66cf94971e013c08ebd432490ef1130ea8bb4abd42728410f5440",
     "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=/NJarYc9nus="
+  },
+  "nfe-nt-complementares": {
+    "formato": "json",
+    "id": "nfe-nt-complementares",
+    "nome": "NF-e e NFC-e — mensagens e regras complementares das NTs",
+    "orgao": "ENCAT / SVRS",
+    "registros": 240,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "3d9c4d4c698706b23908d4288dc04d8bccf4260940cd1437f162b8cb3996e6ac",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFe/Documentos"
   },
   "nfe-utrib": {
     "formato": "xlsx",

@@ -564,10 +564,44 @@ export const naturezaJuridica = {
   }), preservarVigenciaDeclarada: true,
 };
 
+const estadoDocumentalNfe = z.enum(['publicada', 'tachada', 'parcialmente-tachada']);
+const codigoCstat = digitos(3, 4);
+const tipoEdicaoNfe = z.enum(['consolidacao', 'edicao-anterior', 'documento-primario']);
+const camposOrigemNfe = ['edicao_fonte', 'tipo_edicao', 'pagina', 'secao', 'url_fonte', 'linhas_fonte', 'variante'] as const;
+
+/** Uma ocorrência documental de regra, com modelo e situação exatamente indicados pelo MOC. */
+export const nfeRegra = { ...definir({
+  nome: 'nfe_regra',
+  campos: [...camposOrigemNfe, 'codigo_regra', 'cstat', 'codigo_evento', 'modelo_evento_fonte', 'modelo_fonte', 'modelos', 'modelos_tachados', 'aplicacao', 'efeito', 'mensagem', 'regra', 'contexto', 'situacao_documental', 'trechos_tachados', 'notas_tecnicas', 'url_regra'] as const,
+  chave: r => JSON.stringify([r.edicao_fonte, r.pagina, r.secao, r.codigo_regra, r.modelo_fonte, r.cstat, r.variante]),
+  formas: { edicao_fonte: z.string().min(1), tipo_edicao: tipoEdicaoNfe, pagina: z.string().min(1), secao: z.string().min(1), url_fonte: z.url(), cstat: z.union([codigoCstat, z.literal('')]),
+    codigo_evento: z.union([digitos(6, 6), z.literal('')]), modelos: z.enum(['', '55', '65', '55/65']), modelos_tachados: z.enum(['', '55', '65', '55/65']), regra: z.string().min(1),
+    situacao_documental: estadoDocumentalNfe, url_regra: z.union([z.url(), z.literal('')]) },
+}), arquivo: (r: { tipo_edicao?: string }) => r.tipo_edicao && r.tipo_edicao !== 'consolidacao' ? 'nfe_regra-nt.csv' : 'nfe_regra.csv',
+  arquivos: ['nfe_regra.csv', 'nfe_regra-nt.csv'] };
+
+/** Mensagens publicadas nas duas tabelas cStat. Redações distintas do mesmo código coexistem. */
+export const nfeMensagem = { ...definir({
+  nome: 'nfe_mensagem',
+  campos: [...camposOrigemNfe, 'cstat', 'tipo', 'mensagem', 'situacao_documental', 'trechos_tachados', 'referencias'] as const,
+  chave: r => JSON.stringify([r.edicao_fonte, r.tipo, r.cstat, r.variante]),
+  formas: { edicao_fonte: z.string().min(1), tipo_edicao: tipoEdicaoNfe, pagina: z.string().min(1), secao: z.string().min(1), url_fonte: z.url(), cstat: codigoCstat,
+    tipo: z.enum(['resultado', 'rejeicao']), mensagem: z.string().min(1), situacao_documental: estadoDocumentalNfe },
+}), arquivo: (r: { tipo_edicao?: string }) => r.tipo_edicao && r.tipo_edicao !== 'consolidacao' ? 'nfe_mensagem-nt.csv' : 'nfe_mensagem.csv',
+  arquivos: ['nfe_mensagem.csv', 'nfe_mensagem-nt.csv'] };
+
+/** Cronogramas técnicos das NTs: datas e marcadores documentais, sem inferir vigência fiscal. */
+export const nfeCronograma = definir({ nome: 'nfe_cronograma',
+  campos: ['edicao_fonte', 'versao', 'pagina', 'tipo', 'codigo', 'acao', 'homologacao', 'producao', 'url_fonte'] as const,
+  chave: r => JSON.stringify([r.edicao_fonte, r.versao, r.tipo, r.codigo, r.acao, r.homologacao, r.producao]),
+  formas: { edicao_fonte: z.string().min(1), versao: z.string().min(1), pagina: z.string().regex(/^\d+(?:-\d+)?$/),
+    tipo: z.enum(['regra', 'evento']), codigo: z.string().min(1), acao: z.string().min(1), homologacao: z.string().min(1), producao: z.string().min(1), url_fonte: z.url() },
+});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma,
 ];
