@@ -120,14 +120,20 @@ export function gerarBaseTeste(): string {
     { ...ctl('101+2019-01-01', { fonte: 'mdic-nbs', vigencia_inicio: '2019-01-01' }), codigo: '101', codigo_fonte: '1.01', nivel: 'capitulo', tipo_registro: 'hierarquia', descricao: 'Serviços de construção' },
     { ...ctl('101011100+2019-01-01', { fonte: 'mdic-nbs', vigencia_inicio: '2019-01-01' }), codigo: '101011100', codigo_fonte: '1.0101.11.00', nivel: 'subposicao2', tipo_registro: 'servico', pai: '101', descricao: 'Construção de edificações' },
   ]);
-  op('nebs', 'nebs', [{ ...ctl('codigo+101011100', { fonte: 'rfb-nebs-manual' }), codigo: '101011100', escopo: 'codigo', texto: 'Nota oficial de teste', url_fonte: 'https://exemplo.gov.br/nebs' }]);
+  op('nebs', 'nebs', [
+    { ...ctl('codigo+101011100', { fonte: 'rfb-nebs-manual' }), codigo: '101011100', escopo: 'codigo', texto: 'Nota oficial de teste', url_fonte: 'https://exemplo.gov.br/nebs' },
+    { ...ctl('geral+RGS', { fonte: 'rfb-nebs-manual' }), codigo: 'RGS', codigo_fonte: 'RGS', escopo: 'geral', texto: 'Regra geral de teste', pagina_inicio: '5', pagina_fim: '9', url_fonte: 'https://exemplo.gov.br/nebs' },
+    { ...ctl('secao+I', { fonte: 'rfb-nebs-manual' }), codigo: 'I', codigo_fonte: 'Seção I', escopo: 'secao', texto: 'Nota de seção de teste', pagina_inicio: '10', pagina_fim: '10', url_fonte: 'https://exemplo.gov.br/nebs' },
+  ]);
   op('ctribnac', 'ctribnac', [{ ...ctl('010101', { fonte: 'nfse-ctribnac' }), codigo: '010101', codigo_fonte: '10101', pai: '01.01', lc116_codigo: '01.01', tipo_registro: 'servico', descricao: 'Análise de sistemas' }]);
   op('ctribnac_grupo', 'ctribnac_grupo', [{ ...ctl('01.01', { fonte: 'nfse-ctribnac' }), codigo: '01.01', nivel: 'subitem', lc116_codigo: '01.01', descricao: 'Análise de sistemas' }]);
   op('nfse_correlacao', 'nfse_correlacao', [
     { ...ctl('relacao1', { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '101011100', cindop: '010101', cclasstrib: '000001', descricao_item: 'Análise de sistemas', url_fonte: 'https://exemplo.gov.br/anexo-viii' },
     { ...ctl('relacao2', { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '999999999', cindop: '999999', cclasstrib: '999999' },
+    { ...ctl('relacao-antiga', { fonte: 'nfse-correlacao', visto_em: '2025-01-01', visto_ate: '2025-06-01' }), item_fonte: '01.01', lc116_codigo: '01.01', cclasstrib: '000001', nbs: '101011100', cindop: '010101', versao_fonte: '0.01', url_fonte: 'https://exemplo.gov.br/anexo-viii-antigo' },
     ...[ ['200052',71], ['820007',78] ].flatMap(([cclasstrib, n]) => Array.from({ length: Number(n) }, (_, i) => ({ ...ctl(`${cclasstrib}+nfse+${i}`, { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '101011100', cindop: '010101', cclasstrib: String(cclasstrib), descricao_item: `Relação NFS-e ${i+1}`, url_fonte: 'https://exemplo.gov.br/anexo-viii' }))),
   ]);
+  op('nfse_correlacao_regra', 'nfse_correlacao_regra', [{ ...ctl('nao+sim+010101', { fonte: 'nfse-correlacao' }), onerosa: 'nao', adquirente_exterior: 'sim', cindop: '010101', titulo: 'Regra documental de teste', versao_fonte: '1.00', url_fonte: 'https://exemplo.gov.br/anexo-viii' }]);
   op('cbo', 'cbo', [
     { ...ctl('0', { fonte: 'mte-cbo' }), codigo: '0', codigo_formatado: '0', nivel: 'grande-grupo', titulo: 'Forças armadas' },
     { ...ctl('010105', { fonte: 'mte-cbo' }), codigo: '010105', codigo_formatado: '0101-05', nivel: 'ocupacao', pai: '0', titulo: 'Oficial general da aeronáutica' },
@@ -171,6 +177,7 @@ export function gerarBaseTeste(): string {
     'gecex-lessin': f('gecex-lessin', 'LESSIN'), 'secex-producao-nacional': f('secex-producao-nacional', 'Produção nacional'), 'gecex-regime-tarifario': f('gecex-regime-tarifario', 'Regimes'),
     'siscomex-atributos-duimp': f('siscomex-atributos-duimp', 'Atributos'), 'gecex-correlacao': f('gecex-correlacao', 'Correlação'), 'mdic-antidumping': { ...f('mdic-antidumping', 'Defesa comercial', 'falhou'), mensagem: 'falha ao baixar: HTTP 503' }, 'anvisa-cmed': f('anvisa-cmed', 'CMED'),
     'manual-monofasico_ncm': f('manual-monofasico_ncm', 'Planilha manual de teste'), 'manual-zfm': f('manual-zfm', 'Planilha manual de teste'),
+    'nfse-iss-sp': f('nfse-iss-sp', 'ISS SP de teste', 'falhou'),
     ...Object.fromEntries(['confaz-cfop','confaz-cst','svrs-cclasstrib','nfse-cindop','svrs-ccredpres','camara-lc214-anexos','nfe-ncmis','nfe-cclasstribis','camara-is-2027','sefaz-sp-cbenef','camara-lc116','mdic-nbs','rfb-nebs-manual','nfse-ctribnac','nfse-correlacao','mte-cbo','ibge-cnae','camara-rat','manual-cnae-nr04','manual-natureza-juridica','ibge-municipios','nfse-adesao','nfse-iss-ro','manual-issqn_manual','manual-servico-municipal-3550308','manual-servico-municipal-3106200','manual-servico-municipal-relacao-3550308','manual-servico-municipal-relacao-3106200'].map(id => [id, f(id, id)])),
   });
   mkdirSync(join(dados, '_atualizacoes'));

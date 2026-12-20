@@ -39,3 +39,14 @@ test('busca pelo sinônimo da CBO e navegação por teclado', async ({ page }) =
   await expect(page).toHaveURL(/\/cbo\/010105\/?$/);
   await expect(page.getByText('Brigadeiro', { exact: true })).toBeVisible();
 });
+
+test('documentos oficiais de escopo geral e observações encerradas são visíveis', async ({ page }) => {
+  await page.goto('/nbs/');
+  await expect(page.getByText('Regra geral de teste', { exact: true })).toBeVisible();
+  await expect(page.getByText('Nota de seção de teste', { exact: true })).toBeVisible();
+  await page.goto('/cindop/');
+  await expect(page.getByText('Regra documental de teste', { exact: true })).toBeVisible();
+  await page.goto('/cindop/010101');
+  await expect(page.getByText('Observação encerrada · 01/01/2025 a 01/06/2025', { exact: true })).toBeVisible();
+  await expect(page.getByText('Regra documental de teste', { exact: true })).toBeVisible();
+});

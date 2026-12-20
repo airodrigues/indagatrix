@@ -15,6 +15,8 @@ O [Decreto nº 3.048/1999, art. 202 e Anexo V, texto consolidado da Câmara](htt
 | 2010 (encerrada) | 180 | 391 | 730 | 1.301 |
 | 2020 (vigente) | 182 | 399 | 751 | 1.332 |
 
+Na Tarefa 15, o importador recebeu conferência do SHA-256 do conteúdo normalizado das 1.332 linhas (código publicado, descrição e alíquota, ordenados pelo código), `2020a779001080c053dc08c0691f8d57600709888246314132d694a618440d70`. O digest coincide com o bruto arquivado e permite detectar mudanças substantivas mesmo que o cabeçalho e a quantidade permaneçam iguais. Uma edição divergente requer confronto com o ato modificador e suas vigências antes de ser aceita.
+
 Todos os 1.332 códigos atuais resolvem uma subclasse oficial CNAE 2.3. Confronto histórico identifica 26 códigos de 2010 ausentes do cadastro atual e 57 códigos atuais ausentes na edição de 2010. As 1.275 identidades comuns conservam o mesmo percentual numérico entre as duas edições. As versões históricas mantêm a descrição e o código publicados em sua própria edição. O percentual do Anexo V é registrado como alíquota RAT, com referência ao ato e sem aplicação do FAP.
 
 ## Grau de risco — NR-04

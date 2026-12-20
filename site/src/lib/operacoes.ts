@@ -162,12 +162,39 @@ function tabelaRelacoes(linhas: Linha[]): TabelaOperacao {
   ]) };
 }
 
+const observacaoRelacao = (l: Linha) => l.visto_ate
+  ? `Observação encerrada · ${data(l.visto_em!)} a ${data(l.visto_ate)}`
+  : `Observação aberta · ${data(l.visto_em!)}`;
+
 function relacoesServicos(selecao: 'lc116_codigo' | 'nbs' | 'ctribnac_codigo' | 'cindop' | 'cclasstrib', codigo: string): TabelaOperacao | undefined {
   const registros = consultar<Linha>(`SELECT * FROM nfse_correlacao WHERE ${selecao} = ? ORDER BY item_fonte, nbs, cindop, cclasstrib, chave`, codigo);
   if (!registros.length) return undefined;
-  return { titulo: 'Correlações oficiais — Anexo VIII da NFS-e', cabecalho: ['Item LC 116 / código técnico', 'cTribNac', 'NBS', 'cIndOp', 'cClassTrib', 'Atividade do Simples Nacional', 'Local de incidência IBS', 'Versão e fonte'], linhas: registros.map(l => [
-    l.lc116_codigo ? linkLc116(l.lc116_codigo) : vazio(l.item_fonte), linkFicha('ctribnac', l.ctribnac_codigo!, vazio(l.ctribnac_codigo)), linkNbs(l.nbs!), linkFicha('cindop', l.cindop!, vazio(l.cindop)), linkFicha('cclasstrib', l.cclasstrib!, vazio(l.cclasstrib)), [l.atividade_sn_fonte, l.descricao_atividade_sn].filter(Boolean).join(' — ') || 'Não informado', vazio(l.local_incidencia_ibs), l.url_fonte ? { href: l.url_fonte, texto: l.versao_fonte || 'Anexo VIII', externo: true } : vazio(l.versao_fonte),
+  return { titulo: 'Correlações oficiais — Anexo VIII da NFS-e', cabecalho: ['Item LC 116 / código técnico', 'cTribNac', 'NBS', 'cIndOp', 'cClassTrib', 'Atividade do Simples Nacional', 'Local de incidência IBS', 'Versão e fonte', 'Observação da relação'], linhas: registros.map(l => [
+    l.lc116_codigo ? linkLc116(l.lc116_codigo) : vazio(l.item_fonte), linkFicha('ctribnac', l.ctribnac_codigo!, vazio(l.ctribnac_codigo)), linkNbs(l.nbs!), linkFicha('cindop', l.cindop!, vazio(l.cindop)), linkFicha('cclasstrib', l.cclasstrib!, vazio(l.cclasstrib)), [l.atividade_sn_fonte, l.descricao_atividade_sn].filter(Boolean).join(' — ') || 'Não informado', vazio(l.local_incidencia_ibs), l.url_fonte ? { href: l.url_fonte, texto: l.versao_fonte || 'Anexo VIII', externo: true } : vazio(l.versao_fonte), observacaoRelacao(l),
   ]) };
+}
+
+function regrasNfse(codigo?: string): TabelaOperacao | undefined {
+  const registros = codigo
+    ? consultar<Linha>('SELECT * FROM nfse_correlacao_regra WHERE cindop = ? ORDER BY onerosa, adquirente_exterior, chave, visto_em', codigo)
+    : consultar<Linha>('SELECT * FROM nfse_correlacao_regra ORDER BY onerosa, adquirente_exterior, cindop, chave, visto_em');
+  if (!registros.length) return undefined;
+  return { titulo: 'Regras publicadas — Anexo VIII da NFS-e', cabecalho: ['Regra publicada', 'Operação onerosa', 'Adquirente no exterior', 'cIndOp', 'Versão e fonte', 'Observação da relação'], linhas: registros.map(l => [
+    vazio(l.titulo), indicador(l.onerosa), indicador(l.adquirente_exterior), linkFicha('cindop', l.cindop!), l.url_fonte ? { href: l.url_fonte, texto: l.versao_fonte || 'Anexo VIII', externo: true } : vazio(l.versao_fonte), observacaoRelacao(l),
+  ]) };
+}
+
+/** Documentos cujo escopo é o catálogo, sem vínculo automático a um serviço. */
+export function documentosRaiz(raiz: string): TabelaOperacao[] {
+  if (raiz === 'cindop') {
+    const regras = regrasNfse();
+    return regras ? [regras] : [];
+  }
+  if (raiz !== 'nbs') return [];
+  const notas = consultar<Linha>("SELECT * FROM nebs_vigente WHERE escopo IN ('geral', 'secao') ORDER BY escopo, codigo");
+  return notas.length ? [{ titulo: 'Notas de seção e regras gerais da NBS', cabecalho: ['Escopo publicado', 'Texto oficial', 'Páginas', 'Ato', 'Fonte'], linhas: notas.map(l => [
+    l.codigo_fonte || l.codigo!, l.texto!, `${l.pagina_inicio}–${l.pagina_fim}`, vazio(l.ato), linkExterno(l.url_fonte),
+  ]) }] : [];
 }
 
 function tabelasServicos(g: GrupoOperacao, ls: Linha[]): TabelaOperacao[] {
@@ -219,6 +246,10 @@ function tabelasServicos(g: GrupoOperacao, ls: Linha[]): TabelaOperacao[] {
     const relacoes = relacoesServicos(campoRelacao, r.codigo!);
     if (relacoes) tabelas.push(relacoes);
   }
+  if (g.tabela === 'cindop') {
+    const regras = regrasNfse(r.codigo!);
+    if (regras) tabelas.push(regras);
+  }
   return tabelas;
 }
 
@@ -266,7 +297,11 @@ export function fichaOperacao(g: GrupoOperacao, codigo: string, linhas = consult
   const descricao = registro.descricao_rota || 'Descrição não informada';
   const tabular = ['lc214_anexo_item', 'lc214_relacao', 'is_anexo_2027', 'cnae_grau_risco'].includes(g.tabela);
   const tabelas = tabelasFicha(g, codigo, ls);
-  const fontes = [...new Set([...ls.map(l => l.fonte!), ...(tabelas.some(t => t.titulo === 'Relações oficiais da SVRS') ? ['svrs-cclasstrib'] : [])])];
+  const fontes = [...new Set([...ls.map(l => l.fonte!),
+    ...(tabelas.some(t => t.titulo === 'Relações oficiais da SVRS') ? ['svrs-cclasstrib'] : []),
+    ...(tabelas.some(t => t.titulo.endsWith('Anexo VIII da NFS-e')) ? ['nfse-correlacao'] : []),
+    ...(tabelas.some(t => t.titulo === 'Notas explicativas da NBS') ? ['rfb-nebs-manual'] : []),
+  ])];
   return { codigo: registro.codigo_rota!, titulo: `${g.nome} ${registro.codigo_rota}`, descricao, registro,
     versoes: tabular ? [] : ls.map(l => versao(g, l)), tabelas, fontes };
 }

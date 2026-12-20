@@ -53,4 +53,5 @@ Das 277 relações NBS da SVRS, 241 têm destino em 178 códigos oficiais distin
 ## Validação local
 
 - A importação `pnpm importar --fonte nfse-correlacao --local` incluiu 1.609 relações e 12 regras sem rejeição. A repetição `--forcar` retornou `sem-mudanca`. A fixture offline em diretório isolado obteve nove relações e doze regras.
+- Na Tarefa 15, as relações nas fichas passaram a indicar observação aberta ou encerrada e seu intervalo. As regras documentais do Anexo VIII aparecem no índice `/cindop/` e nas fichas dos códigos expressamente citados, com condições, versão e origem publicadas.
 - `pnpm test` passou com 154 testes em 39 arquivos. `pnpm verificar`, a conferência TypeScript do site e `pnpm base` passaram. A auditoria `saida/auditar-plano3-t5.mjs` conferiu 54.021 campos e controles sem divergência nas 1.611 ocorrências do XLSX, nas regras e nas relações SVRS vinculadas. `PRAGMA quick_check` = `ok`. As 1.158 ausências anteriores permanecem no relatório idêntico ao fechamento do Plano 2, sem exclusão. Fichas e cobertura do Grupo 3 ficam nas Tarefas 13 e 14.

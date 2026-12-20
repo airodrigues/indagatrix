@@ -3,6 +3,7 @@ import ExcelJS from 'exceljs';
 import { expect, test } from 'vitest';
 import { cnaeRat, cnaeGrauRisco } from '@indagatrix/tabelas';
 import { importadorCamaraRat, importadorRatHistorico, importadorNr04 } from '../../src/fontes/cnae-rat-risco.ts';
+import { digitoCnae } from '../../src/fontes/ibge-cnae.ts';
 
 const html = readFileSync(new URL('../fixtures/camara-rat/bruto.html', import.meta.url), 'utf8');
 const ctx = { hoje: '2026-12-20', dadosDir: '' };
@@ -25,6 +26,17 @@ test('rejeita graus indevidos, código de classe, duplicatas, tabela parcial rea
   await expect(extrair(html.replace('0111-3/03', '0111-3/01'))).rejects.toThrow(/duplicado/i);
   await expect(extrair(html, importadorCamaraRat.url)).rejects.toThrow(/quantidade/i);
   await expect(extrair(html.replace(/<tr><td colspan="3">\(Atividade acima acrescida[^<]+<\/td><td><\/td><\/tr>/, ''))).rejects.toThrow(/anotação/i);
+});
+
+test('uma tabela consolidada com a mesma quantidade e anotação exige conferência da edição legal', async () => {
+  const linhas = Array.from({ length: 1331 }, (_, i) => {
+    const classe = String(i + 1).padStart(4, '0');
+    return `<tr><td>${classe}-${digitoCnae(classe)}/01</td><td>Atividade de teste ${i}</td><td>2</td></tr>`;
+  });
+  const tabela = `<table><tr><td>CNAE 2.3</td><td>Descrição</td><td>Alíquota (%)</td></tr>${linhas.join('')}` +
+    '<tr><td>5812-3/02</td><td>Atividade incluída de teste</td><td>2</td></tr>' +
+    '<tr><td colspan="3">(Atividade acima acrescida pelo Decreto nº 10.491, de 23/9/2020)</td></tr></table>';
+  await expect(extrair(tabela, importadorCamaraRat.url)).rejects.toThrow(/edição.*Anexo V|Anexo V.*edição/i);
 });
 
 async function manual(imp: typeof importadorNr04, tabela: typeof cnaeRat | typeof cnaeGrauRisco, dados: Record<string, string>) {

@@ -20,6 +20,14 @@ const migalhas = [{ nome: 'Tabelas', url: '/tabelas' }, { nome: 'ISS por municí
 const termo = m ? { codigo: m.codigo_ibge!, nome: m.nome!, conjunto: 'Municípios — ISSQN', urlConjunto: '/iss/' } : undefined;
 const favorito = m ? { codigo: r.caminho.slice(1), titulo } : undefined;
 const nacional = m ? fonteOu(`nfse-iss-${m.uf!.toLowerCase()}`) : undefined;
+const situacaoNacional = nacional ? {
+  ok: 'Coleta da partição da UF concluída.',
+  'sem-mudanca': 'Partição da UF conferida, sem mudança.',
+  'sem-fonte': 'A partição da UF está sem fonte.',
+  falhou: 'Falha na coleta da partição da UF.',
+  'extracao-falhou': 'Falha na extração da partição da UF.',
+  suspeita: 'A partição da UF teve alteração suspeita. Dados anteriores preservados.',
+}[nacional.situacao] : 'Situação da partição da UF não registrada.';
 const ibge = fonteOu('ibge-municipios');
 const adesao = fonteOu('nfse-adesao');
 const indicador = (v?: string) => v === 'sim' ? 'Sim' : v === 'nao' ? 'Não' : v || 'Não informado';
@@ -52,7 +60,7 @@ const indicador = (v?: string) => v === 'sim' ? 'Sim' : v === 'nao' ? 'Não' : v
     </section>
     <section class="cartao bloco" aria-labelledby="t-fonte-aliquotas">
       <h2 id="t-fonte-aliquotas">Fonte das alíquotas</h2>
-      <p>{ficha.resumo.nacionais ? `${ficha.resumo.nacionais.toLocaleString('pt-BR')} registros da fonte nacional.` : 'Nenhum registro de alíquota nacional disponível para esta localidade.'} {nacional?.situacao === 'sem-fonte' && 'A partição da UF está sem fonte.'}</p>
+      <p>{ficha.resumo.nacionais ? `${ficha.resumo.nacionais.toLocaleString('pt-BR')} registros da fonte nacional.` : 'Nenhum registro de alíquota nacional disponível para esta localidade.'} {situacaoNacional}</p>
       {nacional && <Origem fonte={nacional.nome} url={nacional.url} conferido={data(nacional.ultima_coleta)} />}
       {!ficha.resumo.nacionais && !ficha.resumo.total && <FaltaDeDado motivo="As alíquotas municipais permanecem desconhecidas nas fontes carregadas." />}
       {!ficha.resumo.nacionais && ficha.resumo.total > 0 && <p>Há registros da transcrição municipal com ato e referência próprios.</p>}

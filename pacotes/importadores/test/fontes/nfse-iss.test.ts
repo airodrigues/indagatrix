@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { aplicarColeta, escreverCsv, gravarFontes, type EstadoFonte } from '@indagatrix/nucleo';
 import { issqn, issqnManual } from '@indagatrix/tabelas';
-import { conferirZipIss, extrairIssCsv } from '../../src/fontes/nfse-iss.ts';
+import { conferirZipIss, extrairIssCsv, localizarZipIss, PAGINA_ISS } from '../../src/fontes/nfse-iss.ts';
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,6 +13,25 @@ import ExcelJS from 'exceljs';
 const cab = 'codigo_ibge;uf;nome_municipio;codigo_servico;incidencia;aliquota;dt_ini;dt_fim';
 const linha = (a: string, i = '2026-01-01T00:00:00', f = '') => `3100104;MG;Abadia dos Dourados;01.01.01.000;01.01.01.000;${a};${i};${f}`;
 const csv = (...ls: string[]) => new TextEncoder().encode('\uFEFF' + [cab, ...ls, ''].join('\r\n'));
+
+test('localiza a extração mais recente de ISS apenas na página oficial', async () => {
+  const antiga = 'aliquotas-municipios-20260903-extr1.zip';
+  const nova = 'aliquotas-municipios-20261210-extr2.zip';
+  const atual = `${PAGINA_ISS}/${nova}/@@download/file`;
+  const html = `<a href="${antiga}">Anterior</a><a href="${nova}">Nova</a>` +
+    `<a href="${PAGINA_ISS}/aliquotas-municipios-20261210-extr1.zip">Primeira</a>` +
+    `<a href="https://exemplo.test/nfse/pt-br/biblioteca/aliquotas/aliquotas-municipios-20261220-extr1.zip">Externo</a>` +
+    `<a href="aliquotas-municipios-20261301-extr1.zip">Data inválida</a>`;
+  expect(localizarZipIss(html)).toEqual({ url: atual, data: '2026-12-10', extracao: 2 });
+  expect(() => localizarZipIss('<a href="arquivo.zip">Sem edição identificável</a>')).toThrow(/extração.*ISS/i);
+  const chamadas: string[] = [];
+  const ctx = { hoje: '2026-12-20', fetch: (async (url: string) => {
+    chamadas.push(url);
+    return new Response(url === PAGINA_ISS ? html : 'zip inválido');
+  }) as typeof fetch };
+  for (const imp of importadoresIss.slice(0, 2)) await expect(imp.baixar(ctx)).rejects.toThrow();
+  expect(chamadas).toEqual([PAGINA_ISS, atual]);
+});
 
 test('mantém códigos, alíquota vazia/zero, decimais, timestamps, conflitos e intervalo invertido', () => {
   const registros = extrairIssCsv(csv(linha(''), linha('0', '2026-02-01T00:00:00'), linha('2,50', '2026-03-01T00:00:00'), linha('5', '2026-04-01T00:00:00', '2026-03-31T00:00:00')), 'MG');
@@ -34,6 +53,7 @@ test('confronta CSV com TXT integral, rejeitando divergência ou UF ausente', ()
   expect(conferirZipIss(new Map([['MG.csv', mg], ['aliquotas-municipios-20260903.txt', txt]]), ['MG']).get('MG')).toEqual(mg);
   expect(() => conferirZipIss(new Map([['MG.csv', mg], ['aliquotas-municipios-20260903.txt', csv(linha('2')).subarray(3)]]), ['MG'])).toThrow(/diverg/);
   expect(() => conferirZipIss(new Map([['MG.csv', mg], ['aliquotas-municipios-20260903.txt', txt]]), ['SP','MG'])).toThrow(/SP/);
+  expect(() => conferirZipIss(new Map([['MG.csv', mg], ['aliquotas-municipios-20260903.txt', txt]]), ['MG'], '2026-12-10')).toThrow(/edição.*diverge/);
 });
 
 test('retificação da mesma identidade conserva a data legal anterior e fecha sua observação', () => {
@@ -60,6 +80,11 @@ test('coletas estaduais independentes preservam a outra UF e a atualização do 
   expect(r.fontes[mg.id]?.situacao).toBe('extracao-falhou');
   expect(readFileSync(arquivo)).toEqual(antes);
   expect((await rodar([impMg,impSp],{...o,forcar:true})).mudou).toBe(false);
+  const novaUrl = 'https://www.gov.br/nfse/pt-br/biblioteca/aliquotas/aliquotas-municipios-20261210-extr2.zip/@@download/file';
+  const nova = { ...impMg, baixar: async () => ({ bytes:csv(linha('5')), url:novaUrl, extensao:'csv' }) };
+  expect((await rodar([nova],o)).fontes[mg.id]?.url).toBe(novaUrl);
+  const rejeitada = { ...nova, baixar: async () => ({ bytes:csv('inválido'), url:`${novaUrl}-nao-aceita`, extensao:'csv' }) };
+  expect((await rodar([rejeitada],o)).fontes[mg.id]).toMatchObject({ url:novaUrl, situacao:'extracao-falhou' });
 });
 
 test('reserva manual exige município sem linha nacional, ato, início e alíquota explícita', async () => {

@@ -129,7 +129,7 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
       id: imp.id,
       nome: imp.nome,
       orgao: imp.orgao,
-      url: imp.url,
+      url: imp.usarUrlBruto ? anterior?.url ?? imp.url : imp.url,
       formato: imp.formato,
       ultimo_hash: anterior?.ultimo_hash ?? '',
       ultima_coleta: anterior?.ultima_coleta ?? '',
@@ -168,6 +168,7 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
 
     estado.ultima_coleta = o.hoje;
     if (hash === estado.ultimo_hash && !o.forcar) {
+      if (imp.usarUrlBruto) estado.url = bruto.url;
       fechar('sem-mudanca');
       continue;
     }
@@ -218,6 +219,7 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     }
     if (rejeitados.length) resultado.rejeitados[imp.id] = rejeitados;
     estado.ultimo_hash = hash;
+    if (imp.usarUrlBruto) estado.url = bruto.url;
     estado.registros = registros;
     if (mudouFonte) {
       estado.ultima_mudanca = o.hoje;

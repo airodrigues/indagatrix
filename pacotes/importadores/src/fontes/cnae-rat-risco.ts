@@ -1,7 +1,7 @@
 import { load } from 'cheerio';
 import type { Coletado } from '@indagatrix/nucleo';
 import { cnaeRat, cnaeGrauRisco } from '@indagatrix/tabelas';
-import { baixarUrl } from '../bruto.ts';
+import { baixarUrl, sha256 } from '../bruto.ts';
 import { importadorManual, type DefinicaoManual } from '../manual.ts';
 import { digitoCnae } from './ibge-cnae.ts';
 import type { Importador } from '../tipos.ts';
@@ -11,6 +11,8 @@ export const URL_RAT_2020 = 'https://www2.camara.leg.br/legin/fed/decret/2020/de
 export const URL_RAT_ALTERACAO = 'https://www2.camara.leg.br/legin/fed/decret/2020/decreto-10491-23-setembro-2020-790663-publicacaooriginal-161553-pe.html';
 const inclusao = '5812-3/02';
 const notaInclusao = '(Atividade acima acrescida pelo Decreto nº 10.491, de 23/9/2020)';
+// Conteúdo normalizado das 1.332 linhas confrontadas com os atos legais na Tarefa 10.
+const HASH_EDICAO_RAT = '2020a779001080c053dc08c0691f8d57600709888246314132d694a618440d70';
 const limpar = (t: string) => t.replace(/\s+/g, ' ').trim();
 
 function conferirCodigo(codigo: string, formatado: string): boolean {
@@ -53,6 +55,10 @@ export const importadorCamaraRat: Importador = {
     }
     if (!linhas.length || (!b.url.startsWith('fixture:') && linhas.length !== 1332)) throw new Error(`Anexo V: quantidade incompatível com CNAE 2.3 (${linhas.length})`);
     if (!anotacao || !vistos.has('5812302')) throw new Error('Anexo V: anotação da inclusão pelo Decreto nº 10.491/2020 ausente');
+    const conteudo = linhas.map(({ dados }) => [dados.codigo_fonte, dados.descricao, dados.aliquota]).sort((a, b) => a[0]!.localeCompare(b[0]!));
+    if (!b.url.startsWith('fixture:') && sha256(Buffer.from(JSON.stringify(conteudo), 'utf8')) !== HASH_EDICAO_RAT) {
+      throw new Error('Anexo V: edição alterada, conferir atos modificadores e vigências antes da importação');
+    }
     return { tabelas: { cnae_rat: linhas }, rejeitados: [] };
   },
 };

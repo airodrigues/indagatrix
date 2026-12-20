@@ -35,6 +35,8 @@ Comparação com os 920 códigos de nove dígitos e 25 capítulos do inventário
 
 A ferramenta local `ferramentas/extrair-nebs.py` auxilia a transcrição da edição reconhecida com PyMuPDF (instalado localmente em diretório ignorado, sem dependência do projeto). Extrai as linhas e cabeçalhos em negrito, remove apenas cabeçalhos de página e espaços externos, valida edição, unicidade e associação. Para repetir, execute com os caminhos do CSV e PDF como argumentos, receba o JSON em UTF-8 pelo Node (`spawnSync` com `stdout` em bytes) e preencha a planilha pelo ExcelJS com as colunas do modelo, URL oficial, Portaria Conjunta RFB/SCS nº 2.000/2018, Anexo II, início 2019-01-01 e fim vazio. Confira o resultado com o PDF e o modelo antes da coleta. A maior célula de texto tem 32.226 caracteres e foi conferida após a leitura da planilha. As cinco seções e RGS mantêm escopos próprios, separados de vínculos a códigos fiscais.
 
+Na Tarefa 15, as cinco notas de seção e o texto das regras gerais passaram a integrar o índice `/nbs/`, identificados pelo escopo, páginas da publicação, ato e fonte. As fichas permanecem associadas às notas diretas de cada código.
+
 ## Validação local
 
 - A extração real e a repetição forçada obtiveram 1.237 NBS e 913 NEBS, sem rejeições nem alteração na repetição. A fixture offline importou quatro códigos e uma nota em diretório isolado.

@@ -45,6 +45,8 @@ export interface Importador {
   tabelas: DefinicaoTabela<any>[];
   /** Registro diário separado para partições de grande volume. */
   atualizacaoSeparada?: string;
+  /** Preserva na origem a URL do documento aceito, quando descoberta a cada coleta. */
+  usarUrlBruto?: boolean;
   fixtureOpcional?: boolean;
   baixar(ctx: ContextoBaixar): Promise<Bruto>;
   extrair(b: Bruto, ctx: ContextoExtrair): Promise<ResultadoExtracao>;

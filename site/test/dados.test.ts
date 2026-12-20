@@ -7,7 +7,7 @@ import { buscar } from '../src/lib/busca-cliente.ts';
 import { secao } from '../src/lib/secoes.ts';
 import { abrirBase, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
 import { catalogo } from '../src/lib/catalogo.ts';
-import { fichaOperacao, gruposDaRaiz, rotasOperacao, paginasFicha, limiteLinhasDaFicha } from '../src/lib/operacoes.ts';
+import { fichaOperacao, gruposDaRaiz, rotasOperacao, paginasFicha, limiteLinhasDaFicha, documentosRaiz } from '../src/lib/operacoes.ts';
 import { caminhosDaSecao } from '../src/lib/sitemap.ts';
 import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
 
@@ -91,6 +91,17 @@ test('fichas do Grupo 3 preservam relações, risco, notas e situação cadastra
   expect(JSON.stringify(ficha('cbo', '010105').tabelas)).toContain('Brigadeiro');
   expect(JSON.stringify(ficha('cnae', '0111301').tabelas)).toContain('3%');
   expect(JSON.stringify(ficha('natureza-juridica', '230-5').versoes)).toContain('10/12/2022');
+});
+
+test('correlações encerradas ficam identificadas e documentos gerais permanecem acessíveis', () => {
+  const ficha = fichaOperacao(gruposDaRaiz('cindop')[0]!, '010101');
+  const relacoes = ficha.tabelas.find(t => t.titulo.startsWith('Correlações oficiais'))!;
+  expect(relacoes.linhas.some(l => l.some(c => typeof c === 'string' && c.includes('Observação encerrada') && c.includes('01/06/2025')))).toBe(true);
+  expect(relacoes.linhas.some(l => l.some(c => typeof c === 'string' && c.includes('Observação aberta')))).toBe(true);
+  expect(JSON.stringify(documentosRaiz('nbs'))).toContain('Regra geral de teste');
+  expect(JSON.stringify(documentosRaiz('nbs'))).toContain('Nota de seção de teste');
+  expect(JSON.stringify(documentosRaiz('cindop'))).toContain('Regra documental de teste');
+  expect(JSON.stringify(ficha.tabelas)).toContain('Regra documental de teste');
 });
 
 test('normalização e plurais da busca', () => {

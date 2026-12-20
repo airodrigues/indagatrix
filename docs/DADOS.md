@@ -64,6 +64,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - Registros com fim efetivo anterior ao início não entram na visão futura nem na vigente. O histórico conserva as datas originais, inclusive os seis intervalos incompatíveis identificados na LESSIN no fechamento do plano.
 - A página Atualizações agrega por dia e tabela. Coletas repetidas no mesmo dia somam chaves distintas em cada categoria e unem os campos alterados da mesma chave.
 - `_fontes.json`: `ultima_coleta` = último download bem-sucedido; `ultima_mudanca` = última rodada que alterou dado; `registros` = versões abertas depois da última gravação.
+- Para o ISS nacional, o importador registra em `url` a edição oficial do ZIP efetivamente aceita pela partição, inclusive em recoletas idênticas. Uma extração rejeitada conserva a URL e o hash da última edição aceita.
 - Tabelas particionadas (`arquivo` que depende do registro): o orquestrador só lê e regrava as partições que aparecem na coleta. Uma partição que some inteira da fonte não é fechada. A base SQLite une os CSVs declarados em `DefinicaoTabela.arquivos`. A primeira tabela particionada é `cst`, por sistema; cada importador confirma que as partições que lhe cabem estão completas.
 
 - `ato` só recebe ato legal citado pela fonte (resolução, convênio, decreto). Cadastro, tabela técnica ou nome de arquivo não é ato: o campo fica vazio e a origem está em `fonte`.

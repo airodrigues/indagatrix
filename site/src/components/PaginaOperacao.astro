@@ -10,7 +10,7 @@ import { consultar } from '../lib/dados.ts';
 import { fonteOu } from '../lib/ficha-ncm.ts';
 import { data } from '../lib/formato.ts';
 import { RAIZES_SERVICOS } from '@indagatrix/base';
-import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, limiteLinhasDaFicha, type RotaOperacao } from '../lib/operacoes.ts';
+import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, limiteLinhasDaFicha, documentosRaiz, type RotaOperacao } from '../lib/operacoes.ts';
 interface Props { r: RotaOperacao }
 const { r } = Astro.props;
 const { raiz, grupo: g, codigo, filtro, pagina, paginas } = r;
@@ -22,7 +22,9 @@ const filtros = Map.groupBy(todos, i => i.filtro);
 const grupos = !g || (!codigo && pagina === 1 && !filtro && g.rota === raiz && (RAIZES_SERVICOS as readonly string[]).includes(raiz))
   ? resumoRaiz(raiz).filter(({ g: sub }) => sub.rota !== g?.rota) : [];
 const marcadores = g?.tabela === 'cbenef' && !codigo && !filtro && pagina === 1 ? consultar<Record<string, string>>("SELECT * FROM cbenef_vigente WHERE uf = ? AND tipo_registro <> 'codigo' ORDER BY tipo_registro", g.rota.split('/')[1]!.toUpperCase()) : [];
-const ids = ficha?.fontes ?? (g ? consultar<{ fonte: string }>(`SELECT DISTINCT fonte FROM ${g.tabela}${g.filtro ? ` WHERE ${g.filtro}` : ''}`).map(l => l.fonte) : []);
+const documentos = !codigo && !filtro && pagina === 1 && (!g || g.rota === raiz) ? documentosRaiz(raiz) : [];
+const idsBase = ficha?.fontes ?? (g ? consultar<{ fonte: string }>(`SELECT DISTINCT fonte FROM ${g.tabela}${g.filtro ? ` WHERE ${g.filtro}` : ''}`).map(l => l.fonte) : []);
+const ids = [...new Set([...idsBase, ...(documentos.length ? [raiz === 'nbs' ? 'rfb-nebs-manual' : 'nfse-correlacao'] : [])])];
 const fontes = ids.map(fonteOu).filter(x => x !== undefined);
 const inicio = fontes.reduce((m, x) => x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m, '');
 const titulo = ficha ? ficha.titulo : `${g?.nome ?? root.nome}${filtro ? ` — ${FILTROS_SITUACAO[filtro]}` : ''}`;
@@ -47,6 +49,7 @@ const exibicaoFonte = (l: Record<string, string>) => { const f = fonteOu(l.fonte
     {lista.length ? <><p class="mudo">{lista.length.toLocaleString('pt-BR')} códigos ou agrupamentos.</p><ListaCodigos itens={lista.slice((pagina - 1) * TAMANHO_LISTA, pagina * TAMANHO_LISTA)} {pagina} {paginas} base={base} /></> : <FaltaDeDado motivo="Nenhum código oficial disponível para esta tabela." />}
     {marcadores.length > 0 && <section class="cartao bloco"><h2>Instruções de preenchimento publicadas</h2><table><thead><tr><th scope="col">Marcador</th><th scope="col">Descrição</th><th scope="col">CST afirmativos</th><th scope="col">Observação</th></tr></thead><tbody>{marcadores.map(l => <tr><td>{l.codigo || 'Campo vazio'}</td><td>{l.descricao || l.base_legal}</td><td>{l.csts || '—'}</td><td>{l.observacao}</td></tr>)}</tbody></table></section>}
   </>}
+  {documentos.map(t => <section class="cartao bloco"><h2>{t.titulo}</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{t.linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table></section>)}
   {ficha && <>
     {ficha.versoes.length === 0 && <Origem fonte={exibicaoFonte(ficha.registro).nome} url={exibicaoFonte(ficha.registro).url} ato={ficha.registro.ato || undefined} conferido={exibicaoFonte(ficha.registro).conferido} />}
     {versoes.map(v => <section class="cartao bloco">

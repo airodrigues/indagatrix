@@ -47,6 +47,7 @@ test('município sem fonte nacional exibe adesão e reserva quando disponível',
   await expect(page.getByText(/Reserva manual — Ato municipal de teste/)).toBeVisible();
   await page.goto('/iss/sp/sao-paulo');
   await expect(page.getByText(/Nenhum registro de alíquota nacional/)).toBeVisible();
+  await expect(page.getByText('Falha na coleta da partição da UF.')).toBeVisible();
   await expect(page.getByText('Conveniado Ativo', { exact: true })).toBeVisible();
   await expect(page.locator('[data-iss]')).toHaveCount(0);
   await page.getByRole('link', { name: 'Catálogo municipal de códigos de serviço' }).click();
