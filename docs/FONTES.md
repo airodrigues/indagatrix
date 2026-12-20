@@ -106,7 +106,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | MDF-e e BP-e: regras, mensagens, eventos, leiaute | F003, F036, F038, F054, F088, F089; MOC online PR e SVRS | V: 896 regras, 1.051 mensagens, 1.552 linhas de leiaute e 22.939 ocorrências XSD de 17 pacotes. 530/530 códigos com mensagem e 598/598 nomes XML do inventário. Duas dependências históricas ausentes identificadas. [Ficha](fontes/mdfe-bpe-moc.md). |
 | 4 | NF3e e NFCom: MOCs, NTs e schemas | F098, F099, F103–F105; MOC online PR e SVRS | V: 1.604 regras, incluindo 836 transcrições primárias, 1.624 mensagens, 18.962 ocorrências XSD; 582/582 códigos com mensagem e 653/654 nomes XML. Diferença de raiz documentada. [Ficha](fontes/nf3e-nfcom-moc.md). |
 | 4 | NFGas e NFAg: MOCs, NTs e schemas | F100–F102, F110–F112; MOC online PR e SVRS | V: 1.200 regras, 619 primárias, 1.200 mensagens, 8.790 ocorrências XSD, 452/452 códigos com mensagem e 623/623 nomes XML. [Ficha](fontes/nfgas-nfag-moc.md). |
-| 4 | Rejeições e regras de validação dos demais DF-e | F054, F066, F069, F088, F098, F100, F103, F109, F110, F113; MOC online PR e SVRS | P: HTML de regras reconhecido e MOC primário NF-e ABI baixado; importação dos demais documentos pendente. F170 (ABRASF) é outro leiaute. |
+| 4 | DC-e e NF-e ABI: MOCs, NTs, schemas e domínios | F069/F070/F014/F109, MOC online PR e SVRS | V: 1.099 regras, 573 primárias, 1.170 mensagens, 2.183 ocorrências XSD e 354/354 códigos; 116/116 tags DC-e. [Ficha](fontes/dce-nfabi-moc.md). |
+| 4 | Rejeições e regras de validação dos demais DF-e | F066, F113; portais oficiais | P: importação NFS-e Nacional e Via pendente. F170 (ABRASF) é outro leiaute. |
 | 4 | NF-e/NFC-e: leiaute e XSD | MOC online PR, SVRS e NTs RTC | V: leiaute e pacotes 010i/010c, 1.243 linhas documentais e 2.431 ocorrências estruturais. 622/622 nomes do inventário na base. [Ficha de leiaute](fontes/nfe-leiaute.md). |
 | 4 | NTs, leiautes e XSD dos demais DF-e | F003, F009, F014, F036, F038, F067, F070, F089, F099, F101, F102, F104, F105, F111, F112, F114, F123, F016, F051 | P: índices reconhecidos; alguns pacotes oficiais já obtidos (NF-e ABI, NFS-e Nacional e Via). |
 | 4 | Ajustes SINIEF | F005, F034 | P: índices oficiais reconhecidos. |
@@ -116,7 +117,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | EFD-Reinf | F079 | P: ZIP de tabelas de 15/01/2026 obtido. |
 | 4 | EFD ICMS/IPI por UF | F011 | P: índice oficial reconhecido; arquivos das 27 UFs a localizar. |
 | 4 | DCTFWeb (MIT) | F077 | P: PDFs de leiaute e esquema JSON obtidos. |
-| 4 | NF-e ABI (domínios) | F108, F014 | P: F108 indisponível, MOC Anexo I e XSD obtidos no portal oficial NF-e ABI SVRS. |
+| 4 | NF-e ABI (domínios) | F108, F014; portal NF-e ABI SVRS | V: F108 indisponível no reconhecimento inicial, tabelas oficiais v1.00a revogada e v1.01 importadas pelo portal específico; 331 referências e 43 combinações por edição. [Ficha](fontes/dce-nfabi-moc.md). |
 | 4 | Tabelas auxiliares NF-e/NFC-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos, unidade, regimes, combustíveis) | F059, F082, F092–F094, F053, F107; Portal NF-e e MOC Visão Geral | V: 7.473 registros em 15 domínios, com 5.571 cMun vinculados ao IBGE. A tabela ANP nacional publica apenas códigos; o arquivo complementar I-SIMP/T012 não retornou o ZIP. [Ficha](fontes/nfe-leiaute.md). |
 | 5 | MVA / ICMS-ST | F095, F096, F040, F042, F122 | P |
 | 5 | GNRE | F076 | P |

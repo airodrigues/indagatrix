@@ -1,0 +1,38 @@
+[
+  {
+    "pacote": "dce-distribuicao",
+    "documento": "dce",
+    "arquivo": "PL_DCe_100_BT2024.001_SVD_v1.00.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_100_BT2024.001_SVD_v1.00.zip",
+    "publicacao": "2026-04-13",
+    "notas_tecnicas": "Schemas BT 2024.001 - SVD",
+    "hash_reconhecimento": "0249cbe22b37468babda8ab8e30e9a1b6c9fff22b7b0c41ed5de22745f443ad7"
+  },
+  {
+    "pacote": "dce-2024-001",
+    "documento": "dce",
+    "arquivo": "PL_DCe_v1.00a_NT2024.001v1.00.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_v1.00a_NT2024.001v1.00.zip",
+    "publicacao": "2024-10-08",
+    "notas_tecnicas": "Schemas NT 2024.001",
+    "hash_reconhecimento": "9530d6c15f44de07cf4acc18566196a381f11051b59af3c2e36e3c8473701a6a"
+  },
+  {
+    "pacote": "dce-100a",
+    "documento": "dce",
+    "arquivo": "PL_DCe_v1.00a.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_v1.00a.zip",
+    "publicacao": "2024-04-19",
+    "notas_tecnicas": "Pacote de Schemas da DCe - Versão 1.00",
+    "hash_reconhecimento": "972ae915ee791ec756ea5e8e839dd3f7e402c503b853a37629e0fd7ece1509c7"
+  },
+  {
+    "pacote": "nfabi-107",
+    "documento": "nfabi",
+    "arquivo": "PL_NFeABI_1.00_v1.07.zip",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFABI/DownloadArquivoEstatico/?sistema=NFABI&tipoArquivo=2&nomeArquivo=PL_NFeABI_1.00_v1.07.zip",
+    "publicacao": "2026-12-09",
+    "notas_tecnicas": "Pacote de Schemas NFeABI 1.00 [versão 1.07]",
+    "hash_reconhecimento": "8b3766a1eb431ab9d26fb20df550e7267a92ee06240772b39c2a033b42ef9fce"
+  }
+]

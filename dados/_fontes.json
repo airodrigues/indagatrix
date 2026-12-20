@@ -323,6 +323,54 @@
     "ultimo_hash": "4203d2c1ffb038ab30f83381cbfd939b6fc44cdc8da2774b8ad67fd2ea2c933f",
     "url": "https://dfe-portal.svrs.rs.gov.br/CTE/DownloadArquivoEstatico/?sistema=CTE&tipoArquivo=2&nomeArquivo=PL_CTe_400.zip"
   },
+  "dce-moc": {
+    "formato": "json",
+    "id": "dce-moc",
+    "nome": "MOC on-line DCE e publicações primárias",
+    "orgao": "SEFAZ-PR / ENCAT / SVRS",
+    "registros": 1433,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "de07c9e23fad18e4e7e00219b1eabb82700b58dee5a6bc601739bd53ffb915c0",
+    "url": "https://moc.sped.fazenda.pr.gov.br/DCe/index.html"
+  },
+  "dce-xsd-100a": {
+    "formato": "zip",
+    "id": "dce-xsd-100a",
+    "nome": "Schemas DCE — Pacote de Schemas da DCe - Versão 1.00",
+    "orgao": "ENCAT / SVRS",
+    "registros": 557,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "972ae915ee791ec756ea5e8e839dd3f7e402c503b853a37629e0fd7ece1509c7",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_v1.00a.zip"
+  },
+  "dce-xsd-2024-001": {
+    "formato": "zip",
+    "id": "dce-xsd-2024-001",
+    "nome": "Schemas DCE — Schemas NT 2024.001",
+    "orgao": "ENCAT / SVRS",
+    "registros": 581,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "9530d6c15f44de07cf4acc18566196a381f11051b59af3c2e36e3c8473701a6a",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_v1.00a_NT2024.001v1.00.zip"
+  },
+  "dce-xsd-distribuicao": {
+    "formato": "zip",
+    "id": "dce-xsd-distribuicao",
+    "nome": "Schemas DCE — Schemas BT 2024.001 - SVD",
+    "orgao": "ENCAT / SVRS",
+    "registros": 77,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "0249cbe22b37468babda8ab8e30e9a1b6c9fff22b7b0c41ed5de22745f443ad7",
+    "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_100_BT2024.001_SVD_v1.00.zip"
+  },
   "gecex-correlacao": {
     "formato": "xlsx",
     "id": "gecex-correlacao",
@@ -833,6 +881,30 @@
     "ultima_mudanca": "2026-12-20",
     "ultimo_hash": "a4849898e2b43a8e742afeda752378a9354af334880a4485b50c777e254a0836",
     "url": "https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2026.004+RTC_1.02.zip"
+  },
+  "nfabi-moc": {
+    "formato": "json",
+    "id": "nfabi-moc",
+    "nome": "MOC on-line NFABI e publicações primárias",
+    "orgao": "SEFAZ-PR / ENCAT / SVRS",
+    "registros": 2825,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "b416e021cb3b158290f4814ce7dbdcc92a5cd2f8d2bf8b39987b5ebfc54e79ac",
+    "url": "https://moc.sped.fazenda.pr.gov.br/NFe_ABI/VisaoGeral.html"
+  },
+  "nfabi-xsd-107": {
+    "formato": "zip",
+    "id": "nfabi-xsd-107",
+    "nome": "Schemas NFABI — Pacote de Schemas NFeABI 1.00 [versão 1.07]",
+    "orgao": "ENCAT / SVRS",
+    "registros": 1008,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "8b3766a1eb431ab9d26fb20df550e7267a92ee06240772b39c2a033b42ef9fce",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFABI/DownloadArquivoEstatico/?sistema=NFABI&tipoArquivo=2&nomeArquivo=PL_NFeABI_1.00_v1.07.zip"
   },
   "nfag-moc": {
     "formato": "json",

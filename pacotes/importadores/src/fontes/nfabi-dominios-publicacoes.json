@@ -1,0 +1,20 @@
+[
+  {
+    "id": "nfabi-dominios-101",
+    "edicao": "1.01",
+    "titulo": "Tabela de Códigos NFe ABI",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFABI/DownloadArquivoEstatico/?sistema=NFABI&tipoArquivo=12&nomeArquivo=NFeABI_Tabela+de+C%C3%B3digos+NFe+ABI+-+v1.01.xlsx",
+    "publicacao": "30/10/2026",
+    "historico": false,
+    "hash": "b37c21fd847d4b397622e72c6765ed9470dbec7cf941751ae04d42adb5b11ece"
+  },
+  {
+    "id": "nfabi-dominios-100a",
+    "edicao": "1.00a",
+    "titulo": "Tabela de Códigos da NFeABI v1.00a",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NFABI/DownloadArquivoEstatico/?sistema=NFABI&tipoArquivo=12&nomeArquivo=Tabela+de+C%C3%B3digos+NFe+ABI+-+v1.00a.xlsx",
+    "publicacao": "25/08/2026",
+    "historico": true,
+    "hash": "519b2651dd0d0d1f4bc1491539dfea50361f6b26303092b56c2bb3883dbbc3ed"
+  }
+]

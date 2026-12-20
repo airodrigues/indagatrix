@@ -6,13 +6,16 @@ import { limpar } from '../util.ts';
 import { texto } from './nfe-moc.ts';
 import primarios from './nf3e-nfcom-primarios.json' with {type:'json'};
 
-export type DocumentoEnergiaComunicacao='nf3e'|'nfcom'|'nfgas'|'nfag';
+export type DocumentoEnergiaComunicacao='nf3e'|'nfcom'|'nfgas'|'nfag'|'dce'|'nfabi';
 const bases={nf3e:'https://moc.sped.fazenda.pr.gov.br/NF3e/',nfcom:'https://moc.sped.fazenda.pr.gov.br/NFCom/',
-  nfgas:'https://moc.sped.fazenda.pr.gov.br/NFGAS/',nfag:'https://moc.sped.fazenda.pr.gov.br/NFAG/'};
+  nfgas:'https://moc.sped.fazenda.pr.gov.br/NFGAS/',nfag:'https://moc.sped.fazenda.pr.gov.br/NFAG/',
+  dce:'https://moc.sped.fazenda.pr.gov.br/DCe/',nfabi:'https://moc.sped.fazenda.pr.gov.br/NFe_ABI/'};
 const edicoes={nf3e:'MOC on-line NF3e (1.00a, NT 2026.004 v1.02)',nfcom:'MOC on-line NFCom (1.00a e atualizações)',
-  nfgas:'MOC on-line NFGas (1.00f e NT 2026.004 v1.02)',nfag:'MOC on-line NFAg (1.00k e NT 2026.004 v1.02)'};
-const modelos={nf3e:'66',nfcom:'62',nfgas:'76',nfag:'75'} as const;
+  nfgas:'MOC on-line NFGas (1.00f e NT 2026.004 v1.02)',nfag:'MOC on-line NFAg (1.00k e NT 2026.004 v1.02)',
+  dce:'MOC on-line DC-e (1.00 e NT 2024.001 v1.40)',nfabi:'MOC on-line NF-e ABI (1.00a e atualizações)'};
+const modelos={nf3e:'66',nfcom:'62',nfgas:'76',nfag:'75',dce:'99',nfabi:'77'} as const;
 const modelo=(doc:DocumentoEnergiaComunicacao)=>modelos[doc];
+const eventosAbi:Record<string,string>={ZZA:'112310',ZZB:'211310',ZZC:'112320'};
 export const paginasEnergiaComunicacao={
   nf3e:['VisaoGeral','NF3eRecepcaoLote','NF3eRecepcao','NF3eRetRecepcao','NF3eConsulta','NF3eStatusServico','NFeConsultaCadastro',
     'RecepcaoEventoGeral','RecepcaoEventoCancelamento','EventosEspecificos','Leiaute','RegrasDeValidacao','DANF3E','QRCodeConsultaPublica','Contingencia','SCEE','TabelasEInformacoes','HistoricoDeImplantacao'],
@@ -22,6 +25,10 @@ export const paginasEnergiaComunicacao={
     'EventosEspecificos','Leiaute','RegrasDeValidacao','DANFGas','QRCodeConsultaPublica','Contingencia','TabelasEInformacoes','HistoricoDeImplantacao'],
   nfag:['VisaoGeral','NFAgRecepcao','NFAgConsulta','NFAgStatusServico','RecepcaoEventoGeral','RecepcaoEventoCancelamento',
     'EventosEspecificos','Leiaute','RegrasDeValidacao','DANFAG','QRCodeConsultaPublica','Contingencia','TabelasEInformacoes','HistoricoDeImplantacao'],
+  dce:['index','DCeAutorizacao','DCeConsultaProtocolo','DCeStatusServico','RecepcaoEventoGeral','RecepcaoEventoCancelamento',
+    'DCeDistribuicaoDFe','Leiaute','RegrasDeValidacao','DACE','Credenciamento','HistoricoDeAlteracoes'],
+  nfabi:['VisaoGeral','NFeAutorizacao','NFeConsultaProtocolo','NFeStatusServico','RecepcaoEventoGeral','RecepcaoEventoCancelamento',
+    'EventosEspecificos','Leiaute','RegrasDeValidacao','DANFEABI','TabelasECodigos','HistoricoDeImplantacao'],
 };
 const TACHADO='s,strike,del,[style*="line-through"]';
 const historicoLote=(pagina:string)=>['NF3eRecepcaoLote','NF3eRetRecepcao'].includes(pagina);
@@ -35,6 +42,7 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
   const dfe_campo_leiaute:ReturnType<typeof dfeCampoLeiaute.esquema.parse>[]=[];
   const dfe_referencia:ReturnType<typeof dfeReferencia.esquema.parse>[]=[];
   const titulos:string[]=[];
+  const dceAbi=documento==='dce'||documento==='nfabi';
   let evento='',schema='',autor='',contextoEvento='',indiceEvento=-1,nt=0,np=0;
   const origem=(linha_fonte:string,situacao_documental='publicada',grupo='')=>({
     documento,modelo:modelo(documento),variante:'',edicao_fonte:edicoes[documento],tipo_edicao:'consolidacao',pagina,
@@ -62,11 +70,11 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
     if(e.name!=='table') {
       const t=texto(el),linha=`p${++np}`;
       if(['EventosEspecificos','RecepcaoEventoCancelamento','EventoVinculacaoPagamento','EventoCancelamentoVinculacaoPagamento'].includes(pagina)) {
-        const cod=/Código do Tipo de Evento\s*:\s*(\d{6})/i.exec(t);
-        const sch=/Schema XML\s*:\s*([\w.]+\.xsd)/i.exec(t);
+        const cod=/Código do Tipo de Evento\s*:\s*(\d{6})/i.exec(t)??(dceAbi?/(?:Código do Evento\s*:\s*|^Evento\s+)(\d{6})/i.exec(t):null);
+        const sch=/Schema XML\s*:\s*([\w.]+\.xsd)/i.exec(t)??(dceAbi?/Schema XML\s*:\s*([\w.]+_v\d+\.\d+)/i.exec(t):null);
         if(/^Autor do Evento\s*:/i.test(t)) autor=t;
         if(cod){evento=cod[1]!;contextoEvento=[contextoEvento,t].filter(Boolean).join('\n');}
-        if(sch)schema=sch[1]!;
+        if(sch&&(!dceAbi||!schema))schema=sch[1]!;
         if(/^(?:Função|Autor do Evento|Autorização do Evento)\s*:/i.test(t)) contextoEvento=[contextoEvento,t].filter(Boolean).join('\n');
         if(cod||sch)registrarEvento(linha);
       }
@@ -82,14 +90,43 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
     }
     const numero=++nt,rows=el.find('tr').filter((_,r)=>$(r).parents('table').first().get(0)===e);
     const cab=rows.first().children('th,td').map((_,c)=>limpar($(c).text())).get();
-    const regra=cab.includes('Regra de Validação')&&(cab.includes('cStat')||cab.includes('Msg'));
+    const segunda=rows.eq(1).children('th,td').map((_,c)=>limpar($(c).text())).get();
+    const cabDuplo=documento==='nfabi'&&pagina==='TabelasECodigos'&&cab.some(x=>x.startsWith('Códigos para o campo'))&&segunda[0]==='Código';
+    const colunas=cabDuplo?segunda:cab;
+    const matrizAbi=cabDuplo&&cab.length===3&&cab.every(x=>x.startsWith('Códigos para o campo'));
+    const credenciamento=documento==='dce'&&pagina==='Credenciamento'&&cab.includes('Verificação')&&cab.includes('Msg');
+    const regra=(cab.includes('Regra de Validação')||dceAbi&&cab.includes('Regra de validação')||credenciamento)&&(cab.includes('cStat')||cab.includes('Msg'));
     const campo=cab.includes('Campo')&&cab.includes('Tipo')&&(cab.includes('Nível')||cab.includes('Pai'));
     let grupo='',notas:string[]=[];
     const grupos=new Map<string,string[]>();
-    rows.slice(1).each((j,r)=>{
-      const row=$(r),cells=row.children('th,td'),linha=`t${numero}:l${j+2}`;
-      const valores=cells.map((_,x)=>texto($(x))).get();
-      if(cells.length===1&&cab.length>1) {
+    const mescladas=new Map<number,{valor:string;restantes:number}>();
+    rows.slice(cabDuplo?2:1).each((j,r)=>{
+      const row=$(r),cells=row.children('th,td'),linha=`t${numero}:l${j+(cabDuplo?3:2)}`;
+      let valores=cells.map((_,x)=>texto($(x))).get();
+      if(cabDuplo){
+        const expandida:string[]=[];
+        for(const [coluna,mesclada] of mescladas){
+          expandida[coluna]=mesclada.valor;
+          if(--mesclada.restantes===0)mescladas.delete(coluna);
+        }
+        let coluna=0;
+        cells.each((i,c)=>{
+          while(expandida[coluna]!==undefined)coluna++;
+          const largura=Number($(c).attr('colspan')??1),altura=Number($(c).attr('rowspan')??1);
+          for(let k=0;k<largura;k++){
+            if(expandida[coluna]!==undefined||coluna>=colunas.length)throw new Error(`mesclagem irregular: ${documento}/${pagina}/${linha}`);
+            expandida[coluna]=valores[i]!;
+            if(altura>1)mescladas.set(coluna,{valor:valores[i]!,restantes:altura-1});
+            coluna++;
+          }
+        });
+        if(expandida.length!==colunas.length||expandida.filter(x=>x!==undefined).length!==colunas.length)throw new Error(`colunas de domínio incompletas: ${linha}`);
+        valores=expandida;
+      }
+      if(documento==='dce'&&regra&&cells.length===2&&valores[0]==='—'&&/^Banco de dados:/.test(valores[1]??'')&&Number(cells.eq(1).attr('colspan'))===colunas.length-1){
+        grupo=valores[1]!;notas=[];grupos.set(grupo,notas);registrarNota(linha,grupo,grupo);return;
+      }
+      if(!cabDuplo&&cells.length===1&&colunas.length>1) {
         const t=valores[0]??'';
         if(!t)return;
         if(row.hasClass('linha-grupo-validacao')||/^(?:Validações d[ao]s? |Autorização de |Consulta Situação$|Registro de Eventos$|Retorno Recepção|Outros Serviços$|Eventos d[ao]s? )/.test(t)){
@@ -99,29 +136,32 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
         registrarNota(linha,t,grupo);
         return;
       }
-      if(cells.length!==cab.length) {
+      if(valores.length!==colunas.length) {
         if(regra||campo) throw new Error(`linha irregular em ${documento}/${pagina}/${linha}`);
         return;
       }
-      const v=(...nomes:string[])=>valores[cab.findIndex(x=>nomes.includes(x))]??'';
+      const v=(...nomes:string[])=>valores[colunas.findIndex(x=>nomes.includes(x))]??'';
       if(!valores.some(Boolean))return;
       const tachados=cells.find(TACHADO).map((_,x)=>texto($(x))).get().filter(Boolean);
-      const regraTexto=v('Regra de Validação');
+      const regraTexto=v('Regra de Validação','Regra de validação','Verificação');
       const revogada=historicoLote(pagina)||row.hasClass('linha_revogada')||row.hasClass('linha-revogada')||/^\s*\(?revogad[ao]/i.test(regraTexto);
       const situacao=revogada?'revogada':tachados.length?(tachados.includes(regraTexto)?'tachada':'parcialmente-tachada'):'publicada';
       const base=origem(linha,situacao,grupo);
       if(regra) {
         if(!regraTexto)return;
-        const cstat_fonte=v('cStat','Msg'),codigo_regra=valores[0]??'',mensagem=v('Mensagem');
+        const cstat_fonte=v('cStat','Msg'),codigo_regra=valores[0]??'',cabMensagens=dceAbi?['Mensagem','Descrição do erro','Descrição Erro','Descrição do Erro',...(credenciamento?['Descrição']:[])]:['Mensagem'];
+        const mensagem=v(...cabMensagens);
         let codigos=[cstat_fonte];
         if(cstat_fonte==='215 (225)'&&documento==='nf3e')codigos=['215','225'];
+        else if(cstat_fonte==='XXX'&&documento==='dce')codigos=[''];
         else if(cstat_fonte&&!/^\d{3,4}$/.test(cstat_fonte))throw new Error(`cStat desconhecido em ${documento}/${pagina}/${linha}: ${cstat_fonte}`);
         for(const cstat of codigos){
-          const local={...base,linha_fonte:codigos.length>1?`${linha}:c${cstat}`:linha};
+          const eventoRegra=documento==='nfabi'?eventosAbi[codigo_regra.slice(0,3)]??base.evento:base.evento;
+          const local={...base,evento:eventoRegra,linha_fonte:codigos.length>1?`${linha}:c${cstat}`:linha};
           dfe_regra.push(dfeRegra.esquema.parse({...local,codigo_regra,cstat,cstat_fonte,regra:regraTexto,aplicacao:v('Aplic.','Crítica'),efeito:v('Efeito'),
             mensagem,contexto:grupo,trechos_tachados:tachados.join('\n')}));
           if(!cstat||!mensagem)continue;
-          const msgCell=cells.eq(cab.indexOf('Mensagem'));
+          const msgCell=cells.eq(colunas.findIndex(x=>cabMensagens.includes(x)));
           const anteriores=msgCell.find(TACHADO);
           if(anteriores.length&&situacao==='parcialmente-tachada'){
             const anterior=texto(anteriores.first());
@@ -134,17 +174,21 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
         }
       } else if(campo) {
         if(!v('Campo'))return;
-        dfe_campo_leiaute.push(dfeCampoLeiaute.esquema.parse({...base,numero:valores[0]??'',campo:v('Campo'),nivel:v('Nível'),pai:v('Pai'),
-          descricao:v('Descrição','Descrição/Observação'),ele:v('Ele.','Ele'),tipo:v('Tipo'),ocorrencia:v('Ocorr.','Ocor.'),tamanho:v('Tamanho','Tam.'),
-          dominio:v('Domínio'),expressao:v('Exp. Reg.','Exp.Reg.'),observacao:[v('Observações'),...tachados].filter(Boolean).join('\n')}));
-      } else if(cab[0]==='Tipo de Evento'&&/^\d{6}$/.test(valores[0]??'')) {
-        dfe_evento.push(dfeEvento.esquema.parse({...base,evento:valores[0],titulo:v('Descrição','Descrição Evento','Descrição do Evento'),schema_fonte:'',
+        dfe_campo_leiaute.push(dfeCampoLeiaute.esquema.parse({...base,numero:dceAbi?v('ID')||valores[0]:valores[0]??'',campo:v('Campo'),nivel:v('Nível'),pai:v('Pai'),
+          descricao:v('Descrição','Descrição/Observação',...(dceAbi?['Descrição / Observação']:[])),ele:v('Ele.','Ele'),tipo:v('Tipo'),ocorrencia:v('Ocorr.','Ocor.',...(dceAbi?['Ocor','Ocorr']:[])),tamanho:v('Tamanho','Tam.',...(dceAbi?['Tam']:[])),
+          dominio:v('Domínio'),expressao:v('Exp. Reg.','Exp.Reg.'),observacao:[v('Observações',...(dceAbi?['Observação']:[])),...(dceAbi&&v('#')&&v('ID')?['# '+v('#')]:[]),...tachados].filter(Boolean).join('\n')}));
+      } else if((cab[0]==='Tipo de Evento'||dceAbi&&cab[0]==='tpEvento')&&/^\d{6}$/.test(valores[0]??'')) {
+        dfe_evento.push(dfeEvento.esquema.parse({...base,evento:valores[0],titulo:v('Descrição','Descrição Evento','Descrição do Evento'),schema_fonte:dceAbi?v('Parte específica'):'',
           autor:v('Autor','Tipo de Autor do Evento'),meio:v('Meio','Tipo de Meio Informação','Tipo de Meio de Informação'),local_evento:'',exige_documento:v('NF3e deve existir?','NFCom deve existir?','NFGAS deve existir?','NFAg deve existir?'),
           contexto:JSON.stringify(valores)}));
+      }else if(documento==='nfabi'&&pagina==='EventosEspecificos'&&cab.includes('Finalidade')){
+        const cod=/\b(\d{6})\b/.exec(v('Descrição'));
+        if(!cod)throw new Error('evento NF-e ABI sem código');
+        dfe_evento.push(dfeEvento.esquema.parse({...base,evento:cod[1],titulo:v('Descrição'),schema_fonte:'',autor:v('Autor'),meio:'',local_evento:'',exige_documento:'',contexto:JSON.stringify(valores)}));
       }else {
-        const codigo=valores[0]||`linha-${j+2}`;
-        dfe_referencia.push(dfeReferencia.esquema.parse({...base,tipo:cab.join(' | '),codigo,descricao:valores.slice(1).join('\n'),dados_fonte:JSON.stringify(valores)}));
-        if(/^\d{3,4}$/.test(codigo)&&cab[0]==='cStat'&&cab[1]==='Situação')dfe_mensagem.push(dfeMensagem.esquema.parse({...base,cstat:codigo,tipo:'resultado',mensagem:valores[1],codigo_regra:''}));
+        const codigo=matrizAbi?[valores[0],valores[2],valores[4]].join('/'):valores[0]||`linha-${j+2}`;
+        dfe_referencia.push(dfeReferencia.esquema.parse({...base,tipo:[...cab,...(cabDuplo?segunda:[])].join(' | '),codigo,descricao:valores.slice(1).join('\n'),dados_fonte:JSON.stringify(valores)}));
+        if(/^\d{3,4}$/.test(codigo)&&(cab[0]==='cStat'&&(cab[1]==='Situação'||dceAbi&&cab[1]==='Resultado')||documento==='dce'&&cab[0]==='Código'&&cab[1]==='Descrição'&&cab[2]==='Onde se aplica'))dfe_mensagem.push(dfeMensagem.esquema.parse({...base,cstat:codigo,tipo:'resultado',mensagem:valores[1],codigo_regra:''}));
       }
     });
     // Notas gerais incluídas após as regras continuam associadas ao grupo da tabela.
@@ -157,7 +201,7 @@ export function extrairMocEnergiaComunicacao(documento:DocumentoEnergiaComunicac
 }
 
 export function criarImportadorMocEnergiaComunicacao(documento:DocumentoEnergiaComunicacao,publicacoes:typeof primarios,urlServicos?:string):Importador {
-  const url=bases[documento]+'VisaoGeral.html',docs=publicacoes.filter(d=>d.documento===documento);
+  const url=bases[documento]+paginasEnergiaComunicacao[documento][0]+'.html',docs=publicacoes.filter(d=>d.documento===documento);
   return {id:`${documento}-moc`,nome:`MOC on-line ${documento.toUpperCase()} e publicações primárias`,orgao:'SEFAZ-PR / ENCAT / SVRS',url,formato:'json',ondeRoda:'local',
     tabelas:[dfeRegra,dfeMensagem,dfeEvento,dfeCampoLeiaute,dfeReferencia],
     async baixar(ctx){

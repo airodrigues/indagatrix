@@ -19,7 +19,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 5 | MDF-e e BP-e | validado | Codex, 20/12/2026 | 896 regras, 1.051 mensagens, 51 ocorrências de eventos e 22.939 ocorrências XSD. Todos os 530 códigos e 598 nomes de tags encontrados. Duas dependências XSD históricas ausentes documentadas. |
 | 6 | NF3e e NFCom | validado | Codex, 20/12/2026 | 1.604 regras (836 primárias), 1.624 mensagens e 18.962 ocorrências XSD. Todos os 582 destinos cStat com mensagem; 653/654 tags, uma diferença de nome documentada. |
 | 7 | NFGas e NFAg | validado | Codex, 20/12/2026 | 1.200 regras (619 primárias), 1.200 mensagens e 8.790 ocorrências XSD. 452/452 códigos com mensagem e 623/623 tags. |
-| 8 | DC-e e NF-e ABI | pendente | — | MOC, códigos/domínios, regras e tags. |
+| 8 | DC-e e NF-e ABI | validado | Codex, 20/12/2026 | 1.099 regras (573 primárias), 1.170 mensagens, 2.183 ocorrências XSD; 354/354 códigos, 116/116 tags DC-e e duas edições dos domínios ABI. |
 | 9 | NFS-e Nacional e NFS-e Via | pendente | — | Leiautes, erros, eventos e XSD, preservando Grupo 3. |
 | 10 | Referências transversais de DF-e e RTC | pendente | — | cStat, atos/NTs, tags RTC e erros oficiais. |
 | 11 | DeRE | pendente | — | Versões, campos, codTrib, erros, eventos e tabelas. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 8 — DC-e e NF-e ABI: MOCs, códigos/domínios, regras e tags. Começar pelos portais SVRS reconhecidos em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md), incluindo MOC e Anexo I próprios de NF-e ABI. As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 9 — NFS-e Nacional e NFS-e Via: leiautes, erros, eventos e XSD. Começar pelas publicações reconhecidas em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md), preservando os catálogos do Grupo 3 e distinguindo os padrões Nacional, Via e ABRASF. As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -104,6 +104,14 @@ Tarefa 8 — DC-e e NF-e ABI: MOCs, códigos/domínios, regras e tags. Começar 
 - `pnpm importar --fonte nfgas-moc,nfag-moc,nfgas-xsd-2026-004,nfgas-xsd-2026-002,nfgas-xsd-2026-001,nfgas-xsd-100e,nfag-xsd-2026-004,nfag-xsd-2026-002,nfag-xsd-2026-001,nfag-xsd-100j --forcar --local` → dez fontes ok. Em rodada isolada com os brutos aceitos e metadados anteriores, repetição em ordem inversa → dez fontes sem mudança, zero rejeições, alterações ou exclusões. Conferidas 12.978 linhas CSV com as extrações. SQLite confirmou as contagens anteriores e a cobertura integral desta tarefa (NFGas 234/234 códigos, 330/330 tags; NFAg 218/218 códigos, 293/293 tags). Relatórios locais em `saida/tarefa7-plano4/`.
 - Biblioteca independente xmlschema abriu as 100 entradas XSD em modo estrito, com caminhos e multiplicidades declarados coincidentes e 16 curingas implícitos xs:anyType discriminados. TDD inicial falhou pela ausência dos novos modelos. `pnpm test` → 55 arquivos, 230 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
 - Atualizados DADOS, FONTES, ARQUITETURA, BUSCA-DE-FONTES, [ficha NFGas/NFAg](fontes/nfgas-nfag-moc.md), plano e sprint. Desenvolvimento, importações e testes no PC local. Próxima tarefa: DC-e e NF-e ABI.
+
+### 20/12/2026 — Codex — Integração da Tarefa 7 e Tarefa 8
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Referências remotas main e plano-4 confirmadas em `ccca2a38047389e252da0f99727fbccb8c1565a4`. GitHub Actions desativado pela API.
+- Reconhecidas 24 páginas dos MOCs on-line, dez PDFs primários (11 vínculos), quatro ZIPs e duas planilhas oficiais de domínios NF-e ABI. Importadas 1.099 regras (573 primárias, incluindo 21 linhas recuperadas na NT NF-e ABI 2026.001), 1.170 mensagens, 10 ocorrências de eventos, 789 campos de leiaute, 1.190 referências, 40 entradas XSD e 2.183 ocorrências. O J02b Nova DC-e imprime cStat XXX, conservado como valor documental. Os códigos 866/867 NF-e ABI aparecem no MOC primário v1.00a, p. 49. As edições de domínios 1.00a revogada e 1.01 foram importadas integralmente, com 331 referências. Os 88 códigos individuais e as 43 linhas de combinação da edição 1.01 coincidem com o MOC on-line. A fonte F108 estava indisponível no reconhecimento inicial; utilizado o portal específico.
+- A primeira coleta separada das tabelas ABI acusou encolhimento da partição de referências. A coleta integral do MOC NF-e ABI passou a incluir ambas as planilhas. `pnpm importar --fonte dce-moc,nfabi-moc,dce-xsd-distribuicao,dce-xsd-2024-001,dce-xsd-100a,nfabi-xsd-107 --forcar --local --dados saida/tarefa8-plano4/final/dados` → seis fontes ok. Rodada isolada dos brutos aceitos com metadados anteriores e repetição inversa → seis fontes sem mudança, zero alterações, exclusões e rejeições. Confronto de 6.481 registros CSV sem divergência; comparação das quatro famílias anteriores com as fixtures preservada. SQLite confirmou cobertura de 104/104 códigos e 116/116 tags DC-e, 250/250 códigos NF-e ABI. A NF-e ABI tem 261 nomes distintos na união do leiaute e XSD, sem destinos de tag no inventário. Relatórios locais em `saida/tarefa8-plano4/`.
+- A biblioteca independente xmlschema abriu as 40 entradas em modo estrito. A raiz NFeABI vem incluída na entrada procNFeABI; restringindo a comparação à raiz própria nfeabiProc, caminhos e multiplicidades coincidiram integralmente. `pnpm test` → 56 arquivos, 233 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 exclusivamente pelas 1.158 ausências anteriores dos Planos 1/2.
+- Atualizados DADOS, FONTES, ARQUITETURA, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha DC-e/NF-e ABI](fontes/dce-nfabi-moc.md), plano e sprint. Desenvolvimento, coleta e testes no PC local. Próximo passo: NFS-e Nacional e NFS-e Via.
 
 ## Recomendações
 

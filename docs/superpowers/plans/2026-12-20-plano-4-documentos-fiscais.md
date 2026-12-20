@@ -47,6 +47,7 @@
 ## Tarefa 8 — DC-e e NF-e ABI
 
 - Portais SVRS F069/F070/F014/F109, incluindo o MOC e Anexo I de NF-e ABI, schemas, regras e domínios publicados. A grafia `NF-e ABI` identifica documento próprio; não confundir com NFe modelo 55 nem com declaração de conteúdo. Registrar a indisponibilidade do endereço F108 e usar o portal oficial específico. Importar regras e tags de ambos, confrontar códigos de domínio com os documentos oficiais e o inventário.
+- Resultado validado na [ficha DC-e e NF-e ABI](../../fontes/dce-nfabi-moc.md): MOCs, NTs, XSDs, domínios 1.00a e 1.01, todos os 354 códigos e 116 nomes XML DC-e do inventário.
 
 ## Tarefa 9 — NFS-e Nacional e NFS-e Via
 
