@@ -97,7 +97,10 @@ export function gerarBaseTeste(): string {
     { ...ctl('000001+1+22030000', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', codigo: '22030000', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Cerveja', permissao: 'PERMITIDO', condicao: 'Condição de teste' },
     { ...ctl('000001+1+99999999', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', codigo: '99999999', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Código ausente', permissao: 'VEDADO' },
   ]);
-  op('is_ncm', 'is_ncm', [{ ...ctl('22030000++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02' }), ncm: '22030000', descricao: 'Produto IS de teste', linha_anexo: 'IV-1', aliquota_ad_valorem: '0', inicio: '2027-02-02' }]);
+  op('is_ncm', 'is_ncm', [
+    { ...ctl('22030000++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02' }), ncm: '22030000', descricao: 'Produto IS de teste', linha_anexo: 'IV-1', aliquota_ad_valorem: '0', inicio: '2027-02-02' },
+    { ...ctl('26011100++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02', ato: 'Lei nº 15.588/2026, art. 22, III, a, 3' }), ncm: '26011100', descricao: 'Mineral de teste', linha_anexo: 'MIN', aliquota_ad_valorem: '0', inicio: '2027-02-02' },
+  ]);
   op('cst_is', 'cst_is', [{ ...ctl('000+2027-02-02', { fonte: 'nfe-cclasstribis', vigencia_inicio: '2027-02-02' }), codigo: '000', descricao: 'Tributação integral IS', inicio: '2027-02-02', ind_gis: '1' }]);
   op('cclass_is', 'cclass_is', [{ ...ctl('000001+2027-02-02', { fonte: 'nfe-cclasstribis', vigencia_inicio: '2027-02-02' }), codigo: '000001', cst: '000', descricao: 'Classificação IS de teste', nome: 'IS teste', inicio: '2027-02-02', ncm_aplicavel: '22030000', tipo_aliquota: 'Do produto' }]);
   op('is_anexo_2027', 'is_anexo_2027', [{ ...ctl('IV++1', { fonte: 'camara-is-2027', vigencia_inicio: '2027-02-02' }), anexo: 'IV', linha: '1', descricao: 'Produto de teste', tipo_regra: 'aliquota', aliquota_ad_valorem: '0' }]);

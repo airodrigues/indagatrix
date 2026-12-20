@@ -37,9 +37,18 @@ test('busca alfanumérica e SEO das novas fichas', async ({ page, request }) => 
   expect(xml).not.toContain('/cbenef/rj/rj');
 });
 
+test('referência MIN do IS preserva o ato do mineral sem indicar anexo inexistente', async ({ page }) => {
+  await page.goto('/imposto-seletivo/ncm/26011100');
+  await expect(page.getByText('MIN', { exact: true })).toBeVisible();
+  await expect(page.getByText('Lei nº 15.588/2026, art. 22, III, a, 3').first()).toBeVisible();
+  await expect(page.getByText('Anexo MIN', { exact: true })).toHaveCount(0);
+  await page.goto('/imposto-seletivo/ncm/22030000');
+  await expect(page.getByRole('link', { name: 'Anexo IV', exact: true }).first()).toBeVisible();
+});
+
 test('filtro de vigência, relações NCM e continuação dos anexos são navegáveis', async ({ page }) => {
   await page.goto('/imposto-seletivo/ncm/');
-  await page.getByRole('link', { name: 'Futuros (1)' }).click();
+  await page.getByRole('link', { name: 'Futuros (2)' }).click();
   await expect(page).toHaveURL(/\/situacao\/futuros\/?$/);
   await expect(page.getByRole('link', { name: '22030000' })).toBeVisible();
   await page.goto('/ncm/22030000');

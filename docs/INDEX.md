@@ -2,7 +2,7 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
-**Etapa atual:** Plano 2 (Operações e tributação), desenvolvimento e validação locais. Consulte a sprint e o histórico do Plano 1 para as pendências de cobertura e o relatório `saida/cobertura.md` para os códigos ausentes.
+**Etapa atual:** Plano 2 (Operações e tributação), fechado e validado no PC local em 19/12/2026. Próximo plano: Serviços e atividades (Plano 3), a iniciar. Consulte a sprint e o histórico do Plano 1 para as pendências de cobertura e o relatório `saida/cobertura.md` para os códigos ausentes.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|

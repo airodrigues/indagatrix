@@ -80,7 +80,7 @@ const CAMPOS: Record<string, Record<string, string>> = {
   cindop: { tipo_operacao: 'Tipo de operação', caracteristica_fornecimento: 'Característica do fornecimento', local_fornecimento: 'Local do fornecimento', dispositivo_legal: 'Dispositivo legal', observacao: 'Observação', local_incidencia_ibs_nfse: 'Local de incidência IBS na NFS-e' },
   ccredpres: { apropria_dfe: 'Apropriação no DF-e', apropria_evento: 'Apropriação por evento', deduz_cred_pres: 'Deduz crédito presumido', declaracao_pagamento: 'Declaração de pagamento' },
   cbenef: { beneficio: 'Benefício', tributo: 'Tributo', base_legal: 'Base legal', descricao_nfa: 'Descrição NFA-e', simples_nacional: 'Aplica ao Simples Nacional', observacao: 'Observação', nota_vigencia: 'Nota de vigência', situacao_fonte: 'Situação informada' },
-  is_ncm: { ex_tipi: 'Ex TIPI', linha_anexo: 'Linha do anexo', aliquota_ad_valorem: 'Alíquota ad valorem', regra_aliquota: 'Regra da alíquota', aliquota_especifica: 'Alíquota específica', unidade_tributavel: 'Unidade tributável', fator_importacao: 'Fator de importação', regra_base_calculo: 'Regra da base de cálculo', ind_ad_rem: 'Indicador ad rem', ind_q_trib: 'Indicador quantidade tributável', ind_inf_alcool: 'Indicador teor alcoólico' },
+  is_ncm: { ex_tipi: 'Ex TIPI', linha_anexo: 'Linha ou referência NCMIS', aliquota_ad_valorem: 'Alíquota ad valorem', regra_aliquota: 'Regra da alíquota', aliquota_especifica: 'Alíquota específica', unidade_tributavel: 'Unidade tributável', fator_importacao: 'Fator de importação', regra_base_calculo: 'Regra da base de cálculo', ind_ad_rem: 'Indicador ad rem', ind_q_trib: 'Indicador quantidade tributável', ind_inf_alcool: 'Indicador teor alcoólico' },
   cst_is: { ind_gis: 'Grupo IS', ind_gred: 'Grupo redução' },
   cclass_is: { nome: 'Nome', texto_lc214: 'Texto LC 214', ref_lc214: 'Referência LC 214', texto_lei15588: 'Texto Lei 15.588', ref_lei15588: 'Referência Lei 15.588', outras_normas: 'Outras normas', tipo_aliquota: 'Tipo de alíquota', aliquota_ad_valorem: 'Alíquota ad valorem', percentual_reducao: 'Percentual de redução', regra_reducao: 'Regra de redução', regra_reducao_fonte: 'Regra original da fonte', tipo_regra_reducao: 'Tipo da regra original', ind_trib_regular: 'Tributação regular', regra_base_calculo: 'Regra da base de cálculo' },
 };
@@ -110,7 +110,7 @@ function versao(g: GrupoOperacao, l: Linha): VersaoOperacao {
   }
   if (g.tabela === 'is_ncm') {
     campos.push(campo('NCM', linkNcm(l.ncm!)));
-    const anexo = l.linha_anexo?.split('-')[0];
+    const anexo = l.linha_anexo?.match(/^(IV|V)-\d+$/)?.[1];
     if (anexo) campos.push(campo('Anexo legal', linkFicha('imposto-seletivo/anexo', anexo, `Anexo ${anexo}`)));
   }
   if (g.tabela === 'cbenef') {
