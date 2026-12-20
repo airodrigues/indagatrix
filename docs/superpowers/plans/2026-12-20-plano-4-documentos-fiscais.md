@@ -52,6 +52,7 @@
 ## Tarefa 9 — NFS-e Nacional e NFS-e Via
 
 - Documentação Nacional em F016/F123 e RTC em F051/F068; Via em F113 e NT 010 e anexos oficiais quando localizados. Distinguir Anexo I (DPS/NFS-e), Anexo II (eventos), mensagens, anexos de leiaute RTC e schemas de cada ambiente. Preservar as 5.571 fichas ISS, os catálogos municipais e cTribNac existentes e incorporar as seções técnicas sob `/nfse/` sem conflito. ABRASF 2.04 (F170) é uma fonte de leiaute distinto, sem atribuir seus erros ao padrão nacional. Incluir eventos e tags de ambos os documentos.
+- Resultado na [ficha NFS-e Nacional, Via e ABRASF](../../fontes/nfse-documentacao.md): todos os 687 destinos de tags e 16 eventos, 1.088/1.089 destinos de erro da NFS-e e 72/72 da Via, com padrões independentes e dados do Grupo 3 preservados. O destino genérico permanece pendente de conferência.
 
 ## Tarefa 10 — Referências transversais de DF-e e RTC
 

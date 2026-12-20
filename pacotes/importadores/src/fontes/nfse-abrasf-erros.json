@@ -1,0 +1,2695 @@
+{
+  "url": "https://abrasf.org.br/biblioteca/arquivos-publicos/erros-e-alertas-nfs-e-2-04/download",
+  "hash": "1c06d66bbca6df3ade5809b17ae54dcf7844930aafa68b021546d0e528fe35d6",
+  "aba": "Erros e alertas NFS-e 2.04",
+  "linhas": [
+    {
+      "linha": 7,
+      "codigo": "E1",
+      "mensagem": "Assinatura do Hash não confere.",
+      "motivo_solucao": "Reenvie assinatura do Hash conforme algoritmo estabelecido no Manual de Integração da NFS-e.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 8,
+      "codigo": "E2",
+      "mensagem": "Data de competência superior a de emissão do RPS.",
+      "motivo_solucao": "Informe uma data de competência inferior ou igual a de emissão do RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 9,
+      "codigo": "E3",
+      "mensagem": "Natureza da operação não informada.",
+      "motivo_solucao": "Utilize um dos tipos: 01 – Tributação no município; 02 – Tributação fora do município; 03 – Isenção; 04 – Imune; 05 – Exigibilidade suspensa por decisão judicial; 06 – Exigibilidade suspensa por procedimento administrativo.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 10,
+      "codigo": "E4",
+      "mensagem": "Esse RPS não foi encontrado em nossa base de dados.",
+      "motivo_solucao": "Informe um número de RPS que tenha sido convertido em NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 11,
+      "codigo": "E5",
+      "mensagem": "O número da NFS-e a ser substituída não foi encontrada na base de dados.",
+      "motivo_solucao": "Confira e informe novamente os dados da NFS-e que deseja substituir.",
+      "observacao": ""
+    },
+    {
+      "linha": 12,
+      "codigo": "E6",
+      "mensagem": "Essa NFS-e não pode ser cancelada através desse serviço, pois há crédito informado.",
+      "motivo_solucao": "O cancelamento de uma NFS-e com crédito deve ser feito através de processo administrativo aberto em uma repartição fazendária.",
+      "observacao": ""
+    },
+    {
+      "linha": 13,
+      "codigo": "E7",
+      "mensagem": "Essa NFS-e já foi substituída.",
+      "motivo_solucao": "A NFS-e só pode ser substituída uma vez.",
+      "observacao": ""
+    },
+    {
+      "linha": 14,
+      "codigo": "E8",
+      "mensagem": "Opção pelo simples nacional não informado.",
+      "motivo_solucao": "Se o prestador do serviço for optante pelo SIMPLES Nacional, informe \"1\" (sim). Caso contrário, informe \"2\"  (não).",
+      "observacao": ""
+    },
+    {
+      "linha": 15,
+      "codigo": "E9",
+      "mensagem": "Campo de incentivador cultural não informado",
+      "motivo_solucao": "Utilize um dos tipos: 1 – Sim; 2 - Não.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 16,
+      "codigo": "E10",
+      "mensagem": "RPS já informado.",
+      "motivo_solucao": "Para essa Inscrição Municipal/CNPJ já existe um RPS informado com o mesmo número, série e tipo.",
+      "observacao": ""
+    },
+    {
+      "linha": 17,
+      "codigo": "E11",
+      "mensagem": "Número do RPS não informado.",
+      "motivo_solucao": "Informe o número do RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 18,
+      "codigo": "E12",
+      "mensagem": "Tipo do RPS  não informado.",
+      "motivo_solucao": "Informe o tipo do RPS, conforme indicado na documentação da NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 19,
+      "codigo": "E13",
+      "mensagem": "RPS inválido.",
+      "motivo_solucao": "Utilize um dos tipos especificados: 1 - \"RPS\", 2 - \"Nota Fiscal Conjugada (Mista)\" ou 3 - \"Cupom\".",
+      "observacao": ""
+    },
+    {
+      "linha": 20,
+      "codigo": "E14",
+      "mensagem": "Data da emissão do RPS não informada.",
+      "motivo_solucao": "Informe a Data da emissão do RPS conforme indicado na documentação da NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 21,
+      "codigo": "E15",
+      "mensagem": "Data da emissão do RPS inválida.",
+      "motivo_solucao": "Informe a Data da emissão do RPS conforme indicado na documentação da NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 22,
+      "codigo": "E16",
+      "mensagem": "A data da emissão do RPS não poderá ser superior a data de hoje.",
+      "motivo_solucao": "Informe uma data de emissão de RPS válida.",
+      "observacao": ""
+    },
+    {
+      "linha": 23,
+      "codigo": "E17",
+      "mensagem": "A data da emissão do RPS não poderá ser inferior à data de habilitação do prestador do serviço para emissão da NFS-e.",
+      "motivo_solucao": "A geração de NFS-e só é permitida para competência posterior à data de habilitação da empresa.",
+      "observacao": ""
+    },
+    {
+      "linha": 24,
+      "codigo": "E18",
+      "mensagem": "O valor dos serviços deverá ser superior a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido envio de valor de serviços igual a zero.",
+      "observacao": ""
+    },
+    {
+      "linha": 25,
+      "codigo": "E19",
+      "mensagem": "O valor das deduções deverá ser inferior ou igual ao valor dos serviços.",
+      "motivo_solucao": "Não é permitido valor de dedução superior ao valor de serviços.",
+      "observacao": ""
+    },
+    {
+      "linha": 26,
+      "codigo": "E20",
+      "mensagem": "O valor das deduções deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de dedução inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 27,
+      "codigo": "E21",
+      "mensagem": "O valor dos descontos deverá ser inferior ou igual ao valor dos serviços.",
+      "motivo_solucao": "Não é permitido valor de desconto superior ao valor de serviços.",
+      "observacao": ""
+    },
+    {
+      "linha": 28,
+      "codigo": "E22",
+      "mensagem": "O valor dos descontos deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de desconto inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 29,
+      "codigo": "E23",
+      "mensagem": "O valor do PIS deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de retenção inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 30,
+      "codigo": "E24",
+      "mensagem": "O valor da COFINS deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de retenção inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 31,
+      "codigo": "E25",
+      "mensagem": "O valor do INSS deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de retenção inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 32,
+      "codigo": "E26",
+      "mensagem": "O valor do IR deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de retenção inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 33,
+      "codigo": "E27",
+      "mensagem": "O valor da CSLL deverá ser superior ou igual a R$ 0,00 (zero).",
+      "motivo_solucao": "Não é permitido valor de retenção inferior a zero (negativo).",
+      "observacao": ""
+    },
+    {
+      "linha": 34,
+      "codigo": "E28",
+      "mensagem": "Item da lista de serviço incompatível com opção SIMPLES Nacional.",
+      "motivo_solucao": "Consulte a legislação vigente para saber se o item da lista de serviço informado permite a opção pelo simples nacional.",
+      "observacao": ""
+    },
+    {
+      "linha": 35,
+      "codigo": "E29",
+      "mensagem": "O código de serviço prestado não permite retenção de ISSQN.",
+      "motivo_solucao": "O tipo do serviço prestado não permite a retenção do ISS devido. Altere o indicador de retenção do ISSQN devido para 2 - sem retenção.",
+      "observacao": ""
+    },
+    {
+      "linha": 36,
+      "codigo": "E30",
+      "mensagem": "Item da lista de serviço inexistente.",
+      "motivo_solucao": "Consulte a legislação vigente para saber o item da lista de serviço que deverá ser informado.",
+      "observacao": ""
+    },
+    {
+      "linha": 37,
+      "codigo": "E31",
+      "mensagem": "Item da lista de serviço não informado.",
+      "motivo_solucao": "Informe o item relativo ao serviço prestado nessa operação.",
+      "observacao": ""
+    },
+    {
+      "linha": 38,
+      "codigo": "E32",
+      "mensagem": "Código CNAE incompatível com opção SIMPLES Nacional.",
+      "motivo_solucao": "Consulte a legislação vigente para saber se o código informado permite a opção pelo simples nacional.",
+      "observacao": ""
+    },
+    {
+      "linha": 39,
+      "codigo": "E33",
+      "mensagem": "Código CNAE inexistente.",
+      "motivo_solucao": "Consulte a legislação vigente para saber o código CNAE que deverá ser informado.",
+      "observacao": ""
+    },
+    {
+      "linha": 40,
+      "codigo": "E34",
+      "mensagem": "Código de tributação incompatível com opção SIMPLES Nacional.",
+      "motivo_solucao": "Consulte a legislação vigente para saber se o código informado permite a opção pelo simples nacional.",
+      "observacao": ""
+    },
+    {
+      "linha": 41,
+      "codigo": "E35",
+      "mensagem": "Código de tributação inexistente.",
+      "motivo_solucao": "Consulte a legislação vigente para saber o Código de tributação que deverá ser informado.",
+      "observacao": ""
+    },
+    {
+      "linha": 42,
+      "codigo": "E36",
+      "mensagem": "Informação de ISSQN retido inválido.",
+      "motivo_solucao": "Utilize um dos tipos: 1 para ISS Retido ou 2 para ISSQN não Retido.",
+      "observacao": ""
+    },
+    {
+      "linha": 43,
+      "codigo": "E37",
+      "mensagem": "Apenas serviços tributados, no município ou fora, podem sofrer retenção de ISS.",
+      "motivo_solucao": "Operações isentas, imunes ou com exigibilidade suspensa por decisão judicial ou procedimento administrativo não podem sofrer retenção de ISS.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 44,
+      "codigo": "E38",
+      "mensagem": "Contribuintes enquadrados como MEI do simples nacional, Microempresa Municipal, Estimativa, Sociedade de Profissionais ou Incentivador Cultural não podem sofrer retenção de ISS.",
+      "motivo_solucao": "Não faça a retenção do ISS nos casos de empresas enquadradas como  MEI do simples nacional, Microempresa Municipal, Estimativa, Sociedade de Profissionais ou Incentivador Cultural.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 45,
+      "codigo": "E39",
+      "mensagem": "Apenas empresas inscritas neste município podem efetuar retenção de ISSQN.",
+      "motivo_solucao": "O tomador do serviço não foi encontrado na base de dados do município, não sendo permitida a retenção. Acerte o CNPJ e/ou Inscrição Municipal ou altere o campo ISSQN Retido para 2 (Sem retenção de ISSQN).",
+      "observacao": ""
+    },
+    {
+      "linha": 46,
+      "codigo": "E40",
+      "mensagem": "Valor do ISS retido não informado.",
+      "motivo_solucao": "O valor do ISS retido deve ser informado quando o campo \"IssRetido\" for marcado com 1- Sim.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 47,
+      "codigo": "E41",
+      "mensagem": "O campo discriminação dos serviços não foi preenchido.",
+      "motivo_solucao": "O preenchimento da discriminação dos serviços é obrigatório.",
+      "observacao": ""
+    },
+    {
+      "linha": 48,
+      "codigo": "E42",
+      "mensagem": "Código do município da prestação do serviço inválido.",
+      "motivo_solucao": "Informe o código do município onde foi prestado o serviço, conforme Tabela de Municípios do IBGE.",
+      "observacao": ""
+    },
+    {
+      "linha": 49,
+      "codigo": "E43",
+      "mensagem": "Inscrição Municipal do prestador do serviço não encontrada na base de dados  do município.",
+      "motivo_solucao": "Não existe registro de inscrição municipal que corresponda ao número informado.",
+      "observacao": ""
+    },
+    {
+      "linha": 50,
+      "codigo": "E44",
+      "mensagem": "CNPJ do prestador inválido.",
+      "motivo_solucao": "Informe o número do CNPJ correto do prestador.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 51,
+      "codigo": "E45",
+      "mensagem": "CNPJ não encontrado na base de dados.",
+      "motivo_solucao": "Confira o numero do CNPJ informado. Caso esteja correto, o prestador não está inscrito no município.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 52,
+      "codigo": "E46",
+      "mensagem": "CNPJ do prestador não informado.",
+      "motivo_solucao": "Informe o CNPJ do prestador.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 53,
+      "codigo": "E47",
+      "mensagem": "CPF/CNPJ do tomador do serviço incorreto.",
+      "motivo_solucao": "Informe corretamente o CPF/CNPJ do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 54,
+      "codigo": "E48",
+      "mensagem": "O campo CPF/CNPJ do tomador deverá ser preenchido com zeros quando  for de CPF não-informado.",
+      "motivo_solucao": "Preencher o campo CPF/CNPJ do Tomador com zeros quando se tratar de tomador com CPF não informado.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 55,
+      "codigo": "E49",
+      "mensagem": "Lote de RPS com excesso de inconsistências.",
+      "motivo_solucao": "O serviço de validação de RPS é abortado quando atinge o número de 50 inconsistências. Corrija os erros e reenvie o lote de RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 56,
+      "codigo": "E50",
+      "mensagem": "Inscrição Municipal do prestador do serviço incorreta.",
+      "motivo_solucao": "Informe corretamente a inscrição municipal do prestador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 57,
+      "codigo": "E51",
+      "mensagem": "Inscrição Municipal do tomador do serviço incorreta.",
+      "motivo_solucao": "Informe corretamente a inscrição municipal do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 58,
+      "codigo": "E52",
+      "mensagem": "O tomador do serviço informado é o próprio prestador do serviço.",
+      "motivo_solucao": "Na emissão da NFS-e não é permitido que o prestador do serviço seja igual ao tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 59,
+      "codigo": "E53",
+      "mensagem": "O campo Inscrição Municipal do tomador do serviço só deverá ser preenchido para tomadores estabelecidos neste município.",
+      "motivo_solucao": "Para tomador de serviço estabelecido fora deste município não deve ser preenchido o campo Inscrição municipal.",
+      "observacao": ""
+    },
+    {
+      "linha": 60,
+      "codigo": "E54",
+      "mensagem": "CNPJ do tomador do serviço está vinculado a mais de uma inscrição municipal.",
+      "motivo_solucao": "Informe a Inscrição Municipal do tomador do serviço vinculada ao CNPJ informado.",
+      "observacao": ""
+    },
+    {
+      "linha": 61,
+      "codigo": "E55",
+      "mensagem": "Logradouro do tomador do serviço não corresponde ao CEP informado.",
+      "motivo_solucao": "Acerte o logradouro ou o CEP do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 62,
+      "codigo": "E56",
+      "mensagem": "Logradouro do tomador do serviço não informado.",
+      "motivo_solucao": "Informe o logradouro para o tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 63,
+      "codigo": "E57",
+      "mensagem": "Bairro não corresponde ao CEP informado.",
+      "motivo_solucao": "Corrija o Bairro ou o CEP do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 64,
+      "codigo": "E58",
+      "mensagem": "Código do município do tomador do serviço não corresponde ao CEP informado.",
+      "motivo_solucao": "Corrija o código do município ou o CEP do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 65,
+      "codigo": "E59",
+      "mensagem": "Município do tomador do serviço não informado.",
+      "motivo_solucao": "Informe o município para o tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 66,
+      "codigo": "E60",
+      "mensagem": "Município do tomador do serviço não encontrado.",
+      "motivo_solucao": "Informe o código do município do tomador do serviço conforme consta da Tabela de Municípios do IBGE. Se o tomador do serviço for do exterior do país, informe \"9999999\".",
+      "observacao": ""
+    },
+    {
+      "linha": 67,
+      "codigo": "E61",
+      "mensagem": "UF do tomador do serviço não corresponde ao CEP informado.",
+      "motivo_solucao": "Corrija a sigla da UF ou o CEP do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 68,
+      "codigo": "E62",
+      "mensagem": "CEP do logradouro do tomador do serviço inexistente.",
+      "motivo_solucao": "Informe corretamente o CEP do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 69,
+      "codigo": "E63",
+      "mensagem": "Razão Social do intermediário do serviço não informada.",
+      "motivo_solucao": "Razão social do intermediário do serviço é obrigatória quando informado o CNPJ/CPF ou a Inscrição Municipal do mesmo.",
+      "observacao": ""
+    },
+    {
+      "linha": 70,
+      "codigo": "E64",
+      "mensagem": "Inscrição Municipal do intermediário do serviço inválida.",
+      "motivo_solucao": "Informe a Inscrição Municipal do intermediário do serviço com tamanho máximo de 15 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 71,
+      "codigo": "E65",
+      "mensagem": "Inscrição Municipal do intermediário do serviço não esta vinculada ao CNPJ/CPF informado.",
+      "motivo_solucao": "A inscrição municipal informada não está vinculada ao intermediário do serviço identificado pelo CNPJ ou CPF.",
+      "observacao": ""
+    },
+    {
+      "linha": 72,
+      "codigo": "E66",
+      "mensagem": "CNPJ/CPF do Intermediário do serviço invalido.",
+      "motivo_solucao": "Informe corretamente o CNPJ/CPF do intermediário do serviço.",
+      "observacao": "Mensagem desativada a partir da versão 2.01"
+    },
+    {
+      "linha": 73,
+      "codigo": "E67",
+      "mensagem": "Código da obra incorreto.",
+      "motivo_solucao": "Informe corretamente o código da obra.",
+      "observacao": ""
+    },
+    {
+      "linha": 74,
+      "codigo": "E68",
+      "mensagem": "Situação do RPS inválida.",
+      "motivo_solucao": "Utilize um dos tipos:1 – Normal; 2 – Cancelado.",
+      "observacao": ""
+    },
+    {
+      "linha": 75,
+      "codigo": "E69",
+      "mensagem": "Quantidade de RPS incorreta.",
+      "motivo_solucao": "A quantidade de RPS informada difere da quantidade de RPS do lote.",
+      "observacao": ""
+    },
+    {
+      "linha": 76,
+      "codigo": "E70",
+      "mensagem": "Inscrição Municipal do prestador do serviço especificada no lote não confere com o prestador do serviço informado no RPS.",
+      "motivo_solucao": "Informe corretamente a Inscrição Municipal do prestador do serviço no lote e no RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 77,
+      "codigo": "E71",
+      "mensagem": "RPS em duplicidade no arquivo enviado.",
+      "motivo_solucao": "Retire do lote o RPS duplicado ou altere sua identificação: número, série ou tipo, e reenvie o lote.",
+      "observacao": ""
+    },
+    {
+      "linha": 78,
+      "codigo": "E72",
+      "mensagem": "Campo Quantidade de RPS informado incorretamente.",
+      "motivo_solucao": "O campo quantidade de RPS é numérico e deverá ter tamanho máximo de 4 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 79,
+      "codigo": "E73",
+      "mensagem": "Campo tipo do RPS inválido para o tipo de registro='3' (Cupons).",
+      "motivo_solucao": "Utilize o tipo “RPS-C\"",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 80,
+      "codigo": "E74",
+      "mensagem": "Data de emissão da Nota Fiscal não está compreendida entre <data inicio de emissão do lote> e <data fim de emissão do lote> conforme especificado no cabeçalho do arquivo.",
+      "motivo_solucao": "Utilize no cabeçalho do arquivo datas de emissão da Nota Fiscal compreendidas entre a data início de emissão do lote e a data fim de emissão do lote.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 81,
+      "codigo": "E75",
+      "mensagem": "Número do RPS substituído não informado para status do RPS igual a \"S\"",
+      "motivo_solucao": "Informe o número do RPS substituído.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 82,
+      "codigo": "E76",
+      "mensagem": "O número do RPS substituído informado não existe na base de dados.",
+      "motivo_solucao": "Informe corretamente o número do RPS substituído.",
+      "observacao": ""
+    },
+    {
+      "linha": 83,
+      "codigo": "E77",
+      "mensagem": "Número da NFS-e não informado",
+      "motivo_solucao": "Informe o número da NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 84,
+      "codigo": "E78",
+      "mensagem": "Número da NFS-e inexistente na base de dados para o prestador do serviço pesquisado.",
+      "motivo_solucao": "Informe corretamente o número da NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 85,
+      "codigo": "E79",
+      "mensagem": "NFS-e já está cancelada.",
+      "motivo_solucao": "Verifique e informe corretamente os dados da NFS-e que deseja cancelar.",
+      "observacao": ""
+    },
+    {
+      "linha": 86,
+      "codigo": "E80",
+      "mensagem": "Código de verificação não informado.",
+      "motivo_solucao": "Informe o código de verificação da NFS-e.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 87,
+      "codigo": "E81",
+      "mensagem": "Código de verificação não corresponde à NFS-e consultada.",
+      "motivo_solucao": "Informe o código de verificação correto.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 88,
+      "codigo": "E82",
+      "mensagem": "Pesquisa pela atividade só pode ser feita com a indicação de um CEP ou bairro.",
+      "motivo_solucao": "Informe um CEP ou um bairro.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 89,
+      "codigo": "E83",
+      "mensagem": "Campo Inscrição Municipal do tomador informado incorretamente.",
+      "motivo_solucao": "O campo Inscrição Municipal do tomador é numérico e deverá ter tamanho máximo de 15 dígitos.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 90,
+      "codigo": "E84",
+      "mensagem": "Pesquisa pelo CEP só pode ser feita com a indicação de uma atividade.",
+      "motivo_solucao": "Informe uma atividade.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 91,
+      "codigo": "E85",
+      "mensagem": "Pesquisa pelo bairro só pode ser feita com a indicação de uma atividade.",
+      "motivo_solucao": "Informe uma atividade.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 92,
+      "codigo": "E86",
+      "mensagem": "Número do protocolo de recebimento do lote inexistente na base de dados.",
+      "motivo_solucao": "Confira se o lote foi enviado e informe o número correto do protocolo de recebimento.",
+      "observacao": ""
+    },
+    {
+      "linha": 93,
+      "codigo": "E87",
+      "mensagem": "Número de lote inexistente na base de dados.",
+      "motivo_solucao": "Confira se o lote foi enviado e informe o número correto.",
+      "observacao": ""
+    },
+    {
+      "linha": 94,
+      "codigo": "E88",
+      "mensagem": "Número de lote não informado.",
+      "motivo_solucao": "Informe o número do lote.",
+      "observacao": ""
+    },
+    {
+      "linha": 95,
+      "codigo": "E89",
+      "mensagem": "Não existe na base de dados uma NFS-e emitida para o número de RPS informado.",
+      "motivo_solucao": "Informe corretamente o número do RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 96,
+      "codigo": "E90",
+      "mensagem": "Número do RPS inválido.",
+      "motivo_solucao": "Informe um número de RPS que corresponda à seqüência utilizada pelo prestador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 97,
+      "codigo": "E91",
+      "mensagem": "Esse RPS não consta em nossa base de dados.",
+      "motivo_solucao": "Solicite do prestador do serviço a emissão da NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 98,
+      "codigo": "E92",
+      "mensagem": "RPS ainda não convertido em NFS-e.",
+      "motivo_solucao": "Efetue nova consulta mais tarde.",
+      "observacao": ""
+    },
+    {
+      "linha": 99,
+      "codigo": "E93",
+      "mensagem": "Série do RPS inválida.",
+      "motivo_solucao": "Identifique o RPS utilizando no máximo 5 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 100,
+      "codigo": "E94",
+      "mensagem": "Data de competência não informada.",
+      "motivo_solucao": "Informe a data de competência no formato data.",
+      "observacao": ""
+    },
+    {
+      "linha": 101,
+      "codigo": "E95",
+      "mensagem": "Data de competência Inválida",
+      "motivo_solucao": "Informe a data de competência no formato data.",
+      "observacao": ""
+    },
+    {
+      "linha": 102,
+      "codigo": "E96",
+      "mensagem": "Número do RPS incorreto.",
+      "motivo_solucao": "Informe corretamente o número do RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 103,
+      "codigo": "E97",
+      "mensagem": "Série do RPS incorreta.",
+      "motivo_solucao": "Informe corretamente a série para o RPS pesquisado.",
+      "observacao": ""
+    },
+    {
+      "linha": 104,
+      "codigo": "E98",
+      "mensagem": "Valor dos serviços não informado.",
+      "motivo_solucao": "Informe o valor dos serviços.",
+      "observacao": ""
+    },
+    {
+      "linha": 105,
+      "codigo": "E99",
+      "mensagem": "Valor da retenção deverá ser inferior ou igual ao valor dos serviços.",
+      "motivo_solucao": "Não é permitido valor de retenção superior ao valor de serviços.",
+      "observacao": ""
+    },
+    {
+      "linha": 106,
+      "codigo": "E100",
+      "mensagem": "Valor dos serviços inválido.",
+      "motivo_solucao": "O campo valor dos serviços é numérico e deverá ter tamanho máximo de 15 números inteiros e dois decimais.",
+      "observacao": ""
+    },
+    {
+      "linha": 107,
+      "codigo": "E101",
+      "mensagem": "Valor das deduções inválido.",
+      "motivo_solucao": "O campo valor das deduções é numérico e deverá ter tamanho máximo de 15 números inteiros e dois decimais.",
+      "observacao": ""
+    },
+    {
+      "linha": 108,
+      "codigo": "E102",
+      "mensagem": "Valor dos descontos inválido.",
+      "motivo_solucao": "O campo valor dos descontos é numérico e deverá ter tamanho máximo de 15 números inteiros e dois decimais.",
+      "observacao": ""
+    },
+    {
+      "linha": 109,
+      "codigo": "E103",
+      "mensagem": "Valor da Retenção de tributo federal inválida.",
+      "motivo_solucao": "O campo referente a retenção de tributo federal é numérico e deverá ter tamanho máximo de 15 números inteiros e dois decimais.",
+      "observacao": ""
+    },
+    {
+      "linha": 110,
+      "codigo": "E104",
+      "mensagem": "Item da lista inválido.",
+      "motivo_solucao": "O campo item da lista de serviço deverá ter tamanho máximo de 5 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 111,
+      "codigo": "E105",
+      "mensagem": "Código CNAE inválido.",
+      "motivo_solucao": "Utilize sete caracteres para informar o código da subclasse CNAE correspondente ao serviço prestado.",
+      "observacao": ""
+    },
+    {
+      "linha": 112,
+      "codigo": "E106",
+      "mensagem": "Código de tributação inválido.",
+      "motivo_solucao": "Utilize no máximo 20 caracteres para informar o código do serviço prestado.",
+      "observacao": ""
+    },
+    {
+      "linha": 113,
+      "codigo": "E107",
+      "mensagem": "Discriminação do serviço inválida.",
+      "motivo_solucao": "Utilize no máximo 2000 caracteres para descrever o serviço prestado.",
+      "observacao": ""
+    },
+    {
+      "linha": 114,
+      "codigo": "E108",
+      "mensagem": "Código do município da prestação do serviço inválido.",
+      "motivo_solucao": "Informe o código do município da prestação do serviço com sete dígitos, Consulte tabela de Municípios do IBGE. Se o município da prestação do serviço for do exterior do país, informe \"9999999\".",
+      "observacao": ""
+    },
+    {
+      "linha": 115,
+      "codigo": "E109",
+      "mensagem": "Código do município do tomador do serviço inválido.",
+      "motivo_solucao": "Informe o código do município do tomador do serviço com sete dígitos, Consulte tabela de Municípios do IBGE. Se o tomador do serviço for do exterior do país, informe \"9999999\".",
+      "observacao": ""
+    },
+    {
+      "linha": 116,
+      "codigo": "E110",
+      "mensagem": "Quando a natureza da operação for tributação fora do município, o campo município da prestação do serviço deverá ser diferente do município do prestador",
+      "motivo_solucao": "Informar o município da prestação do serviço corretamente.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 117,
+      "codigo": "E111",
+      "mensagem": "Município da prestação do serviço não informado.",
+      "motivo_solucao": "Informe o código do município da prestação do serviço com sete dígitos, Consulte tabela de Municípios do IBGE. Se o município da prestação do serviço for do exterior do país, informe \"9999999\".",
+      "observacao": ""
+    },
+    {
+      "linha": 118,
+      "codigo": "E112",
+      "mensagem": "Inscrição Municipal do intermediário do serviço inválida.",
+      "motivo_solucao": "O campo Inscrição Municipal do intermediário do serviço é numérico e deverá ter tamanho máximo de 15 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 119,
+      "codigo": "E113",
+      "mensagem": "Número do logradouro não informado.",
+      "motivo_solucao": "Para este tomador do serviço informe o número do logradouro.",
+      "observacao": ""
+    },
+    {
+      "linha": 120,
+      "codigo": "E114",
+      "mensagem": "Bairro do tomador do serviço não informado.",
+      "motivo_solucao": "Para este tomador do serviço informe o bairro.",
+      "observacao": ""
+    },
+    {
+      "linha": 121,
+      "codigo": "E115",
+      "mensagem": "UF do tomador do serviço não informada.",
+      "motivo_solucao": "Para este tomador do serviço informe a UF.",
+      "observacao": ""
+    },
+    {
+      "linha": 122,
+      "codigo": "E116",
+      "mensagem": "A UF do tomador do serviço incorreta.",
+      "motivo_solucao": "Informe corretamente a UF do tomador do serviço. Em caso de cidades do exterior preencher a UF com \"EX\" e a cidade com 9999999.",
+      "observacao": ""
+    },
+    {
+      "linha": 123,
+      "codigo": "E117",
+      "mensagem": "Nome/Razão Social do tomador do serviço inválida.",
+      "motivo_solucao": "Nome/Razão Social do tomador do serviço deverá ter tamanho máximo de 115 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 124,
+      "codigo": "E118",
+      "mensagem": "Nome/Razão Social do tomador do serviço não informado",
+      "motivo_solucao": "Para este tomador do serviço informe o Nome/Razão Social.",
+      "observacao": ""
+    },
+    {
+      "linha": 125,
+      "codigo": "E119",
+      "mensagem": "Logradouro do endereço do tomador do serviço inválido.",
+      "motivo_solucao": "O campo endereço do tomador do serviço deverá ter tamanho máximo de 125 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 126,
+      "codigo": "E120",
+      "mensagem": "Número do logradouro inválido.",
+      "motivo_solucao": "O campo número do endereço do tomador do serviço deverá ter tamanho máximo de 10 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 127,
+      "codigo": "E121",
+      "mensagem": "Complemento do endereço inválido.",
+      "motivo_solucao": "O campo complemento do endereço do tomador do serviço deverá ter tamanho máximo de 60 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 128,
+      "codigo": "E122",
+      "mensagem": "Bairro do tomador do serviço inválido.",
+      "motivo_solucao": "O campo bairro do tomador do serviço deverá ter tamanho máximo de 60 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 129,
+      "codigo": "E123",
+      "mensagem": "Campo AliquotaServicos não informado para tributação fora do município.",
+      "motivo_solucao": "Informe a alíquota do ISS quando a tributação for fora do município",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 130,
+      "codigo": "E124",
+      "mensagem": "UF do tomador do serviço inválida.",
+      "motivo_solucao": "O campo UF do tomador do serviço deverá ter tamanho máximo de 2 caracteres. Em caso de cidades do exterior preencher a UF com \"EX\".",
+      "observacao": ""
+    },
+    {
+      "linha": 131,
+      "codigo": "E125",
+      "mensagem": "CEP do tomador do serviço inválido.",
+      "motivo_solucao": "O campo CEP do tomador do serviço deverá ter tamanho máximo de 8 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 132,
+      "codigo": "E126",
+      "mensagem": "E-mail do tomador do serviço inválido.",
+      "motivo_solucao": "O campo e-mail do tomador do serviço deverá ter tamanho máximo de 80 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 133,
+      "codigo": "E127",
+      "mensagem": "Telefone do tomador do serviço inválido.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber quais as regras de preenchimento do telefone do tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 134,
+      "codigo": "E128",
+      "mensagem": "Razão Social do intermediário do serviço inválida.",
+      "motivo_solucao": "O campo razão social do intermediário do serviço deverá ter tamanho máximo de 115 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 135,
+      "codigo": "E129",
+      "mensagem": "Código da obra inválido.",
+      "motivo_solucao": "O campo código da obra deverá ter tamanho máximo de 15 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 136,
+      "codigo": "E130",
+      "mensagem": "Número da ART inválido.",
+      "motivo_solucao": "O campo ART deverá ter tamanho máximo de 15 caracteres.",
+      "observacao": ""
+    },
+    {
+      "linha": 137,
+      "codigo": "E131",
+      "mensagem": "Data inicial inválida.",
+      "motivo_solucao": "A data informada deverá estar no formato DD/MM/AAAA e deve ser uma data válida.",
+      "observacao": ""
+    },
+    {
+      "linha": 138,
+      "codigo": "E132",
+      "mensagem": "Data final inválida.",
+      "motivo_solucao": "A data informada deverá estar no formato DD/MM/AAAA e deve ser uma data válida.",
+      "observacao": ""
+    },
+    {
+      "linha": 139,
+      "codigo": "E133",
+      "mensagem": "Data final posterior a data de hoje.",
+      "motivo_solucao": "Informe uma data final igual ou anterior a data de hoje.",
+      "observacao": ""
+    },
+    {
+      "linha": 140,
+      "codigo": "E134",
+      "mensagem": "Data final anterior à data inicial.",
+      "motivo_solucao": "Informe uma data final igual ou superior a data inicial da pesquisa.",
+      "observacao": ""
+    },
+    {
+      "linha": 141,
+      "codigo": "E135",
+      "mensagem": "Período consultado superior ao permitido.",
+      "motivo_solucao": "Consulte o manual da NFS-e e limite as datas inicial e final ao período permitido.",
+      "observacao": ""
+    },
+    {
+      "linha": 142,
+      "codigo": "E136",
+      "mensagem": "Número da NFS-e consultada inválido.",
+      "motivo_solucao": "O campo número da NFS-e é numérico e deverá ter tamanho máximo de 15 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 143,
+      "codigo": "E137",
+      "mensagem": "Data de emissão da NFS-e informada incorretamente.",
+      "motivo_solucao": "Informe corretamente a data da emissão da NFS-e a ser consultada.",
+      "observacao": ""
+    },
+    {
+      "linha": 144,
+      "codigo": "E138",
+      "mensagem": "Usuário não autorizado a realizar o serviço.",
+      "motivo_solucao": "Informe os dados de um usuário autorizado a executar o serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 145,
+      "codigo": "E139",
+      "mensagem": "Número da NFS-e a substituir inválido.",
+      "motivo_solucao": "O campo número da NFS-e substituída é numérico e deverá ter tamanho máximo de 15 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 146,
+      "codigo": "E140",
+      "mensagem": "Bairro do prestador do serviço inexistente",
+      "motivo_solucao": "Informe corretamente o nome bairro do prestador do serviço",
+      "observacao": ""
+    },
+    {
+      "linha": 147,
+      "codigo": "E141",
+      "mensagem": "Inscrição Municipal do prestador do serviço não informada",
+      "motivo_solucao": "informe a Inscrição Municipal do prestador do serviço",
+      "observacao": ""
+    },
+    {
+      "linha": 148,
+      "codigo": "E142",
+      "mensagem": "Inscrição Municipal do prestador não está vinculada ao CNPJ informado.",
+      "motivo_solucao": "Acerte a Inscrição Municipal ou o CNPJ do prestador.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 149,
+      "codigo": "E143",
+      "mensagem": "Inscrição Municipal do tomador não está vinculada ao CNPJ nformado.",
+      "motivo_solucao": "Acerte a Inscrição Municipal ou o CNPJ do tomador",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 150,
+      "codigo": "E144",
+      "mensagem": "Natureza da operação inválida.",
+      "motivo_solucao": "Utilize um dos tipos: 01 – Tributação no município; 02 – Tributação fora do município; 03 – Isenção; 04 – Imune; 05 – Exigibilidade suspensa por decisão judicial; 06 – Exigibilidade suspensa por procedimento administrativo.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 151,
+      "codigo": "E145",
+      "mensagem": "Regime Especial de Tributação inválido.",
+      "motivo_solucao": "Informe o regime especial de tributação utilizando dois algarismos. Consulte o Manual da NFS-e para saber quais são os regimes autorizados pela Prefeitura a utilizar NFS-e.",
+      "observacao": ""
+    },
+    {
+      "linha": 152,
+      "codigo": "E146",
+      "mensagem": "Opção pelo Simples Nacional inválida.",
+      "motivo_solucao": "Utilize um dos tipos: 1 – Sim; 2 - Não.",
+      "observacao": ""
+    },
+    {
+      "linha": 153,
+      "codigo": "E147",
+      "mensagem": "informação de incentivador cultural inválida.",
+      "motivo_solucao": "Utilize um dos tipos: 1 – Sim; 2 - Não.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 154,
+      "codigo": "E148",
+      "mensagem": "Status do RPS não informado",
+      "motivo_solucao": "Utilize um dos tipos: 1 – Normal; 2 - Cancelado.",
+      "observacao": ""
+    },
+    {
+      "linha": 155,
+      "codigo": "E149",
+      "mensagem": "CNPJ do prestador do serviço inválido",
+      "motivo_solucao": "O campo CNPJ Prestador do serviço é numérico e deverá ter tamanho máximo de 14 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 156,
+      "codigo": "E150",
+      "mensagem": "Série do RPS não informada",
+      "motivo_solucao": "Campo de preenchimento obrigatório, caso não utilize série, preencha o campo com 00000.",
+      "observacao": ""
+    },
+    {
+      "linha": 157,
+      "codigo": "E151",
+      "mensagem": "Quantidade de RPS não informada",
+      "motivo_solucao": "Informe a quantidade de RPS contidos no lote",
+      "observacao": ""
+    },
+    {
+      "linha": 158,
+      "codigo": "E152",
+      "mensagem": "Indicador de ISSQN retido não informado.",
+      "motivo_solucao": "Informe 1 para ISSQN Retido ou 2 para ISSQN não Retido.",
+      "observacao": ""
+    },
+    {
+      "linha": 159,
+      "codigo": "E153",
+      "mensagem": "Valor ISSQN retido inválido",
+      "motivo_solucao": "O campo valor do ISSQN retido é numérico e deverá ter tamanho máximo de 15 números inteiros e dois decimais.",
+      "observacao": ""
+    },
+    {
+      "linha": 160,
+      "codigo": "E154",
+      "mensagem": "CNPJ/CPF do intermediário do serviço inválido.",
+      "motivo_solucao": "O campo CNPJ/CPF do Intermediário do serviço é numérico. E deverá ter tamanho de 14 dígitos para CNPJ e 11 dígitos para CPF.",
+      "observacao": ""
+    },
+    {
+      "linha": 161,
+      "codigo": "E155",
+      "mensagem": "CNPJ/CPF do tomador  do serviço inválido.",
+      "motivo_solucao": "O campo CNPJ/CPF do tomador do serviço é numérico. E deverá ter tamanho de 14 dígitos para CNPJ e 11 dígitos para CPF.",
+      "observacao": ""
+    },
+    {
+      "linha": 162,
+      "codigo": "E156",
+      "mensagem": "CNPJ do Prestador não autorizado a emitir NFS-e",
+      "motivo_solucao": "Solicite autorização para emitir NFS-e para o CNPJ informado.",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 163,
+      "codigo": "E157",
+      "mensagem": "Usuário não tem autorização para solicitar o serviço.",
+      "motivo_solucao": "A pessoa física ou jurídica, identificada pelo CPF ou CNPJ, não está autorizada a solicitar o serviço para o contribuinte identificado pelo CPF ou CNPJ.",
+      "observacao": ""
+    },
+    {
+      "linha": 164,
+      "codigo": "E158",
+      "mensagem": "Inscrição Municipal do prestador do serviço inválida",
+      "motivo_solucao": "O campo Inscrição Municipal do prestador do serviço é numérico e deverá ter tamanho máximo de 15 dígitos.",
+      "observacao": ""
+    },
+    {
+      "linha": 165,
+      "codigo": "E159",
+      "mensagem": "CNPJ do prestador especificado no lote não confere com o prestador informado no RPS.",
+      "motivo_solucao": "Informe corretamente o CNPJ do prestador no lote e no RPS",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 166,
+      "codigo": "E160",
+      "mensagem": "Arquivo em desacordo com o XML Schema.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber quais são as versões de XML Schema suportadas pelo sistema.",
+      "observacao": ""
+    },
+    {
+      "linha": 167,
+      "codigo": "E161",
+      "mensagem": "Campo ValorISS não informado para tributação fora do município.",
+      "motivo_solucao": "Informe o valor do ISS quando a tributação for fora do município",
+      "observacao": "Mensagem desativada a partir da versão 2.0"
+    },
+    {
+      "linha": 168,
+      "codigo": "E162",
+      "mensagem": "Alíquota do simples nacional incorreta.",
+      "motivo_solucao": "Informe um percentual de acordo com o enquadramento na tabela de alíquota do simples nacional.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 169,
+      "codigo": "E163",
+      "mensagem": "Alíquota não informada para retenção do ISSQN no Simples Nacional",
+      "motivo_solucao": "Informe um percentual de acordo com o enquadramento na tabela de alíquota do simples nacional.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 170,
+      "codigo": "E164",
+      "mensagem": "Valor do ISSQN devido inválido.",
+      "motivo_solucao": "O campo valor do ISSQN é numérico e deverá ter tamanho máximo de 15 números inteiros e 2 decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 171,
+      "codigo": "E165",
+      "mensagem": "Alíquota do serviço inválida",
+      "motivo_solucao": "Consulte o manual da NFS-e para verificar o formato e o tamanho do campo.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 172,
+      "codigo": "E166",
+      "mensagem": "Regime Especial de Tributação  não informado para optante do simples nacional..",
+      "motivo_solucao": "Quando a empresa prestadora do serviço for optante pelo simples nacional informe \"05\" MEI ou \"06\" ME/EPP.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 173,
+      "codigo": "E167",
+      "mensagem": "Município informado não pertence à Unidade Federativa.",
+      "motivo_solucao": "Acerte o município ou a Unidade Federativa.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 174,
+      "codigo": "E168",
+      "mensagem": "CEP do tomador do serviço informado indevidamente.",
+      "motivo_solucao": "Não informe o CEP do tomador do serviço quando ele for domiciliado no exterior.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 175,
+      "codigo": "E169",
+      "mensagem": "CNPJ/CPF do tomador do serviço informado indevidamente.",
+      "motivo_solucao": "Não informe o CNPJ/CPF do tomador do serviço quando ele for domiciliado no exterior.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 176,
+      "codigo": "E170",
+      "mensagem": "O usuário não tem autorização para solicitar serviço de processamento de lote de RPS.",
+      "motivo_solucao": "A solicitação de serviço de processamento de lote de RPS só pode ser feita por usuário previamente autorizado pelo contribuinte.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 177,
+      "codigo": "E171",
+      "mensagem": "O usuário não tem autorização para assinar  RPS para o prestador de serviço",
+      "motivo_solucao": "Acerte a assinatura do RPS.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 178,
+      "codigo": "E172",
+      "mensagem": "Arquivo enviado com erro na assinatura.",
+      "motivo_solucao": "Acerte a assinatura do arquivo.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 179,
+      "codigo": "E173",
+      "mensagem": "Lote de RPS não assinado.",
+      "motivo_solucao": "Assine o lote de RPS",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 180,
+      "codigo": "E174",
+      "mensagem": "RPS não assinado.",
+      "motivo_solucao": "Assine o  RPS",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 181,
+      "codigo": "E175",
+      "mensagem": "O somatório das deduções e do desconto incondicionado está maior que o valor dos serviços",
+      "motivo_solucao": "O preço do serviço deve ser maior ou igual à soma das deduções com o desconto incondicionado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 182,
+      "codigo": "E176",
+      "mensagem": "O somatório dos descontos, retenções federais e ISSQN retido na fonte está maior que o valor dos serviços",
+      "motivo_solucao": "O preço do serviço deve ser maior ou igual à soma dos tributos federais, o ISSQN devido e os descontos.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 183,
+      "codigo": "E177",
+      "mensagem": "Pessoa Física não pode efetuar a retenção do ISSQN",
+      "motivo_solucao": "Tomador de serviço pessoa física não pode reter o ISSQN. Altere o indicador de retenção do ISSQN para 2 - sem retenção.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 184,
+      "codigo": "E178",
+      "mensagem": "Lote aguardando processamento.",
+      "motivo_solucao": "O lote de RPS correspondente ao protocolo informado foi recebido pela Prefeitura, mas ainda não foi processado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 185,
+      "codigo": "E179",
+      "mensagem": "Erro na autenticação.",
+      "motivo_solucao": "O usuário correspondente ao documento utilizado para autenticação não possui autorização para realizar o serviço para a empresa parametrizada via CNPJ e inscrição municipal do arquivo.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 186,
+      "codigo": "E180",
+      "mensagem": "Pedido de Cancelamento não está assinado.",
+      "motivo_solucao": "O pedido de cancelamento deve conter assinatura digital",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 187,
+      "codigo": "E181",
+      "mensagem": "Telefone do tomador do serviço incorreto",
+      "motivo_solucao": "Utilize um telefone no formato válido.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 188,
+      "codigo": "E182",
+      "mensagem": "Requisição do serviço não acompanhada de autenticação por certificação digital.",
+      "motivo_solucao": "É necessário efetuar o processo de autenticação SSL bidirecional no sistema cliente.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 189,
+      "codigo": "E183",
+      "mensagem": "A mensagem XML do cabeçalho do arquivo enviado está fora do padrão especificado.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber quais são as versões de XML Schema suportadas pelo sistema",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 190,
+      "codigo": "E184",
+      "mensagem": "A versão de dados não é mais suportada pelo sistema. A versão do XML Schema não é mais suportada pelo sistema.",
+      "motivo_solucao": "Utilize uma versão de dados suportada para requisição dos serviços. Consulte o Manual da NFS-e para saber quais são as versões de XML Schema suportadas pelo sistema",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 191,
+      "codigo": "E185",
+      "mensagem": "A versão de dados não existe. A versão do XML Schema não existe.",
+      "motivo_solucao": "Utilize uma versão de dados existente e suportada pelo sistema. Consulte o Manual da NFS-e para saber quais são as versões de XML Schema suportadas pelo sistema",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 192,
+      "codigo": "E186",
+      "mensagem": "Requisição de serviço inválida. O sistema não conseguiu capturar o parâmetro nfseCabecMsg e/ou nfseDadosMsg.",
+      "motivo_solucao": "Verifique sua mensagem SOAP e a passagem desses parâmetros necessários. Não conseguiu obter a mensagem XML do cabeçalho ou dos dados. Verifique a passagem desses parâmetros pela mensagem SOAP.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 193,
+      "codigo": "E187",
+      "mensagem": "A versão do XML Schema do cabeçalho não existe.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber quais são as versões de XML Schema suportadas pelo sistema",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 194,
+      "codigo": "E188",
+      "mensagem": "Opção simples nacional conflita com o regime especial de tributação informado.",
+      "motivo_solucao": "Quando se tratar de empresa com Regime Especial de Tributação 05 -  MEI do simples nacional ou  06 - ME ou EPP do simples nacional marcar campo de Optante pelo Simples como 1 – SIM.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 195,
+      "codigo": "E189",
+      "mensagem": "Arquivo enviado com erro de certificado. Certificado digital inválido.",
+      "motivo_solucao": "O solicitante do serviço de processamento do arquivo deve utilizar um certificado digital padrão ICP Brasil, não revogado e não expirado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 196,
+      "codigo": "E190",
+      "mensagem": "Erro na autenticação. Certificado digital inválido.",
+      "motivo_solucao": "O solicitante do serviço de processamento do arquivo deve utilizar um certificado digital padrão ICP Brasil, não revogado e não expirado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 197,
+      "codigo": "E191",
+      "mensagem": "Tipo do RPS inválido.",
+      "motivo_solucao": "Neste município utilizar somente o Tipo 1 - RPS",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 198,
+      "codigo": "E192",
+      "mensagem": "Status RPS invalido",
+      "motivo_solucao": "Neste município utilizar somente o Tipo 1 – Normal.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 199,
+      "codigo": "E193",
+      "mensagem": "Valor da Retenção do PIS inválido",
+      "motivo_solucao": "O campo referente a retenção do PIS é numérico e deverá ter tamanho máximo 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 200,
+      "codigo": "E194",
+      "mensagem": "Valor da Retenção da COFINS inválido",
+      "motivo_solucao": "O campo referente a retenção da COFINS é numérico e deverá ter tamanho máximo 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 201,
+      "codigo": "E195",
+      "mensagem": "Valor da Retenção de INSS inválido",
+      "motivo_solucao": "O campo referente a retenção de INSS é numérico e deverá ter tamanho máximo 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 202,
+      "codigo": "E196",
+      "mensagem": "Valor da Retenção do IR inválido",
+      "motivo_solucao": "O campo referente a retenção do IR é numérico e deverá ter tamanho máximo 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 203,
+      "codigo": "E197",
+      "mensagem": "Valor da Retenção da CSLL inválido",
+      "motivo_solucao": "O campo referente a retenção da CSLL é numérico e deverá ter tamanho máximo 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 204,
+      "codigo": "E198",
+      "mensagem": "Valor das Outras retenções inválido",
+      "motivo_solucao": "O campo referente a outras retenções é numérico e deverá ter tamanho máximo 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 205,
+      "codigo": "E199",
+      "mensagem": "CEP do tomador do serviço não informado",
+      "motivo_solucao": "Informe o CEP do tomador do serviço",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 206,
+      "codigo": "E200",
+      "mensagem": "Data de Competência anterior à da autorização para emissão de NFS-e",
+      "motivo_solucao": "A geração de NFS-e só é permitida para competência posterior à data de habilitação da empresa.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 207,
+      "codigo": "E201",
+      "mensagem": "Status do RPS não informado",
+      "motivo_solucao": "Informe o status do RPS. Para este município utilizar somente o Tipo 1 – Normal.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 208,
+      "codigo": "E202",
+      "mensagem": "Código de tributação não informado",
+      "motivo_solucao": "Informe o código de tributação referente aos serviços prestados",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 209,
+      "codigo": "E203",
+      "mensagem": "Tamanho do arquivo enviado excede o permitido.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber qual o tamanho de arquivo permitido pelo sistema.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 210,
+      "codigo": "E204",
+      "mensagem": "Código de cancelamento não informado.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber os códigos de cancelamento permitidos pelo sistema.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 211,
+      "codigo": "E205",
+      "mensagem": "Código de cancelamento inválido.",
+      "motivo_solucao": "O campo referente ao cancelamento da NFS-e é numérico e deverá ter tamanho de 4 números inteiros.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 212,
+      "codigo": "E206",
+      "mensagem": "Cancelamento da NFS-e por erro na emissão não pode ser feito por esse serviço.",
+      "motivo_solucao": "Utilize o serviço de substituição de NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 213,
+      "codigo": "E207",
+      "mensagem": "Cancelamento de NFS-e com imposto recolhido não pode ser feito por esse serviço.",
+      "motivo_solucao": "O cancelamento de uma NFS-e com ISSQN pago deverá ser feito por meio de processo administrativo aberto na repartição fazendária.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 214,
+      "codigo": "E208",
+      "mensagem": "Cancelamento de NFS-e com tomador do serviço não informado não pode ser feito por esse serviço.",
+      "motivo_solucao": "O cancelamento de uma NFS-e  com tomador do serviço não informado deverá ser feito por meio de processo administrativo aberto na repartição fazendária.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 215,
+      "codigo": "E209",
+      "mensagem": "Data inicial não informada",
+      "motivo_solucao": "Informe a data inicial para pesquisa",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 216,
+      "codigo": "E210",
+      "mensagem": "Data inicial da pesquisa não poderá ser posterior a data de hoje.",
+      "motivo_solucao": "Informe uma data inicial igual ou anterior a data de hoje",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 217,
+      "codigo": "E211",
+      "mensagem": "Data inicial da pesquisa não poderá ser posterior a data final.",
+      "motivo_solucao": "Informe uma data inicial igual ou anterior a data final",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 218,
+      "codigo": "E212",
+      "mensagem": "NFS-e não encontrada.",
+      "motivo_solucao": "Não existe NFS-e emitida com o número do documento ou do RPS ou período pesquisado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 219,
+      "codigo": "E213",
+      "mensagem": "Código de cancelamento informado de uso exclusivo da Prefeitura",
+      "motivo_solucao": "Código de motivo de cancelamento <3-Erro de assinatura> e <5-Erro de processamento> são de uso exclusivo da Prefeitura.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 220,
+      "codigo": "E214",
+      "mensagem": "Número de RPS no lote excede o permitido.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber o número máximo de RPS por lote permitido pelo sistema.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 221,
+      "codigo": "E215",
+      "mensagem": "Item da lista de serviço incompatível com o código de tributação.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para verificar a correlação entre o código de tributação e o item da lista de serviço..",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 222,
+      "codigo": "E216",
+      "mensagem": "Não é permitida a substituição de RPS.",
+      "motivo_solucao": "O campo RpsSubstituido não pode ser preenchido para este município.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 223,
+      "codigo": "E217",
+      "mensagem": "Número inicial da faixa de NFS-e não encontrado.",
+      "motivo_solucao": "Informe um número inicial válido.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 224,
+      "codigo": "E218",
+      "mensagem": "Número inicial da faixa de NFS-e é maior que o número final.",
+      "motivo_solucao": "Informe um número final maior que o número inicial.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 225,
+      "codigo": "E219",
+      "mensagem": "Tipo de Regime Especial de Tributação indevido.",
+      "motivo_solucao": "Consulte o Manual da NFS-e para informar uma opção de  Regime Especial de Tributação valido no município.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 226,
+      "codigo": "E220",
+      "mensagem": "Valor do ISSQN informado indevidamente.",
+      "motivo_solucao": "O valor do ISSQN será calculado pela Prefeitura e não deve ser informado pelo contribuinte.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 227,
+      "codigo": "E221",
+      "mensagem": "Alíquota informada indevidamente.",
+      "motivo_solucao": "A alíquota do ISSQN só deve ser informada quando: o ISSQN for devido a outro município ou o prestador do serviço for optante pelo Simples Nacional e houver retenção do ISSQN. Em outras situações a alíquota a ser aplicada será determinada pela Prefeitura.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 228,
+      "codigo": "E222",
+      "mensagem": "Código CNAE informado indevidamente.",
+      "motivo_solucao": "Esse campo não deve ser preenchido neste município.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 229,
+      "codigo": "E223",
+      "mensagem": "Intervalo de NFS-e não encontradas.",
+      "motivo_solucao": "Não foram emitidas NFS-e com números no intervalo informado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 230,
+      "codigo": "E224",
+      "mensagem": "A NFS-e a substituir está cancelada.",
+      "motivo_solucao": "NFS-e cancelada não pode ser substituída.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 231,
+      "codigo": "E225",
+      "mensagem": "O documento de substituição não está assinado digitalmente.",
+      "motivo_solucao": "Assine o documento de substituição.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 232,
+      "codigo": "E226",
+      "mensagem": "Número da NFS-e inicial não informado",
+      "motivo_solucao": "Informe o número da NFS-e inicial do intervalo a ser consultado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 233,
+      "codigo": "E227",
+      "mensagem": "Alíquota Serviços fora do intervalo de 2% e 5%",
+      "motivo_solucao": "Quando o local da incidência for diferente deste município  esse campo deve ser maior ou igual a 2% e menor ou igual a 5%.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 234,
+      "codigo": "E228",
+      "mensagem": "Para esta prestação de serviços a alíquota do ISSQN é obrigatória.",
+      "motivo_solucao": "Informe um valor percentual da alíquota de ISSQN, que deve ser maior ou igual a 2% e menor ou igual a 5%.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 235,
+      "codigo": "E229",
+      "mensagem": "A Inscrição Municipal do tomador do serviço não existe na base de dados da Prefeitura.",
+      "motivo_solucao": "Informe corretamente a Inscrição Municipal do tomador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 236,
+      "codigo": "E230",
+      "mensagem": "As informações do prestador do serviço não foram identificadas no RPS.",
+      "motivo_solucao": "Informe corretamente as informações do prestador do serviço para o RPS.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 237,
+      "codigo": "E231",
+      "mensagem": "O prazo legal para conversão de um RPS em NFS-e está expirado.",
+      "motivo_solucao": "Consulte a legislação do município para verificar o prazo de conversão.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 238,
+      "codigo": "E232",
+      "mensagem": "Ocorreu um erro no processamento do arquivo.",
+      "motivo_solucao": "Procure a Prefeitura para regularização.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 239,
+      "codigo": "E233",
+      "mensagem": "Lote já processado.",
+      "motivo_solucao": "Atribua um novo número ao lote de RPS, caso os RPS nele contidos ainda não tenham sidos processados.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 240,
+      "codigo": "E234",
+      "mensagem": "Número do protocolo de recebimento do lote não informado.",
+      "motivo_solucao": "Informe o número do protocolo do lote.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 241,
+      "codigo": "E235",
+      "mensagem": "Número da NFS-e a cancelar não informado.",
+      "motivo_solucao": "Informe o número da NFS-e a ser cancelada.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 242,
+      "codigo": "E236",
+      "mensagem": "O RPS já está cancelado e não pode ser substituído.",
+      "motivo_solucao": "RPS cancelado não pode ser substituído.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 243,
+      "codigo": "E237",
+      "mensagem": "O arquivo de cancelamento de lote de NFS-e está corrompido.",
+      "motivo_solucao": "Corrija e reenvie o arquivo.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 244,
+      "codigo": "E238",
+      "mensagem": "O parâmetro nomeado (método) informado não existe",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber quais são os métodos disponíveis.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 245,
+      "codigo": "E239",
+      "mensagem": "Código de tributação não permite dedução na base de cálculo",
+      "motivo_solucao": "Consulte a legislação vigente para saber se o código de tributação permite dedução da base de cálculo",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 246,
+      "codigo": "E240",
+      "mensagem": "Código de tributação  não permite incidência do ISSQN fora deste município.",
+      "motivo_solucao": "Informe corretamente o município de incidência do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 247,
+      "codigo": "E241",
+      "mensagem": "Retenções de Tributos Federais só podem ser efetuados por tomador do serviço pessoa jurídica.",
+      "motivo_solucao": "Preencher os campos de retenções federais com zeros.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 248,
+      "codigo": "E242",
+      "mensagem": "Indicador de ISSQN retido incorreto.",
+      "motivo_solucao": "Não é permitida a retenção do ISSQN quando o tomador do serviço é o próprio prestador do serviço. Altere o indicador de retenção do ISSQN devido para 2 - sem retenção.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 249,
+      "codigo": "E243",
+      "mensagem": "Esta NFS-e não deverá ter o ISSQN Retido pelo tomador do serviço.",
+      "motivo_solucao": "Consulte a legislação vigente para saber as regras de retenção do ISSQN na fonte e selecione ISS Retido = 2 (NÃO).",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 250,
+      "codigo": "E244",
+      "mensagem": "Código de tributação não permite a utilização de NFS-e.",
+      "motivo_solucao": "Consulte a legislação aplicável e verifique os códigos de tributação que permitem a emissão de NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 251,
+      "codigo": "E245",
+      "mensagem": "Código de tributação não permite desconto condicionado..",
+      "motivo_solucao": "O tipo de serviço prestado não permite desconto condicionado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 252,
+      "codigo": "E246",
+      "mensagem": "Código de tributação não permite desconto incondicionado.",
+      "motivo_solucao": "O tipo de serviço prestado não permite desconto incondicionado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 253,
+      "codigo": "E247",
+      "mensagem": "Código de tributação não permite informação de construção civil.",
+      "motivo_solucao": "Consulte a legislação aplicável e verifique os códigos de tributação que permitem informação de construção civil.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 254,
+      "codigo": "E248",
+      "mensagem": "Código de tributação não permite informação de intermediário do serviço.",
+      "motivo_solucao": "Consulte a legislação aplicável e verifique os códigos de tributação que permitem informação  de intermediário do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 255,
+      "codigo": "E249",
+      "mensagem": "Código do município de incidência do ISSQN incorreto.",
+      "motivo_solucao": "Contribuintes com regime especial de tributação \"Microempresário Individual\" (MEI) não pode emitir NFS-e com  município de incidência diferente do município gerador.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 256,
+      "codigo": "E250",
+      "mensagem": "Opção SIMPLES Nacional conflita com o Regime especial de tributação.",
+      "motivo_solucao": "Não é permitida a opção pelo SIMPLES Nacional por empresa que adote o Regime especial de tributação \"03 -Sociedade de Profissionais\".",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 257,
+      "codigo": "E251",
+      "mensagem": "Para o regime especial <Estimativa> não é permitida a emissão de NFS-e",
+      "motivo_solucao": "Consulte a legislação aplicável e verifique as situações de emissão de NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 258,
+      "codigo": "E252",
+      "mensagem": "Para o regime especial <Cooperativa> não é permitida a emissão de NFS-e",
+      "motivo_solucao": "Consulte a legislação aplicável e verifique as situações de emissão de NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 259,
+      "codigo": "E253",
+      "mensagem": "A data da nova competência não deve ser inferior à competência de criação da NFS-e.",
+      "motivo_solucao": "Altere a data da competência.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 260,
+      "codigo": "E254",
+      "mensagem": "NFS-e vinculada a uma guia não pode ser substituída.",
+      "motivo_solucao": "Consulte a legislação aplicável e verifique as situações de substituição de NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 261,
+      "codigo": "E255",
+      "mensagem": "O status atual desta nota não permite alteração",
+      "motivo_solucao": "A NFS-e não pode ser alterada.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 262,
+      "codigo": "E256",
+      "mensagem": "A NFS-e informada não está apta para a troca de competência",
+      "motivo_solucao": "A competência da NFS-e não pode ser alterada.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 263,
+      "codigo": "E257",
+      "mensagem": "Esse lote não possui informações de retorno.",
+      "motivo_solucao": "Verifique o lote enviado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 264,
+      "codigo": "E258",
+      "mensagem": "CNPJ/CPF do prestador do serviço inválido.",
+      "motivo_solucao": "Informe o número do CNPJ com 14 posições ou o CPF do prestador do serviço com 11 posições.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 265,
+      "codigo": "E259",
+      "mensagem": "CNPJ/CPF  não encontrado na base de dados.",
+      "motivo_solucao": "Confira o número do CNPJ/CPF  informado. Caso esteja correto, o prestador do serviço não está inscrito no município.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 266,
+      "codigo": "E260",
+      "mensagem": "CNPJ/CPF  do prestador do serviço não informado.",
+      "motivo_solucao": "Informe  o CNPJ/CPF do prestador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 267,
+      "codigo": "E261",
+      "mensagem": "CNPJ/CPF  do prestador do serviço incorreto.",
+      "motivo_solucao": "Informe  corretamente o CNPJ/CPF do prestador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 268,
+      "codigo": "E262",
+      "mensagem": "Inscrição municipal paralisada, cancelada ou desativada.",
+      "motivo_solucao": "Prestador do serviço com inscrição municipal paralisada, cancelada ou desativada não pode utilizar NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 269,
+      "codigo": "E263",
+      "mensagem": "Número do RPS substituído inválido.",
+      "motivo_solucao": "Identifique o RPS substituído utilizando no máximo 15 algarismos.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 270,
+      "codigo": "E264",
+      "mensagem": "Número do RPS substituído incorreto",
+      "motivo_solucao": "Informe corretamente o número do RPS substituído.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 271,
+      "codigo": "E265",
+      "mensagem": "Número do RPS substituído não informado",
+      "motivo_solucao": "Informe o número do RPS substituído quando informado série ou tipo do RPS substituído.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 272,
+      "codigo": "E266",
+      "mensagem": "Número do RPS substituído não encontrado na base de dados",
+      "motivo_solucao": "Informe um número de RPS substituído que conste da base de dados.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 273,
+      "codigo": "E267",
+      "mensagem": "Série do RPS substituído inválida.",
+      "motivo_solucao": "A série do RPS pode ser  alfanumérico com tamanho máximo de 5 caracteres.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 274,
+      "codigo": "E268",
+      "mensagem": "Série do RPS substituído não informada.",
+      "motivo_solucao": "Informe a série do RPS substituído, conforme indicado no Manual da NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 275,
+      "codigo": "E269",
+      "mensagem": "Série do RPS substituído incorreta.",
+      "motivo_solucao": "Informe corretamente a série do RPS substituído.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 276,
+      "codigo": "E270",
+      "mensagem": "Tipo de RPS substituído inválido.",
+      "motivo_solucao": "Informe o tipo de RPS substituído, conforme indicado no Manual da NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 277,
+      "codigo": "E271",
+      "mensagem": "Tipo de RPS substituído não informado.",
+      "motivo_solucao": "Informe o tipo de RPS substituído, conforme indicado no Manual da NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 278,
+      "codigo": "E272",
+      "mensagem": "Tipo de RPS substituído incorreto.",
+      "motivo_solucao": "Informe o tipo de RPS substituído, conforme indicado no Manual da NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 279,
+      "codigo": "E273",
+      "mensagem": "PIS retido incorreto.",
+      "motivo_solucao": "Apenas pessoas jurídicas podem reter tributos. Se o tomador do serviço é pessoa física, o valor do tributo retido deve ser igual a zero.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 280,
+      "codigo": "E274",
+      "mensagem": "COFINS retida incorreta.",
+      "motivo_solucao": "Apenas pessoas jurídicas podem reter tributos. Se o tomador do serviço é pessoa física, o valor do tributo retido deve ser igual a zero.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 281,
+      "codigo": "E275",
+      "mensagem": "Contribuição ao INSS retida incorreta.",
+      "motivo_solucao": "Apenas pessoas jurídicas podem reter tributos. Se o tomador do serviço é pessoa física, o valor do tributo retido deve ser igual a zero.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 282,
+      "codigo": "E276",
+      "mensagem": "Imposto de renda retido incorreto.",
+      "motivo_solucao": "Apenas pessoas jurídicas podem reter tributos. Se o tomador do serviço é pessoa física, o valor do tributo retido deve ser igual a zero.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 283,
+      "codigo": "E277",
+      "mensagem": "CSLL retida incorreta.",
+      "motivo_solucao": "Apenas pessoas jurídicas podem reter tributos. Se o tomador do serviço é pessoa física, o valor do tributo retido deve ser igual a zero.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 284,
+      "codigo": "E278",
+      "mensagem": "Indicador de ISSQN retido incorreto.",
+      "motivo_solucao": "Empresa com inscrição municipal paralisada, cancelada ou desativada não pode reter ISSQN. Altere o indicador de retenção do ISSQN para 2 - sem retenção.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 285,
+      "codigo": "E279",
+      "mensagem": "Responsável/Retentor inválido.",
+      "motivo_solucao": "Informe Responsável/Retentor conforme indicado no Manual da NFS-e.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 286,
+      "codigo": "E280",
+      "mensagem": "Responsável/Retentor não informado.",
+      "motivo_solucao": "Informe 1 se o responsável pelo recolhimento do ISSQN for o tomador do serviço ou 2 se for o intermediário do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 287,
+      "codigo": "E281",
+      "mensagem": "Responsável/Retentor informado incorretamente.",
+      "motivo_solucao": "Informe 1 se o responsável pelo recolhimento do ISSQN for o tomador do serviço ou 2 se for o intermediário do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 288,
+      "codigo": "E282",
+      "mensagem": "Responsável/Retentor informado indevido.",
+      "motivo_solucao": "O campo Responsável/Retentor somente deverá ser preenchido quando o ISSQN for retido na fonte.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 289,
+      "codigo": "E283",
+      "mensagem": "Código CNAE incompatível com o item da lista.",
+      "motivo_solucao": "Consulte a legislação aplicável e informe o código de subclasse CNAE que seja compatível com o item da lista da LC 116 informado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 290,
+      "codigo": "E284",
+      "mensagem": "País da prestação do serviço inválido.",
+      "motivo_solucao": "Informe o código do país onde foi prestado o serviço conforme consta da Tabela de Países do BACEN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 291,
+      "codigo": "E285",
+      "mensagem": "País da prestação do serviço não informado.",
+      "motivo_solucao": "Quando a exigibilidade do ISSQN for <Exportação> informar o país da prestação do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 292,
+      "codigo": "E286",
+      "mensagem": "País da prestação do serviço incorreto",
+      "motivo_solucao": "Informe o código do país onde foi prestado o serviço  conforme consta da Tabela de Países do BACEN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 293,
+      "codigo": "E287",
+      "mensagem": "País da prestação do serviço indevido",
+      "motivo_solucao": "O código do país da prestação do serviço somente deverá ser informado quando  a exigibilidade do ISSQN for <Exportação>.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 294,
+      "codigo": "E288",
+      "mensagem": "Código do município do tomador do serviço não vinculada a UF informada.",
+      "motivo_solucao": "Corrija a UF ou  o código do município do tomador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 295,
+      "codigo": "E289",
+      "mensagem": "País do tomador do serviço inválido.",
+      "motivo_solucao": "Informe o código do país do tomador do serviço conforme consta da Tabela de Países do BACEN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 296,
+      "codigo": "E290",
+      "mensagem": "País do tomador do serviço não informado.",
+      "motivo_solucao": "Quando a exigibilidade do ISSQN for <Exportação> informar o país do tomador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 297,
+      "codigo": "E291",
+      "mensagem": "País do tomador do serviço incorreto",
+      "motivo_solucao": "Informe o código do país do tomador do serviço conforme consta da Tabela de Países do BACEN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 298,
+      "codigo": "E292",
+      "mensagem": "País do tomador do serviço indevido",
+      "motivo_solucao": "O código do país do tomador do serviço somente deverá ser informado quando  o município for igual a <9999999>.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 299,
+      "codigo": "E293",
+      "mensagem": "Intermediário do serviço não informado.",
+      "motivo_solucao": "Quando o campo Responsável/Retenção for igual a <2>  a qualificação do intermediário do serviço é informação obrigatória.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 300,
+      "codigo": "E294",
+      "mensagem": "CPF do intermediário do serviço informado indevidamente.",
+      "motivo_solucao": "O intermediário do serviço deve ser pessoa jurídica.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 301,
+      "codigo": "E295",
+      "mensagem": "Intermediário do serviço pessoa física não pode reter ISSQN",
+      "motivo_solucao": "Para a informação <2> no campo Responsável/Retenção o intermediário do serviço tem de ser pessoa jurídica estabelecida e inscrita neste município.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 302,
+      "codigo": "E296",
+      "mensagem": "CNPJ/CPF do intermediário do serviço não informado.",
+      "motivo_solucao": "Informe o CNPJ/CPF do intermediário do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 303,
+      "codigo": "E297",
+      "mensagem": "CNPJ/CPF do intermediário do serviço não consta da base de dados",
+      "motivo_solucao": "O intermediário do serviço não foi encontrado na base de dados do município,",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 304,
+      "codigo": "E298",
+      "mensagem": "CNPJ/CPF do intermediário do serviço incorreto",
+      "motivo_solucao": "Informe corretamente o CNPJ/CPF do intermediário do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 305,
+      "codigo": "E299",
+      "mensagem": "Inscrição municipal do intermediário do serviço não informada.",
+      "motivo_solucao": "Quando o CPF/CNPJ do intermediário do serviço estiver vinculado a mais de uma inscrição municipal esta informação é obrigatória.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 306,
+      "codigo": "E300",
+      "mensagem": "Inscrição municipal do intermediário do serviço não consta da base de dados",
+      "motivo_solucao": "O intermediário do serviço não foi encontrado na base de dados do município,",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 307,
+      "codigo": "E301",
+      "mensagem": "Inscrição municipal do intermediário do serviço incorreta",
+      "motivo_solucao": "Informe corretamente a Inscrição Municipal do intermediário do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 308,
+      "codigo": "E302",
+      "mensagem": "Código da obra não informado.",
+      "motivo_solucao": "Para o serviço informado o código da obra é informação obrigatória.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 309,
+      "codigo": "E303",
+      "mensagem": "Código da obra informada indevidamente.",
+      "motivo_solucao": "O serviço informado não permite a informação do código da obra.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 310,
+      "codigo": "E304",
+      "mensagem": "ART informada indevidamente.",
+      "motivo_solucao": "O serviço informado não permite indicação de ART.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 311,
+      "codigo": "E305",
+      "mensagem": "ART não informada.",
+      "motivo_solucao": "Para o serviço informado a ART - Anotação de Responsabilidade Técnica - é informação obrigatória.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 312,
+      "codigo": "E306",
+      "mensagem": "Tipo de exigibilidade do ISSQN não informado.",
+      "motivo_solucao": "O tipo de exigibilidade do ISSQN é informação obrigatória.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 313,
+      "codigo": "E307",
+      "mensagem": "Tipo de exigibilidade do ISSQN inválido.",
+      "motivo_solucao": "O campo referente a exigibilidade do ISSQN deverá ter tamanho de 2 números inteiros. Consulte o Manual da NFS-e e verifique os códigos de exigibilidade do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 314,
+      "codigo": "E308",
+      "mensagem": "Tipo de exigibilidade do ISSQN incorreto.",
+      "motivo_solucao": "Consulte o Manual da NFS-e e verifique os códigos de exigibilidade do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 315,
+      "codigo": "E309",
+      "mensagem": "Código do município de incidência do ISSQN inválido.",
+      "motivo_solucao": "Informe o código do município de incidência do ISSQN com sete caracteres conforme Tabela de Municípios do IBGE.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 316,
+      "codigo": "E310",
+      "mensagem": "Código do município de incidência do ISSQN incorreto.",
+      "motivo_solucao": "Informe o código do município da incidência do ISSQN conforme Tabela de Municípios do IBGE.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 317,
+      "codigo": "E311",
+      "mensagem": "Código do município de incidência do ISSQN não informado",
+      "motivo_solucao": "A informação do código do município da incidência do ISSQN é obrigatório quando <Exigibilidade do ISS> for tipo <1 - Exigível>, <6 - Exigibilidade Suspensa por Decisão Judicial> ou <7 - Exigibilidade Suspensa por Processo Administrativo>. Consulte a Tabela de Municípios do IBGE para preenchimento do campo.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 318,
+      "codigo": "E312",
+      "mensagem": "Número do processo inválido.",
+      "motivo_solucao": "Utilize no máximo 30 dígitos para informar o número do processo que suspenda a exigibilidade do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 319,
+      "codigo": "E313",
+      "mensagem": "Número do processo informado indevidamente",
+      "motivo_solucao": "Somente deverá ser informado o número do processo quando <Exigibilidade do ISS> for tipo  <6 - Exigibilidade Suspensa por Decisão Judicial> ou <7 - Exigibilidade Suspensa por Processo Administrativo>.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 320,
+      "codigo": "E314",
+      "mensagem": "Número do processo não informado.",
+      "motivo_solucao": "A informação do número do processo é obrigatória quando <Exigibilidade do ISS> for tipo  <6 - Exigibilidade Suspensa por Decisão Judicial> ou <7 - Exigibilidade Suspensa por Processo Administrativo>.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 321,
+      "codigo": "E315",
+      "mensagem": "Número da NFS-e a cancelar inválido.",
+      "motivo_solucao": "O número da NFS-e deve ser informado com no máximo 15 algarismos.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 322,
+      "codigo": "E316",
+      "mensagem": "Número da NFS-e consultada não informado.",
+      "motivo_solucao": "Informe o número da NFS-e a ser consultada.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 323,
+      "codigo": "E317",
+      "mensagem": "Data final não informada.",
+      "motivo_solucao": "A data informada deverá estar no formato DD/MM/AAAA e deve ser uma data válida.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 324,
+      "codigo": "E318",
+      "mensagem": "Página inválida.",
+      "motivo_solucao": "Informe o número da página utilizando no máximo seis algarismos.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 325,
+      "codigo": "E319",
+      "mensagem": "Página não encontrada.",
+      "motivo_solucao": "A página informada inexistente.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 326,
+      "codigo": "E320",
+      "mensagem": "Número da NFS-e inicial inválido.",
+      "motivo_solucao": "O número da NFS-e inicial da faixa deve ser informado com no máximo 15 algarismos.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 327,
+      "codigo": "E321",
+      "mensagem": "Número da NFS-e final inválido.",
+      "motivo_solucao": "O número da NFS-e final da faixa deve ser informado com no máximo 15 algarismos.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 328,
+      "codigo": "E322",
+      "mensagem": "Número da NFS-e final não informado.",
+      "motivo_solucao": "Informe o número da NFS-e final da faixa de consulta.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 329,
+      "codigo": "E323",
+      "mensagem": "NFS-e final não encontrada.",
+      "motivo_solucao": "A NFS-e final da faixa não foi encontrada na base de dados.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 330,
+      "codigo": "E324",
+      "mensagem": "Assinatura do RPS inválida.",
+      "motivo_solucao": "O RPS deve conter assinatura digital vinculada a certificado digital padrão ICP Brasil, não revogado e não expirado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 331,
+      "codigo": "E325",
+      "mensagem": "Assinatura do lote de RPS inválida.",
+      "motivo_solucao": "O lote de RPS deve conter assinatura digital vinculada a certificado digital padrão ICP Brasil, não revogado e não expirado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 332,
+      "codigo": "E326",
+      "mensagem": "Pedido de serviço não assinado.",
+      "motivo_solucao": "O pedido de serviço deve conter assinatura digital vinculada a certificado digital padrão ICP Brasil, não revogado e não expirado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 333,
+      "codigo": "E327",
+      "mensagem": "O regime de tributação informado difere do registrado na Prefeitura.",
+      "motivo_solucao": "Procure a Prefeitura para atualizar o regime de tributação no cadastro do contribuinte.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 334,
+      "codigo": "E328",
+      "mensagem": "Opção pelo SIMPLES Nacional não consta do cadastro do contribuinte.",
+      "motivo_solucao": "Não há registro no cadastro do contribuinte de opção pelo SIMPLES Nacional. Procure a Prefeitura para regularizar a situação.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 335,
+      "codigo": "E329",
+      "mensagem": "Apenas serviços tributados podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "A retenção na fonte é permitida somente se o campo <Exigibilidade do ISS> for igual a <1 - Exigível>.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 336,
+      "codigo": "E330",
+      "mensagem": "Contribuintes enquadrados como MEI do simples nacional não podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "Empresas enquadradas como MEI do simples nacional não devem sofrer retenção na fonte do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 337,
+      "codigo": "E331",
+      "mensagem": "Contribuintes enquadrados como  Microempresa Municipal  não podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "Empresas enquadradas como Microempresa Municipal não devem sofrer retenção na fonte do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 338,
+      "codigo": "E332",
+      "mensagem": "Contribuintes enquadrados como Estimativa não podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "Empresas enquadradas como Estimativa não devem sofrer retenção na fonte do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 339,
+      "codigo": "E333",
+      "mensagem": "Contribuintes enquadrados como Sociedade de Profissionais não podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "Empresas enquadradas como Sociedade de Profissionais não devem sofrer retenção na fonte do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 340,
+      "codigo": "E334",
+      "mensagem": "Contribuintes enquadrados como Incentivador Fiscal não podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "Empresas enquadradas como  Incentivador Fiscal não devem sofrer retenção na fonte do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 341,
+      "codigo": "E335",
+      "mensagem": "Empresas cadastradas com CPF não podem sofrer retenção de ISSQN.",
+      "motivo_solucao": "Empresas cadastradas com CPF não devem sofrer retenção na fonte do ISSQN.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 342,
+      "codigo": "E336",
+      "mensagem": "Inscrição municipal do tomador do serviço indevida.",
+      "motivo_solucao": "Não informe o campo inscrição municipal do tomador do serviço quando este for do exterior.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 343,
+      "codigo": "E337",
+      "mensagem": "Indicador de incentivo fiscal não informado.",
+      "motivo_solucao": "Indicador de incentivo fiscal é informação obrigatória.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 344,
+      "codigo": "E338",
+      "mensagem": "Indicador de incentivo fiscal invalido.",
+      "motivo_solucao": "O campo Indicador de incentivo fiscal deverá ter tamanho de 1 número inteiro.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 345,
+      "codigo": "E339",
+      "mensagem": "Indicador de incentivo fiscal incorreto.",
+      "motivo_solucao": "Consulte o Manual da NFS-e e verifique os códigos de incentivo fiscal.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 346,
+      "codigo": "E340",
+      "mensagem": "Valor do ISSQN não informado.",
+      "motivo_solucao": "Quando o ISSQN é devido a outro município, o valor do tributo deve ser calculado e informado pelo prestador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 347,
+      "codigo": "E341",
+      "mensagem": "Alíquota do ISSQN não informado.",
+      "motivo_solucao": "Quando o ISSQN é devido a outro município, alíquota deve ser informada pelo prestador do serviço.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 348,
+      "codigo": "E342",
+      "mensagem": "Informação de Incentivador Fiscal não confere com o  cadastro da prefeitura.",
+      "motivo_solucao": "Acerte o campo Incentivador Fiscal",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 349,
+      "codigo": "E343",
+      "mensagem": "Código de cancelamento incorreto",
+      "motivo_solucao": "Consulte o Manual da NFS-e para saber os códigos de cancelamento permitidos pelo sistema.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 350,
+      "codigo": "E344",
+      "mensagem": "Item da lista de serviço informado para a operação não permite tributação fora do município",
+      "motivo_solucao": "Consulte a legislação vigente para saber se o item  informado permite a tributação fora do município.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 351,
+      "codigo": "E345",
+      "mensagem": "Inscrição Municipal do prestador do serviço não está vinculada ao CNPJ ou CPF informado.",
+      "motivo_solucao": "A inscrição municipal informada não está vinculada ao prestador de serviço identificado pelo CNPJ ou CPF.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 352,
+      "codigo": "E346",
+      "mensagem": "Inscrição Municipal do tomador do serviço  não está vinculada ao CNPJ ou CPF informado.",
+      "motivo_solucao": "A inscrição municipal do tomador do serviço não está vinculada ao CNPJ/CPF.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 353,
+      "codigo": "E347",
+      "mensagem": "CNPJ/CPF do Prestador do serviço não autorizado a emitir NFS-e",
+      "motivo_solucao": "Solicite autorização para emitir NFS-e para o CNPJ/CPF informado.",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 354,
+      "codigo": "E348",
+      "mensagem": "CNPJ/CPF informado no lote difere do CNPJ/CPF informado no RPS",
+      "motivo_solucao": "CNPJ/CPF do prestador do serviço especificado no lote não confere com o prestador do serviço informado no RPS",
+      "observacao": "Mensagem criada a partir da versão 2.0."
+    },
+    {
+      "linha": 355,
+      "codigo": "E349",
+      "mensagem": "Valor total dos tributos federais, estaduais e municipais maior que a base de cálculo",
+      "motivo_solucao": "Valor total dos tributos federais, estaduais e municipais, em conformidade com o artigo 1o da Lei no 12.741/2012, deve ser menor ou igual à base de cálculo",
+      "observacao": "Mensagem criada a partir da versão 2.03."
+    },
+    {
+      "linha": 356,
+      "codigo": "E350",
+      "mensagem": "Valor total dos tributos federais, estaduais e municipai inválido.",
+      "motivo_solucao": "O campo valor total dos tributos federais, estaduais e municipai é numérico e deverá ter tamanho máximo de 15 números inteiros e dois decimais.",
+      "observacao": "Mensagem criada a partir da versão 2.03."
+    },
+    {
+      "linha": 357,
+      "codigo": "E351",
+      "mensagem": "Código NBS não informado",
+      "motivo_solucao": "Informe o código NBS conforme padrão da Receita Federal do Brasil",
+      "observacao": "Mensagem criada a partir da versão 2.03."
+    },
+    {
+      "linha": 358,
+      "codigo": "E352",
+      "mensagem": "Código NBS inválido.",
+      "motivo_solucao": "Informe o código NBS com nove caracteres conforme padrão da Receita Federal do Brasil",
+      "observacao": "Mensagem criada a partir da versão 2.03."
+    },
+    {
+      "linha": 359,
+      "codigo": "E353",
+      "mensagem": "NIF do Tomador não informado",
+      "motivo_solucao": "Informe o NIF para tomadores não residentes no Brasil",
+      "observacao": "Mensagem criada a partir da versão 2.03."
+    },
+    {
+      "linha": 360,
+      "codigo": "E354",
+      "mensagem": "NIF do Tomador inválido.",
+      "motivo_solucao": "Informe o NIF do Tomador com quarenta caracteres.",
+      "observacao": "Mensagem criada a partir da versão 2.03."
+    },
+    {
+      "linha": 365,
+      "codigo": "A1",
+      "mensagem": "Alguns dos dados informados não constam do cadastro do contribuinte.",
+      "motivo_solucao": "O tipo do serviço prestado não está registrado no cadastro do contribuinte. Procure a Prefeitura para registrar os códigos de tributação, códigos de serviço, códigos da subclasse CNAE ou o item da lista da Lei Complementar correspondentes aos serviços prestados pela empresa.",
+      "observacao": ""
+    },
+    {
+      "linha": 366,
+      "codigo": "A2",
+      "mensagem": "Valor das deduções indevido.",
+      "motivo_solucao": "A NFS-e foi emitida considerando a informação do RPS, no entanto o tipo de serviço prestado, identificado pelo código de tributação, código se serviço, código da subclasse CNAE ou item da lista da Lei Complementar, não permite dedução da base de cálculo do ISSQN. Consulte a legislação do município para informações sobre as deduções permitidas.",
+      "observacao": ""
+    },
+    {
+      "linha": 367,
+      "codigo": "A3",
+      "mensagem": "Item da lista de serviço informado para a operação não permite tributação fora do município",
+      "motivo_solucao": "Consulte a legislação vigente para saber se o item  informado permite a tributação fora do município (Foi informada a Natureza da Operação \"2\")",
+      "observacao": "Alerta desativado a partir da versão 2.0."
+    },
+    {
+      "linha": 368,
+      "codigo": "A4",
+      "mensagem": "Valor do ISS retido diferente do ISS devido",
+      "motivo_solucao": "Verifique se os valores estão corretos",
+      "observacao": "Alerta desativado a partir da versão 2.0"
+    },
+    {
+      "linha": 369,
+      "codigo": "A5",
+      "mensagem": "Endereço do tomador do serviço difere do constante na base de dados do município.",
+      "motivo_solucao": "A NFS-e foi emitida considerando o endereço do tomador do serviço informado no RPS.",
+      "observacao": ""
+    },
+    {
+      "linha": 370,
+      "codigo": "A6",
+      "mensagem": "Inscrição municipal do tomador não encontrada.",
+      "motivo_solucao": "A inscrição municipal do tomador do serviço informada no RPS não está registrada na Prefeitura. A NFS-e foi emitida considerando que o tomador do serviço não está inscrito na Prefeitura.",
+      "observacao": ""
+    },
+    {
+      "linha": 371,
+      "codigo": "A7",
+      "mensagem": "A inscrição municipal do tomador do serviço está paralisada ou cancelada ou desativada ou baixada.",
+      "motivo_solucao": "A inscrição municipal do tomador do serviço informada no RPS está paralisada ou cancelada ou desativada ou baixada no cadastro municipal. A NFS-e foi emitida considerando que o tomador do serviço não está inscrito na Prefeitura.",
+      "observacao": ""
+    },
+    {
+      "linha": 372,
+      "codigo": "A8",
+      "mensagem": "E-mail do tomador do serviço inválido.",
+      "motivo_solucao": "O e-mail do tomador de serviços não é válido e foi ignorado. Não será enviado e-mail de confirmação da emissão da NFS-e para o tomador do serviço.",
+      "observacao": ""
+    },
+    {
+      "linha": 373,
+      "codigo": "A9",
+      "mensagem": "Inscrição municipal incorreta.",
+      "motivo_solucao": "A NFS-e foi gerada considerando a inscrição municipal vinculada ao CNPJ/CPF informado.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 374,
+      "codigo": "A10",
+      "mensagem": "Inscrição municipal do prestador de serviço encontra-se paralisada ou cancelada ou desativada ou baixada.",
+      "motivo_solucao": "A NFS-e foi gerada e o prestador de serviço deverá comparecer à Prefeitura para regularizar sua situação.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 375,
+      "codigo": "A11",
+      "mensagem": "NFS-e emitida com falta de elementos de qualificação do prestador do serviço.",
+      "motivo_solucao": "NFS-e foi gerada e o prestador de serviço deverá comparecer à Prefeitura para regularizar sua situação.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 376,
+      "codigo": "A12",
+      "mensagem": "RPS em duplicata no lote foram ignorados.",
+      "motivo_solucao": "A Prefeitura desconsiderou os RPS cujos elementos eram idênticos aos elementos de RPS já processados.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 377,
+      "codigo": "A13",
+      "mensagem": "Prazo para a conversão do RPS em NFS-e vencido",
+      "motivo_solucao": "Procure a Prefeitura para regularizar a situação.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 378,
+      "codigo": "A14",
+      "mensagem": "O campo ValorISS informado indevidamente.",
+      "motivo_solucao": "O valor do ISSQN é calculado pela Prefeitura e não deve ser informado pelo contribuinte. O valor informado foi desconsiderado.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 379,
+      "codigo": "A15",
+      "mensagem": "Alíquota informada indevidamente.",
+      "motivo_solucao": "A alíquota utilizada para a determinação do valor do ISSQN é determinada pela Prefeitura. Não deve ser informada pelo contribuinte. A alíquota informada foi desconsiderada.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 380,
+      "codigo": "A16",
+      "mensagem": "Código da subclasse CNAE informado indevidamente.",
+      "motivo_solucao": "O código da subclasse CNAE correspondente ao serviço prestado não é utilizado pela Prefeitura. O elemento informado foi desconsiderado.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 381,
+      "codigo": "A17",
+      "mensagem": "Não informe inscrição municipal quando o intermediário do serviço for domiciliado em outro município.",
+      "motivo_solucao": "Inscrição municipal do intermediário desconsiderada.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 382,
+      "codigo": "A18",
+      "mensagem": "O tipo de serviço informado não permite indicação de código da obra.",
+      "motivo_solucao": "Código da obra desconsiderado.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 383,
+      "codigo": "A19",
+      "mensagem": "O tipo de serviço informado não permite indicação de ART - Anotação de Responsabilidade Técnica.",
+      "motivo_solucao": "ART - Anotação de Responsabilidade Técnica desconsiderada.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 384,
+      "codigo": "A20",
+      "mensagem": "O regime de tributação informado difere do registrado na Prefeitura.",
+      "motivo_solucao": "A NFS-e foi emitida considerando o regime de tributação informado. Procure a Prefeitura para atualizar o regime de tributação no cadastro do contribuinte.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 385,
+      "codigo": "A21",
+      "mensagem": "Opção pelo SIMPLES Nacional não consta do cadastro do contribuinte.",
+      "motivo_solucao": "Não há registro no cadastro do contribuinte de opção pelo SIMPLES Nacional. A NFS-e foi emitida considerando a informação do RPS. Procure a Prefeitura para regularizar a situação.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 386,
+      "codigo": "A22",
+      "mensagem": "Código de tributação incompatível com o município de incidência do ISSQN.",
+      "motivo_solucao": "A NFS-e foi emitida considerando a informação do RPS, no entanto o código de tributação informado não permite a tributação em outro município. Consulte na legislação  o local de incidência do ISSQN.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 387,
+      "codigo": "A23",
+      "mensagem": "O prestador do serviço não possui incentivo fiscal no cadastro da Prefeitura.",
+      "motivo_solucao": "Não há concessão de incentivo para o prestador de serviço registrada na Prefeitura. A NFS-e foi emitida considerando a informação do RPS. Procure a Prefeitura para regularizar a situação.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 388,
+      "codigo": "A24",
+      "mensagem": "País da prestação do serviço indevido.",
+      "motivo_solucao": "O código do país da prestação do serviço somente deverá ser informado quando  a exigibilidade do ISSQN for igual a <Exportação>.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 389,
+      "codigo": "A25",
+      "mensagem": "País do tomador do serviço indevido.",
+      "motivo_solucao": "O código do país do tomador do serviço somente deverá ser informado quando  o município do tomador do serviço for igual a <9999999>.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 390,
+      "codigo": "A26",
+      "mensagem": "E-mail do tomador do serviços inválido.",
+      "motivo_solucao": "O e-mail do tomador de serviços não é válido e foi  desconsiderado.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 391,
+      "codigo": "A27",
+      "mensagem": "CEP do logradouro do tomador do serviço inexistente.",
+      "motivo_solucao": "A NFS-e foi emitida com o CEP do tomador do serviço informado no RPS.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 392,
+      "codigo": "A28",
+      "mensagem": "Inscrição municipal do tomador do serviço indevida.",
+      "motivo_solucao": "Não informe o campo inscrição municipal do tomador do serviço quando este for do exterior.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 393,
+      "codigo": "A29",
+      "mensagem": "CNPJ/CPF do tomador do serviço indevida.",
+      "motivo_solucao": "Não informe o campo CNPJ/CPF do tomador do serviço quando este for do exterior.",
+      "observacao": "Alerta criado a partir da versão 2.0."
+    },
+    {
+      "linha": 394,
+      "codigo": "A30",
+      "mensagem": "RPS possui campo(s) informado(s) que não é (são) adotado(s) pelo município",
+      "motivo_solucao": "Algum campo não obrigatório no Termo de Referência informado no RPS não é adotado pelo município. Por este motivo, não foi consistido e nem será considerado como informação válida para a NFS-e.",
+      "observacao": "Alerta criado a partir da versão 2.01."
+    }
+  ]
+}

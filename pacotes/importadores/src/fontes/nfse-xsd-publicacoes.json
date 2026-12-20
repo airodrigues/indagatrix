@@ -1,0 +1,59 @@
+{
+  "pacotes": [
+    {
+      "pacote": "nfse-101",
+      "documento": "nfse",
+      "ambiente": "producao",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip/@@download/file",
+      "nome": "esquemas-xsd-v1.01-20260209.zip",
+      "hash": "e7935cbd9470527c6cc32984c1b2263e614183bf0139ce2733eaaed2de9a8072",
+      "publicacao": "2026-02-09",
+      "notas_tecnicas": "esquemas-xsd-v1.01-20260209.zip"
+    },
+    {
+      "pacote": "nfse-102",
+      "documento": "nfse",
+      "ambiente": "producao",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.02-20261208.zip/@@download/file",
+      "nome": "esquemas-xsd-v1.02-20261208.zip",
+      "hash": "1674752917cda3f7d7ba318c4550e2dd9a1c5af93009680f24f42616db4529e3",
+      "publicacao": "2026-12-08",
+      "notas_tecnicas": "esquemas-xsd-v1.02-20261208.zip"
+    },
+    {
+      "pacote": "nfsvia-101",
+      "documento": "nfsvia",
+      "ambiente": "",
+      "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/arquivos-dos-esquemas-xsd/schemas_v1-01_atualizado.zip/@@download/file",
+      "nome": "schemas_v1-01_atualizado.zip",
+      "hash": "e17ffb5eb05ecd7e7affe770fc6c88feb4e921adc7efd9ee58b4e40865f0a296",
+      "publicacao": "",
+      "notas_tecnicas": "schemas_v1-01_atualizado.zip"
+    },
+    {
+      "pacote": "nfse-102-restrita",
+      "documento": "nfse",
+      "ambiente": "producao-restrita",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261208.zip/@@download/file",
+      "nome": "esquemas-xsd-producao-restrita-20261208.zip",
+      "hash": "1674752917cda3f7d7ba318c4550e2dd9a1c5af93009680f24f42616db4529e3",
+      "publicacao": "2026-12-08",
+      "notas_tecnicas": "esquemas-xsd-producao-restrita-20261208.zip"
+    },
+    {
+      "pacote": "nfse-abrasf-204",
+      "documento": "nfse-abrasf",
+      "ambiente": "",
+      "url": "https://abrasf.org.br/biblioteca/arquivos-publicos/schema-nfse-v2-04/download",
+      "nome": "abrasf-schema-2.04.zip",
+      "hash": "fb072bd0711249211828e977bb6a09163a847c5536687ae454a79438725f349a",
+      "publicacao": "",
+      "notas_tecnicas": "abrasf-schema-2.04.zip"
+    }
+  ],
+  "dependencia": {
+    "url": "https://www.w3.org/TR/2002/REC-xmldsig-core-20020212/xmldsig-core-schema.xsd",
+    "hash": "35cf8197da812c85e40d57891b35c94187569ed474a2dac813ce5090dafcd35c",
+    "nome": "xmldsig-core-schema20020212.xsd"
+  }
+}

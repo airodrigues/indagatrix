@@ -1266,6 +1266,30 @@
     "ultimo_hash": "8658f8d416213200f28f763a13d6c93e34ccc79d6c2f6fbe5d88e68d8d1ce2c1",
     "url": "https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_NT2026.004+RTC_1.02.zip"
   },
+  "nfse-abrasf-erros": {
+    "formato": "xls",
+    "id": "nfse-abrasf-erros",
+    "nome": "NFS-e ABRASF 2.04 — erros e alertas",
+    "orgao": "ABRASF",
+    "registros": 768,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "1c06d66bbca6df3ade5809b17ae54dcf7844930aafa68b021546d0e528fe35d6",
+    "url": "https://abrasf.org.br/biblioteca/arquivos-publicos/erros-e-alertas-nfs-e-2-04/download"
+  },
+  "nfse-abrasf-xsd-204": {
+    "formato": "json",
+    "id": "nfse-abrasf-xsd-204",
+    "nome": "Schemas nfse-abrasf — abrasf-schema-2.04.zip",
+    "orgao": "ABRASF",
+    "registros": 7058,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "ef9c2b4fab9804149602a2bbe93247bcc7cbad0aefe3c72abed45d7e1f90446f",
+    "url": "https://abrasf.org.br/biblioteca/arquivos-publicos/schema-nfse-v2-04/download"
+  },
   "nfse-adesao": {
     "formato": "xlsx",
     "id": "nfse-adesao",
@@ -1312,6 +1336,18 @@
     "ultima_coleta": "2026-12-19",
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "e74b0be8ad204e458932efb1716225a3fb5703a84e5475ce5c4c6789d1c61b1a",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
+  },
+  "nfse-documentacao": {
+    "formato": "json",
+    "id": "nfse-documentacao",
+    "nome": "Documentação técnica NFS-e Nacional",
+    "orgao": "SE/CGNFS-e",
+    "registros": 10446,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "e93c6473ab6237ab7cfdfedafab5f8a4cc6b83fffdf1f0b4a6b6c352c2187ea9",
     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
   },
   "nfse-iss-ac": {
@@ -1650,6 +1686,66 @@
     "ultima_mudanca": "2026-12-19",
     "ultimo_hash": "238b715ab2dcc2c9e0857c44d69048e0af806b45ec8499568342de4a37f4419d",
     "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
+  },
+  "nfse-xsd-101": {
+    "formato": "zip",
+    "id": "nfse-xsd-101",
+    "nome": "Schemas nfse — esquemas-xsd-v1.01-20260209.zip",
+    "orgao": "SE/CGNFS-e",
+    "registros": 2248,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "e7935cbd9470527c6cc32984c1b2263e614183bf0139ce2733eaaed2de9a8072",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip/@@download/file"
+  },
+  "nfse-xsd-102": {
+    "formato": "zip",
+    "id": "nfse-xsd-102",
+    "nome": "Schemas nfse — esquemas-xsd-v1.02-20261208.zip",
+    "orgao": "SE/CGNFS-e",
+    "registros": 1387,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "1674752917cda3f7d7ba318c4550e2dd9a1c5af93009680f24f42616db4529e3",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.02-20261208.zip/@@download/file"
+  },
+  "nfse-xsd-102-restrita": {
+    "formato": "zip",
+    "id": "nfse-xsd-102-restrita",
+    "nome": "Schemas nfse — esquemas-xsd-producao-restrita-20261208.zip",
+    "orgao": "SE/CGNFS-e",
+    "registros": 1387,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "1674752917cda3f7d7ba318c4550e2dd9a1c5af93009680f24f42616db4529e3",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261208.zip/@@download/file"
+  },
+  "nfsvia-documentacao": {
+    "formato": "json",
+    "id": "nfsvia-documentacao",
+    "nome": "Documentação técnica NFS-e Via",
+    "orgao": "SE/CGNFS-e",
+    "registros": 355,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "7dd8f52d73cfa399b75b4a48a5e7d8cfc859d647bdfde1c917bb81c4f58f7e77",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica"
+  },
+  "nfsvia-xsd-101": {
+    "formato": "zip",
+    "id": "nfsvia-xsd-101",
+    "nome": "Schemas nfsvia — schemas_v1-01_atualizado.zip",
+    "orgao": "SE/CGNFS-e",
+    "registros": 330,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "e17ffb5eb05ecd7e7affe770fc6c88feb4e921adc7efd9ee58b4e40865f0a296",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/arquivos-dos-esquemas-xsd/schemas_v1-01_atualizado.zip/@@download/file"
   },
   "rfb-cst-manual": {
     "formato": "xlsx",

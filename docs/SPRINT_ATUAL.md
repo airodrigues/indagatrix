@@ -20,7 +20,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 6 | NF3e e NFCom | validado | Codex, 20/12/2026 | 1.604 regras (836 primárias), 1.624 mensagens e 18.962 ocorrências XSD. Todos os 582 destinos cStat com mensagem; 653/654 tags, uma diferença de nome documentada. |
 | 7 | NFGas e NFAg | validado | Codex, 20/12/2026 | 1.200 regras (619 primárias), 1.200 mensagens e 8.790 ocorrências XSD. 452/452 códigos com mensagem e 623/623 tags. |
 | 8 | DC-e e NF-e ABI | validado | Codex, 20/12/2026 | 1.099 regras (573 primárias), 1.170 mensagens, 2.183 ocorrências XSD; 354/354 códigos, 116/116 tags DC-e e duas edições dos domínios ABI. |
-| 9 | NFS-e Nacional e NFS-e Via | pendente | — | Leiautes, erros, eventos e XSD, preservando Grupo 3. |
+| 9 | NFS-e Nacional e NFS-e Via | validado | Codex, 20/12/2026 | 3.354 regras, 3.521 mensagens, 12.385 ocorrências XSD; 1.088/1.089 destinos de erro NFS-e e 72/72 Via, 687/687 tags e 16/16 eventos. ABRASF independente. |
 | 10 | Referências transversais de DF-e e RTC | pendente | — | cStat, atos/NTs, tags RTC e erros oficiais. |
 | 11 | DeRE | pendente | — | Versões, campos, codTrib, erros, eventos e tabelas. |
 | 12 | eSocial | pendente | — | Tabelas oficiais do leiaute. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 9 — NFS-e Nacional e NFS-e Via: leiautes, erros, eventos e XSD. Começar pelas publicações reconhecidas em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md), preservando os catálogos do Grupo 3 e distinguindo os padrões Nacional, Via e ABRASF. As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 10 — Referências transversais de DF-e e RTC: índice cStat, atos/NTs, tags RTC e erros oficiais da calculadora. Começar pelas fontes reconhecidas em [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -112,6 +112,15 @@ Tarefa 9 — NFS-e Nacional e NFS-e Via: leiautes, erros, eventos e XSD. Começa
 - A primeira coleta separada das tabelas ABI acusou encolhimento da partição de referências. A coleta integral do MOC NF-e ABI passou a incluir ambas as planilhas. `pnpm importar --fonte dce-moc,nfabi-moc,dce-xsd-distribuicao,dce-xsd-2024-001,dce-xsd-100a,nfabi-xsd-107 --forcar --local --dados saida/tarefa8-plano4/final/dados` → seis fontes ok. Rodada isolada dos brutos aceitos com metadados anteriores e repetição inversa → seis fontes sem mudança, zero alterações, exclusões e rejeições. Confronto de 6.481 registros CSV sem divergência; comparação das quatro famílias anteriores com as fixtures preservada. SQLite confirmou cobertura de 104/104 códigos e 116/116 tags DC-e, 250/250 códigos NF-e ABI. A NF-e ABI tem 261 nomes distintos na união do leiaute e XSD, sem destinos de tag no inventário. Relatórios locais em `saida/tarefa8-plano4/`.
 - A biblioteca independente xmlschema abriu as 40 entradas em modo estrito. A raiz NFeABI vem incluída na entrada procNFeABI; restringindo a comparação à raiz própria nfeabiProc, caminhos e multiplicidades coincidiram integralmente. `pnpm test` → 56 arquivos, 233 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 exclusivamente pelas 1.158 ausências anteriores dos Planos 1/2.
 - Atualizados DADOS, FONTES, ARQUITETURA, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha DC-e/NF-e ABI](fontes/dce-nfabi-moc.md), plano e sprint. Desenvolvimento, coleta e testes no PC local. Próximo passo: NFS-e Nacional e NFS-e Via.
+
+### 20/12/2026 — Codex — Integração da Tarefa 8 e Tarefa 9
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. As duas referências remotas confirmadas em `a3f992a39d676e490a2b0323b22f24c8110de69d`. GitHub Actions desativado pela API.
+- NFS-e Nacional, Via e ABRASF 2.04 reconhecidas separadamente. Quatorze vínculos XLSX (12 arquivos distintos), 21 PDFs primários, cinco vínculos ZIP (quatro arquivos distintos), XLS ABRASF de erros/alertas e dependência W3C. Produção e restrita publicam arquivos idênticos por hash para Anexos I/II e XSD v1.02. Importados 3.354 regras, 3.521 mensagens, 116 ocorrências de eventos, 3.390 campos de leiaute, 1.188 referências, 25 entradas XSD e 12.385 ocorrências. O padrão ABRASF mantém seus 384 códigos próprios. A NT Via 010, edição do Anexo IV, manifestação do adquirente e XSD v1.01 foram conferidos. Os arquivos antigos da NT 004 v2.00 tiveram HTTP 401, documentado na ficha.
+- `pnpm importar --fonte nfse-documentacao,nfsvia-documentacao,nfse-abrasf-erros,nfse-xsd-101,nfse-xsd-102,nfse-xsd-102-restrita,nfsvia-xsd-101,nfse-abrasf-xsd-204 --forcar --local --dados saida/tarefa9-plano4/final/dados` → oito fontes ok. Rodada isolada dos brutos aceitos com metadados anteriores e repetição inversa → oito fontes sem mudança, zero rejeições, alterações ou exclusões. Confronto de 23.979 registros CSV e das 3.065 ocorrências de códigos nas células XLSX. O E0954 foi recuperado das células originais ocultas pela mesclagem; as duas referências históricas sem condição/mensagem foram conservadas. Cobertura 1.088/1.089 destinos NFS-e (704 nacionais e 384 ABRASF), 72/72 Via, 649/649 tags Nacional (360 nominais e 289 qualificadas por caminho), 38/38 tags Via e 16/16 eventos. O destino genérico `codigo-do-emissor` permanece pendente, sem exclusão aprovada. Relatórios locais em `saida/tarefa9-plano4/`.
+- A biblioteca independente xmlschema confirmou as 24 entradas Nacional/Via em modo estrito, caminhos e multiplicidades coincidentes. ABRASF 2.04 tem minOccurs/maxOccurs indevidos na declaração global CompNfse. Em modo lax, a expansão independente das 25 raízes no arquivo recuperou as mesmas 7.057 ocorrências. Os brutos e a DTD externa do XMLDSig permanecem identificados por hash.
+- `pnpm test` → 57 arquivos, 237 testes passaram. TDD com falha inicial pela falta de códigos alfanuméricos e famílias. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências existentes dos Planos 1/2. Nenhum dado ou rota do Grupo 3 foi alterado.
+- Atualizados DADOS, FONTES, ARQUITETURA, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha NFS-e](fontes/nfse-documentacao.md), plano e sprint. Coletas, desenvolvimento e testes no PC local. Próxima tarefa: referências transversais de DF-e e RTC.
 
 ## Recomendações
 

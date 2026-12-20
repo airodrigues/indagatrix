@@ -67,13 +67,13 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `cte_campo_leiaute` | `cte_campo_leiaute.csv` | página+seção+linha documental | cte-moc | 1781 | número, nível, pai e propriedades publicadas |
 | `cte_referencia` | `cte_referencia.csv` | página+seção+linha documental | cte-moc | 911 | tabelas auxiliares, grupos, expressões, domínios e histórico técnico |
 | `cte_campo_xml` | `cte_campo_xml-<pacote>.csv` | pacote+entrada+caminho+namespace+identidade de contexto | cte-xsd-* | 16784 | 199 entradas nos cinco pacotes oficiais |
-| `dfe_regra` | `dfe_regra-<documento>.csv` | documento+edição+página+seção+linha | mdfe-moc, bpe-moc, nf3e-moc, nfcom-moc, nfgas-moc, nfag-moc, dce-moc, nfabi-moc | 4799 | condições e mensagens das regras, com variantes e edições |
-| `dfe_mensagem` | `dfe_mensagem-<documento>.csv` | documento+edição+página+seção+linha+cStat | mdfe-moc, bpe-moc, nf3e-moc, nfcom-moc, nfgas-moc, nfag-moc, dce-moc, nfabi-moc | 5045 | consolidação, regras e catálogos de publicações primárias |
-| `dfe_evento` | `dfe_evento-<documento>.csv` | documento+edição+página+seção+linha+evento | mdfe-moc, bpe-moc, nf3e-moc, nfcom-moc, nfgas-moc, nfag-moc, dce-moc, nfabi-moc | 105 | ocorrências de catálogo e especificações |
-| `dfe_campo_leiaute` | `dfe_campo_leiaute-<documento>.csv` | documento+edição+página+seção+linha | mdfe-moc, bpe-moc, nf3e-moc, nfcom-moc, nfgas-moc, nfag-moc, dce-moc, nfabi-moc | 4580 | campos e propriedades publicados |
-| `dfe_referencia` | `dfe_referencia-<documento>.csv` | documento+edição+página+seção+linha | mdfe-moc, bpe-moc, nf3e-moc, nfcom-moc, nfgas-moc, nfag-moc, dce-moc, nfabi-moc | 3411 | tabelas auxiliares, cronogramas, ambientes, domínios, referências e hashes primários |
-| `dfe_entrada_xml` | `dfe_entrada_xml-<pacote>.csv` | pacote+entrada | mdfe-xsd-*, bpe-xsd-*, nf3e-xsd-*, nfcom-xsd-*, nfgas-xsd-*, nfag-xsd-*, dce-xsd-*, nfabi-xsd-* | 707 | 705 entradas extraídas e duas lacunas de dependência em ZIPs históricos |
-| `dfe_campo_xml` | `dfe_campo_xml-<pacote>.csv` | pacote+entrada+caminho+namespace+identidade de contexto | mdfe-xsd-*, bpe-xsd-*, nf3e-xsd-*, nfcom-xsd-*, nfgas-xsd-*, nfag-xsd-*, dce-xsd-*, nfabi-xsd-* | 52874 | ocorrências declaradas, 45 pacotes oficiais |
+| `dfe_regra` | `dfe_regra-<documento>.csv` | documento+edição+página+seção+linha | mdfe-moc, bpe-moc, nf3e-moc, nfcom-moc, nfgas-moc, nfag-moc, dce-moc, nfabi-moc, nfse-documentacao, nfsvia-documentacao | 8153 | condições e mensagens, com variantes e edições |
+| `dfe_mensagem` | `dfe_mensagem-<documento>.csv` | documento+edição+página+seção+linha+código | fontes de regras e nfse-abrasf-erros | 8566 | cStat numérico e códigos de retorno alfanuméricos, mantendo padrões independentes |
+| `dfe_evento` | `dfe_evento-<documento>.csv` | documento+edição+página+seção+linha+evento | fontes de regras | 221 | ocorrências de catálogo e especificações |
+| `dfe_campo_leiaute` | `dfe_campo_leiaute-<documento>.csv` | documento+edição+página+seção+linha | fontes de regras | 7970 | campos e propriedades publicados |
+| `dfe_referencia` | `dfe_referencia-<documento>.csv` | documento+edição+página+seção+linha | fontes de regras e nfse-abrasf-erros | 4599 | tabelas auxiliares, cronogramas, ambientes, domínios, referências e hashes primários |
+| `dfe_entrada_xml` | `dfe_entrada_xml-<pacote>.csv` | pacote+entrada | mdfe-xsd-*, bpe-xsd-*, nf3e-xsd-*, nfcom-xsd-*, nfgas-xsd-*, nfag-xsd-*, dce-xsd-*, nfabi-xsd-*, nfse-xsd-*, nfsvia-xsd-*, nfse-abrasf-xsd-* | 732 | 730 entradas extraídas, duas lacunas históricas e irregularidade de validação estrita ABRASF documentada |
+| `dfe_campo_xml` | `dfe_campo_xml-<pacote>.csv` | pacote+entrada+caminho+namespace+identidade de contexto | mesmas fontes XSD | 65259 | ocorrências declaradas, 50 partições de pacotes oficiais |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

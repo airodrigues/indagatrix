@@ -657,22 +657,23 @@ export const cteCampoXml = { ...definir({ nome:'cte_campo_xml',
   arquivo:(r:{pacote?:string})=>`cte_campo_xml-${z.enum(pacotesCteXml).parse(r.pacote)}.csv`,
   arquivos:pacotesCteXml.map(p=>`cte_campo_xml-${p}.csv`) };
 
-const documentosTransporte = z.enum(['mdfe','bpe','nf3e','nfcom','nfgas','nfag','dce','nfabi']);
+const documentosTransporte = z.enum(['mdfe','bpe','nf3e','nfcom','nfgas','nfag','dce','nfabi','nfse','nfsvia','nfse-abrasf']);
 const origemDfe = ['documento','modelo','variante','edicao_fonte','tipo_edicao','pagina','secao','linha_fonte','evento','situacao_documental','url_fonte'] as const;
-const formasDfe = { documento:documentosTransporte,modelo:z.enum(['58','63','66','62','76','75','99','77']),variante:z.string(),tipo_edicao:z.enum(['consolidacao','documento-primario']),
+const formasDfe = { documento:documentosTransporte,modelo:z.enum(['58','63','66','62','76','75','99','77','']),variante:z.string(),tipo_edicao:z.enum(['consolidacao','documento-primario']),
   pagina:z.string().min(1),secao:z.string().min(1),linha_fonte:z.string().min(1),evento:z.string().regex(/^\d{0,6}$/),
   situacao_documental:z.enum(['publicada','tachada','parcialmente-tachada','revogada']),url_fonte:z.url() };
 const chaveDfe = (r:{documento:string;edicao_fonte:string;pagina:string;secao:string;linha_fonte:string}) => JSON.stringify([r.documento,r.edicao_fonte,r.pagina,r.secao,r.linha_fonte]);
+const codigoRetornoDfe=z.union([codigoCstat,z.string().regex(/^[EA]\d{1,5}$/)]);
 const particaoDfe = (nome:string) => ({
   arquivo:(r:{documento?:string})=>`${nome}-${documentosTransporte.parse(r.documento)}.csv`,
   arquivos:documentosTransporte.options.map(d=>`${nome}-${d}.csv`),
 });
 export const dfeRegra = {...definir({nome:'dfe_regra',
   campos:[...origemDfe,'codigo_regra','cstat','cstat_fonte','regra','aplicacao','efeito','mensagem','contexto','trechos_tachados'] as const,
-  chave:chaveDfe,formas:{...formasDfe,cstat:z.union([codigoCstat,z.literal('')]),regra:z.string().min(1)}}),...particaoDfe('dfe_regra')};
+  chave:chaveDfe,formas:{...formasDfe,cstat:z.union([codigoRetornoDfe,z.literal('')]),regra:z.string().min(1)}}),...particaoDfe('dfe_regra')};
 export const dfeMensagem = {...definir({nome:'dfe_mensagem',
   campos:[...origemDfe,'cstat','tipo','mensagem','codigo_regra'] as const,
-  chave:r=>JSON.stringify([chaveDfe(r),r.cstat]),formas:{...formasDfe,cstat:codigoCstat,tipo:z.enum(['regra','resultado','motivo']),mensagem:z.string().min(1)}}),...particaoDfe('dfe_mensagem')};
+  chave:r=>JSON.stringify([chaveDfe(r),r.cstat]),formas:{...formasDfe,cstat:codigoRetornoDfe,tipo:z.enum(['regra','resultado','motivo']),mensagem:z.string().min(1)}}),...particaoDfe('dfe_mensagem')};
 export const dfeEvento = {...definir({nome:'dfe_evento',
   campos:[...origemDfe,'titulo','schema_fonte','autor','meio','local_evento','exige_documento','contexto'] as const,
   chave:r=>JSON.stringify([chaveDfe(r),r.evento]),formas:{...formasDfe,evento:digitos(6,6),titulo:z.string().min(1)}}),...particaoDfe('dfe_evento')};
@@ -688,7 +689,7 @@ const pacotesTransporte = ['mdfe-300b','mdfe-2023-002','mdfe-2024-001','mdfe-202
   'nf3e-100a','nf3e-2023-001','nf3e-2024-001','nf3e-2025-001','nf3e-2026-001','nf3e-2026-002','nf3e-2026-004',
   'nfcom-2023-001','nfcom-2023-002','nfcom-2024-001','nfcom-2024-002','nfcom-2025-001','nfcom-2026-001','nfcom-2026-002','nfcom-2026-004','nfcom-2026-005',
   'nfgas-100e','nfgas-2026-001','nfgas-2026-002','nfgas-2026-004','nfag-100j','nfag-2026-001','nfag-2026-002','nfag-2026-004',
-  'dce-100a','dce-2024-001','dce-distribuicao','nfabi-107'] as const;
+  'dce-100a','dce-2024-001','dce-distribuicao','nfabi-107','nfse-101','nfse-102','nfse-102-restrita','nfsvia-101','nfse-abrasf-204'] as const;
 const pacoteTransporte = z.enum(pacotesTransporte);
 const particaoXsdTransporte=(nome:string)=>({arquivo:(r:{pacote?:string})=>`${nome}-${pacoteTransporte.parse(r.pacote)}.csv`,arquivos:pacotesTransporte.map(p=>`${nome}-${p}.csv`)});
 export const dfeCampoXml = {...definir({nome:'dfe_campo_xml',campos:[...nfeCampoXml.campos,'documento','modelo','variante'] as const,

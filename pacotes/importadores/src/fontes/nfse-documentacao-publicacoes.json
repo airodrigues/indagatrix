@@ -1,0 +1,352 @@
+[
+  {
+    "id": "producao/anexo-i-sefin-adn-dps-nfse-snnfse-v1.01-20260209.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-i-sefin-adn-dps-nfse-snnfse-v1.01-20260209.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-i-sefin-adn-dps-nfse-snnfse-v1.01-20260209.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "de5bc492959eadc8bfa7540e16939995924f2188f743648eaf84d3b31e9eeb7c",
+    "publicacao": "2026-02-09"
+  },
+  {
+    "id": "producao/anexo-i-sefin-adn-dps-nfse-snnfse-v1-02-20261210.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-i-sefin-adn-dps-nfse-snnfse-v1-02-20261210.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-i-sefin-adn-dps-nfse-snnfse-v1-02-20261210.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "8cfdca673129cba16ec570a6cc87a13251b367f14947f7e6c11e6f82ca068f6a",
+    "publicacao": "2026-12-10"
+  },
+  {
+    "id": "producao/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.01-20260122.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.01-20260122.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.01-20260122.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "5abe83d7e51023ffa979cc466c628399f3e4bbf03c293b5b1a0817e873eb428e",
+    "publicacao": "2026-01-22"
+  },
+  {
+    "id": "producao/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.02-20261208.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.02-20261208.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.02-20261208.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "134e0cc3a449c7b74b7148148d8a25345d81d7b419146faaf5269332a88ca37c",
+    "publicacao": "2026-12-08"
+  },
+  {
+    "id": "producao/manual-contribuintes-emissor-publico-api-snnfse-v1.0-20250317.pdf",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "manual-contribuintes-emissor-publico-api-snnfse-v1.0-20250317.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-emissor-publico-api-snnfse-v1.0-20250317.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "ac2f36e34ff565cc36d67c5d67415c33cc09f27b2dea006e8da9bcd2ddce5581",
+    "publicacao": "2025-03-17"
+  },
+  {
+    "id": "producao/manual-contribuintes-api-adn-snnfse-v1-1-20261103.pdf",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "manual-contribuintes-api-adn-snnfse-v1-1-20261103.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-api-adn-snnfse-v1-1-20261103.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "f3c7cf067a51a768c1d60b94d4b13be2d505528885df576af1668832164f7212",
+    "publicacao": "2026-11-03"
+  },
+  {
+    "id": "producao/manual-contribuintes-emissor-publico-api-emissao-decisao-administrativa-judicial-v1.0-20260126.pdf",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "manual-contribuintes-emissor-publico-api-emissao-decisao-administrativa-judicial-v1.0-20260126.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-emissor-publico-api-emissao-decisao-administrativa-judicial-v1.0-20260126.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "f6d39849f57ed48893fa435f69069edfaa1154b067c286e73514ff870814ce69",
+    "publicacao": "2026-01-26"
+  },
+  {
+    "id": "producao/anexo-iii-cnc-snnfse-v1.00-20251216.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-iii-cnc-snnfse-v1.00-20251216.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-iii-cnc-snnfse-v1.00-20251216.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "dce1b5b49a0cce5bcd8ac8a8e06fe36eb1e695d08a1da9fefadffc68eecd97da",
+    "publicacao": "2025-12-16"
+  },
+  {
+    "id": "producao/anexo-iv-adn-snnfse-v1.00-20251216.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-iv-adn-snnfse-v1.00-20251216.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-iv-adn-snnfse-v1.00-20251216.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "fa778d0b6e58d62d90d72225b0495805108a4f4983ac77076044a21d8036302f",
+    "publicacao": "2025-12-16"
+  },
+  {
+    "id": "producao/anexo-v-painel-adm-municipal-snnfse-v1.00-20251216.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao",
+    "nome": "anexo-v-painel-adm-municipal-snnfse-v1.00-20251216.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-v-painel-adm-municipal-snnfse-v1.00-20251216.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "74da67e240f80533deb2053610cfc4d7c52a0a1ae001ffa273c43bf508b22a89",
+    "publicacao": "2025-12-16"
+  },
+  {
+    "id": "documentacao-rtc/nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "3a40559653db1cf789497efb5498fc9f40aab5d4ec24006274128a66a4b75949",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nt-009-se-cgnfse-v1-02.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-009-se-cgnfse-v1-02.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-009-se-cgnfse-v1-02.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "1f68683881d15ec09af01a786ed52861dad0af18d5878665d23d082a5f75a3b0",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "5c585d80f6c789bd0180131ae526829ced4a4833d89c7d0c323be8965c319697",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/nt-010-se-cgnfse-leiaute-nfse-via-v-1.00.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "nt-010-se-cgnfse-leiaute-nfse-via-v-1.00.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/notas-tecnicas/nt-010-se-cgnfse-leiaute-nfse-via-v-1.00.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "18cd169f76f7f94975f031d7d14d39baa67c42714d2f031c2b62d791589af104",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nt-007-se-cgnfse-v1-0.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-007-se-cgnfse-v1-0.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-007-se-cgnfse-v1-0.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "24e46b39fcf73d40b8241147b2c0607159893fd5934f16f63f3103343972cf05",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/anexovi-leiautesrn_rtc_ibscbs-v1-03-00-2013-nt007.xlsx",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "anexovi-leiautesrn_rtc_ibscbs-v1-03-00-2013-nt007.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-03-00-2013-nt007.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "5b053aada7434c2e25551911917f4d30cdaccd2ca312b1dd9a3cb4241b81b6de",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/nt-006-se-cgnfse-leiaute-nfse-via.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "nt-006-se-cgnfse-leiaute-nfse-via.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-006-se-cgnfse-leiaute-nfse-via.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "c6b7fd8a47c15f59766d974c62edb5fc8c94f3dac4e8f9e26e16ddff6dcb944b",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nt-005-se-cgnfse-novo-layout-rtc.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-005-se-cgnfse-novo-layout-rtc.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-005-se-cgnfse-novo-layout-rtc.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "c4edd43536dd69b370704532f64c1bdb2a754ac89dd5eb84b16ad9efb3d4d8fb",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/anexovi-leiautesrn_rtc_ibscbs-v1-02-00.xlsx",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "anexovi-leiautesrn_rtc_ibscbs-v1-02-00.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-02-00.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "787bdaa3ba0d1bd89355c2a3539d232d223e105008b1831c603bdb56c0b4a267",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nt-003-1-2-se-cgnfse-novo-layout-rtc.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-003-1-2-se-cgnfse-novo-layout-rtc.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-003-1-2-se-cgnfse-novo-layout-rtc.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "2b88fd94638cb9a4dedcc8374220f013bd7a1131990364257a1e4e96be7812d7",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nota-tecnica-001-se-cgnfse-novo-layout-rtc.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nota-tecnica-001-se-cgnfse-novo-layout-rtc.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nota-tecnica-001-se-cgnfse-novo-layout-rtc.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "4adabe0b9085f321f5aff81deadb6813befd843ed650b8ef9d399c8795015217",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/manual-para-emissao-nfs-e-via-v-1-02.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "manual-para-emissao-nfs-e-via-v-1-02.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/manual-para-emissao-nfs-e-via-v-1-02.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "da68f9faceb3f14dea93d0d0d4d3207a8b40f88fac9e50df3d9fc20058e9ec0a",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/anexo-i-guia-da-parametrizacao-do-portal-das-concessionarias-nfs-e-via-v1-1.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "anexo-i-guia-da-parametrizacao-do-portal-das-concessionarias-nfs-e-via-v1-1.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/anexo-i-guia-da-parametrizacao-do-portal-das-concessionarias-nfs-e-via-v1-1.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "0673aa8792c78fc54b19a442a19a2636e43f0de24f331e59cf3cda5a7f7141dc",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/anexo-ii-guia-para-utilizacao-das-apis-v-1-02.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "anexo-ii-guia-para-utilizacao-das-apis-v-1-02.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/anexo-ii-guia-para-utilizacao-das-apis-v-1-02.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "53d8913d216e67d55e0613105a08e1117f6e4f40c73ce1e0a2876be078c8c2b6",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/anexo-iii-guia-do-portal-do-homologador-v-1-02.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "anexo-iii-guia-do-portal-do-homologador-v-1-02.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/anexo-iii-guia-do-portal-do-homologador-v-1-02.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "f2530e64400e2c8774b30d4aec11b157e51fd8c935b498bc727f4f6ab7f5fb4a",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/anexo-iv-leiautesrn_adn-snnfsevia_v1-00-05.xlsx",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "anexo-iv-leiautesrn_adn-snnfsevia_v1-00-05.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/anexo-iv-leiautesrn_adn-snnfsevia_v1-00-05.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "ab37255cd235695e46007488d42c87290854d081a48ab5761828e471c816cb07",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/anexo-v-guia-para-utilizacao-das-apis-municipios-v-1-02.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "anexo-v-guia-para-utilizacao-das-apis-municipios-v-1-02.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/anexo-v-guia-para-utilizacao-das-apis-municipios-v-1-02.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "6749503cd433326beffab403262317536ac577faf84c4ffa6ecaccc105fbe0ba",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/anexo-vi-guia-para-manifestacao-do-adquirente-v-01-02.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "anexo-vi-guia-para-manifestacao-do-adquirente-v-01-02.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/manuais-e-anexos/anexo-vi-guia-para-manifestacao-do-adquirente-v-01-02.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "6883b538f501b7fa7f82115512e04f89f737c7881c9fae4f77e2c047efc4fa27",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-via/nt-006-se-cgnfse-leiaute-nfse-via-v-1.00.pdf",
+    "documento": "nfsvia",
+    "ambiente": "documentacao-via",
+    "nome": "nt-006-se-cgnfse-leiaute-nfse-via-v-1.00.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/notas-tecnicas/nt-006-se-cgnfse-leiaute-nfse-via-v-1.00.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "1a09fbc420958f519f5476eb773c5d5f7e87ff99cbace08a9f7ed7b18221aa2f",
+    "publicacao": ""
+  },
+  {
+    "id": "producao-restrita/anexo_i-sefin_adn-dps_nfse-snnfse_prodrest-v1-02-20261210.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao-restrita",
+    "nome": "anexo_i-sefin_adn-dps_nfse-snnfse_prodrest-v1-02-20261210.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/anexo_i-sefin_adn-dps_nfse-snnfse_prodrest-v1-02-20261210.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "8cfdca673129cba16ec570a6cc87a13251b367f14947f7e6c11e6f82ca068f6a",
+    "publicacao": "2026-12-10"
+  },
+  {
+    "id": "producao-restrita/anexo_ii-sefin_adn-pedregevt_evt-snnfse_prodrest-v1-02-20261208.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao-restrita",
+    "nome": "anexo_ii-sefin_adn-pedregevt_evt-snnfse_prodrest-v1-02-20261208.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/anexo_ii-sefin_adn-pedregevt_evt-snnfse_prodrest-v1-02-20261208.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "134e0cc3a449c7b74b7148148d8a25345d81d7b419146faaf5269332a88ca37c",
+    "publicacao": "2026-12-08"
+  },
+  {
+    "id": "producao-historica/anexoiv-leiautesrn_adn-snnfse_v1-00-02-producao.xlsx",
+    "documento": "nfse",
+    "ambiente": "producao-historica",
+    "nome": "anexoiv-leiautesrn_adn-snnfse_v1-00-02-producao.xlsx",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/leiaute-e-esquemas-antigos/anexoiv-leiautesrn_adn-snnfse_v1-00-02-producao.xlsx/@@download/file",
+    "ext": "xlsx",
+    "hash": "169a7e5809f3cb1139c3ed9c22e5cbc6e6f0909677424ba18fea3a238f34bcb2",
+    "publicacao": ""
+  },
+  {
+    "id": "producao-historica/manualintegradosnnfse_v1-00-02-producao.pdf",
+    "documento": "nfse",
+    "ambiente": "producao-historica",
+    "nome": "manualintegradosnnfse_v1-00-02-producao.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/leiaute-e-esquemas-antigos/manualintegradosnnfse_v1-00-02-producao.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "82096b7f8023d8a775e8d013a63cbe6782b24f13d953fb721a59211f7c2e6818",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nt-002-se-cgnfse.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-002-se-cgnfse.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nota-tecnica-se-cgnfs-e-no-002-de-28-de-fevereiro-de-2025/@@download/file",
+    "ext": "pdf",
+    "hash": "725593f48bb8c33cec5213e59c5585c2e3c2dcd62eae4fdd70880fd8a476f550",
+    "publicacao": ""
+  },
+  {
+    "id": "documentacao-rtc/nt-004-v1.pdf",
+    "documento": "nfse",
+    "ambiente": "documentacao-rtc",
+    "nome": "nt-004-v1.pdf",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-004-se-cgnfse-novo-layout-rtc.pdf/@@download/file",
+    "ext": "pdf",
+    "hash": "2948499a5e3cb1f8e4102246bb9c231f54dd3aafb177b2163920408d02d5f30c",
+    "publicacao": ""
+  }
+]

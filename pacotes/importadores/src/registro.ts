@@ -56,6 +56,9 @@ import { importadoresMocGasAgua } from './fontes/nfgas-nfag-moc.ts';
 import { importadoresXsdGasAgua } from './fontes/nfgas-nfag-xsd.ts';
 import { importadoresMocDceAbi } from './fontes/dce-nfabi-moc.ts';
 import { importadoresXsdDceAbi } from './fontes/dce-nfabi-xsd.ts';
+import { importadoresNfseDocumentacao } from './fontes/nfse-documentacao.ts';
+import { importadorNfseAbrasf } from './fontes/nfse-abrasf.ts';
+import { importadoresXsdNfse } from './fontes/nfse-xsd.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
@@ -67,3 +70,4 @@ importadores.push(...importadoresMocTransporte,...importadoresXsdTransporte);
 importadores.push(...importadoresMocEnergiaComunicacao,...importadoresXsdEnergiaComunicacao);
 importadores.push(...importadoresMocGasAgua,...importadoresXsdGasAgua);
 importadores.push(...importadoresMocDceAbi,...importadoresXsdDceAbi);
+importadores.push(...importadoresNfseDocumentacao,importadorNfseAbrasf,...importadoresXsdNfse);
