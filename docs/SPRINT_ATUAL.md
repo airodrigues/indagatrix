@@ -20,7 +20,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 | 6 | Municípios e adesão à NFS-e | validado | Codex, 19/12/2026 | 5.571 IDs IBGE e adesões, 5.570 no Anexo A, 13 variantes comprovadas e 27 índices de UF; 7 testes novos. |
 | 7 | ISSQN nacional, vigência e modelo de reserva | validado | Codex, 20/12/2026 | 1.919.368 linhas em 26 UFs, 230 municípios sem registro, 856 intervalos invertidos e 18.983 alíquotas vazias; sete testes novos. |
 | 8 | Códigos de serviço municipais e CTISS | validado | Codex, 20/12/2026 | 3.176 registros de SP, Rio, BH e Salvador; 10.246 correlações; complementos de fontes pendentes registrados. |
-| 9 | CNAE | pendente | — | Hierarquia e versão da classificação. |
+| 9 | CNAE | validado | Codex, 20/12/2026 | CNAE 2.0/Subclasses 2.3, 2.398 códigos dos cinco níveis, 4.568 notas, 17.282 descritores oficiais; 1.332 subclasses e 87 divisões do inventário conferidas. |
 | 10 | RAT e grau de risco | pendente | — | Decreto nº 3.048 e NR-04. |
 | 11 | CBO 2002 | pendente | — | Arquivos oficiais, famílias e sinônimos. |
 | 12 | Natureza jurídica | pendente | — | Tabela CONCLA/IBGE. |
@@ -30,7 +30,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md) e suas
 
 ## Próximo passo
 
-Tarefa 9 — CNAE. Reconhecer a versão oficial da classificação do IBGE/CONCLA, sua hierarquia, as notas publicadas e a cobertura dos destinos do inventário conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
+Tarefa 10 — RAT e grau de risco. Conferir a redação vigente do Anexo V do Decreto nº 3.048/1999 e da NR-04, com códigos CNAE, níveis, atos e vigências, conforme o [plano](superpowers/plans/2026-12-19-plano-3-servicos-atividades.md).
 
 A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no-codex-cloud). Conferir o estado da branch antes de iniciar; a cobertura que exige o inventário privado permanece pendente de conferência no PC.
 
@@ -50,7 +50,7 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - Municípios: API IBGE com 5.571 IDs (Brasília e Fernando de Noronha inclusive), Anexo A com 5.570, sem Boa Esperança do Norte (`5101837`), que consta no IBGE, na adesão e no ZIP de ISS. As 13 grafias divergentes da adesão foram comprovadas com o Siconfi, totalizando 5.571 vínculos. A planilha datada de 24/11/2026 tem 5.545 conveniados ativos e 26 não ativos, com duas linhas sem datas de convênio. O ZIP nacional contém 5.341 IDs com registros, faltam 230 municípios (204 conveniados ativos, 26 não ativos). Modelo de reserva na Tarefa 7. Os 27 índices de UF e as 5.571 chaves canônicas foram gerados; 18 caminhos com grafias anteriores no inventário ficam para resolução na Tarefa 13 e cobertura na Tarefa 14, sem exclusão. Ver [ficha municípios e adesão](fontes/ibge-municipios-nfse.md).
 - ISS: importadas 1.919.368 linhas, 856 intervalos invertidos, 18.983 alíquotas vazias e 33 grupos com redações simultaneamente vigentes (32 com alíquotas distintas em 20/12/2026). A reserva oficial para os 230 municípios sem registro permanece sem preenchimento. A apresentação e os orçamentos do site ficam nas Tarefas 13 e 14. Ver [ficha ISSQN](fontes/nfse-iss.md).
 - Códigos municipais: fontes prioritárias importadas. Restam consolidar as alterações da IN 10/2017 (CNAE × ISS SP), obter a planilha CTISS × CTN de BH, conferir alíquotas de Salvador e eventuais atos Rio posteriores ao anexo disponível. Os modelos de transcrição e a documentação estão na [ficha de serviços municipais](fontes/servicos-municipais.md). Outras cidades permanecem candidatas condicionadas à validação de atos. Cobertura de destinos municipais nas Tarefas 13–14.
-- CNAE: API IBGE cobre as 1.332 subclasses de sete dígitos do inventário. Confirmar a versão normativa e as notas. RAT, grau de risco e natureza jurídica exigem fonte oficial consolidada e vigente nas tarefas próprias.
+- CNAE: cinco níveis confirmados na publicação oficial e API, com 1.332 subclasses e 87 divisões correspondentes a todos os destinos do inventário. As quatro rotas auxiliares estão identificadas na [ficha CNAE](fontes/ibge-cnae.md). RAT, grau de risco e natureza jurídica exigem fonte oficial consolidada e vigente nas tarefas próprias.
 - As diferenças deste reconhecimento preliminar não entram ainda no relatório global. A Tarefa 14 apurará cobertura contra dados oficiais e fichas efetivamente geradas.
 
 ## Registro de sessões
@@ -125,6 +125,13 @@ A retomada no Codex Cloud segue os [passos operacionais](OPERACAO.md#retomada-no
 - Enviado ao GitHub o commit `fba6425` da Tarefa 7 por autorização do usuário (`git push -u origin plano-3`, exit 0), hash remoto conferido. O servidor aceitou o CSV de MG de 53,75 MB com aviso de tamanho recomendado. GitHub Actions desativado e Cloudflare adiada.
 - Consultados os atos, PDFs, XLSX e a exportação TXT oficiais dos quatro municípios prioritários. Importados por `pnpm importar --fonte <id> --local` os sete conjuntos de dados; repetida coleta forçada após ajuste da identidade das relações, todos com exit 0. 708 registros SP, 968 Rio, 718 BH e 782 Salvador; 761 relações SP, 8.706 BH e 779 Salvador. Todos os vínculos locais e cTribNac publicados têm destino conhecido; zero divergência numérica de alíquotas entre as relações sem fim e os catálogos de SP/BH. 85 códigos explicitamente encerrados preservados no histórico.
 - `pnpm test` → 173 testes em 42 arquivos, todos passaram. `pnpm verificar` → exit 0. `pnpm modelos` → 20 modelos, oito novos de serviços municipais. `pnpm base` → base SQLite local gerada. A ficha [serviços municipais](fontes/servicos-municipais.md) registra fontes, medições, hashes e lacunas; atualizados dados, fontes, busca de fontes, erros e esta sprint. A cobertura e as fichas web serão verificadas nas tarefas próprias. Próximo passo: Tarefa 9. Desenvolvimento e testes feitos no PC; publicação reservada para autorização posterior.
+
+### 20/12/2026 — Codex — Tarefa 9
+
+- Reconhecidas a CNAE 2.0 (Resolução CONCLA 1/2006) e as Subclasses 2.3 vigentes desde 01/01/2019 (Resolução CONCLA 2/2018). Coletados sequencialmente os cinco endpoints oficiais IBGE e confrontados os 2.398 códigos com a estrutura detalhada da publicação de 2020. As duas classes sem subclasse e respectivos grupos foram preservados. A API traz 4.568 notas não vazias e 17.282 descritores oficiais. Os 1.332 destinos de subclasses e 87 divisões do inventário têm correspondência integral; quatro rotas auxiliares e quatro rotas de grau de risco identificadas. Ver [ficha CNAE](fontes/ibge-cnae.md).
+- TDD: suíte dirigida falhou na ausência do importador e passou com quatro testes de hierarquia, zeros, códigos formatados, edição, DV, notas, duplicatas, divergências e coletas sequenciais. `pnpm importar --fonte ibge-cnae --local` → 2.398 registros, zero rejeitados; repetição `--forcar` → sem mudança. Coleta offline em `.brutos/reconhecimento-cnae/dados-teste-final` → 14 códigos, exit 0.
+- `pnpm test` → 177 testes em 43 arquivos, todos passaram. `pnpm verificar`, `pnpm exec tsc -p site/tsconfig.json --noEmit --skipLibCheck` e `pnpm base` → exit 0. Conferidas 35.970 comparações de campos/controles CSV com a API. SQLite com 2.398 códigos vigentes, zero órfãos, zero duplicatas, `PRAGMA quick_check` = `ok`. Nenhuma atribuição de RAT ou grau de risco sem norma.
+- Atualizados dados, fontes, busca de fontes, reconhecimento, spec, erros, ficha e esta sprint. Rotas e cobertura web aguardam as Tarefas 13–14. Próximo passo: Tarefa 10. A execução foi local no PC, GitHub permanece na versão sincronizada anteriormente e Cloudflare adiada.
 
 ## Recomendações
 

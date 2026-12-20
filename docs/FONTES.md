@@ -41,6 +41,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | sp-servico-correlacao | servico_municipal_relacao | V (XLSX, 761 relações) | qualquer | [ficha serviços municipais](fontes/servicos-municipais.md) |
 | manual-servico-municipal-<IBGE> | servico_municipal | V (3.176 registros de SP, RJ, BH e Salvador) | qualquer | [ficha serviços municipais](fontes/servicos-municipais.md) |
 | manual-servico-municipal-relacao-<IBGE> | servico_municipal_relacao | V (8.706 relações BH e 779 Salvador); modelos para relações pendentes | qualquer | [ficha serviços municipais](fontes/servicos-municipais.md) |
+| ibge-cnae | cnae | V (cinco endpoints, 2.398 códigos, CNAE 2.0/Subclasses 2.3) | qualquer | [ficha CNAE](fontes/ibge-cnae.md) |
 
 Onde roda "qualquer" = testado só a partir desta máquina. O `sondar-fontes.yml` não foi executado e fica adiado conforme a decisão posterior de manter coleta e testes locais. Em 19/12/2026 há 11 fontes oficiais importadas e cinco modelos de importação manual prontos para receber dados no Plano 1. As fontes sem arquivo e as propostas de exclusão de cobertura do Plano 1 estão em [SPRINT_PLANO_1.md](SPRINT_PLANO_1.md). O reconhecimento inicial do Grupo 2 está em [fontes/reconhecimento-plano-2.md](fontes/reconhecimento-plano-2.md).
 
@@ -91,7 +92,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 3 | Municípios e adesão | API IBGE de localidades, F016 (Anexo A), F128, Siconfi (evidência) | V: 5.571 IDs IBGE, 5.570 no Anexo A e 5.571 adesões associadas, inclusive as 13 variantes comprovadas. Código 5101837 ausente do Anexo A. Ver [ficha municípios e adesão](fontes/ibge-municipios-nfse.md). |
 | 3 | ISS por município | F127, F128, F193 | V: 1.919.368 linhas importadas e conferidas em 5.341 municípios; 230 sem linha nacional. F193 é a API de parâmetros municipais. Ver [ficha ISSQN](fontes/nfse-iss.md). |
 | 3 | Códigos municipais e CNAE × LC 116 por cidade | F033, F133, F134, F138–F141, F175–F183, F190, F192 | V (quatro municípios prioritários, 3.176 registros e 10.246 correlações); P (CNAE × ISS SP, CTISS × CTN BH, alíquotas Salvador e demais cidades); ver [ficha](fontes/servicos-municipais.md) |
-| 3 | CNAE | F044, API IBGE de CNAE | V para a estrutura da API (1.332 subclasses, 87 divisões), versão normativa a confirmar; CONCLA F044 retornou 403 |
+| 3 | CNAE | F044, API IBGE de CNAE | V: CNAE 2.0 e Subclasses 2.3, 2.398 códigos dos cinco níveis confirmados na publicação oficial; F044 substituído pela API. Ver [ficha](fontes/ibge-cnae.md). |
 | 3 | CBO | F195 | V no reconhecimento: seis CSVs oficiais, 2.694 ocupações e 7.778 linhas de sinônimos |
 | 3 | Natureza jurídica | F198 | ✗ CONCLA (403) |
 | 3 | RAT / grau de risco | F199 | ✗ Planalto |

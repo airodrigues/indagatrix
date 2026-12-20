@@ -1,0 +1,243 @@
+{
+  "secoes": [
+    {
+      "id": "A",
+      "descricao": "AGRICULTURA, PECUÁRIA, PRODUÇÃO FLORESTAL, PESCA E AQÜICULTURA",
+      "observacoes": [
+        "Esta seção compreende a exploração ordenada dos recursos naturais vegetais e animais em ambiente natural e protegido, o que abrange as atividades de cultivo agrícola, de criação e produção animal; de cultivo de espécies florestais para produção de madeira, celulose e para proteção ambiental; de extração de madeira em florestas nativas, de coleta de produtos vegetais e de exploração de animais silvestres em seus habitats naturais; a pesca extrativa de peixes, crustáceos e moluscos e a coleta de produtos aquáticos, assim como a aqüicultura - criação e cultivo de animais e produtos do meio aquático. Também fazem parte da seção A o cultivo de produtos agrícolas e a criação de animais modificados geneticamente.\r\n\r\nEsta seção compreende também os serviços de apoio às unidades de produção nas atividades nela contida."
+      ]
+    },
+    {
+      "id": "G",
+      "descricao": "COMÉRCIO; REPARAÇÃO DE VEÍCULOS AUTOMOTORES E MOTOCICLETAS",
+      "observacoes": [
+        "Esta seção compreende as atividades de compra e venda de mercadorias, sem transformação significativa, inclusive quando realizadas sob contrato. Inclui também a manutenção e reparação de veículos automotores.\r\n\r\n A venda sem transformação inclui operações (ou manipulações) que são usualmente associadas ao comércio, tais como: montagem, mistura de produtos, engarrafamento, empacotamento, fracionamento etc., quando realizadas pela própria unidade comercial.\r\n\r\nO comércio de mercadorias organiza-se em dois segmentos: atacado e varejo\r\n\r\nO comércio atacadista revende mercadorias novas ou usadas, sem transformação, a varejistas, a usuários industriais, agrícolas, comerciais, institucionais e profissionais, ou a outros atacadistas; ou atua como representante comercial ou agente do comércio na compra ou venda de mercadorias a esses usuários.\r\n\r\n No comércio atacadista, distinguem-se dois tipos de atividades: o atacadista que compra a mercadoria que revende, o atacadista representante ou agente do comércio, que, sob contrato, comercializa em nome de terceiros, inclusive operando o mercado eletrônico via internet. Estas atividades são desenvolvidas por comerciantes atacadistas, distribuidores de produtos industriais, exportadores e importadores, comissários, agentes de fábricas, compradores itinerantes e cooperativas que comercializam produtos agrícolas.\r\n\r\nO comércio varejista revende mercadorias novas e usadas, sem transformação, principalmente ao público em geral, para consumo ou uso pessoal ou doméstico.\r\n\r\nAs unidades comerciais que revendem tanto para empresas como para o público em geral devem ser classificadas como varejistas."
+      ]
+    },
+    {
+      "id": "M",
+      "descricao": "ATIVIDADES PROFISSIONAIS, CIENTÍFICAS E TÉCNICAS",
+      "observacoes": [
+        "Esta seção compreende as atividades especializadas profissionais, científicas e técnicas. Estas atividades requerem uma formação profissional específica normalmente com elevado nível de qualificação e treinamento (em geral educação universitária). O conhecimento especializado (expertise) é o principal elemento colocado à disposição do cliente.\r\n\r\nEstas atividades compreendem atividades jurídicas, contabilidade, arquitetura e engenharia, pesquisa científica, publicidade, pesquisa de mercado, fotografia profissional, consultorias e serviço veterinário."
+      ]
+    }
+  ],
+  "divisoes": [
+    {
+      "id": "01",
+      "descricao": "AGRICULTURA, PECUÁRIA E SERVIÇOS RELACIONADOS",
+      "secao": {
+        "id": "A",
+        "descricao": "AGRICULTURA, PECUÁRIA, PRODUÇÃO FLORESTAL, PESCA E AQÜICULTURA"
+      },
+      "observacoes": [
+        "Esta divisão compreende o cultivo de lavouras e a criação e produção animal.\r\n\r\nNo cultivo de lavouras são identificados quatro segmentos (grupos): produção de lavouras temporárias (grupo 01.1); horticultura e floricultura (grupo 01.2); produção de lavouras permanentes (grupo 01.3); produção de sementes e mudas certificadas (grupo 01.4), onde estão incluídos os processos de cultivo tradicional, orgânico, bem como o cultivo de plantas modificadas geneticamente.\r\n\r\nNa criação e produção animal identifica-se um único grupo: pecuária (grupo 01.5), onde também se inclui a criação de animais modificados geneticamente.\r\n\r\nA produção de sementes e mudas das lavouras, quando associada ao cultivo, classifica-se na mesma classe CNAE do cultivo. As unidades especializadas na produção de sementes e mudas certificadas, inclusive modificadas geneticamente, são classificadas em categoria própria (grupo 01.4).\r\n\r\nO processamento, na unidade de produção agrícola, de produtos agrícolas ou pecuários provenientes de produção própria classifica-se no mesmo código da atividade da produção. Quando o processamento é desempenhado por terceiros, classifica-se na seção C - indústrias de transformação.\r\n\r\nEsta divisão compreende também a caça tradicional e com armadilha, as atividades de apoio à agricultura e à pecuária e às atividades de pós-colheita.\r\n\r\nAs atividades de apoio à agricultura - preparo do solo, plantio, colheita, etc. - e de apoio à pecuária - manejo dos animais, inseminação artificial, etc. - executadas sob contrato estão incluídas nesta divisão em categorias específicas de serviços de apoio à agricultura (01.61-0) e à pecuária (01.62-8). Estes serviços, quando executados em unidades de produção agrícola ou de pecuária com recursos próprios, ficam incluídos na mesma classe onde se classifica a unidade de produção.\r\n\r\nPor atividades pós-colheita (01.63-6) entende-se a preparação primária de produtos agrícolas para o mercado (limpeza, ornamentação, classificação, desinfecção)."
+      ]
+    },
+    {
+      "id": "47",
+      "descricao": "COMÉRCIO VAREJISTA",
+      "secao": {
+        "id": "G",
+        "descricao": "COMÉRCIO; REPARAÇÃO DE VEÍCULOS AUTOMOTORES E MOTOCICLETAS"
+      },
+      "observacoes": [
+        "Esta divisão compreende as atividades de revenda (venda sem transformação significativa) de bens de consumo novos e usados para o público em geral, preponderantemente para o consumidor final. O comércio varejista é organizado para vender mercadorias em pequenas quantidades ao consumidor final, representando, portanto, o último elo da cadeia de distribuição.\r\n\r\nInclui tanto o comércio tradicional em lojas abertas ao público como o varejo por meios não tradicionais por catálogo, porta-a-porta, televisão, internet, etc.\r\n\r\nEsta divisão compreende também as unidades comerciais abertas ao?público, em lojas com exposição de mercadorias, de produtos tais como computadores pessoais, artigos de papelaria, tintas ou madeira, ainda que parte das vendas realizadas não seja para uso pessoal ou doméstico.\r\n\r\nA classificação das atividades do comércio varejista baseia-se na gama de produtos vendidos, sem distinção da forma de comercialização em loja ou fora de loja (por correio, catálogo, porta-a-porta, internet, etc.) e apóia-se em conceitos e convenções relativos a especialização e predominância\r\n\r\nEspecialização:\r\n\r\nA especialidade é definida em função da gama de produtos vendidos, tomando como referência o conteúdo das classes discriminadas nos grupos 47.2, 47.5, 47.6, 47.7 e 47.8. Se os produtos contidos numa destas classes representam mais de 50% das vendas, trata-se de comércio especializado nesta classe. Caso contrário, é preciso levar em conta a gama de produtos que representam mais de 5% do faturamento (ou de qualquer outra variável que o substitua). Com quatro classes ou menos, o comércio é especializado, sendo classificado na classe com maior peso. Com vendas distribuídas em mais de quatro classes, o comércio é não-especializado (grupo 47.1).\r\n\r\nSe a unidade produtiva é um comércio-especializado, se classificará em algum dos grupos 47.2, 47.5, 47.6, 47.7 e 47.8 considerando para isso as regras definidas pelo método descendente (do nível mais agregado para os menos agregados).\r\n\r\nSe, pelo contrário, a unidade compreende uma gama de produtos igual ou superior a cinco, trata-se de comércio não-especializado e se classificará no grupo 47.1.\r\n\r\nPredominância:\r\n\r\nA predominância é definida, nas unidades não-especializadas, em função da participação da venda de alimentos, bebidas e fumo no faturamento total. Quando esta participação for de 35% ou mais, trata-se de comércio não-especializado com predominância alimentar. Neste caso, esta unidade se classificará em uma das seguintes classes: 47.11-3 ou 47.12-1.\r\n\r\nCaso não ocorra esta situação, trata-se de comércio não-especializado com predominância não-alimentar, compreendido na classe 47.13-0.\r\n\r\nAlém da venda de mercadorias, há casos de comerciantes varejistas que prestam serviços pós-venda, tais como serviços de entrega, montagem e instalação. Como regra geral, os estabelecimentos que revendem mercadorias no varejo e que têm serviços pós-vendas são classificados nesta divisão.\r\n\r\nEsta divisão compreende também as atividades usualmente associadas ao comércio, tais como: a classificação, fracionamento e acondicionamento quando realizadas na unidade comercial; a venda a varejo realizada por agentes comissionados e sob consignação (classificados nas classes dos produtos correspondentes) e a venda à varejo de combustíveis e lubrificantes para veículos automotores e motocicletas, e barcos de pequeno porte.\r\n\r\nEsta divisão não compreende a venda de veículos automotores, motocicletas e componentes (divisão 45); a venda de bens destinados a usuários industriais (divisão 46); a venda de alimentos e bebidas para consumo no local (divisão 56); o aluguel de artigos de uso pessoal e doméstico (divisão 77)."
+      ]
+    },
+    {
+      "id": "70",
+      "descricao": "ATIVIDADES DE SEDES DE EMPRESAS E DE CONSULTORIA EM GESTÃO EMPRESARIAL",
+      "secao": {
+        "id": "M",
+        "descricao": "ATIVIDADES PROFISSIONAIS, CIENTÍFICAS E TÉCNICAS"
+      },
+      "observacoes": [
+        ""
+      ]
+    }
+  ],
+  "grupos": [
+    {
+      "id": "011",
+      "descricao": "PRODUÇÃO DE LAVOURAS TEMPORÁRIAS",
+      "divisao": {
+        "id": "01",
+        "descricao": "AGRICULTURA, PECUÁRIA E SERVIÇOS RELACIONADOS",
+        "secao": {
+          "id": "A",
+          "descricao": "AGRICULTURA, PECUÁRIA, PRODUÇÃO FLORESTAL, PESCA E AQÜICULTURA"
+        }
+      },
+      "observacoes": [
+        "Este grupo compreende o cultivo de plantas de ciclo vegetativo de curta duração, até 1 (um) ano, utilizando técnicas de cultivo tradicional, orgânico, ou ainda o cultivo de plantas modificadas geneticamente."
+      ]
+    },
+    {
+      "id": "479",
+      "descricao": "COMÉRCIO AMBULANTE E OUTROS TIPOS DE COMÉRCIO VAREJISTA",
+      "divisao": {
+        "id": "47",
+        "descricao": "COMÉRCIO VAREJISTA",
+        "secao": {
+          "id": "G",
+          "descricao": "COMÉRCIO; REPARAÇÃO DE VEÍCULOS AUTOMOTORES E MOTOCICLETAS"
+        }
+      },
+      "observacoes": [
+        "Não existe subclasse CNAE para esta classe"
+      ]
+    },
+    {
+      "id": "701",
+      "descricao": "SEDES DE EMPRESAS E UNIDADES ADMINISTRATIVAS LOCAIS",
+      "divisao": {
+        "id": "70",
+        "descricao": "ATIVIDADES DE SEDES DE EMPRESAS E DE CONSULTORIA EM GESTÃO EMPRESARIAL",
+        "secao": {
+          "id": "M",
+          "descricao": "ATIVIDADES PROFISSIONAIS, CIENTÍFICAS E TÉCNICAS"
+        }
+      },
+      "observacoes": [
+        ""
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "01113",
+      "descricao": "CULTIVO DE CEREAIS",
+      "grupo": {
+        "id": "011",
+        "descricao": "PRODUÇÃO DE LAVOURAS TEMPORÁRIAS",
+        "divisao": {
+          "id": "01",
+          "descricao": "AGRICULTURA, PECUÁRIA E SERVIÇOS RELACIONADOS",
+          "secao": {
+            "id": "A",
+            "descricao": "AGRICULTURA, PECUÁRIA, PRODUÇÃO FLORESTAL, PESCA E AQÜICULTURA"
+          }
+        }
+      },
+      "observacoes": [
+        "Esta classe compreende - o cultivo de alpiste, arroz, aveia, centeio, cevada, milho, milheto, painço, sorgo, trigo, trigo preto, triticale e outros cereais não especificados anteriormente",
+        "Esta classe compreende ainda - o beneficiamento de cereais em estabelecimento agrícola, quando atividade complementar ao cultivo\r\n- a produção de sementes de cereais, quando atividade complementar ao cultivo",
+        "Esta classe NÃO compreende - a produção de sementes certificadas dos cereais desta classe, inclusive modificadas geneticamente (01.41-5)\r\n- os serviços de preparação de terreno, cultivo e colheita realizados sob contrato (01.61-0)\r\n- o beneficiamento de cereais em estabelecimento agrícola realizado sob contrato (01.63-6)\r\n- o processamento ou beneficiamento de cereais em estabelecimento não-agrícola (grupo 10.4) e (grupo 10.6)\r\n- a produção de biocombustível (19.32-2)"
+      ]
+    },
+    {
+      "id": "47903",
+      "descricao": "COMÉRCIO AMBULANTE E OUTROS TIPOS DE COMÉRCIO VAREJISTA",
+      "grupo": {
+        "id": "479",
+        "descricao": "COMÉRCIO AMBULANTE E OUTROS TIPOS DE COMÉRCIO VAREJISTA",
+        "divisao": {
+          "id": "47",
+          "descricao": "COMÉRCIO VAREJISTA",
+          "secao": {
+            "id": "G",
+            "descricao": "COMÉRCIO; REPARAÇÃO DE VEÍCULOS AUTOMOTORES E MOTOCICLETAS"
+          }
+        }
+      },
+      "observacoes": [
+        "Esta classe compreende - o comércio varejista de qualquer produto realizado em vias públicas e em domicílios por vendedores ambulantes\r\n- as feiras livres de mercadorias",
+        "Esta classe compreende ainda - o comércio varejista de qualquer tipo de produto realizado de uma forma que não esteja compreendida em nenhuma das classes pertencentes a divisão 47.",
+        "Esta classe NÃO compreende - os serviços de alimentação em vias públicas (ambulantes de alimentação) (56.12-1)\r\n- a venda por catálogo, porta-a-porta, pela internet, televisão será classificada na classe correspondente à mercadoria comercializada"
+      ]
+    },
+    {
+      "id": "70107",
+      "descricao": "SEDES DE EMPRESAS E UNIDADES ADMINISTRATIVAS LOCAIS",
+      "grupo": {
+        "id": "701",
+        "descricao": "SEDES DE EMPRESAS E UNIDADES ADMINISTRATIVAS LOCAIS",
+        "divisao": {
+          "id": "70",
+          "descricao": "ATIVIDADES DE SEDES DE EMPRESAS E DE CONSULTORIA EM GESTÃO EMPRESARIAL",
+          "secao": {
+            "id": "M",
+            "descricao": "ATIVIDADES PROFISSIONAIS, CIENTÍFICAS E TÉCNICAS"
+          }
+        }
+      },
+      "observacoes": [
+        "Esta classe compreende - as atividades de direção e de representação e/ou de apoio administrativo exercidas nas sedes centrais e unidades administrativas locais das empresas",
+        "Esta classe NÃO compreende - as holdings de instituições financeiras (64.61-1)\r\n- as holdings de instituições não financeiras (64.62-0)\r\n- outras sociedades de participação - exceto holdings financeiras e não financeiras (64.63-8)"
+      ]
+    }
+  ],
+  "subclasses": [
+    {
+      "id": "0111301",
+      "descricao": "CULTIVO DE ARROZ",
+      "classe": {
+        "id": "01113",
+        "descricao": "CULTIVO DE CEREAIS",
+        "grupo": {
+          "id": "011",
+          "descricao": "PRODUÇÃO DE LAVOURAS TEMPORÁRIAS",
+          "divisao": {
+            "id": "01",
+            "descricao": "AGRICULTURA, PECUÁRIA E SERVIÇOS RELACIONADOS",
+            "secao": {
+              "id": "A",
+              "descricao": "AGRICULTURA, PECUÁRIA, PRODUÇÃO FLORESTAL, PESCA E AQÜICULTURA"
+            }
+          }
+        },
+        "observacoes": [
+          "Esta classe compreende - o cultivo de alpiste, arroz, aveia, centeio, cevada, milho, milheto, painço, sorgo, trigo, trigo preto, triticale e outros cereais não especificados anteriormente",
+          "Esta classe compreende ainda - o beneficiamento de cereais em estabelecimento agrícola, quando atividade complementar ao cultivo\r\n- a produção de sementes de cereais, quando atividade complementar ao cultivo",
+          "Esta classe NÃO compreende - a produção de sementes certificadas dos cereais desta classe, inclusive modificadas geneticamente (01.41-5)\r\n- os serviços de preparação de terreno, cultivo e colheita realizados sob contrato (01.61-0)\r\n- o beneficiamento de cereais em estabelecimento agrícola realizado sob contrato (01.63-6)\r\n- o processamento ou beneficiamento de cereais em estabelecimento não-agrícola (grupo 10.4) e (grupo 10.6)\r\n- a produção de biocombustível (19.32-2)"
+        ]
+      },
+      "atividades": [
+        "ARROZ QUANDO ATIVIDADE COMPLEMENTAR AO CULTIVO; BENEFICIAMENTO DE",
+        "ARROZ; CULTIVO DE",
+        "SEMENTE DE ARROZ (QUANDO REALIZADA JUNTAMENTE AO CULTIVO); PRODUÇÃO DE"
+      ],
+      "observacoes": [
+        "Esta subclasse compreende - o cultivo de arroz",
+        "Esta subclasse compreende ainda - o beneficiamento de arroz em estabelecimento agrícola, quando atividade complementar ao cultivo \r\n\r\n- a produção de sementes de arroz, quando atividade complementar ao cultivo",
+        "Esta subclasse NÃO compreende - a produção de sementes certificadas de arroz, inclusive modificadas geneticamente (0141-5/01)\r\n- os serviços de preparação de terreno, cultivo e colheita realizados sob contrato (0161-0/03)\r\n- o beneficiamento de arroz realizado no estabelecimento agrícola sob contrato (0163-6/00)\r\n- a produção de óleo de arroz em bruto (1041-4/00)\r\n- o beneficiamento de arroz em estabelecimento não-agrícola (1061-9/01)"
+      ]
+    },
+    {
+      "id": "0111302",
+      "descricao": "CULTIVO DE MILHO",
+      "classe": {
+        "id": "01113",
+        "descricao": "CULTIVO DE CEREAIS",
+        "grupo": {
+          "id": "011",
+          "descricao": "PRODUÇÃO DE LAVOURAS TEMPORÁRIAS",
+          "divisao": {
+            "id": "01",
+            "descricao": "AGRICULTURA, PECUÁRIA E SERVIÇOS RELACIONADOS",
+            "secao": {
+              "id": "A",
+              "descricao": "AGRICULTURA, PECUÁRIA, PRODUÇÃO FLORESTAL, PESCA E AQÜICULTURA"
+            }
+          }
+        },
+        "observacoes": [
+          "Esta classe compreende - o cultivo de alpiste, arroz, aveia, centeio, cevada, milho, milheto, painço, sorgo, trigo, trigo preto, triticale e outros cereais não especificados anteriormente",
+          "Esta classe compreende ainda - o beneficiamento de cereais em estabelecimento agrícola, quando atividade complementar ao cultivo\r\n- a produção de sementes de cereais, quando atividade complementar ao cultivo",
+          "Esta classe NÃO compreende - a produção de sementes certificadas dos cereais desta classe, inclusive modificadas geneticamente (01.41-5)\r\n- os serviços de preparação de terreno, cultivo e colheita realizados sob contrato (01.61-0)\r\n- o beneficiamento de cereais em estabelecimento agrícola realizado sob contrato (01.63-6)\r\n- o processamento ou beneficiamento de cereais em estabelecimento não-agrícola (grupo 10.4) e (grupo 10.6)\r\n- a produção de biocombustível (19.32-2)"
+        ]
+      },
+      "atividades": [
+        "MILHO QUANDO ATIVIDADE COMPLEMENTAR AO CULTIVO; BENEFICIAMENTO DE",
+        "MILHO; CULTIVO DE",
+        "SEMENTE DE MILHO (QUANDO REALIZADA JUNTAMENTE AO CULTIVO); PRODUÇÃO DE"
+      ],
+      "observacoes": [
+        "Esta subclasse compreende - o cultivo de milho",
+        "Esta subclasse compreende ainda - o beneficiamento de milho em estabelecimento agrícola, quando atividade complementar ao cultivo\r\n- a produção de sementes de milho, quando atividade complementar ao cultivo",
+        "Esta subclasse NÃO compreende - o cultivo de milho forrageiro (0119-9/99)\r\n- a produção de sementes certificadas de milho, inclusive modificadas geneticamente (0141-5/01)\r\n- os serviços de preparação de terreno, cultivo e colheita realizados sob contrato (0161-0/03)\r\n- o beneficiamento de milho realizado em estabelecimento agrícola sob contrato (0163-6/00)\r\n- a moagem e a fabricação de farinha de milho (fubá) e derivados (1064-3/00)\r\n- a fabricação de óleo de milho em bruto (1065-1/02)\r\n- a fabricação de biocombustível (1932-2/00)"
+      ]
+    }
+  ]
+}
