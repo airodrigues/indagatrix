@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, truncateSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
@@ -49,4 +49,25 @@ test('mantém a amostra de mercadorias e inclui uma ficha por coleção do Grupo
   for (const rota of [...fichas, 'cbenef/rj', 'cfop/pagina/2', 'cst/icms/situacao']) arquivo(rota + '/index.html');
   expect(amostra(dist).slice(0, anterior.length)).toEqual(anterior);
   expect(amostra(dist).slice(anterior.length).sort()).toEqual(fichas.map(r => '/' + r).sort());
+});
+
+test('amostra inclui fichas de serviços, estados e regressões de paginação', () => {
+  const anterior = amostra(dist);
+  const fichas = ['lc116/1-01','nbs/101011100','nbs/capitulo/01','ctribnac/010101','iss/ro/alta-floresta-d-oeste','iss/df/brasilia',
+    'nfse/codigo-de-servico/sao-paulo/01015','cnae/0111301','cnae/divisao/01','cnae/grau-de-risco/3','cbo/010105','natureza-juridica/101-5'];
+  for (const rota of [...fichas,'iss/ro','iss/df','nbs/999999999','cbo/01','cnae/01']) arquivo(rota+'/index.html');
+  expect(amostra(dist).slice(0, anterior.length)).toEqual(anterior);
+  expect(amostra(dist).slice(anterior.length).sort()).toEqual(fichas.map(r => '/'+r).sort());
+  for (const codigo of ['200052','820007']) arquivo(`cclasstrib/${codigo}/index.html`);
+  const resultado = conferir(dist);
+  expect(resultado.medidas.map(m => m.rota)).toEqual(expect.arrayContaining(['/cclasstrib/200052','/cclasstrib/820007']));
+});
+
+test('mede os arquivos ISS e rejeita recurso acima de 25 MiB', () => {
+  arquivo('index.html', '<main>ok</main>');
+  arquivo('dados/iss/1100.json', '{}');
+  arquivo('dados/iss/2400.json', '{"a":1}');
+  expect(conferir(dist, ['/']).iss).toEqual({ arquivos: 2, bytes: 9, maxBytes: 7 });
+  truncateSync(join(dist, 'dados/iss/2400.json'), 25 * 1024 * 1024 + 1);
+  expect(conferir(dist, ['/']).erros.join('\n')).toContain('25 MiB');
 });

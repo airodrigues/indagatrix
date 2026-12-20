@@ -60,3 +60,19 @@ test('filtro de vigência, relações NCM e continuação dos anexos são naveg�
   await page.getByRole('link', { name: /próxima/i }).click();
   await expect(page.getByText('Item legal 61', { exact: true })).toBeVisible();
 });
+
+for (const [codigo, nfse, svrs] of [['200052', 71, 50], ['820007', 78, 87]] as const) {
+  test(`cClassTrib ${codigo} pagina as duas tabelas sem perder relações`, async ({ page }) => {
+    await page.goto(`/cclasstrib/${codigo}`);
+    let totalNfse = 0, totalSvrs = 0;
+    for (;;) {
+      expect(await page.locator('html *').count()).toBeLessThan(1500);
+      totalNfse += await page.locator('section.bloco').filter({ hasText: 'Correlações oficiais — Anexo VIII da NFS-e' }).locator('tbody tr').count();
+      totalSvrs += await page.locator('section.bloco').filter({ hasText: 'Relações oficiais da SVRS' }).locator('tbody tr').count();
+      const proxima = page.locator('a[rel=next]');
+      if (!await proxima.count()) break;
+      await proxima.click();
+    }
+    expect([totalNfse, totalSvrs]).toEqual([nfse, svrs]);
+  });
+}

@@ -10,7 +10,7 @@ import { consultar } from '../lib/dados.ts';
 import { fonteOu } from '../lib/ficha-ncm.ts';
 import { data } from '../lib/formato.ts';
 import { RAIZES_SERVICOS } from '@indagatrix/base';
-import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, type RotaOperacao } from '../lib/operacoes.ts';
+import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, limiteLinhasDaFicha, type RotaOperacao } from '../lib/operacoes.ts';
 interface Props { r: RotaOperacao }
 const { r } = Astro.props;
 const { raiz, grupo: g, codigo, filtro, pagina, paginas } = r;
@@ -33,6 +33,7 @@ const migalhas = [{ nome: 'Tabelas', url: '/tabelas' }, { nome: root.nome, url: 
 const termo = ficha ? { codigo: ficha.codigo, nome: ficha.descricao, conjunto: g!.nome, urlConjunto: `/${g!.rota}/` } : undefined;
 const favorito = ficha ? { codigo: `${g!.rota}/${ficha.codigo}`, titulo: ficha.titulo } : undefined;
 const versoes = ficha?.versoes.slice((pagina - 1) * TAMANHO_VERSOES, pagina * TAMANHO_VERSOES) ?? [];
+const limiteTabela = ficha ? limiteLinhasDaFicha(ficha) : TAMANHO_TABELA;
 const exibicaoFonte = (l: Record<string, string>) => { const f = fonteOu(l.fonte!); return { nome: f?.nome ?? l.fonte!, url: l.url_fonte || f?.url || '', conferido: data(f?.ultima_coleta || l.visto_em || '') }; };
 ---
 <Base titulo={tituloSeo} descricao={descricao.slice(0, 240)} {migalhas} {termo} {favorito}>
@@ -55,8 +56,8 @@ const exibicaoFonte = (l: Record<string, string>) => { const f = fonteOu(l.fonte
       <dl class="campos">{v.campos.map(([k, vals]) => <><dt>{k}</dt><dd>{vals.length ? vals.map((c, i) => <>{i > 0 && ', '}<Celula c={c} /></>) : 'Não informado'}</dd></>)}</dl>
     </section>)}
     {ficha.tabelas.map(t => {
-      const linhas = t.linhas.slice((pagina - 1) * TAMANHO_TABELA, pagina * TAMANHO_TABELA);
-      return linhas.length ? <section class="cartao bloco"><h2>{t.titulo} ({t.linhas.length.toLocaleString('pt-BR')})</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table>{t.linhas.length > TAMANHO_TABELA && <p class="mudo">Mostrando {(pagina - 1) * TAMANHO_TABELA + 1}–{(pagina - 1) * TAMANHO_TABELA + linhas.length} de {t.linhas.length}.</p>}</section> : null;
+      const linhas = t.linhas.slice((pagina - 1) * limiteTabela, pagina * limiteTabela);
+      return linhas.length ? <section class="cartao bloco"><h2>{t.titulo} ({t.linhas.length.toLocaleString('pt-BR')})</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table>{t.linhas.length > limiteTabela && <p class="mudo">Mostrando {(pagina - 1) * limiteTabela + 1}–{(pagina - 1) * limiteTabela + linhas.length} de {t.linhas.length}.</p>}</section> : null;
     })}
     <Paginacao {base} {pagina} {paginas} />
   </>}

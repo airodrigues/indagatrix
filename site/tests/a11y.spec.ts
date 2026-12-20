@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 
 for (const rota of ['/cest/0302100', '/tipi/', '/atualizacoes/', '/regime-tarifario/VI', '/busca?q=cerveja',
   '/cfop/5102', '/cst/ibs-cbs/000', '/cclasstrib/000001', '/cindop/010101', '/ccredpres/1',
-  '/reforma/anexo/i', '/imposto-seletivo/ncm/22030000', '/cbenef/rj/']) {
+  '/reforma/anexo/i', '/imposto-seletivo/ncm/22030000', '/cbenef/rj/',
+  '/cclasstrib/200052', '/cclasstrib/820007', '/lc116/1-01', '/nbs/101011100',
+  '/ctribnac/010101', '/cnae/0111301', '/cbo/010105', '/natureza-juridica/230-5']) {
   test(`WCAG 2.2 AA em ${rota}`, async ({ page }) => {
     const resposta = await page.goto(rota);
     expect(resposta?.status()).toBe(200);

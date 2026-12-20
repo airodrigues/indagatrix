@@ -1,14 +1,15 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { load } from 'cheerio';
-import { operacoes } from './verificar-cobertura.ts';
+import { operacoes, servicos } from './verificar-cobertura.ts';
 
 const LIMITES = { arquivos: 70_000, busca: 2_000, gzip: 60_000, nos: 1500 };
 const FIXAS = ['/', '/ncm/22030000', '/cest/0302100', '/tipi', '/atualizacoes'];
 const FICHA = /^\/(?:ncm\/\d{8}|cest\/\d{7}|(?:lessin|producao-nacional|regime-tarifario|duimp|correlacao-ncm|antidumping|medicamentos|nesh|dirbi|monofasico|zona-franca)\/[^/]+)$/;
+const LIMITE_ARQUIVO_BYTES = 25 * 1024 * 1024;
 
 function arquivosDo(dist: string) {
   return readdirSync(dist, { withFileTypes: true, recursive: true })
@@ -23,7 +24,7 @@ function selecionar(arquivos: string[]) {
     .map(rota => ({ rota, ordem: createHash('sha256').update('indagatrix-15:' + rota).digest('hex') }))
     .sort((a, b) => a.ordem.localeCompare(b.ordem));
   const mercadorias = fichas.filter(f => FICHA.test(f.rota)).slice(0, 20).map(f => f.rota);
-  const tributarias = operacoes.flatMap(([, pasta, padrao]) => {
+  const tributarias = [...operacoes, ...servicos].flatMap(([, pasta, padrao]) => {
     const prefixo = '/' + pasta + '/';
     const ficha = fichas.find(f => f.rota.startsWith(prefixo) && padrao.test(f.rota.slice(prefixo.length)));
     return ficha ? [ficha.rota] : [];
@@ -49,7 +50,8 @@ export function conferir(dist: string, rotas?: string[], limites = LIMITES) {
 
   const paginas = rotas ?? selecionar(arquivos);
   // Casos conhecidos de páginas muito grandes também entram na verificação.
-  for (const rota of ['/regime-tarifario/VI', '/ncm/capitulo/84', '/reforma/anexo/iv', '/cbenef/sc/situacao/vigentes/pagina/3']) {
+  for (const rota of ['/regime-tarifario/VI', '/ncm/capitulo/84', '/reforma/anexo/iv', '/cbenef/sc/situacao/vigentes/pagina/3',
+    '/cclasstrib/200052', '/cclasstrib/820007', '/iss/sp/itaoca', '/iss/mg/pouso-alto', '/iss/df/brasilia', '/nfse/ctiss/belo-horizonte/correlacoes', '/nbs/capitulo/11']) {
     if (!rotas && existsSync(join(dist, rota, 'index.html')) && !paginas.includes(rota)) paginas.push(rota);
   }
 
@@ -68,7 +70,15 @@ export function conferir(dist: string, rotas?: string[], limites = LIMITES) {
     if (nos >= limites.nos) erros.push(rota + ': nós no DOM ' + nos + ' >= ' + limites.nos);
   }
 
+  const iss = { arquivos: 0, bytes: 0, maxBytes: 0 };
   for (const arquivo of arquivos) {
+    const tamanho = statSync(join(dist, arquivo)).size;
+    if (tamanho > LIMITE_ARQUIVO_BYTES) erros.push(`${arquivo}: arquivo excede 25 MiB (${tamanho} bytes)`);
+    if (/^dados\/iss\/\d{4}\.json$/.test(arquivo)) {
+      iss.arquivos++;
+      iss.bytes += tamanho;
+      iss.maxBytes = Math.max(iss.maxBytes, tamanho);
+    }
     if (arquivo.endsWith('.css')) {
       if (temImport(readFileSync(join(dist, arquivo), 'utf8'))) erros.push(arquivo + ': @import em CSS');
     } else if (arquivo.endsWith('.html')) {
@@ -81,7 +91,7 @@ export function conferir(dist: string, rotas?: string[], limites = LIMITES) {
       }
     }
   }
-  return { codigo: erros.length ? 1 : 0, erros, medidas, arquivos: arquivos.length, busca };
+  return { codigo: erros.length ? 1 : 0, erros, medidas, arquivos: arquivos.length, busca, iss };
 }
 
 if (import.meta.main) {
@@ -98,6 +108,7 @@ if (import.meta.main) {
   } else {
     const resultado = conferir(values.dist);
     console.log('Arquivos do site:', resultado.arquivos, '· busca:', resultado.busca);
+    console.log('Partições ISS:', resultado.iss.arquivos, '· bytes:', resultado.iss.bytes, '· maior:', resultado.iss.maxBytes);
     console.table(resultado.medidas);
     for (const erro of resultado.erros) console.error(erro);
     process.exitCode = resultado.codigo;

@@ -88,7 +88,9 @@ export function gerarBaseTeste(): string {
   op('cst-icms', 'cst', [{ ...ctl('icms+tributacao+40+2024-01-01', { fonte: 'confaz-cst', vigencia_inicio: '2024-01-01' }), sistema: 'icms', tabela: 'tributacao', codigo: '40', descricao: 'Isenta', inicio: '2024-01-01' }]);
   op('cst-ibs-cbs', 'cst', [{ ...ctl('ibs-cbs+situacao+000+2025-05-01', { fonte: 'svrs-cclasstrib', vigencia_inicio: '2025-05-01' }), sistema: 'ibs-cbs', tabela: 'situacao', codigo: '000', descricao: 'Tributação integral', inicio: '2025-05-01' }]);
   op('cst_ibs_cbs', 'cst_ibs_cbs', [{ ...ctl('000+2025-05-01', { fonte: 'svrs-cclasstrib', vigencia_inicio: '2025-05-01' }), codigo: '000', inicio: '2025-05-01', inicio_fonte: '2025-05-01', ind_exige_trib: 'sim' }]);
-  op('cclasstrib', 'cclasstrib', [{ ...ctl('000001+2025-05-01', { fonte: 'svrs-cclasstrib', vigencia_inicio: '2025-05-01' }), codigo: '000001', cst: '000', inicio: '2025-05-01', descricao: 'Classificação de teste', reducao_ibs: '0', reducao_cbs: '0', ind_nfe: 'sim' }]);
+  op('cclasstrib', 'cclasstrib', [{ ...ctl('000001+2025-05-01', { fonte: 'svrs-cclasstrib', vigencia_inicio: '2025-05-01' }), codigo: '000001', cst: '000', inicio: '2025-05-01', descricao: 'Classificação de teste', reducao_ibs: '0', reducao_cbs: '0', ind_nfe: 'sim' },
+    ...['200052','820007'].map(codigo => ({ ...ctl(`${codigo}+2025-05-01`, { fonte: 'svrs-cclasstrib', vigencia_inicio: '2025-05-01' }), codigo, cst: '000', inicio: '2025-05-01', descricao: 'Classificação com duas tabelas de teste', reducao_ibs: '0', reducao_cbs: '0', ind_nfe: 'sim' })),
+  ]);
   op('cindop', 'cindop', [{ ...ctl('010101', { fonte: 'nfse-cindop' }), codigo: '010101', tipo_operacao: 'Serviço de teste', caracteristica_fornecimento: 'Fornecimento', local_fornecimento: 'Local', dispositivo_legal: 'Art. 11', ind_nfse: 'sim' }]);
   op('ccredpres', 'ccredpres', [{ ...ctl('1', { fonte: 'svrs-ccredpres' }), codigo: '1', descricao: 'Crédito de teste', apropria_dfe: 'nao' }]);
   op('ccredpres_tributo', 'ccredpres_tributo', [{ ...ctl('1+ibs', { fonte: 'svrs-ccredpres', vigencia_inicio: '2027-01-01' }), codigo: '1', tributo: 'ibs', aplicavel: 'sim', inicio_fonte: '01/01/2027' }]);
@@ -97,6 +99,7 @@ export function gerarBaseTeste(): string {
     { ...ctl('000001+1+22030000', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', codigo: '22030000', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Cerveja', permissao: 'PERMITIDO', condicao: 'Condição de teste' },
     { ...ctl('000001+1+99999999', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NCM', codigo: '99999999', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Código ausente', permissao: 'VEDADO' },
     { ...ctl('000001+1+101011100', { fonte: 'svrs-cclasstrib' }), cclasstrib: '000001', inicio_classificacao: '2025-05-01', anexo: '1', tipo_anexo: 'legal', tipo_codigo: 'NBS', codigo: '101011100', descricao_anexo: 'Anexo legal de teste', descricao_item: 'Serviço de teste', permissao: 'PERMITIDO' },
+    ...[ ['200052',50], ['820007',87] ].flatMap(([cclasstrib, n]) => Array.from({ length: Number(n) }, (_, i) => ({ ...ctl(`${cclasstrib}+90111+${i}`, { fonte: 'svrs-cclasstrib' }), cclasstrib: String(cclasstrib), inicio_classificacao: '2025-05-01', anexo: '90111', tipo_anexo: 'tecnico-lc214', tipo_codigo: 'NBS', codigo: '101011100', descricao_anexo: 'Anexo técnico de teste', descricao_item: `Relação SVRS ${i+1}`, permissao: 'PERMITIDO' }))),
   ]);
   op('is_ncm', 'is_ncm', [
     { ...ctl('22030000++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02' }), ncm: '22030000', descricao: 'Produto IS de teste', linha_anexo: 'IV-1', aliquota_ad_valorem: '0', inicio: '2027-02-02' },
@@ -123,6 +126,7 @@ export function gerarBaseTeste(): string {
   op('nfse_correlacao', 'nfse_correlacao', [
     { ...ctl('relacao1', { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '101011100', cindop: '010101', cclasstrib: '000001', descricao_item: 'Análise de sistemas', url_fonte: 'https://exemplo.gov.br/anexo-viii' },
     { ...ctl('relacao2', { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '999999999', cindop: '999999', cclasstrib: '999999' },
+    ...[ ['200052',71], ['820007',78] ].flatMap(([cclasstrib, n]) => Array.from({ length: Number(n) }, (_, i) => ({ ...ctl(`${cclasstrib}+nfse+${i}`, { fonte: 'nfse-correlacao' }), item_fonte: '01.01', lc116_codigo: '01.01', nbs: '101011100', cindop: '010101', cclasstrib: String(cclasstrib), descricao_item: `Relação NFS-e ${i+1}`, url_fonte: 'https://exemplo.gov.br/anexo-viii' }))),
   ]);
   op('cbo', 'cbo', [
     { ...ctl('0', { fonte: 'mte-cbo' }), codigo: '0', codigo_formatado: '0', nivel: 'grande-grupo', titulo: 'Forças armadas' },

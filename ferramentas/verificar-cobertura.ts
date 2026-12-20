@@ -36,13 +36,29 @@ export const operacoes: readonly (readonly [string, string, RegExp])[] = [
     return [secao, secao, new RegExp(`^${uf}\\d{6}$`, 'i')] as const;
   }),
 ];
-const rotas = [...mercadorias, ...operacoes];
+const ufs = ['ac','al','am','ap','ba','ce','df','es','go','ma','mg','ms','mt','pa','pb','pe','pi','pr','rj','rn','ro','rr','rs','sc','se','sp','to'] as const;
+export const servicos: readonly (readonly [string, string, RegExp])[] = [
+  ['lc116', 'lc116', /^(?:0?[1-9]|[1-9]\d)[.-]\d{2}$/],
+  ['nbs', 'nbs', /^1\d{8}$/],
+  ['nbs/capitulo', 'nbs/capitulo', /^\d{2}$/],
+  ['ctribnac', 'ctribnac', /^\d{5,6}$/],
+  ...ufs.map(uf => [`iss/${uf}`, `iss/${uf}`, /^[a-z0-9]+(?:-[a-z0-9]+)*$/] as const),
+  ['nfse/codigo-de-servico/sao-paulo', 'nfse/codigo-de-servico/sao-paulo', /^\d{5}$/],
+  ['cnae', 'cnae', /^\d{7}$/],
+  ['cnae/divisao', 'cnae/divisao', /^\d{2}$/],
+  ['cnae/grau-de-risco', 'cnae/grau-de-risco', /^[1-4]$/],
+  ['cbo', 'cbo', /^\d{6}$/],
+  ['natureza-juridica', 'natureza-juridica', /^\d{3}-\d$/],
+];
+const rotas = [...mercadorias, ...operacoes, ...servicos];
 const raizesOperacoes = new Set(operacoes.map(([secao]) => secao.split('/')[0]));
 const indicesOperacoes = new Set([...raizesOperacoes, ...operacoes.map(([secao]) => secao)]);
+const raizesServicos = new Set(servicos.map(([secao]) => secao.split('/')[0]));
+const indicesServicos = new Set([...raizesServicos, ...servicos.map(([secao]) => secao),
+  'nfse/codigo-de-servico', 'nfse/codigo-de-servico/rio-de-janeiro', 'nfse/ctiss', 'nfse/ctiss/belo-horizonte', 'nfse/ctiss/salvador']);
 
 const futuras = new Set([
   'reforma/tags-xml', 'reforma/erros-calculadora', 'simples-nacional',
-  'lc116', 'iss', 'nbs', 'cnae', 'natureza-juridica', 'cbo',
   'nfe', 'nfce', 'cte', 'cte-os', 'mdfe', 'bpe', 'nf3e', 'nfcom', 'nfgas', 'nfag', 'nfse',
   'nfsvia', 'nfe-abi', 'dce', 'dfe', 'gtve', 'dere', 'dctfweb', 'esocial', 'efd-reinf', 'efd-icms-ipi',
   'icms', 'icms-st', 'darf', 'gnre',
@@ -52,6 +68,8 @@ interface Exclusao { secao: string; codigo: string; motivo: string }
 
 function codigoCanonico(secao: string, codigo: string) {
   if (secao.startsWith('cbenef/') || secao.endsWith('/anexo')) return codigo.toLowerCase();
+  if (secao === 'lc116') return codigo.replace(/^0(?=\d)/, '').replace('.', '-');
+  if (secao === 'ctribnac') return codigo.padStart(6, '0');
   return secao === 'aliquota' && codigo.toLowerCase() === 'nt' ? 'NT' : codigo;
 }
 
@@ -70,9 +88,10 @@ function inventario(espelho: string) {
       total++;
       const caminho = decodeURIComponent(new URL(url!).pathname).replace(/\/+$/, '').slice(1);
       const raiz = caminho.split('/')[0]!;
-      // As fichas cIndOp do inventário estão sob /reforma/cindop.
-      const normalizado = raizesOperacoes.has(raiz) ? caminho.toLowerCase().replace(/^reforma\/cindop(?=\/|$)/, 'cindop') : caminho;
-      if (indicesOperacoes.has(normalizado)) {
+      // Os catálogos cIndOp e cTribNac do inventário têm prefixos históricos próprios.
+      const normalizado = raizesOperacoes.has(raiz) || raizesServicos.has(raiz)
+        ? caminho.toLowerCase().replace(/^reforma\/cindop(?=\/|$)/, 'cindop').replace(/^nfse\/ctribnac(?=\/|$)/, 'ctribnac') : caminho;
+      if (indicesOperacoes.has(normalizado) || indicesServicos.has(normalizado)) {
         indices.add(normalizado);
         continue;
       }
@@ -93,13 +112,36 @@ function inventario(espelho: string) {
   return { codigos, futuros, fora, indices };
 }
 
-function paginas(dist: string, secao: string, pasta: string, padrao: RegExp) {
+/** Os aliases municipais gerados pelo Astro contam somente se o redirecionamento leva à ficha existente. */
+function redirecionamentoIss(dist: string, pasta: string, codigo: string): string | null | undefined {
+  const html = readFileSync(join(dist, pasta, codigo, 'index.html'), 'utf8');
+  if (!/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) return undefined;
+  const destino = html.match(/<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=([^"']+)["']/i)?.[1];
+  const prefixo = `/${pasta}/`;
+  if (!destino?.startsWith(prefixo)) return null;
+  const slug = destino.slice(prefixo.length).replace(/\/$/, '');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug === codigo) return null;
+  const alvo = join(dist, pasta, slug, 'index.html');
+  if (!existsSync(alvo) || /<meta\b[^>]*http-equiv=["']refresh["']/i.test(readFileSync(alvo, 'utf8'))) return null;
+  return slug;
+}
+
+function paginas(dist: string, secao: string, pasta: string, padrao: RegExp, aliases: Map<string, string>) {
   const dir = join(dist, pasta);
   const encontrados = new Set<string>();
   if (!existsSync(dir)) return encontrados;
   for (const item of readdirSync(dir, { withFileTypes: true })) {
     if (!item.isDirectory() || !padrao.test(item.name)) continue;
-    if (existsSync(join(dir, item.name, 'index.html'))) encontrados.add(codigoCanonico(secao, item.name));
+    if (!existsSync(join(dir, item.name, 'index.html'))) continue;
+    if (secao.startsWith('iss/')) {
+      const destino = redirecionamentoIss(dist, pasta, item.name);
+      if (destino === null) continue;
+      if (destino !== undefined) {
+        aliases.set(item.name, destino);
+        continue;
+      }
+    }
+    encontrados.add(codigoCanonico(secao, item.name));
   }
   return encontrados;
 }
@@ -116,16 +158,19 @@ export function verificarCobertura(espelho: string, dist: string, exclusoes: Exc
 
   const { codigos, futuros, fora, indices } = inventario(espelho);
   const linhas = [
-    '# Cobertura das fichas de mercadorias e operações tributárias', '',
+    '# Cobertura das fichas de mercadorias, operações tributárias, serviços e atividades', '',
     'Ausentes incluem as exclusões justificadas. Apenas os pendentes causam falha.', '',
     '| Seção | Cobertos | Ausentes | Extras | Justificados | Pendentes |',
     '|---|---:|---:|---:|---:|---:|',
   ];
   const detalhes: string[] = [];
+  const redirecionamentos: [string, string][] = [];
   let pendentes = 0, totalCobertos = 0, totalAusentes = 0, totalExtras = 0;
   for (const [secao, pasta, padrao] of rotas) {
-    const esperados = codigos.get(secao) ?? new Set<string>();
-    const gerados = paginas(dist, secao, pasta, padrao);
+    const aliases = new Map<string, string>();
+    const gerados = paginas(dist, secao, pasta, padrao, aliases);
+    const esperados = new Set([...(codigos.get(secao) ?? [])].map(c => aliases.get(c) ?? c));
+    for (const [alias, destino] of aliases) redirecionamentos.push([`/${pasta}/${alias}`, `/${pasta}/${destino}`]);
     const ausentes = [...esperados].filter(c => !gerados.has(c)).sort();
     const extras = [...gerados].filter(c => !esperados.has(c)).sort();
     const faltantes = ausentes.filter(c => !motivos.has(secao + '/' + c));
@@ -144,15 +189,22 @@ export function verificarCobertura(espelho: string, dist: string, exclusoes: Exc
     if (extras.length) detalhes.push('### Extras', '', extras.join(', '), '');
   }
   linhas.push(`| **Total** | ${totalCobertos} | ${totalAusentes} | ${totalExtras} | ${totalAusentes - pendentes} | ${pendentes} |`, '');
-  if (indices.size) {
-    linhas.push('## Índices do Grupo 2 (fora da contagem de fichas)', '', '| Rota normalizada | Situação |', '|---|---|');
-    for (const rota of [...indices].sort()) linhas.push(`| /${rota}/ | ${existsSync(join(dist, rota, 'index.html')) ? 'gerado' : 'ausente'} |`);
+  for (const [grupo, conjunto] of [[2, indicesOperacoes], [3, indicesServicos]] as const) {
+    const lista = [...indices].filter(r => conjunto.has(r)).sort();
+    if (!lista.length) continue;
+    linhas.push(`## Índices do Grupo ${grupo} (fora da contagem de fichas)`, '', '| Rota normalizada | Situação |', '|---|---|');
+    for (const rota of lista) linhas.push(`| /${rota}/ | ${existsSync(join(dist, rota, 'index.html')) ? 'gerado' : 'ausente'} |`);
+    linhas.push('');
+  }
+  if (redirecionamentos.length) {
+    linhas.push('## Variantes municipais redirecionadas', '', '| Rota anterior | Ficha canônica |', '|---|---|');
+    for (const [alias, destino] of redirecionamentos.sort(([a],[b]) => a.localeCompare(b))) linhas.push(`| ${alias} | ${destino} |`);
     linhas.push('');
   }
   if (futuros.size || fora.size) {
     linhas.push('## Outras rotas dos sitemaps', '', '| Seção | Rotas distintas | Situação |', '|---|---:|---|');
     for (const [nome, itens] of [...futuros].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | grupo futuro |');
-    for (const [nome, itens] of [...fora].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | fora dos padrões de fichas dos Planos 1 e 2 |');
+    for (const [nome, itens] of [...fora].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | fora dos padrões de fichas dos Planos 1 a 3 |');
     linhas.push('');
   }
   return { pendentes, markdown: [...linhas, ...detalhes].join('\n') };

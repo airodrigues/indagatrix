@@ -57,7 +57,7 @@ test('mapeia rotas, preserva zeros e decimais, separa extras e grupos futuros', 
   mapa(2, ['/iss/sp/sao-paulo', '/dctfweb/mit', '/ncm/0101', '/capitulo/01/ii-0', '/lessin/teb', '/blog/artigo']);
   for (const rota of ['ncm/capitulo/01', 'tec/aliquota/10.8', 'tipi/aliquota/NT', 'tipi/aliquota/3.9',
     'cest/0302100', 'lessin/01012100', 'producao-nacional/01012100', 'dirbi/item-a', 'antidumping/item-2',
-    'ncm/22030000', 'lessin/pagina/2']) pagina(rota);
+    'ncm/22030000', 'iss/sp/sao-paulo', 'lessin/pagina/2']) pagina(rota);
   const rodada = executar();
   expect(rodada.status, rodada.stderr).toBe(0);
   const md = relatorio();
@@ -66,9 +66,37 @@ test('mapeia rotas, preserva zeros e decimais, separa extras e grupos futuros', 
   expect(md).toContain('| aliquota | 2 | 0 | 0 |');
   expect(md).toContain('| ncm | 0 | 0 | 1 |');
   expect(md).toContain('22030000');
-  expect(md).toMatch(/iss.*grupo futuro/);
+  expect(md).toContain('| iss/sp | 1 | 0 | 0 |');
   expect(md).toMatch(/dctfweb.*grupo futuro/);
   expect(md).not.toContain('artigo');
+});
+
+test('Grupo 3 normaliza identidades legais, verifica redirecionamentos ISS e separa índices e auxiliares', () => {
+  mapa(1, ['/lc116', '/lc116/1-01', '/lc116/01.01', '/lc116/1-02', '/lc116/cnae', '/nbs/101011100', '/nbs/capitulo/01', '/nbs/reforma',
+    '/nfse/ctribnac', '/nfse/ctribnac/10101', '/nfse/ctribnac/010101', '/nfse/ctribnac/010102', '/nfse/erros/e001',
+    '/iss/rn', '/iss/rn/acu', '/iss/rn/assu', '/iss/df/brasilia', '/iss/ranking', '/iss/rn/alias-quebrado',
+    '/nfse/codigo-de-servico/sao-paulo', '/nfse/codigo-de-servico/sao-paulo/01015', '/nfse/ctiss/belo-horizonte',
+    '/cnae/0111301', '/cnae/divisao/01', '/cnae/grau-de-risco', '/cnae/grau-de-risco/3', '/cnae/mei',
+    '/cbo/010105', '/natureza-juridica/101-5']);
+  for (const rota of ['lc116','lc116/1-01','lc116/1','nbs/101011100','nbs/capitulo/01','nbs/capitulo/16','nbs/999999999',
+    'ctribnac','ctribnac/010101','iss/rn','iss/rn/assu','iss/rn/acu','iss/rn/alias-quebrado','iss/df/brasilia','iss/df/pagina/2',
+    'nfse/codigo-de-servico/sao-paulo','nfse/codigo-de-servico/sao-paulo/01015','nfse/codigo-de-servico/sao-paulo/01023','nfse/ctiss/belo-horizonte',
+    'cnae/0111301','cnae/divisao/01','cnae/grau-de-risco','cnae/grau-de-risco/3','cnae/01','cbo/010105','cbo/01','natureza-juridica/101-5']) pagina(rota);
+  writeFileSync(join(raiz,'dist/iss/rn/acu/index.html'), '<meta http-equiv="refresh" content="0;url=/iss/rn/assu"><link rel="canonical" href="https://exemplo.test/iss/rn/assu">','utf8');
+  writeFileSync(join(raiz,'dist/iss/rn/alias-quebrado/index.html'), '<meta http-equiv="refresh" content="0;url=/iss/rn/inexistente"><link rel="canonical" href="https://exemplo.test/iss/rn/inexistente">','utf8');
+  expect(executar().status).toBe(1);
+  const md = relatorio();
+  for (const linha of ['lc116 | 1 | 1 | 0','nbs | 1 | 0 | 0','nbs/capitulo | 1 | 0 | 1','ctribnac | 1 | 1 | 0',
+    'iss/rn | 1 | 1 | 0','iss/df | 1 | 0 | 0','nfse/codigo-de-servico/sao-paulo | 1 | 0 | 1',
+    'cnae | 1 | 0 | 0','cnae/divisao | 1 | 0 | 0','cnae/grau-de-risco | 1 | 0 | 0','cbo | 1 | 0 | 0','natureza-juridica | 1 | 0 | 0']) expect(md).toContain('| '+linha+' |');
+  expect(md).toContain('| **Total** | 12 | 3 | 2 | 0 | 3 |');
+  expect(md).toContain('Índices do Grupo 3');
+  expect(md).toContain('| /ctribnac/ | gerado |');
+  expect(md).toContain('| /nfse/ctiss/belo-horizonte/ | gerado |');
+  expect(md).toContain('| /iss/rn/acu | /iss/rn/assu |');
+  expect(md).toContain('- alias-quebrado');
+  expect(md).toMatch(/lc116.*fora dos padrões/);
+  expect(md).toMatch(/nfse.*grupo futuro/);
 });
 
 test('normaliza fichas do Grupo 2 sem misturar índices, sistemas, UFs e rotas editoriais', () => {

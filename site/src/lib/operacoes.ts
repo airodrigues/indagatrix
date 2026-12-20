@@ -271,7 +271,16 @@ export function fichaOperacao(g: GrupoOperacao, codigo: string, linhas = consult
     versoes: tabular ? [] : ls.map(l => versao(g, l)), tabelas, fontes };
 }
 
-export const paginasFicha = (f: FichaOperacao) => Math.max(1, Math.ceil(f.versoes.length / TAMANHO_VERSOES), ...f.tabelas.map(t => Math.ceil(t.linhas.length / TAMANHO_TABELA)));
+/** Divide a paginação de tabelas que aparecem juntas, preservando o limite individual das fichas simples. */
+export function limiteLinhasDaFicha(f: FichaOperacao): number {
+  let limite = TAMANHO_TABELA;
+  while (limite > 1 && f.tabelas.reduce((n, t) => n + Math.min(limite, t.linhas.length), 0) > 80) limite--;
+  return limite;
+}
+export function paginasFicha(f: FichaOperacao): number {
+  const limite = limiteLinhasDaFicha(f);
+  return Math.max(1, Math.ceil(f.versoes.length / TAMANHO_VERSOES), ...f.tabelas.map(t => Math.ceil(t.linhas.length / limite)));
+}
 export interface RotaOperacao { raiz: string; grupo?: GrupoOperacao; codigo?: string; filtro?: FiltroSituacao; pagina: number; paginas: number; caminho: string }
 
 /** Mesma enumeração para o Astro e o sitemap, inclusive as páginas de continuação. */

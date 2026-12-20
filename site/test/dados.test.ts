@@ -7,11 +7,27 @@ import { buscar } from '../src/lib/busca-cliente.ts';
 import { secao } from '../src/lib/secoes.ts';
 import { abrirBase, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
 import { catalogo } from '../src/lib/catalogo.ts';
-import { fichaOperacao, gruposDaRaiz, rotasOperacao } from '../src/lib/operacoes.ts';
+import { fichaOperacao, gruposDaRaiz, rotasOperacao, paginasFicha, limiteLinhasDaFicha } from '../src/lib/operacoes.ts';
 import { caminhosDaSecao } from '../src/lib/sitemap.ts';
 import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('fichas com duas tabelas grandes dividem o orçamento entre as relações', () => {
+  const grupo = gruposDaRaiz('cclasstrib')[0]!;
+  for (const codigo of ['200052', '820007']) {
+    const ficha = fichaOperacao(grupo, codigo);
+    const limite = limiteLinhasDaFicha(ficha);
+    expect(ficha.tabelas).toHaveLength(2);
+    expect(ficha.tabelas.reduce((s, tabela) => s + Math.min(limite, tabela.linhas.length), 0)).toBeLessThanOrEqual(80);
+    expect(paginasFicha(ficha)).toBe(Math.max(...ficha.tabelas.map(t => Math.ceil(t.linhas.length / limite))));
+    for (const tabela of ficha.tabelas) {
+      const linhas = Array.from({ length: paginasFicha(ficha) }, (_, i) => tabela.linhas.slice(i * limite, (i + 1) * limite)).flat();
+      expect(linhas).toEqual(tabela.linhas);
+    }
+  }
+  expect(limiteLinhasDaFicha(fichaOperacao(grupo, '000001'))).toBe(60);
+});
 
 test('ISS preserva vigências concorrentes, alíquota vazia, histórico e precedência nacional', () => {
   const ro = fichaIss('1100015');

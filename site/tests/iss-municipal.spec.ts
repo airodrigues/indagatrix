@@ -73,3 +73,17 @@ test('ISS por município e CTISS passam no axe sobre a fixture', async ({ page }
     expect(resultado.violations.map(v => ({ id: v.id, alvos: v.nodes.map(n => n.target) }))).toEqual([]);
   }
 });
+
+test('filtros do ISS cabem na tela estreita e a tabela tem rolagem própria', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/iss/ro/alta-floresta-d-oeste');
+  const filtro = page.getByLabel('Situação da redação');
+  await expect(filtro).toBeEnabled();
+  for (const largura of [390, 320]) {
+    await page.setViewportSize({ width: largura, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(largura);
+    expect(await page.locator('.rolagem').evaluate(e => e.scrollWidth > e.clientWidth)).toBe(true);
+  }
+  await filtro.selectOption('reserva-suplantada');
+  await expect(page.locator('[data-iss] tbody tr')).toHaveCount(1);
+});
