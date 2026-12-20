@@ -452,10 +452,36 @@ export const nfseAdesao = definir({
     ativo_ultimo_periodo: indicadorAdesao, publicacao_convenio: dataOpcionalAdesao, inicio_vigencia_convenio: dataOpcionalAdesao, data_fonte: dataOpcionalAdesao },
 });
 
+export const ufsIss = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'] as const;
+const ufIss = z.enum(ufsIss);
+const codigoServicoIss = z.string().regex(/^\d{2}\.\d{2}\.\d{2}\.\d{3}$/);
+const timestampIss = z.iso.datetime({ local: true });
+const arquivoIss = (uf: string) => `issqn-${ufIss.parse(uf).toLowerCase()}.csv`;
+export const issqn = {
+  ...definir({
+    nome: 'issqn', campos: ['codigo_ibge','uf','nome_municipio','codigo_servico','incidencia','ctribnac','aliquota','aliquota_fonte','dt_ini','dt_fim','situacao_fonte'] as const,
+    chave: r => `${r.codigo_ibge}+${r.codigo_servico}+${r.incidencia}+${r.dt_ini}`,
+    formas: { codigo_ibge: codigoIbge, uf: ufIss, nome_municipio: z.string().min(1), codigo_servico: codigoServicoIss, incidencia: codigoServicoIss,
+      ctribnac: digitos(6,6), aliquota, aliquota_fonte: z.string().regex(/^(?:\d+(?:,\d+)?)?$/), dt_ini: timestampIss, dt_fim: z.union([timestampIss,z.literal('')]), situacao_fonte: z.enum(['normal','intervalo-invertido']) },
+  }),
+  arquivo: (r: { uf: string }) => arquivoIss(r.uf),
+  arquivos: ufsIss.map(arquivoIss),
+  preservarVigenciaDeclarada: true,
+};
+
+export const issqnManual = {
+  ...definir({
+    nome: 'issqn_manual', campos: ['codigo_ibge','uf','codigo_servico','incidencia','ctribnac','aliquota','descricao','inicio','referencia_fonte'] as const,
+    chave: r => `${r.codigo_ibge}+${encodeURIComponent(r.codigo_servico)}+${encodeURIComponent(r.incidencia)}+${r.inicio}`,
+    formas: { codigo_ibge: codigoIbge, uf: ufIss, codigo_servico: z.string().min(1), ctribnac: seisOpcional, aliquota: z.string().regex(/^\d+(?:\.\d+)?$/), descricao: z.string().min(1), inicio: z.iso.date(), referencia_fonte: z.string().min(1) },
+  }),
+  preservarVigenciaDeclarada: true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
-  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao,
+  isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual,
 ];

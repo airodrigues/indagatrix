@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import { CAMPOS_CONTROLE, escreverCsv, gravarFontes, type DefinicaoTabela } from '@indagatrix/nucleo';
-import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao } from '@indagatrix/tabelas';
+import { cst, cclasstrib, lc214Relacao, nbs, nfseCorrelacao, lc116, ctribnac, cindop, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual } from '@indagatrix/tabelas';
 import { gerarBase } from '../src/gerar.ts';
 
 type Ncm = { codigo: string; descricao: string };
@@ -21,6 +21,20 @@ const tipi: DefinicaoTabela<Tipi> = {
 
 const ctl = (chave: string, extra: Record<string, string> = {}) => ({
   chave, vigencia_inicio: '', vigencia_fim: '', ato: '', visto_em: '2026-12-01', visto_ate: '', fonte: 'f', ...extra,
+});
+
+test('ISS conserva conflitos e intervalos inválidos, com precedência nacional sobre reserva manual', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'indagatrix-iss-base-'));
+  const nacional = (chave:string, aliquota:string, extra:Record<string,string> = {}) => ({ ...ctl(chave,{ vigencia_inicio:'2026-01-01', ...extra }), codigo_ibge:'3100104', uf:'MG', nome_municipio:'Abadia', codigo_servico:'01.01.01.000', incidencia:'01.01.01.000', ctribnac:'010101', aliquota, situacao_fonte:extra.situacao_fonte ?? 'normal' });
+  escreverCsv(join(raiz,'issqn-mg.csv'), [...CAMPOS_CONTROLE,...issqn.campos], [nacional('a','5'), nacional('b','2'), nacional('c',''), nacional('d','9',{visto_ate:'2026-12-18'}), nacional('e','8',{vigencia_inicio:'2027-01-01',vigencia_fim:'2026-01-01',situacao_fonte:'intervalo-invertido'}), nacional('f','3',{vigencia_inicio:'2027-01-01'})]);
+  escreverCsv(join(raiz,'issqn_manual.csv'), [...CAMPOS_CONTROLE,...issqnManual.campos], ['3100104','5300108'].map(codigo_ibge=>({...ctl(codigo_ibge), codigo_ibge, uf:codigo_ibge.startsWith('31')?'MG':'DF', codigo_servico:'1.01', aliquota:'4'})));
+  gerarBase({dadosDir:raiz,saida:join(raiz,'base.sqlite'),hoje:'2026-12-19',tabelas:[issqn,issqnManual]});
+  const db = new DatabaseSync(join(raiz,'base.sqlite'));
+  expect(db.prepare('SELECT aliquota FROM issqn_vigente ORDER BY aliquota').all().map(r=>r.aliquota)).toEqual(['','2','5']);
+  expect(db.prepare('SELECT aliquota FROM issqn_futuro').get()?.aliquota).toBe('3');
+  expect(db.prepare('SELECT redacoes, aliquotas_distintas, sem_aliquota FROM issqn_conflitos_vigentes').get()).toMatchObject({redacoes:3,aliquotas_distintas:2,sem_aliquota:1});
+  expect(db.prepare('SELECT codigo_ibge FROM issqn_manual_vigente').all().map(r=>r.codigo_ibge)).toEqual(['5300108']);
+  db.close();
 });
 
 test('relaciona somente NCMs vigentes existentes e classificações da mesma redação, inclusive prefixos', () => {

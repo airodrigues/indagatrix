@@ -22,6 +22,7 @@ export interface Rejeicao {
 export interface ContextoBaixar {
   fetch: typeof fetch;
   hoje: Data;
+  guardarBrutoAuxiliar?: (id: string, hash: string, bruto: Bruto) => void;
 }
 
 export interface ContextoExtrair {
@@ -42,6 +43,9 @@ export interface Importador {
   formato: string;
   ondeRoda: 'qualquer' | 'nuvem' | 'local';
   tabelas: DefinicaoTabela<any>[];
+  /** Registro diário separado para partições de grande volume. */
+  atualizacaoSeparada?: string;
+  fixtureOpcional?: boolean;
   baixar(ctx: ContextoBaixar): Promise<Bruto>;
   extrair(b: Bruto, ctx: ContextoExtrair): Promise<ResultadoExtracao>;
 }

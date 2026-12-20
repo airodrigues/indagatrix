@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:f
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { efetivo, lerCsv, lerFontes, type Controle, type Data, type DefinicaoTabela, type Diff } from '@indagatrix/nucleo';
-import { colunasVersionadas, ddlVersionada, DDL_GERAL, id } from './esquema.ts';
+import { colunasVersionadas, ddlVersionada, DDL_GERAL, id, lit } from './esquema.ts';
 
 export interface OpcoesBase {
   dadosDir: string;
@@ -34,11 +34,13 @@ export function gerarBase(o: OpcoesBase): void {
       vistas.add(def.nome);
       for (const sql of ddlVersionada(def, o.hoje)) db.exec(sql);
       const arquivos = def.arquivos ?? [def.arquivo({})];
-      const linhas = arquivos.flatMap((arquivo) => lerCsv(join(o.dadosDir, arquivo))).map((r) => {
-        const e = efetivo(r as Controle);
-        return { ...r, efetivo_inicio: e.inicio, efetivo_fim: e.fim };
-      });
-      inserir(db, def.nome, colunasVersionadas(def), linhas);
+      for (const arquivo of arquivos) {
+        const linhas = lerCsv(join(o.dadosDir, arquivo)).map((r) => {
+          const e = efetivo(r as Controle);
+          return { ...r, efetivo_inicio: e.inicio, efetivo_fim: e.fim };
+        });
+        inserir(db, def.nome, colunasVersionadas(def), linhas);
+      }
     }
     if (['lc214_relacao', 'cclasstrib', 'ncm'].every((t) => vistas.has(t))) {
       db.exec('CREATE INDEX lc214_relacao_codigo ON lc214_relacao (tipo_codigo, codigo); CREATE INDEX lc214_relacao_classificacao ON lc214_relacao (cclasstrib);');
@@ -104,6 +106,26 @@ export function gerarBase(o: OpcoesBase): void {
         LEFT JOIN nfse_adesao_vigente a ON a.codigo_ibge = m.codigo_ibge`);
     }
     if (vistas.has('is_ncm')) db.exec('CREATE INDEX is_ncm_codigo ON is_ncm (ncm)');
+    if (vistas.has('issqn')) {
+      const dia = lit(o.hoje);
+      db.exec(`CREATE INDEX issqn_municipio_servico ON issqn (codigo_ibge, codigo_servico, incidencia);
+        DROP VIEW issqn_vigente; DROP VIEW issqn_futuro;
+        CREATE VIEW issqn_vigente AS SELECT * FROM issqn WHERE visto_ate = '' AND situacao_fonte = 'normal' AND efetivo_inicio <= ${dia} AND (efetivo_fim = '' OR efetivo_fim >= ${dia});
+        CREATE VIEW issqn_futuro AS SELECT * FROM issqn WHERE visto_ate = '' AND situacao_fonte = 'normal' AND efetivo_inicio > ${dia} AND (efetivo_fim = '' OR efetivo_fim >= efetivo_inicio);
+        CREATE VIEW issqn_conflitos_vigentes AS SELECT codigo_ibge, codigo_servico, incidencia, count(*) AS redacoes,
+          count(DISTINCT nullif(aliquota,'')) AS aliquotas_distintas, sum(aliquota = '') AS sem_aliquota
+          FROM issqn_vigente GROUP BY codigo_ibge, codigo_servico, incidencia HAVING count(*) > 1;`);
+    }
+    if (vistas.has('issqn') && vistas.has('issqn_manual')) {
+      db.exec(`CREATE INDEX issqn_manual_municipio ON issqn_manual (codigo_ibge);
+        CREATE VIEW issqn_manual_disponivel AS SELECT m.* FROM issqn_manual m WHERE m.visto_ate = '' AND NOT EXISTS (SELECT 1 FROM issqn n WHERE n.codigo_ibge = m.codigo_ibge AND n.visto_ate = '');
+        DROP VIEW issqn_manual_vigente; DROP VIEW issqn_manual_futuro;
+        CREATE VIEW issqn_manual_vigente AS SELECT * FROM issqn_manual_disponivel WHERE efetivo_inicio <= ${lit(o.hoje)} AND (efetivo_fim = '' OR efetivo_fim >= ${lit(o.hoje)});
+        CREATE VIEW issqn_manual_futuro AS SELECT * FROM issqn_manual_disponivel WHERE efetivo_inicio > ${lit(o.hoje)} AND (efetivo_fim = '' OR efetivo_fim >= efetivo_inicio);`);
+    }
+    if (vistas.has('issqn') && vistas.has('municipio')) {
+      db.exec(`CREATE VIEW municipio_iss_cobertura AS SELECT m.*, CASE WHEN EXISTS (SELECT 1 FROM issqn n WHERE n.codigo_ibge = m.codigo_ibge AND n.visto_ate = '') THEN 'sim' ELSE 'nao' END AS fonte_nacional FROM municipio_vigente m;`);
+    }
 
     const dirAt = join(o.dadosDir, '_atualizacoes');
     if (existsSync(dirAt)) {

@@ -19,6 +19,8 @@ Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributa�
 
 ## Decisões tomadas na execução
 
+- 2026-12-20 · ISSQN: uma coleta do ZIP por rodada, validação integral CSV × TXT e fonte independente por UF. A atualização diária de cada partição fica em `_atualizacoes/<data>-issqn-<uf>.json`, sem aumentar o evento comum além do limite por arquivo. A base lê as partições separadamente e a regra de retificação preserva as datas declaradas pelo histórico próprio da fonte.
+
 Formato: data · decisão · justificativa.
 
 - 2026-12-19 · TypeScript roda direto pelo *type stripping* nativo do Node 26, sem etapa de build. Cada pacote exporta `src/index.ts`; imports relativos levam a extensão `.ts`; `erasableSyntaxOnly` proíbe `enum` e parâmetros-propriedade · Menos ferramenta e nada para compilar; conferido com import entre pacotes pelo link do pnpm no Windows.

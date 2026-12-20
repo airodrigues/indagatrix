@@ -97,7 +97,7 @@ export function aplicarColeta<T extends Record<string, string>>(
       );
       if (mudaram.length === 0) continue;
       aberta.visto_ate = hoje;
-      if (novo.vigencia_inicio && !aberta.vigencia_fim) aberta.vigencia_fim = diaAnterior(novo.vigencia_inicio);
+      if (!def.preservarVigenciaDeclarada && novo.vigencia_inicio && !aberta.vigencia_fim) aberta.vigencia_fim = diaAnterior(novo.vigencia_inicio);
       registros.push(novo);
       diff.alterados.push({ chave, campos: mudaram });
     } else {

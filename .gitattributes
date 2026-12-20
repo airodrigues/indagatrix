@@ -1,6 +1,7 @@
 * text=auto eol=lf
 # Brutos oficiais usados como fixture: bytes intactos (CRLF, BOM, Latin-1 fazem parte do teste)
 pacotes/importadores/test/fixtures/** -text
+pacotes/importadores/test/fixtures/nfse-iss-*/bruto.csv whitespace=cr-at-eol
 *.xlsx binary
 *.xls binary
 *.pdf binary

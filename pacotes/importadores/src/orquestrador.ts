@@ -70,6 +70,16 @@ function somarDiffs(diffs: Diff[]): Diff[] {
   return [...tabelas.values()];
 }
 
+function gravarAtualizacao(dadosDir: string, hoje: Data, diffs: Diff[], fontes: string[], sufixo = ''): void {
+  const caminho = join(dadosDir, '_atualizacoes', `${hoje}${sufixo ? `-${sufixo}` : ''}.json`);
+  const existente = existsSync(caminho)
+    ? (JSON.parse(readFileSync(caminho, { encoding: 'utf8' })) as { diffs: Diff[]; fontes: string[] })
+    : { diffs: [], fontes: [] };
+  const atualizacao = { data: hoje, diffs: somarDiffs([...existente.diffs, ...diffs]), fontes: [...new Set([...existente.fontes, ...fontes])].sort() };
+  mkdirSync(dirname(caminho), { recursive: true });
+  writeFileSync(caminho, jsonEstavel(atualizacao), { encoding: 'utf8' });
+}
+
 function rodaAqui(imp: Importador, local: boolean): boolean {
   return imp.ondeRoda === 'qualquer' || (imp.ondeRoda === 'local') === local;
 }
@@ -107,6 +117,8 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
   const fontes = lerFontes(o.dadosDir);
   const resultado: ResultadoRodada = { data: o.hoje, fontes: {}, diffs: [], rejeitados: {}, mudou: false, problemasNovos: [] };
   const alteradas: string[] = [];
+  const diffsComuns: Diff[] = [];
+  const contextoBaixar = { fetch: o.fetch, hoje: o.hoje, guardarBrutoAuxiliar: (id: string, hash: string, bruto: Parameters<typeof gravarBruto>[3]) => { gravarBruto(o.brutosDir, id, hash, bruto); } };
 
   for (const imp of importadores) {
     if (o.somente && !o.somente.includes(imp.id)) continue;
@@ -136,7 +148,7 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
 
     let bruto;
     try {
-      bruto = await imp.baixar({ fetch: o.fetch, hoje: o.hoje });
+      bruto = await imp.baixar(contextoBaixar);
     } catch (e) {
       fechar(e instanceof ErroSemFonte ? 'sem-fonte' : 'falhou', mensagemDe(e));
       continue;
@@ -187,11 +199,14 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     // Só grava depois que todas as tabelas da fonte passaram.
     let mudouFonte = false;
     let registros = 0;
+    const diffsFonte: Diff[] = [];
     for (const p of planos) {
       registros += p.registros.filter((r) => r.visto_ate === '').length;
       if (vazio(p.diff)) continue;
       mudouFonte = true;
-      resultado.diffs.push(p.diff);
+      const diff = imp.atualizacaoSeparada ? { ...p.diff, tabela: imp.atualizacaoSeparada } : p.diff;
+      resultado.diffs.push(diff);
+      diffsFonte.push(diff);
       const colunas = [...CAMPOS_CONTROLE, ...p.def.campos];
       const porArquivo = new Map<string, Registro<any>[]>(p.arquivos.map((a) => [a, []]));
       for (const r of p.registros) {
@@ -206,27 +221,17 @@ export async function rodar(importadores: Importador[], o: OpcoesRodada): Promis
     estado.registros = registros;
     if (mudouFonte) {
       estado.ultima_mudanca = o.hoje;
-      alteradas.push(imp.id);
+      if (imp.atualizacaoSeparada) gravarAtualizacao(o.dadosDir, o.hoje, diffsFonte, [imp.id], imp.atualizacaoSeparada);
+      else { alteradas.push(imp.id); diffsComuns.push(...diffsFonte); }
     }
     fechar(mudouFonte ? 'ok' : 'sem-mudanca');
+    if (imp.atualizacaoSeparada) gravarFontes(o.dadosDir, fontes);
   }
 
   gravarFontes(o.dadosDir, fontes);
   resultado.mudou = resultado.diffs.length > 0;
 
-  if (resultado.mudou) {
-    const caminho = join(o.dadosDir, '_atualizacoes', `${o.hoje}.json`);
-    const existente = existsSync(caminho)
-      ? (JSON.parse(readFileSync(caminho, { encoding: 'utf8' })) as { diffs: Diff[]; fontes: string[] })
-      : { diffs: [], fontes: [] };
-    const atualizacao = {
-      data: o.hoje,
-      diffs: somarDiffs([...existente.diffs, ...resultado.diffs]),
-      fontes: [...new Set([...existente.fontes, ...alteradas])].sort(),
-    };
-    mkdirSync(dirname(caminho), { recursive: true });
-    writeFileSync(caminho, jsonEstavel(atualizacao), { encoding: 'utf8' });
-  }
+  if (diffsComuns.length) gravarAtualizacao(o.dadosDir, o.hoje, diffsComuns, alteradas);
   if (resultado.mudou || resultado.problemasNovos.length || alteradas.length) {
     mkdirSync(saidaDir, { recursive: true });
     writeFileSync(join(saidaDir, 'resumo.md'), resumoMarkdown(resultado), { encoding: 'utf8' });

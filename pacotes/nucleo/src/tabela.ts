@@ -15,6 +15,8 @@ export interface DefinicaoTabela<T extends Record<string, string>> {
   chave: (r: T) => string;
   /** Padrão 0.05. */
   limiteEncolhimento?: number;
+  /** Fontes com histórico próprio conservam as datas declaradas mesmo quando uma observação é substituída. */
+  preservarVigenciaDeclarada?: boolean;
 }
 
 export const LIMITE_ENCOLHIMENTO_PADRAO = 0.05;

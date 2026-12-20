@@ -29,7 +29,7 @@ function offline(imp: Importador): Importador {
     baixar: async () => {
       const dir = join(fixtures, imp.id);
       const nome = existsSync(dir) ? readdirSync(dir).sort().find((n) => n.startsWith('bruto')) : undefined;
-      if (!nome && imp.id.startsWith('manual-')) throw new ErroSemFonte('planilha manual sem fixture offline');
+      if (!nome && (imp.id.startsWith('manual-') || imp.fixtureOpcional)) throw new ErroSemFonte('fonte sem fixture offline');
       if (!nome) throw new Error(`sem fixture bruto* em ${dir}`);
       return { bytes: new Uint8Array(readFileSync(join(dir, nome))), url: `fixture:${imp.id}/${nome}`, extensao: extname(nome).slice(1) || 'bin' };
     },
@@ -48,7 +48,7 @@ const { values } = parseArgs({
 
 carregarCertificados();
 const dadosDir = resolve(values.dados ?? join(raiz, 'dados'));
-const somente = values.fonte?.split(',').map((s) => s.trim()).filter(Boolean);
+const somente = values.fonte?.split(',').map((s) => s.trim()).filter(Boolean).flatMap(s => s === 'nfse-iss' ? importadores.filter(i => i.id.startsWith('nfse-iss-')).map(i => i.id) : [s]);
 if (somente) {
   const desconhecidas = somente.filter((id) => !importadores.some((i) => i.id === id));
   if (desconhecidas.length) {
