@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 6 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`2465cbc` em ambas as branches antes da Tarefa 7). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 7 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`ce44a7a` em ambas as branches antes da Tarefa 8). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -15,7 +15,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 5 | ICMS interno Nordeste | testado (modal validada, cobertura específica parcial) | Codex, 21/12/2026 |
 | 6 | ICMS interno Sudeste e Sul | testado (modal validada, cobertura específica parcial) | Codex, 21/12/2026 |
 | 7 | FCP e benefícios estaduais | testado (cobertura legal parcial) | Codex, 21/12/2026 |
-| 8 | ICMS-ST: Convênio, segmentos e protocolos | pendente | — |
+| 8 | ICMS-ST: Convênio, segmentos e protocolos | testado (cobertura normativa parcial) | Codex, 21/12/2026 |
 | 9 | ICMS-ST/MVA por UF | pendente | — |
 | 10 | Modelos manuais e conferência ST/MVA | pendente | — |
 | 11 | GNRE | pendente | — |
@@ -30,13 +30,14 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 8 — ICMS-ST: Convênio 142/2018, segmentos, Portal Nacional da ST e protocolos/convênios. Preservar delimitação por NCM, CEST e descrição, condições, UFs e vigências. As lacunas legais da Tarefa 7 estão registradas na [ficha FCP e benefícios](fontes/fcp-beneficios-estaduais.md) para complementação. Desenvolvimento e testes locais.
+Tarefa 9 — ICMS-ST/MVA por UF. Conferir legislação das 27 UFs, arquivos e referências do PNST e MVA, modalidades publicadas, vigência, exceções e condições. A [ficha ICMS-ST](fontes/confaz-icms-st.md) contém o catálogo nacional e pendências dos atos históricos. As lacunas legais da Tarefa 7 estão registradas na [ficha FCP e benefícios](fontes/fcp-beneficios-estaduais.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
 - Cobertura atual de 1.125 ausências (453 Plano 1, 662 Plano 2, 10 Plano 4), após recuperar 43 destinos TIPI da base inicial de 1.168. Nenhuma exclusão aprovada. A Tarefa 15 revê fontes e pendências dos quatro planos; Tarefa 18 amplia a verificação.
 - DIRBI vazia. TIPI até novembro de 2026 importada; edição 2027 ainda não disponibilizada pela RFB e alíquota de inventário `3.256` sem comprovação oficial. RJ cBenef e demais pendências antes registradas nos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md), [3](SPRINT_PLANO_3.md) e [4](SPRINT_PLANO_4.md).
 - ICMS interestadual nacional e parâmetros DIFAL importados. Todas as 27 alíquotas modais conferidas, hipóteses específicas e históricas parciais e pendências documentadas por UF. FCP e benefícios estaduais têm 860 observações das 27 UFs, 89 hipóteses FCP legalmente revisadas em 20 UFs e 34 benefícios; faltam hipóteses normalizadas em AC, AP, MA, PA, PI, RR, SC e complementos nas demais, incluindo a tabela cBenef RJ. Ver [ficha FCP](fontes/fcp-beneficios-estaduais.md). Referências judiciais do DIFAL e do transporte aéreo conferidas manualmente na fonte oficial do STF (coletor local recebeu HTTP 403), devendo ser atualizadas quando houver novas decisões. Transição da Reforma Tributária e catálogos/vínculos ficam nas Tarefas 14, 16 e 17.
+- ICMS-ST: 25 segmentos, 1.043 CESTs principais concordantes com o catálogo existente, 2.269 referências de protocolos/convênios e 150 textos documentais de 2026. O PNST lista planilhas de 13 UFs, sem envio em 14. A leitura dos arquivos estaduais, MVA e vínculos de incidência dependem das Tarefas 9–10. Históricos e condições multi-UF permanecem para conferência. Ver [ficha](fontes/confaz-icms-st.md).
 - A auditoria da Órbita identifica ausência da camada estadual, alíquotas nominais de IBS/CBS, IS exibido apenas por contagem, vínculos e contexto do código central. Tarefas 2 a 17 incorporam os dados e funcionalidades. A apresentação visual será refinada depois por outro agente.
 - Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Build real atual com 89.327 arquivos (margem de 5.673), busca 2.000. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
 
@@ -111,3 +112,12 @@ Tarefa 8 — ICMS-ST: Convênio 142/2018, segmentos, Portal Nacional da ST e pro
 - `pnpm base --saida saida/tarefa7-plano5/indagatrix-final.sqlite` → exit 0. Conferência SQLite: todas as contagens por UF correspondem ao quadro, zero vínculos ICMS inexistentes, zero percentuais inválidos, 537 registros de ICMS interno, 27 referências, 2.856 registros de cBenef preservados. Relatório local em `saida/tarefa7-plano5/conferencia.json`.
 - `pnpm test` → 67 arquivos, 278 testes passaram. `pnpm verificar`, `pnpm --filter @indagatrix/site exec tsc --noEmit` e `git diff --check` → exit 0. Layout preservado; build de fichas estaduais na Tarefa 17.
 - Revisão normativa parcial, sete UFs sem hipóteses FCP normalizadas (AC, AP, MA, PA, PI, RR, SC), complementação específica e histórica nas demais. cBenef RJ de dezembro/2026 retorna HTML de bloqueio; MG10000009 comprovado no ato específico, sem CST expresso. Fontes, dados, busca de fontes, erros, ficha cBenef, plano, índice e sprint atualizados. Próximo passo: Tarefa 8.
+
+### 21/12/2026 — Codex — Tarefa 8
+
+- Tarefa 7 integrada por fast-forward à main e enviada atomicamente ao GitHub nas duas branches (ce44a7a), referências remotas conferidas e Actions desativado.
+- TDD: teste inicial falhou por módulo ausente. Implementados segmento oficial, ocorrência documental de mercadoria e cláusulas/notas, disponibilidade por UF, catálogo de publicações, sumários e textos de atos. Convênio 142/2018 e PNST/MVA reconhecidos; 60 sumários de protocolos (1967–2026) e 61 de convênios (1966–2026) percorridos. Quatro endereços errados do sumário de 2026 corrigidos com verificação de título, preservando a referência original; um ato (38/2026) com ementa divergente identificado. Marcação de revogação do Protocolo 30/2026 preservada.
+- `pnpm importar --fonte confaz-st-convenio142,confaz-st-portal,confaz-st-indice-protocolo,confaz-st-indice-convenio,confaz-st-atos-protocolo-2026,confaz-st-atos-convenio-2026 --forcar --local --dados saida/tarefa8-plano5/validado/dados` → seis fontes OK após correções. Reprodução final a partir dos seis pacotes brutos locais conferidos por hash em `saida/tarefa8-plano5/final/dados` → seis fontes OK, repetição forçada → seis sem mudança. Copiada a versão final validada para dados/, sem versões intermediárias de ensaio.
+- `pnpm base --saida saida/tarefa8-plano5/indagatrix-final.sqlite` → exit 0. SQLite: 25 segmentos, 1.593 ocorrências, 739 dispositivos, 27 referências UF, 172 referências de publicação (147 planilhas), 2.269 ementas e 150 textos de atos de 2026. Dos 1.043 CESTs principais, zero ausentes, extras, duplicados ou segmentos incompatíveis; 89 FCP e 34 benefícios preservados. Relatório local `saida/tarefa8-plano5/conferencia.json`.
+- `pnpm test` → 68 arquivos, 284 testes passaram. `pnpm verificar`, `pnpm --filter @indagatrix/site exec tsc --noEmit` e `git diff --check` → exit 0. Layout Órbita preservado, build de fichas estaduais previsto na Tarefa 17.
+- Cobertura normativa parcial: textos históricos anteriores a 2026 ainda exigem conferência dos atos originais, alterações e revogações; escopos complexos por origem/destino conservados em texto; 14 UFs sem planilhas no PNST, MVA/escopo estadual aguardam Tarefa 9. Fontes, dados, busca de fontes, erros, índice, ficha ICMS-ST, plano e sprint atualizados. Próximo passo: Tarefa 9.

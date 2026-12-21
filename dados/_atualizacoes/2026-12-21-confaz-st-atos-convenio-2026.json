@@ -1,0 +1,28 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "convenio-2026-107",
+        "convenio-2026-108",
+        "convenio-2026-129",
+        "convenio-2026-139",
+        "convenio-2026-164",
+        "convenio-2026-166",
+        "convenio-2026-24",
+        "convenio-2026-45",
+        "convenio-2026-51",
+        "convenio-2026-52",
+        "convenio-2026-89",
+        "convenio-2026-90"
+      ],
+      "reabertos": [],
+      "tabela": "confaz-st-atos-convenio-2026"
+    }
+  ],
+  "fontes": [
+    "confaz-st-atos-convenio-2026"
+  ]
+}

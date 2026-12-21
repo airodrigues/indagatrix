@@ -275,6 +275,78 @@
     "ultimo_hash": "8821d0ef04cf41e0fe3dfa48d327f976c6ea36c6046e408a53b357e3e140d0f5",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2026/2026"
   },
+  "confaz-st-atos-convenio-2026": {
+    "formato": "json",
+    "id": "confaz-st-atos-convenio-2026",
+    "nome": "ICMS-ST — texto de convenios 2026",
+    "orgao": "CONFAZ",
+    "registros": 12,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "efb759242ea58ab30ee5e7681e739e96930a81e6cf6c1db58b3357158c6ee04a",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2026"
+  },
+  "confaz-st-atos-protocolo-2026": {
+    "formato": "json",
+    "id": "confaz-st-atos-protocolo-2026",
+    "nome": "ICMS-ST — texto de protocolos 2026",
+    "orgao": "CONFAZ",
+    "registros": 138,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "e22e9d007a102b0e933287c1807c031f4b350bc064263f82b98659e111476d3b",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/protocolos/2026"
+  },
+  "confaz-st-convenio142": {
+    "formato": "html",
+    "id": "confaz-st-convenio142",
+    "nome": "ICMS-ST — segmentos, mercadorias e dispositivos",
+    "orgao": "CONFAZ",
+    "registros": 2357,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18"
+  },
+  "confaz-st-indice-convenio": {
+    "formato": "json",
+    "id": "confaz-st-indice-convenio",
+    "nome": "ICMS-ST — sumários de convenios",
+    "orgao": "CONFAZ",
+    "registros": 433,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "ce2d445a6ccc3e24a2e5957d5e476d048c755452284758f1755f6fa7e2dcac32",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios"
+  },
+  "confaz-st-indice-protocolo": {
+    "formato": "json",
+    "id": "confaz-st-indice-protocolo",
+    "nome": "ICMS-ST — sumários de protocolos",
+    "orgao": "CONFAZ",
+    "registros": 1836,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "4b75069c930a1efc62f9ade35a424b3e01354ad1c8f3519e092af17251a0b0e9",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/protocolos"
+  },
+  "confaz-st-portal": {
+    "formato": "json",
+    "id": "confaz-st-portal",
+    "nome": "Portal Nacional da ST — disponibilidade e publicações",
+    "orgao": "CONFAZ",
+    "registros": 199,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "0bbc9960b0b848b85612f8aa18eb0621f7dcd66af3294f1b84817237aa62c950",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria"
+  },
   "cte-moc": {
     "formato": "json",
     "id": "cte-moc",

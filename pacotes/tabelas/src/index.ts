@@ -954,6 +954,59 @@ export const beneficioEstadualManual = {
   arquivos:ufsBrasil.map(uf=>`beneficio_estadual_manual-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada:true,
 };
 
+/** Catálogo documental do regime de substituição tributária. */
+export const stSegmento = definir({
+  nome: 'st_segmento',
+  campos: ['codigo','item','descricao','anexo','url_fonte'] as const,
+  chave: r => r.codigo,
+  formas: {codigo:digitos(2,2),item:digitos(2,2),descricao:z.string().min(1),url_fonte:z.url()},
+});
+export const stMercadoria = definir({
+  nome:'st_mercadoria',
+  campos:['codigo','anexo','ordem','tipo_lista','item','cest','segmento','ncm_fonte','descricao','estado_documental','nota_precedente','inicio','fim','colunas_fonte','url_fonte'] as const,
+  chave:r=>r.codigo,
+  formas:{codigo:z.string().min(1),ordem:digitos(1,6),cest:digitos(7,7),segmento:digitos(2,2),
+    tipo_lista:z.enum(['segmento','escala']),estado_documental:z.enum(['lista-principal','redacao-anterior','revogado','indeterminado']),
+    inicio:dataOpcional,fim:dataOpcional,url_fonte:z.url()},
+});
+export const stDispositivo = definir({
+  nome:'st_dispositivo',
+  campos:['codigo','anexo','ordem','tipo','referencia','texto','url_fonte'] as const,
+  chave:r=>r.codigo,
+  formas:{codigo:z.string().min(1),ordem:digitos(1,6),tipo:z.enum(['clausula','nota','anexo-complementar']),texto:z.string().min(1),url_fonte:z.url()},
+});
+export const stFonteUf = definir({
+  nome:'st_fonte_uf',
+  campos:['uf','situacao_pnst','url_pnst','situacao_mva','url_mva','url_fonte'] as const,
+  chave:r=>r.uf,
+  formas:{uf:ufBrasil,situacao_pnst:z.enum(['link-publicado','sem-envio']),situacao_mva:z.enum(['link-publicado','sem-envio']),
+    url_pnst:z.union([z.url(),z.literal('')]),url_mva:z.union([z.url(),z.literal('')]),url_fonte:z.url()},
+});
+export const stPublicacao = definir({
+  nome:'st_publicacao',
+  campos:['uf','codigo','tipo','rotulo','contexto','versao','inicio_fonte','url_documento','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.uf,r.codigo]),
+  formas:{uf:ufBrasil,codigo:z.string().min(1),tipo:z.enum(['planilha','referencia']),rotulo:z.string().min(1),
+    inicio_fonte:dataOpcional,url_documento:z.url(),url_fonte:z.url()},
+});
+const tiposAtoSt = z.enum(['protocolo','convenio']);
+const camposAtoSt = ['tipo','ano','numero','codigo','ementa','acao','ato_referenciado','origem','destino','url_fonte'] as const;
+const formasAtoSt = {tipo:tiposAtoSt,ano:digitos(4,4),numero:digitos(1,4),codigo:z.string().min(1),ementa:z.string().min(1),
+  acao:z.enum(['revogacao','alteracao','exclusao','adesao','prorrogacao','instituicao','outro']),
+  origem:z.union([ufBrasil,z.literal('')]),destino:z.union([ufBrasil,z.literal('')]),url_fonte:z.url()};
+export const stAtoIndice = {
+  ...definir({nome:'st_ato_indice',campos:[...camposAtoSt,'url_indice'] as const,chave:r=>r.codigo,formas:{...formasAtoSt,url_indice:z.url()}}),
+  arquivo:(r:{tipo?:string})=>'st_ato_indice-'+tiposAtoSt.parse(r.tipo)+'.csv',
+  arquivos:['st_ato_indice-protocolo.csv','st_ato_indice-convenio.csv'],
+};
+export const stAtoDocumento = {
+  ...definir({nome:'st_ato_documento',campos:[...camposAtoSt,'titulo','publicacao','efeitos_inicio','efeitos_fonte','preambulo','dispositivos','ufs_citadas','cest_citados','situacao_documental','revogacao_fonte','observacao_indice'] as const,
+    chave:r=>r.codigo,formas:{...formasAtoSt,titulo:z.string().min(1),publicacao:dataOpcional,efeitos_inicio:dataOpcional,
+      dispositivos:z.string().min(1),situacao_documental:z.enum(['texto-localizado','revogado','divergencia-ementa'])}}),
+  arquivo:(r:{tipo?:string})=>'st_ato_documento-'+tiposAtoSt.parse(r.tipo)+'.csv',
+  arquivos:['st_ato_documento-protocolo.csv','st_ato_documento-convenio.csv'],
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -968,4 +1021,5 @@ export const todas = [
   mitDocumento,mitLeiaute,mitEsquemaCampo,mitDominio,mitReferencia,
   icmsInterestadual,icmsInterestadualRegra,difalParametro,icmsInterno,icmsInternoManual,icmsInternoFonte,
   fcp,fcpManual,fcpPortal,fcpFonte,beneficioEstadual,beneficioEstadualManual,
+  stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
 ];

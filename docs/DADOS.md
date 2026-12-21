@@ -119,6 +119,14 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `beneficio_estadual` | `beneficio_estadual-{uf}.csv` | UF+código+início | fcp-beneficios-{uf} | 34 | Isenções, reduções e crédito presumido |
 | `fcp_manual` / `beneficio_estadual_manual` | respectivas partições por UF | como a tabela oficial | manual-fcp/beneficio-estadual-{uf} | 0 | 54 modelos com ato legal e vigência |
 
+| `st_segmento` | `st_segmento.csv` | código do segmento | confaz-st-convenio142 | 25 | Anexo I, nome e anexo associado |
+| `st_mercadoria` | `st_mercadoria.csv` | identidade documental da ocorrência | confaz-st-convenio142 | 1.593 | 1.043 CESTs principais de segmentos, redações, revogações e lista de escala |
+| `st_dispositivo` | `st_dispositivo.csv` | ocorrência documental | confaz-st-convenio142 | 739 | cláusulas, notas e anexos complementares |
+| `st_fonte_uf` | `st_fonte_uf.csv` | UF | confaz-st-portal | 27 | disponibilidade dos índices PNST e MVA |
+| `st_publicacao` | `st_publicacao.csv` | UF+código documental | confaz-st-portal | 172 | URLs e versões de planilhas e demais documentos |
+| `st_ato_indice` | `st_ato_indice-{tipo}.csv` | tipo+ano+número | confaz-st-indice-{tipo} | 2.269 | ementas oficiais, atos referenciados e links publicados |
+| `st_ato_documento` | `st_ato_documento-{tipo}.csv` | tipo+ano+número | confaz-st-atos-{tipo}-2026 | 150 | textos de 2026, publicação, efeitos e referências documentais |
+
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
 - `icms_interno` separa alíquota nominal percentual, isenção e regime; `ncm_fonte` conserva somente a classificação expressa e sua delimitação textual. O percentual nominal não identifica a carga efetiva em presença de benefício. Os códigos NBM/SH permanecem na descrição. Quando houver mais de uma hipótese para o mesmo código, consultar descrição, condição, operação, dispositivo e vigência. Partições por UF e tabela manual separada, sem aplicar precedência automática, com 27 UFs nas Tarefas 4 a 6. [Ficha Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md), [Ficha Nordeste](fontes/icms-interno-nordeste.md), [Ficha Sudeste e Sul](fontes/icms-interno-sul-sudeste.md).
@@ -135,6 +143,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `ato` só recebe ato legal citado pela fonte (resolução, convênio, decreto). Cadastro, tabela técnica ou nome de arquivo não é ato: o campo fica vazio e a origem está em `fonte`.
 
 ## Regras específicas por tabela
+
+- ICMS-ST: o código de segmento oficial pode diferir do número ordinal do Anexo I. `st_mercadoria` conserva ocorrência, CEST, NCM/SH original, descrição e tipo de lista (segmento ou escala), com estado documental, nota precedente, início/fim quando comprovados. A lista principal do Convênio 142/2018 delimita mercadorias passíveis de sujeição e exige o acordo/regulamento aplicável. `st_ato_indice` e `st_ato_documento` se ligam por tipo, ano e número; o documento primário indica publicação, efeitos e citações de UFs/CESTs em contexto, inclusive revogações e divergências do índice. As visões por observação não atestam vigência fiscal. Ver [ficha](fontes/confaz-icms-st.md).
 
 - FCP: consultar fundo, modalidade, vigência e condição em conjunto. O percentual é o adicional em pontos percentuais, com indicação de incorporação à alíquota do ICMS. O quadro `fcp_portal` conserva observações distintas de regras legais, inclusive valores vazios e textos. Vínculos ICMS só por UF, hipótese e início expresso; cBenef/CST apenas se publicados. Tabelas manuais separadas e cobertura parcial por UF. Ver [ficha](fontes/fcp-beneficios-estaduais.md).
 
