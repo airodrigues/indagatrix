@@ -93,6 +93,12 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `esocial_item` | `esocial_item.csv` | edição+tabela+identidade da linha | esocial-tabelas | 13700 | códigos, grupos, relações, vigências e células originais |
 | `esocial_fpas` | `esocial_fpas.csv` | chave de linha da Tabela 04 | esocial-tabelas | 508 | atividades, escopos, bases, terceiros e alíquotas publicadas |
 | `esocial_relacao` | `esocial_relacao.csv` | chave da linha+dimensão+código relacionado | esocial-tabelas | 6444 | compatibilidades S/N e expressões condicionais |
+| `reinf_publicacao` | `reinf_publicacao.csv` | arquivo | reinf-tabelas | 8 | edições, versões, NTs e hashes |
+| `reinf_item` | `reinf_item.csv` | edição+tabela+código+arquivo+aba+linha | reinf-tabelas | 5731 | naturezas, códigos de receita, vigências e colunas oficiais |
+| `reinf_alteracao` | `reinf_alteracao.csv` | nota+tabela+código+campo+operação+valor | reinf-tabelas | 3 | alterações da NT 02/2026 |
+| `efd_ajuste` | `efd_ajuste-<uf>.csv` | UF+código+intervalo | sped-efd-ajustes | 11088 | ajustes, descrições, datas, versões |
+| `efd_ajuste_fonte` | `efd_ajuste_fonte.csv` | UF | sped-efd-ajustes | 28 | disponibilidade do arquivo 5.1.1 por pacote |
+| `efd_ajuste_manual` | `efd_ajuste_manual.csv` | UF+código+início | manual-efd-ajuste-rr | 0 | transcrição oficial de Roraima |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

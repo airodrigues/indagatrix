@@ -114,8 +114,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | RTC, códigos de erro | F185, API oficial | V: 50/50 códigos do inventário e VAL-001, consultados individualmente. A API não oferece enumeração integral. [Ficha](fontes/dfe-rtc-transversal.md). |
 | 4 | DeRE | F007, F008 | V: 52 publicações, seis versões de leiaute, 759 correspondências codTrib, 15 ZIPs XSD. Cobertura integral dos cinco catálogos da versão 1.4.0. [Ficha](fontes/dere.md). |
 | 4 | eSocial | F075 e índice de documentação técnica oficial | V: 29 tabelas em quatro edições S-1.3 NT 07/2026 e NT 08/2026. Todos os 412 destinos de códigos e índices de tabelas conferidos. [Ficha](fontes/esocial.md). |
-| 4 | EFD-Reinf | F079 | P: ZIP de tabelas de 15/01/2026 obtido. |
-| 4 | EFD ICMS/IPI por UF | F011 | P: índice oficial reconhecido; arquivos das 27 UFs a localizar. |
+| 4 | EFD-Reinf | F079 | V: ZIPs, editáveis e NTs de 2026, 298/298 naturezas do inventário. [Ficha](fontes/efd-reinf-icms-ipi.md). |
+| 4 | EFD ICMS/IPI por UF | F011 | V: 26 UFs e genérica, 11.088 registros. RR sem tabela; modelo manual. [Ficha](fontes/efd-reinf-icms-ipi.md). |
 | 4 | DCTFWeb (MIT) | F077 | P: PDFs de leiaute e esquema JSON obtidos. |
 | 4 | NF-e ABI (domínios) | F108, F014; portal NF-e ABI SVRS | V: F108 indisponível no reconhecimento inicial, tabelas oficiais v1.00a revogada e v1.01 importadas pelo portal específico; 331 referências e 43 combinações por edição. [Ficha](fontes/dce-nfabi-moc.md). |
 | 4 | Tabelas auxiliares NF-e/NFC-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos, unidade, regimes, combustíveis) | F059, F082, F092–F094, F053, F107; Portal NF-e e MOC Visão Geral | V: 7.473 registros em 15 domínios, com 5.571 cMun vinculados ao IBGE. A tabela ANP nacional publica apenas códigos; o arquivo complementar I-SIMP/T012 não retornou o ZIP. [Ficha](fontes/nfe-leiaute.md). |

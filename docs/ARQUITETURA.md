@@ -31,6 +31,7 @@ Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributa�
 - 2026-12-20 · Referências transversais: as visões SQLite `dfe_cstat_referencia`, `dfe_cstat`, `rtc_tag_referencia` e `rtc_tag` derivam diretamente das regras, mensagens e XSD versionados, com identidade de origem e escopo documental. Atos SINIEF, índices de NTs e erros oficiais RTC possuem coleções próprias. Ver [ficha](fontes/dfe-rtc-transversal.md).
 - 2026-12-20 · DeRE: coleta documental integral do índice CGIBS com hashes conferidos; as identidades de edição, evento, codTrib, mensagem, tabela e pacote XSD preservam a revisão oficial e a proveniência. A matriz oficial de esquemas é confrontada com os ZIPs por nome e versão. Ver [ficha](fontes/dere.md).
 - 2026-12-20 · eSocial: as edições do Anexo I mantêm uma identidade própria, e as grades HTML conservam origem e extensão das células mescladas. Relações das matrizes, expressões condicionais e linhas de terceiros do FPAS usam a chave da linha documental. Ver [ficha](fontes/esocial.md).
+- 2026-12-20 · EFD-Reinf e EFD ICMS/IPI: edições das tabelas e alterações de NT têm identidade documental. Os ajustes 5.1.1 são particionados por UF e intervalo publicado; a disponibilidade de cada arquivo é registrada separadamente. Consultar a [ficha](fontes/efd-reinf-icms-ipi.md).
 
 Formato: data · decisão · justificativa.
 

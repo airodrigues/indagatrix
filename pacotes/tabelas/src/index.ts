@@ -783,6 +783,33 @@ export const esocialRelacao={...definir({nome:'esocial_relacao',
     linha_fonte:digitos(1,6),tipo:z.enum(['categoria','lotacao','fpas','afastamento','desligamento','tipo-valor-fgts']),
     tipo_relacionado:z.enum(['lotacao','classificacao-tributaria','categoria']),resultado:z.enum(['','S','N'])}}),preservarVigenciaDeclarada:true};
 
+export const efdUfs=z.enum(['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO','GENERICA']);
+export const efdAjuste={...definir({nome:'efd_ajuste',
+  campos:['uf','codigo','descricao','inicio_fonte','fim_fonte','versao','tabela_id','arquivo_fonte','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.uf,r.codigo,r.inicio_fonte,r.fim_fonte]),
+  formas:{uf:efdUfs,codigo:z.string().regex(/^[A-Z]{2}\d{6}$/),descricao:z.string().min(1),url_fonte:z.url()}}),
+  arquivo:(r:{uf?:string})=>`efd_ajuste-${efdUfs.parse(r.uf).toLowerCase()}.csv`,
+  arquivos:efdUfs.options.map(uf=>`efd_ajuste-${uf.toLowerCase()}.csv`),preservarVigenciaDeclarada:true};
+export const efdAjusteFonte=definir({nome:'efd_ajuste_fonte',
+  campos:['uf','pacote','tabela_id','titulo','estado','versao','arquivo_fonte','sha256','quantidade','url_fonte'] as const,
+  chave:r=>r.uf,formas:{uf:efdUfs,estado:z.enum(['obtido','sem-tabela']),url_fonte:z.url()}});
+export const efdAjusteManual= {...definir({nome:'efd_ajuste_manual',
+  campos:['uf','codigo','descricao','inicio','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.uf,r.codigo,r.inicio]),formas:{uf:z.literal('RR'),codigo:z.string().regex(/^RR\d{6}$/),descricao:z.string().min(1),inicio:z.iso.date(),url_fonte:z.url()}}),preservarVigenciaDeclarada:true};
+export const reinfPublicacao=definir({nome:'reinf_publicacao',
+  campos:['edicao','versao','tipo','arquivo_fonte','sha256','url_fonte'] as const,
+  chave:r=>r.arquivo_fonte,formas:{sha256:z.string().regex(/^[a-f0-9]{64}$/),url_fonte:z.url()}});
+export const reinfItem={...definir({nome:'reinf_item',
+  campos:['edicao','tabela','codigo','descricao','grupo','codigo_receita','tributo','exterior','classificacao_85','periodo_apuracao',
+    'inicio_fonte','fim_fonte','arquivo_fonte','aba','linha_fonte','dados_fonte','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.edicao,r.tabela,r.codigo,r.arquivo_fonte,r.aba,r.linha_fonte]),
+  formas:{codigo:digitos(5,5),tabela:z.enum(['01','R-4010','R-4020','R-4040','R-4080']),
+    descricao:z.string().min(1),url_fonte:z.url()}}),preservarVigenciaDeclarada:true};
+export const reinfAlteracao=definir({nome:'reinf_alteracao',
+  campos:['nota','tabela','codigo','campo','operacao','valor','vigencia_fonte','pagina','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.nota,r.tabela,r.codigo,r.campo,r.operacao,r.valor]),
+  formas:{codigo:z.union([digitos(5,5),z.literal('')]),operacao:z.enum(['inclusao','exclusao']),url_fonte:z.url()}});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -793,4 +820,5 @@ export const todas = [
   dfeRegra, dfeMensagem, dfeEvento, dfeCampoLeiaute, dfeReferencia, dfeCampoXml,dfeEntradaXml,dfeAto,rtcErro,
   dereDocumento,dereEvento,dereCampo,dereCodtrib,dereErro,dereRegra,dereTabela,dereTabelaConteudo,dereCorrespondencia,dereCampoXml,dereEntradaXml,dereVersaoXml,
   esocialEdicao,esocialTabela,esocialItem,esocialFpas,esocialRelacao,
+  efdAjuste,efdAjusteFonte,efdAjusteManual,reinfPublicacao,reinfItem,reinfAlteracao,
 ];

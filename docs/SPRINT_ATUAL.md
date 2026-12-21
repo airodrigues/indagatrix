@@ -24,7 +24,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 10 | Referências transversais de DF-e e RTC | validado | Codex, 20/12/2026 | 1.214 códigos cStat, 14.443 referências, 68 Ajustes SINIEF, 172 NTs, 300 tags RTC e 51 erros. 763/763 cStat, 134/135 tags e 50/50 erros do inventário. |
 | 11 | DeRE | validado | Codex, 20/12/2026 | 52 publicações, seis versões, 759 correspondências, 232 entradas XSD. 361/361 campos, 810/810 codTrib, 298/298 erros, 31/31 eventos e 16/16 tabelas. |
 | 12 | eSocial | validado | Codex, 20/12/2026 | Quatro edições S-1.3, 116 tabelas, 13.700 linhas, 508 registros FPAS e 6.444 relações. 412/412 destinos da NT 08/2026. |
-| 13 | EFD-Reinf e EFD ICMS/IPI | pendente | — | Naturezas e códigos de ajuste. |
+| 13 | EFD-Reinf e EFD ICMS/IPI | validado | Codex, 20/12/2026 | 5.731 linhas Reinf, 298/298 naturezas; 11.088 ajustes de 26 UFs e genérica. RR sem tabela, modelo manual gerado. |
 | 14 | DCTFWeb / MIT | pendente | — | Leiaute e esquema de importação. |
 | 15 | Catálogo, fichas, busca e SEO | pendente | — | Novas coleções, identidades, história e sitemaps. |
 | 16 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Verificações com dados reais. |
@@ -32,7 +32,7 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Tarefa 13 — EFD-Reinf e EFD ICMS/IPI. Conferir as tabelas de natureza de rendimentos, eventos e versões F079 e os arquivos de código de ajuste 5.1.1, genérico e por UF, F011. Identificar as 27 UFs, preservar vigências e preparar modelos manuais para fontes indisponíveis. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md). As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 14 — DCTFWeb / MIT. Conferir documentação F077, leiaute de importação, esquema e atos/versões do MIT. Catalogar campos, tipos, obrigatoriedades, domínios e referências oficiais. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md) e pelo plano. As fichas públicas e a busca serão implementadas na Tarefa 15.
 
 ## Pendências preservadas
 
@@ -148,6 +148,14 @@ Tarefa 13 — EFD-Reinf e EFD ICMS/IPI. Conferir as tabelas de natureza de rendi
 - SQLite confirmou 47/47 categorias, 212/212 rubricas, 49/49 afastamentos, 49/49 desligamentos, 26/26 FPAS e 29/29 tabelas da NT 08/2026. Relatórios locais em `saida/tarefa12-plano4/conferencia-celulas.json` e `cobertura-final.json`.
 - TDD com falha inicial pelo importador ausente, além de conferência do BOM e cabeçalhos intermediários. `pnpm test` → 60 arquivos, 251 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências históricas dos Planos 1/2.
 - Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha eSocial](fontes/esocial.md), plano e sprint. Coleta, desenvolvimento e testes no PC local. Próximo passo: Tarefa 13 — EFD-Reinf e EFD ICMS/IPI.
+
+### 20/12/2026 — Codex — Integração da Tarefa 12 e Tarefa 13
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Ambas as referências remotas em `513efdb0570d3dc096a7c38590cb83eeb171ae14`. GitHub Actions desativado pela API.
+- F079: dois ZIPs históricos, duas planilhas editáveis e NTs 01 a 04/2026. Importadas 5.731 linhas documentais, oito publicações e três alterações da NT 02; a NT 04 inclui 11009 e 20011 e seis relações com códigos de receita. Conferência independente das 5.723 linhas XLSX por XML interno, sem divergências. F011: 27 TXT oficiais, 11.088 linhas conferidas campo a campo e 28 registros de disponibilidade; RR retornou sem tabela e foi pesquisada na SEFAZ estadual. `pnpm modelos` → 24 modelos, incluído `modelos-manuais/efd-ajuste-rr.xlsx`, sem preenchimento.
+- `pnpm importar --fonte reinf-tabelas,sped-efd-ajustes --forcar --local --dados saida/tarefa13-plano4/validacao/dados` → duas fontes ok. Repetição isolada dos brutos aceitos em ordem inversa → sem mudança, 31 CSVs idênticos. SQLite confirmou 298/298 naturezas, cinco tabelas/eventos e 27/27 destinos de tabelas 5.1.1 do inventário. Histórico conserva 301 naturezas. Relatório local em `saida/tarefa13-plano4/cobertura-final.json`.
+- TDD com falha inicial pelos importadores ausentes. `pnpm test` → 61 arquivos, 253 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores dos Planos 1/2.
+- Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha EFD](fontes/efd-reinf-icms-ipi.md), plano e sprint. Coleta, desenvolvimento e testes no PC local. Próxima tarefa: DCTFWeb / MIT.
 
 ## Recomendações
 

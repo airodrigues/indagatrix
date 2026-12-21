@@ -73,6 +73,8 @@
 
 - F079 para tabelas vigentes de EFD-Reinf, natureza de rendimentos, eventos e versões reconhecidas. F011 para as tabelas externas 5.1.1 por UF, além da genérica quando oficial. Preservar identificação UF, código, vigência e situação de arquivo, sem inferir aplicação fiscal. Gerar modelos manuais para UFs indisponíveis, sem dados presumidos. Comparar inventário e catálogo real.
 
+- Execução local: 8 publicações Reinf, 5.731 linhas, três alterações de NT e 298/298 naturezas do inventário. Tabelas 5.1.1 de 26 UFs e genérica, 11.088 registros conferidos e 27/27 destinos do inventário. RR indisponível no índice oficial, modelo manual gerado. Ver [ficha](../../fontes/efd-reinf-icms-ipi.md).
+
 ## Tarefa 14 — DCTFWeb / MIT
 
 - Documentação da RFB F077: leiaute de importação, esquema e atos/versões do Módulo de Inclusão de Tributos. Identificar campos, tipos, obrigatoriedades e domínios publicados; disponibilizar catálogo documental e referências oficiais. Nenhuma transmissão de declaração ou execução de cálculo.

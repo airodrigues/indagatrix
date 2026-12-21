@@ -190,6 +190,8 @@ export function gerarBase(o: OpcoesBase): void {
     if (vistas.has('esocial_item')) db.exec('CREATE INDEX esocial_item_codigo ON esocial_item (tabela,codigo,edicao)');
     if (vistas.has('esocial_fpas')) db.exec('CREATE INDEX esocial_fpas_codigo ON esocial_fpas (codigo_fpas,edicao)');
     if (vistas.has('esocial_relacao')) db.exec('CREATE INDEX esocial_relacao_codigo ON esocial_relacao (tabela,codigo,edicao)');
+    if (vistas.has('reinf_item')) db.exec('CREATE INDEX reinf_item_codigo ON reinf_item (tabela,codigo,edicao)');
+    if (vistas.has('efd_ajuste')) db.exec('CREATE INDEX efd_ajuste_codigo ON efd_ajuste (uf,codigo)');
     criarReferenciasTransversais(db, vistas);
     if (vistas.has('nfe_dominio') && vistas.has('municipio')) db.exec(`CREATE VIEW nfe_cmun_ibge AS
       SELECT d.*, m.codigo_ibge, m.nome AS nome_ibge, m.uf AS uf_ibge FROM nfe_dominio_vigente d
