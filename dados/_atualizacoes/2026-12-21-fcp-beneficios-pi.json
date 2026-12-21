@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"PI\",\"icms-cesta-isenta\",\"2025-04-01\"]",
+        "[\"PI\",\"icms-ovos-caprinos-ovinos\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-pi"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-pi"
+  ]
+}

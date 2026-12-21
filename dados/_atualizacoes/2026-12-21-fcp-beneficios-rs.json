@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"RS\",\"alcool\",\"interna\",\"2024-11-12\"]",
+        "[\"RS\",\"alcool\",\"st\",\"2024-11-12\"]",
+        "[\"RS\",\"perfumaria\",\"interna\",\"2024-11-12\"]",
+        "[\"RS\",\"perfumaria\",\"st\",\"2024-11-12\"]",
+        "[\"RS\",\"tabacaria\",\"interna\",\"2024-11-12\"]",
+        "[\"RS\",\"tabacaria\",\"st\",\"2024-11-12\"]",
+        "[\"RS\",\"tv-assinatura\",\"interna\",\"2024-11-12\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-rs"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-rs"
+  ]
+}

@@ -69,6 +69,8 @@ import { importadorMit } from './fontes/dctfweb-mit.ts';
 import { importadorIcmsInterestadual } from './fontes/icms-interestadual.ts';
 import { importadoresIcmsInterno, importadoresIcmsInternoManuais, manuaisIcmsInterno } from './fontes/icms-interno.ts';
 
+import { importadorFcpPortal, importadoresFcp, importadoresFcpManuais, manuaisFcp, manuaisBeneficioEstadual } from './fontes/fcp.ts';
+
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
 
@@ -90,3 +92,6 @@ importadores.push(importadorRfbTipi);
 importadores.push(importadorIcmsInterestadual);
 manuais.push(...manuaisIcmsInterno);
 importadores.push(...importadoresIcmsInterno, ...importadoresIcmsInternoManuais);
+
+manuais.push(...manuaisFcp, ...manuaisBeneficioEstadual);
+importadores.push(importadorFcpPortal, ...importadoresFcp, ...importadoresFcpManuais);

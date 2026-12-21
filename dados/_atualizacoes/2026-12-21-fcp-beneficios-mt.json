@@ -1,0 +1,17 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"MT\",\"art14\",\"interna\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-mt"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-mt"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"MG\",\"armas\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"armas\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"armas\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"bebidas\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"bebidas\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"bebidas\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"diesel-transporte-publico\",\"2024-06-01\"]",
+        "[\"MG\",\"eletronicos\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"eletronicos\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"eletronicos\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"encerramento-2023\",\"interna\",\"2023-01-01\"]",
+        "[\"MG\",\"perfumaria\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"perfumaria\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"perfumaria\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"pesca\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"pesca\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"pesca\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"refrigerantes\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"refrigerantes\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"refrigerantes\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"suplementos\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"suplementos\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"suplementos\",\"st\",\"2024-01-01\"]",
+        "[\"MG\",\"tabacaria\",\"difal\",\"2024-01-01\"]",
+        "[\"MG\",\"tabacaria\",\"interna\",\"2024-01-01\"]",
+        "[\"MG\",\"tabacaria\",\"st\",\"2024-01-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-mg"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-mg"
+  ]
+}

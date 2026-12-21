@@ -131,7 +131,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | GNRE | F076 | P |
 | 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |
 | 5 | Simples Nacional (anexos) | F118, F019 | ✗ Planalto / DOU |
-| 5 | FCP por UF | F081, F159 | ✗ Portal NF-e / P |
+| 5 | FCP por UF e benefícios | F081, F159 | P — [27 UFs no Portal DIFAL, atos estaduais e pendências](fontes/fcp-beneficios-estaduais.md) |
 
 Os formatos, edições, endereços e medições preliminares do Grupo 4 estão no [reconhecimento inicial do Plano 4](fontes/reconhecimento-plano-4.md). As fontes reconhecidas ainda serão validadas após a extração nas tarefas correspondentes.
 

@@ -32,3 +32,8 @@ SP, ES e RS descobrem o XLSX no índice oficial; GO extrai a tabela do ato. DF, 
 2.856 registros nas sete partições, incluindo marcadores. Das 2.844 redações de códigos, 266 têm fim declarado anterior a 19/12/2026 e uma tem início futuro (RS). Sem vigência original informada, a base usa a regra de observação do projeto. A comparação da extração com SQLite verificou 62.832 campos de dados e controle, sem diferenças. O teste de isolamento confirma que o arquivo de uma UF é preservado quando outra fonte falha.
 
 Inventário somente dos sitemaps, códigos distintos com ou sem vigência atual: DF 270/270, ES 248/248, GO 303/303, PR 501/501, RS 521/521, SC 655/655 e SP 315/315. RJ 0/652. RS e SC têm respectivamente 16 e nove códigos oficiais adicionais. A verificação completa de cobertura e as fichas ficam para as Tarefas 10 e 11.
+
+## Atualização do Plano 5, Tarefa 7
+
+- Nova tentativa da [tabela RJ de 04/12/2026](https://portal.fazenda.rj.gov.br/dfe/wp-content/uploads/sites/17/2023/10/Tabela-codigo-de-beneficio-X-CST_versao_2026-12-04.pdf) devolveu HTML de bloqueio (1.605 bytes). A partição RJ permanece sem dados.
+- MG: o [Decreto 48.802/2024](https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/decretos/2024/d48802_2024.html) e RICMS Anexo VIII, art. 447, IV, b, indicam o código MG10000009 para crédito presumido de diesel a prestadores de transporte público em condições específicas. Registro em `beneficio_estadual`, sem atribuir CST ou generalizar a tabela estadual. Ver [ficha FCP](fcp-beneficios-estaduais.md).

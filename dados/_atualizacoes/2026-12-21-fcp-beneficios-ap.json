@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"AP\",\"icms-l-absorvente\",\"\"]",
+        "[\"AP\",\"icms-l-acucar\",\"\"]",
+        "[\"AP\",\"icms-l-arroz\",\"\"]",
+        "[\"AP\",\"icms-l-aves\",\"\"]",
+        "[\"AP\",\"icms-l-biscoitos\",\"\"]",
+        "[\"AP\",\"icms-l-bovina\",\"\"]",
+        "[\"AP\",\"icms-l-cafe\",\"\"]",
+        "[\"AP\",\"icms-l-carne-conserva\",\"\"]",
+        "[\"AP\",\"icms-l-charque\",\"\"]",
+        "[\"AP\",\"icms-l-composto-lacteo\",\"\"]",
+        "[\"AP\",\"icms-l-embutidos\",\"\"]",
+        "[\"AP\",\"icms-l-farinha-mandioca\",\"\"]",
+        "[\"AP\",\"icms-l-feijao\",\"\"]",
+        "[\"AP\",\"icms-l-fuba\",\"\"]",
+        "[\"AP\",\"icms-l-leite\",\"\"]",
+        "[\"AP\",\"icms-l-margarina\",\"\"]",
+        "[\"AP\",\"icms-l-massas\",\"\"]",
+        "[\"AP\",\"icms-l-oleo-algodao\",\"\"]",
+        "[\"AP\",\"icms-l-oleo-soja\",\"\"]",
+        "[\"AP\",\"icms-l-ovos\",\"\"]",
+        "[\"AP\",\"icms-l-sabao\",\"\"]",
+        "[\"AP\",\"icms-l-sal\",\"\"]",
+        "[\"AP\",\"icms-l-sardinha\",\"\"]",
+        "[\"AP\",\"icms-l-suina\",\"\"]",
+        "[\"AP\",\"icms-l-tapioca\",\"\"]",
+        "[\"AP\",\"icms-l-vinagre\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-ap"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-ap"
+  ]
+}

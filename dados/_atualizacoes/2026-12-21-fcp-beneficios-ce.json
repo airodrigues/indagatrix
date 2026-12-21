@@ -1,0 +1,26 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"CE\",\"alcolicos-tabacaria-armas\",\"interna\",\"2025-02-01\"]",
+        "[\"CE\",\"alcolicos-tabacaria-armas\",\"st\",\"2025-02-01\"]",
+        "[\"CE\",\"animais\",\"interna\",\"2025-02-01\"]",
+        "[\"CE\",\"animais\",\"st\",\"2025-02-01\"]",
+        "[\"CE\",\"bebidas-nao-alcoolicas\",\"interna\",\"2025-02-01\"]",
+        "[\"CE\",\"bebidas-nao-alcoolicas\",\"st\",\"2025-02-01\"]",
+        "[\"CE\",\"defensivos\",\"interna\",\"2025-02-01\"]",
+        "[\"CE\",\"defensivos\",\"st\",\"2025-02-01\"]",
+        "[\"CE\",\"perfumaria\",\"interna\",\"2025-02-01\"]",
+        "[\"CE\",\"perfumaria\",\"st\",\"2025-02-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-ce"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-ce"
+  ]
+}

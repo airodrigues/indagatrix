@@ -1,0 +1,24 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"SP\",\"cerveja\",\"difal\",\"2016-02-23\"]",
+        "[\"SP\",\"cerveja\",\"importacao\",\"2016-02-23\"]",
+        "[\"SP\",\"cerveja\",\"interna\",\"2016-02-23\"]",
+        "[\"SP\",\"cerveja\",\"st\",\"2016-02-23\"]",
+        "[\"SP\",\"fumo\",\"difal\",\"2016-02-23\"]",
+        "[\"SP\",\"fumo\",\"importacao\",\"2016-02-23\"]",
+        "[\"SP\",\"fumo\",\"interna\",\"2016-02-23\"]",
+        "[\"SP\",\"fumo\",\"st\",\"2016-02-23\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-sp"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-sp"
+  ]
+}

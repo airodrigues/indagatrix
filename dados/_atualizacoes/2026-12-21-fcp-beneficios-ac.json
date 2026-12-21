@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"AC\",\"icms-cesta-regime\",\"\"]",
+        "[\"AC\",\"icms-energia-isenta\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-ac"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-ac"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"DF\",\"produtos-lei4220\",\"interna\",\"\"]",
+        "[\"DF\",\"st-produtos-lei4220\",\"st\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-df"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-df"
+  ]
+}

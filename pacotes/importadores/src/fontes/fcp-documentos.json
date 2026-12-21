@@ -1,0 +1,122 @@
+{
+  "al-fe-coep": {
+    "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2016/1186/1186_texto_integral.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "c32309c4a72fa98fed87538ee9b228d3f81598a7f64367045dc5ee08a758bb49"
+  },
+  "df-fe-cp": {
+    "url": "https://sinj.df.gov.br/sinj/Norma/58833/Lei_4220_2008.html",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "1811ed9338ef970521c4f24474dc012da34ebab84140fd762eee20d8869e274d"
+  },
+  "df-st": {
+    "url": "https://sinj.df.gov.br/sinj/Norma/67c93c3f4c2d460fad24d5d3fc690d12/sef_prt_117_2016.html",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "e1b6e389e3357e1f9ece421f231124b4635e422ac37aed95c8a4548bb9f408d2"
+  },
+  "go-protege": {
+    "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/leis/L_21762.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "bfba2cca93b35df73e4830687529e467caab038c1a035719d156a340e04883b6"
+  },
+  "mg-fem": {
+    "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/decretos/2023/d48736_2023.html",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "980a7209112930a4061c155d50ab005a2f4c7042157a94704663e5cfa8237a3c"
+  },
+  "mg-fem-lei": {
+    "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2023/l24471_2023.html",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "700aebb76c9ca1402edd06195c99d74d1273dcb92e10698b71738a55170c9a19"
+  },
+  "mg-fem-2023": {
+    "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/comunicados/2023/csutri_001_2023.html",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "2eccfa121e3df33435342043ea99e9dc16d8142b320cbf38ca3540e786a67830"
+  },
+  "mg-cbenef": {
+    "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/decretos/2024/d48802_2024.html",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "027bfe1158ca52b6f0a76469dd3cc9f5523eeba7173749c2bd492fccf789493f"
+  },
+  "mg-cbenef-ricms": {
+    "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexoviii2023_7.html",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "be548f774804a48e5d572b65fb846f2c5e2049490b16f4dc6737219236bb76a3"
+  },
+  "ro-fundo": {
+    "url": "https://legislacao.sefin.ro.gov.br/Download?arquivo=57eb3229690b9c5ebc00310947c2cfd6.pdf&nome=LC15-842+INSTITUI+O+FECOEP-Consolid.+at%EF%BF%BD+LC16_914.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "82c2808be2700d2b3dd295e338c989b02a21600815d1b732a681412204b5c76c"
+  },
+  "ro-6287": {
+    "url": "https://www.sefin.ro.gov.br/portalsefin/anexos/L25-6287---Altera-dispositivo-da-Lei-688_96.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "25c4101e063eb2c923d5246e001227e1bffe9561c07dd78afc709d49c4dcbbeb"
+  },
+  "rj-fecp": {
+    "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=53&url=L2NvbnRsZWkubnNmL2E5OWUzMTdhOWNmZWMzODMwMzI1Njg2MjAwNzFmNWQyLzE3NjlkMjZkMTg4MjNmZWEwMzI1OGE1MzAwNjI1ZjdmP09wZW5Eb2N1bWVudA%3D%3D",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "adfe5aeb7e1279b9abcebc285100113d4b4937bb08acef39afaf5b17f28bf453"
+  },
+  "pe-fecep": {
+    "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/Legislacao/Informativos%20Fiscais/FECEP%20-%20FUNDO%20ESTADUAL%20DE%20COMBATE%20E%20ERRADICA%C3%87%C3%83O%20DA%20POBREZA%20out23.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "30bbe280dcbb10ceb94a4ba797e6651b97ee18dd2d953e8d213f95ec88318987"
+  },
+  "mt-fecep": {
+    "url": "https://app1.sefaz.mt.gov.br/04256E4C004D9CE4/A846E70F044285D7042572F9004EEAA2/69ED573ECC739A5303258B7B004C778F",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "9dd4bc3d92083c125fb80f460d1cf6e20f96f7b6c25bb224a5f52101b74de0d4"
+  },
+  "pr-fecop": {
+    "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=147423",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "e66fb1324532098f0c0c30357469c68496473a91bbe375325d303197c8b9c36b"
+  },
+  "ma-fumacop": {
+    "url": "https://pge.ma.gov.br/noticias/atuacao-da-pge-assegura-mais-de-r-10-milhoes-para-fundo-de-combate-a-pobreza-no-estado",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "2c9e3fec9dcf013f9320e57925b3cb612972ecd288b51f338d4956e09ebbc29f"
+  },
+  "al-9127": {
+    "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2023/2831/lei_no_9.127_de_22_de_dezembro_de_2023_1.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "2cae85a044a5eb7d1c63b4ea1d6d6a518514ab9014282879522c0c2d0fc4783a"
+  },
+  "al-9440": {
+    "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2024/3246/lei_no_9.440_de_27_de_dezembro_de_2024_3_-_ultima_publicacao.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "f84ca636d025ff9f568d3a280b36d675d31922ffe0545a2057228fa94bdae065"
+  },
+  "am-lei4454": {
+    "url": "https://sistemas.sefaz.am.gov.br/get/Normas.do?el=b982e2b4-2ad3-48ef-a7ed-c84b01f38e17&metodo=viewDoc&uuidDoc=e63734d2-3114-4530-a3c3-c653b1d14100",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "3b75f3c8974a1fba6c563283e02e477e96d51911e79fd14f3bb448bd4a154e70"
+  },
+  "pb-7611": {
+    "url": "https://sefaz.pb.gov.br/legislacao/64-leis/icms/7765-lei-n-7-611-de-30-de-junho-de-2005",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "5f1e0ad7b04e66d74c37b7fa7d86dc965c457bc53adabf8768594bf573880016"
+  }
+}

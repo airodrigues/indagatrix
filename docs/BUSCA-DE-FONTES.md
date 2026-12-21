@@ -92,7 +92,7 @@ O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.m
 | F040/F042 | ICMS interno Nordeste | — | — | Nove modais confrontadas com fontes estaduais; quatro divergências frente ao Portal DIFAL, 81 registros e nove modelos. Cobertura específica parcial. [Ficha](fontes/icms-interno-nordeste.md) |
 | F040/F042 | ICMS interno Sudeste e Sul | — | — | Sete modais confrontadas com fontes estaduais; duas divergências frente ao Portal DIFAL, 167 registros e sete modelos. Cobertura específica parcial. [Ficha](fontes/icms-interno-sul-sudeste.md) |
 | 🔴 | ICMS interno por UF | Lei de cada UF com alíquotas internas, específicas e condições | UF, alíquota, produto ou regra, ato e vigência | SEFAZ/RICMS/Sintegra e [Portal Nacional DIFAL](https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas), obtido na Tarefa 3. Conferir datas e atos nas Tarefas 4–6; FCP na Tarefa 7. |
-| ⚪ | FCP por UF | Tabela de FCP | UF, percentual, produtos, ato | Portal NF-e (F081, bloqueado) e leis estaduais (F159) |
+| 🟡 | FCP por UF e benefícios | Atos e tabelas estaduais vigentes, especialmente AC, AP, MA, PA, PI, RR, SC e cBenef RJ | UF, percentual, modalidade, produtos, condições, ato e vigência | [Ficha da Tarefa 7](fontes/fcp-beneficios-estaduais.md), Portal DIFAL e leis estaduais. Portal NF-e (F081) bloqueado. |
 | ⚪ | ICMS-ST e MVA | Planilhas do Portal Nacional da ST + atos de cada UF | CEST, NCM, UF, MVA, ato, vigência | CONFAZ (F095, F096, F122) e legislação das UFs (F040, F042) |
 | ⚪ | GNRE | Tabelas por UF | código de receita, produto, UF | Portal GNRE (F076) |
 | ⚪ | Simples Nacional | Anexos I a V vigentes e os de 2027 | faixas, alíquotas, partilha | LC 123 (F118) e Resolução CGSN 196/2026 (F019) |

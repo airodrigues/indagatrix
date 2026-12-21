@@ -5,6 +5,7 @@ import ExcelJS from 'exceljs';
 import { describe, expect, test } from 'vitest';
 import { CAMPOS_CONTROLE, escreverCsv } from '@indagatrix/nucleo';
 import { importadorManual } from '../src/manual.ts';
+import { ufsBrasil } from '@indagatrix/tabelas';
 import { manuais } from '../src/registro.ts';
 
 function dadosComNcm(): string {
@@ -28,7 +29,7 @@ async function planilha(caminho: string, cab: string[], linhas: string[][]) {
 
 describe('planilhas manuais registradas', () => {
   test('existem para as tabelas que usam planilhas manuais', () => {
-    expect(manuais.map((m) => m.nomeModelo ?? m.tabela.nome).sort()).toEqual(['antidumping_ncm', 'cbenef-df', 'cbenef-pr', 'cbenef-rj', 'cbenef-sc', 'cnae-nr04', 'cnae-rat-2010', 'cst', 'efd-ajuste-rr', 'icms-interno-ac', 'icms-interno-al', 'icms-interno-am', 'icms-interno-ap', 'icms-interno-ba', 'icms-interno-ce', 'icms-interno-df', 'icms-interno-es', 'icms-interno-go', 'icms-interno-ma', 'icms-interno-mg', 'icms-interno-ms', 'icms-interno-mt', 'icms-interno-pa', 'icms-interno-pb', 'icms-interno-pe', 'icms-interno-pi', 'icms-interno-pr', 'icms-interno-rj', 'icms-interno-rn', 'icms-interno-ro', 'icms-interno-rr', 'icms-interno-rs', 'icms-interno-sc', 'icms-interno-se', 'icms-interno-sp', 'icms-interno-to', 'issqn_manual', 'monofasico_ncm', 'natureza-juridica', 'nebs', 'nesh', 'servico-municipal-2927408', 'servico-municipal-3106200', 'servico-municipal-3304557', 'servico-municipal-3550308', 'servico-municipal-relacao-2927408', 'servico-municipal-relacao-3106200', 'servico-municipal-relacao-3304557', 'servico-municipal-relacao-3550308-cnae', 'tipi', 'zfm']);
+    expect(manuais.map((m) => m.nomeModelo ?? m.tabela.nome).sort()).toEqual(['antidumping_ncm', 'cbenef-df', 'cbenef-pr', 'cbenef-rj', 'cbenef-sc', 'cnae-nr04', 'cnae-rat-2010', 'cst', 'efd-ajuste-rr', 'icms-interno-ac', 'icms-interno-al', 'icms-interno-am', 'icms-interno-ap', 'icms-interno-ba', 'icms-interno-ce', 'icms-interno-df', 'icms-interno-es', 'icms-interno-go', 'icms-interno-ma', 'icms-interno-mg', 'icms-interno-ms', 'icms-interno-mt', 'icms-interno-pa', 'icms-interno-pb', 'icms-interno-pe', 'icms-interno-pi', 'icms-interno-pr', 'icms-interno-rj', 'icms-interno-rn', 'icms-interno-ro', 'icms-interno-rr', 'icms-interno-rs', 'icms-interno-sc', 'icms-interno-se', 'icms-interno-sp', 'icms-interno-to', 'issqn_manual', 'monofasico_ncm', 'natureza-juridica', 'nebs', 'nesh', 'servico-municipal-2927408', 'servico-municipal-3106200', 'servico-municipal-3304557', 'servico-municipal-3550308', 'servico-municipal-relacao-2927408', 'servico-municipal-relacao-3106200', 'servico-municipal-relacao-3304557', 'servico-municipal-relacao-3550308-cnae', 'tipi', 'zfm', ...ufsBrasil.flatMap(uf => ['fcp-' + uf.toLowerCase(), 'beneficio-estadual-' + uf.toLowerCase()])].sort());
   });
 
   test('tipi: "NT" preservado, ex-tarifário em linha própria, NCM inexistente recusado', async () => {

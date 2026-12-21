@@ -899,6 +899,61 @@ export const icmsInternoFonte = {
   arquivos: ufsBrasil.map(uf => `icms_interno_fonte-${uf.toLowerCase()}.csv`),
 };
 
+const camposFcp = ['uf','codigo','fundo','modalidade','natureza','percentual','incorporado','descricao','condicao',
+  'ncm_fonte','icms_codigo','icms_inicio','dispositivo','publicacao','inicio','fim','url_fonte'] as const;
+const formasFcp = {
+  uf: ufBrasil, codigo: z.string().min(1), fundo: z.string().min(1),
+  modalidade: z.enum(['interna','st','difal','importacao','interestadual']),
+  natureza: z.enum(['adicional','nao-incidencia']),
+  percentual: z.string().regex(/^\d+(?:\.\d+)?$/), incorporado: z.enum(['sim','nao','nao-informado']),
+  descricao: z.string().min(1), dispositivo: z.string().min(1), publicacao: dataOpcional,
+  inicio: dataOpcional, fim: dataOpcional, icms_inicio: dataOpcional, url_fonte: z.url(),
+};
+export const fcp = {
+  ...definir({nome:'fcp',campos:camposFcp,chave:r=>JSON.stringify([r.uf,r.codigo,r.modalidade,r.inicio]),formas:formasFcp}),
+  arquivo:(r:{uf?:string})=>`fcp-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos:ufsBrasil.map(uf=>`fcp-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada:true,
+};
+export const fcpManual = {
+  ...definir({nome:'fcp_manual',campos:camposFcp,chave:r=>JSON.stringify([r.uf,r.codigo,r.modalidade,r.inicio]),formas:formasFcp}),
+  arquivo:(r:{uf?:string})=>`fcp_manual-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos:ufsBrasil.map(uf=>`fcp_manual-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada:true,
+};
+export const fcpPortal = definir({
+  nome:'fcp_portal',
+  campos:['uf','codigo','descricao','classificacao_fonte','aliquota_interna_fonte','fcp_fonte','estado','percentual','incorporado','observacao','data_atualizacao_fonte','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.uf,r.codigo]),
+  formas:{uf:ufBrasil,codigo:z.string().min(1),descricao:z.string().min(1),
+    estado:z.enum(['nao-informado','percentual','nao-aplica','texto']),percentual:z.string().regex(/^(?:\d+(?:\.\d+)?)?$/),
+    incorporado:z.enum(['sim','nao','nao-informado']),url_fonte:z.url()},
+});
+export const fcpFonte = definir({
+  nome:'fcp_fonte',
+  campos:['uf','cobertura','linhas_portal','documentos','cbenef_estado','url_cbenef','pendencias','url_fonte'] as const,
+  chave:r=>r.uf,
+  formas:{uf:ufBrasil,cobertura:z.enum(['parcial','pendente']),linhas_portal:digitos(1,5),
+    cbenef_estado:z.enum(['tabela-importada','tabela-bloqueada','codigo-especifico','sem-tabela-indicada']),
+    url_cbenef:z.url(),url_fonte:z.url(),pendencias:z.string().min(1)},
+});
+
+const camposBeneficioEstadual = ['uf','codigo','tipo','descricao','condicao','ncm_fonte','icms_codigo','icms_inicio',
+  'cbenef','csts','dispositivo','inicio','fim','url_fonte'] as const;
+const formasBeneficioEstadual = {
+  uf:ufBrasil,codigo:z.string().min(1),tipo:z.enum(['isencao','reducao-base','credito-presumido','regime']),
+  descricao:z.string().min(1),icms_inicio:dataOpcional,csts:z.string().regex(/^(?:\d{2}(?:;\d{2})*)?$/),
+  dispositivo:z.string().min(1),inicio:dataOpcional,fim:dataOpcional,url_fonte:z.url(),
+};
+export const beneficioEstadual = {
+  ...definir({nome:'beneficio_estadual',campos:camposBeneficioEstadual,chave:r=>JSON.stringify([r.uf,r.codigo,r.inicio]),formas:formasBeneficioEstadual}),
+  arquivo:(r:{uf?:string})=>`beneficio_estadual-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos:ufsBrasil.map(uf=>`beneficio_estadual-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada:true,
+};
+export const beneficioEstadualManual = {
+  ...definir({nome:'beneficio_estadual_manual',campos:camposBeneficioEstadual,chave:r=>JSON.stringify([r.uf,r.codigo,r.inicio]),formas:formasBeneficioEstadual}),
+  arquivo:(r:{uf?:string})=>`beneficio_estadual_manual-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos:ufsBrasil.map(uf=>`beneficio_estadual_manual-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada:true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -912,4 +967,5 @@ export const todas = [
   efdAjuste,efdAjusteFonte,efdAjusteManual,reinfPublicacao,reinfItem,reinfAlteracao,
   mitDocumento,mitLeiaute,mitEsquemaCampo,mitDominio,mitReferencia,
   icmsInterestadual,icmsInterestadualRegra,difalParametro,icmsInterno,icmsInternoManual,icmsInternoFonte,
+  fcp,fcpManual,fcpPortal,fcpFonte,beneficioEstadual,beneficioEstadualManual,
 ];

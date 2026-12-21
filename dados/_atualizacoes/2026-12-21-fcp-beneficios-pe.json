@@ -1,0 +1,20 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"PE\",\"mercadorias-fecep\",\"difal\",\"2019-06-01\"]",
+        "[\"PE\",\"mercadorias-fecep\",\"importacao\",\"2019-06-01\"]",
+        "[\"PE\",\"mercadorias-fecep\",\"interna\",\"2019-06-01\"]",
+        "[\"PE\",\"mercadorias-fecep\",\"st\",\"2019-06-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-pe"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-pe"
+  ]
+}

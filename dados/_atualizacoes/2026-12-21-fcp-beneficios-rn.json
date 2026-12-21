@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"RN\",\"supérfluos\",\"interna\",\"2025-03-20\"]",
+        "[\"RN\",\"supérfluos\",\"st\",\"2025-03-20\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-rn"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-rn"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"PR\",\"consumidor-final\",\"interna\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-pr"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-pr"
+  ]
+}

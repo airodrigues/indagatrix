@@ -1,0 +1,20 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"AM\",\"art1-incisos-estaveis\",\"difal\",\"2017-06-29\"]",
+        "[\"AM\",\"art1-incisos-estaveis\",\"importacao\",\"2017-06-29\"]",
+        "[\"AM\",\"art1-incisos-estaveis\",\"interestadual\",\"2017-06-29\"]",
+        "[\"AM\",\"art1-incisos-estaveis\",\"st\",\"2017-06-29\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-am"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-am"
+  ]
+}

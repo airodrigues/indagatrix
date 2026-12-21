@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"AL\",\"demais\",\"interna\",\"\"]",
+        "[\"AL\",\"demais\",\"st\",\"\"]",
+        "[\"AL\",\"especificos\",\"interna\",\"\"]",
+        "[\"AL\",\"especificos\",\"st\",\"\"]",
+        "[\"AL\",\"icms-cesta-isencao\",\"2026-04-01\"]",
+        "[\"AL\",\"icms-cesta-isencao-al\",\"2026-04-01\"]",
+        "[\"AL\",\"icms-cesta-reducao\",\"2026-04-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-al"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-al"
+  ]
+}

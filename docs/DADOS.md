@@ -109,9 +109,15 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `icms_interestadual` | `icms_interestadual.csv` | origem+destino+regra+inicio | icms-interestadual-nacional | 2.934 | 2.808 hipóteses vigentes; 126 históricas de 1989 |
 | `icms_interestadual_regra` | `icms_interestadual_regra.csv` | codigo+inicio | icms-interestadual-nacional | 21 | regras, critérios, exceções e jurisprudência |
 | `difal_parametro` | `difal_parametro.csv` | codigo+inicio | icms-interestadual-nacional | 40 | parâmetros nacionais, históricos e futuros; sem cálculo |
-| `icms_interno` | `icms_interno-{uf}.csv` | UF+código+início | icms-interno-{uf} | 289 | 273 registros vigentes pela data, 14 históricos, 2 futuros; 97 NCMs expressas por hipótese |
-| `icms_interno_fonte` | `icms_interno_fonte-{uf}.csv` | UF | icms-interno-{uf} | 11 | RICMS, portais estaduais, SINTEGRA, hashes e pendências |
-| `icms_interno_manual` | `icms_interno_manual-{uf}.csv` | UF+código+início | manual-icms-interno-{uf} | 0 | 11 modelos para complementação documental |
+| `icms_interno` | `icms_interno-{uf}.csv` | UF+código+início | icms-interno-{uf} | 537 | 501 registros vigentes pela data, 34 históricos, 2 futuros; 143 classificações expressas por hipótese |
+| `icms_interno_fonte` | `icms_interno_fonte-{uf}.csv` | UF | icms-interno-{uf} | 27 | RICMS, portais estaduais, SINTEGRA, hashes e pendências |
+| `icms_interno_manual` | `icms_interno_manual-{uf}.csv` | UF+código+início | manual-icms-interno-{uf} | 0 | 27 modelos para complementação documental |
+
+| `fcp` | `fcp-{uf}.csv` | UF+código+modalidade+início | fcp-beneficios-{uf} | 89 | Adicional, hipóteses, condições e vigências |
+| `fcp_portal` | `fcp_portal.csv` | UF+código observacional | fcp-portal-difal | 860 | Observações originais das 27 UFs |
+| `fcp_fonte` | `fcp_fonte.csv` | UF | fcp-portal-difal | 27 | Disponibilidade, hashes e pendências |
+| `beneficio_estadual` | `beneficio_estadual-{uf}.csv` | UF+código+início | fcp-beneficios-{uf} | 34 | Isenções, reduções e crédito presumido |
+| `fcp_manual` / `beneficio_estadual_manual` | respectivas partições por UF | como a tabela oficial | manual-fcp/beneficio-estadual-{uf} | 0 | 54 modelos com ato legal e vigência |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -129,6 +135,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `ato` só recebe ato legal citado pela fonte (resolução, convênio, decreto). Cadastro, tabela técnica ou nome de arquivo não é ato: o campo fica vazio e a origem está em `fonte`.
 
 ## Regras específicas por tabela
+
+- FCP: consultar fundo, modalidade, vigência e condição em conjunto. O percentual é o adicional em pontos percentuais, com indicação de incorporação à alíquota do ICMS. O quadro `fcp_portal` conserva observações distintas de regras legais, inclusive valores vazios e textos. Vínculos ICMS só por UF, hipótese e início expresso; cBenef/CST apenas se publicados. Tabelas manuais separadas e cobertura parcial por UF. Ver [ficha](fontes/fcp-beneficios-estaduais.md).
 
 - ICMS interestadual e DIFAL: as linhas nominais são identificadas por par de UFs, hipótese e período. Um mesmo par possui alíquotas condicionais distintas. A classificação de CI, LESSIN, PPB, natureza da operação e exceções não pode ser deduzida do código NCM isolado. Os parâmetros distinguem destinatários contribuinte/não contribuinte, partilha, base, FCP máximo, responsabilidade, vigências e referências. Ver [ficha](fontes/icms-interestadual-nacional.md).
 

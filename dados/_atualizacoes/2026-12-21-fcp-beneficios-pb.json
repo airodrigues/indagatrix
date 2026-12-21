@@ -1,0 +1,24 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"PB\",\"armas-embarcacoes-ultraleves\",\"importacao\",\"2019-03-31\"]",
+        "[\"PB\",\"armas-embarcacoes-ultraleves\",\"interestadual\",\"2019-03-31\"]",
+        "[\"PB\",\"armas-embarcacoes-ultraleves\",\"interna\",\"2019-03-31\"]",
+        "[\"PB\",\"bebidas-tabacaria\",\"importacao\",\"\"]",
+        "[\"PB\",\"bebidas-tabacaria\",\"interna\",\"\"]",
+        "[\"PB\",\"bebidas-tabacaria\",\"st\",\"\"]",
+        "[\"PB\",\"demais-especificos\",\"importacao\",\"2019-03-31\"]",
+        "[\"PB\",\"demais-especificos\",\"interna\",\"2019-03-31\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-pb"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-pb"
+  ]
+}

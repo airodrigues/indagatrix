@@ -1,0 +1,17 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"BA\",\"art16a\",\"interna\",\"2016-03-10\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-ba"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-ba"
+  ]
+}

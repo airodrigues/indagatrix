@@ -40,6 +40,8 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 
 - F081/F159, atos estaduais das 27 UFs e fontes oficiais de fundos. FCP tem campo próprio, tipo de fundo, incidência, condicionantes e vigência; separar ICMS geral/específico, FCP, FCP-ST e Fundo em operações interestaduais quando publicados. Vínculos expressos com ICMS, UF, produto e cBenef/CST, benefícios e fundamento legal. Rever o cBenef RJ e disponibilidade de outras UFs oficiais; sem reutilização automática de códigos entre UFs. Modelos manuais e estados de disponibilidade por fonte.
 
+- Registro da execução: [FCP e benefícios estaduais](../../fontes/fcp-beneficios-estaduais.md). Quadro das 27 UFs e normalização parcial, com lacunas explícitas a completar.
+
 ## Tarefas 8 a 10 — ICMS-ST e MVA
 
 - Tarefa 8: Convênio 142/2018, Portal Nacional da ST (F060, F095, F096) e protocolos/convênios (F122). Reconhecer segmentos, delimitação por NCM/CEST e descrição e atos por origem/destino, efeitos e revogações.

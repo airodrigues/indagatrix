@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"RJ\",\"geral\",\"interna\",\"\"]",
+        "[\"RJ\",\"remessas\",\"importacao\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "fcp-beneficios-rj"
+    }
+  ],
+  "fontes": [
+    "fcp-beneficios-rj"
+  ]
+}
