@@ -41,7 +41,7 @@ O servidor Astro usa o build real de `site/dist` e escuta em `127.0.0.1:4350`. O
 - Se a prévia estiver parada, executar na raiz `pnpm --filter @indagatrix/site exec astro preview --host 127.0.0.1 --port 4350`. Manter o processo ativo. Para reiniciar, identificar o processo da prévia real antes de pará-lo.
 - Se faltar o encaminhamento, verificar a disponibilidade da porta e executar `tailscale serve --bg --tcp=4350 tcp://127.0.0.1:4350`. A regra pode persistir após reiniciar o PC, enquanto o Astro precisa estar em execução.
 - Para encerrar somente o encaminhamento, usar `tailscale serve --tcp=4350 off`. Não é necessário ativar Funnel ou expor o servidor à internet.
-- O teste de navegador do projeto inicia outra prévia na porta 4321 com base de teste. O Astro recusou uma segunda prévia simultânea no mesmo projeto. Agendar a suíte para quando a prévia remota puder ser interrompida e restaurar a versão real ao terminar.
+- A suíte de navegador inicia uma prévia de teste isolada em 127.0.0.1:4321 com `--ignore-lock`, sem parar a prévia remota. Usa `dist-teste` e a base temporária. Execute a suíte depois de concluir o Vitest, pois ambos recriam a mesma base de teste.
 
 ## Retomada no Codex Cloud
 

@@ -14,6 +14,7 @@ const estrelas = [0,1].map(par => Array.from({ length: 82 }, (_, j) => {
 }).join(''));
 ---
 <nav class:list={['mapa', { pequeno }]} aria-label={pt.orbita.mapa} hidden={oculto}>
+  <button class="trocar" type="button" aria-haspopup="dialog" hidden><Icone nome="busca" />{pt.orbita.trocar}</button>
   <svg class="ceu" viewBox="0 0 600 440" preserveAspectRatio="none" fill="none" aria-hidden="true">
     <g stroke="var(--accent)" opacity=".26">
       <ellipse cx="300" cy="211" rx="222" ry="160" stroke-dasharray="3 6" />
@@ -37,6 +38,16 @@ const estrelas = [0,1].map(par => Array.from({ length: 82 }, (_, j) => {
 </nav>
 <style>
   .mapa { width: 100%; position: relative; aspect-ratio: 600/440; margin: auto; container-type: inline-size; background: radial-gradient(circle at center,color-mix(in srgb,var(--accent) 21%,transparent),transparent 61%); }
+  .trocar { position: absolute; z-index: 1; top: 6%; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 15px; font: 650 14px/1.3 var(--fonte-texto); color: var(--accent); background: var(--card); border: 1px solid var(--borda); border-radius: 24px; box-shadow: 0 4px 14px var(--sombra); white-space: nowrap; }
+  .trocar[hidden] { display: none; }
+  .trocar:hover { background: var(--soft); border-color: var(--accent); }
+  .trocar :global(svg) { font-size: 16px; }
+  @container (max-width: 535px) {
+    .trocar { font-size: 12px; padding: 6px 11px; gap: 5px; top: 4%; }
+  }
+  @container (max-width: 345px) {
+    .trocar { top: 1%; }
+  }
   .ceu { position: absolute; width: 100%; height: 100%; inset: 0; }
   a { display: flex; align-items: center; position: absolute; transform: translate(-50%,-50%); box-shadow: 0 8px 27px var(--sombra); line-height: 1.3; font-size: 14px; text-decoration: none; transition: box-shadow .2s, border-color .2s; }
   a:hover { border-color: var(--accent); box-shadow: 0 0 30px color-mix(in srgb,var(--accent) 23%,transparent); }
@@ -74,5 +85,6 @@ const estrelas = [0,1].map(par => Array.from({ length: 82 }, (_, j) => {
     .nucleo strong { font-size: 2.95cqw; }
   }
   @media(max-width: 850px) { .mapa { max-width: 610px; } }
+  @media(max-width: 740px) { .mapa { margin-top: 15px; } }
   @media(max-width: 620px) { .mapa { aspect-ratio: 1.13; } }
 </style>

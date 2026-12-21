@@ -4,6 +4,7 @@ import '../styles/base.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import Icone from '../components/Icone.astro';
+import TrocarCodigo from '../components/TrocarCodigo.astro';
 import Mapa from '../components/Mapa.astro';
 import type { Rede, Ponto } from '../lib/orbita.ts';
 import Favorito from '../components/Favorito.astro';
@@ -27,7 +28,7 @@ const atalhos: Ponto[] = [
   { titulo: pt.nav.fontes, valor: pt.site.nome, href: '/fontes', icone: 'doc' },
   { titulo: pt.nav.atualizacoes, valor: pt.site.nome, href: '/atualizacoes/', icone: 'relogio' },
 ];
-const rede = Astro.props.rede ?? (favorito && codigo.length < 23 ? {
+const rede = Astro.props.rede ?? (favorito && codigo ? {
   centro: { titulo: codigo, valor: raiz.toUpperCase(), href: '#dados', icone: 'mapa' },
   pontos: atalhos.slice(0, 5),
 } satisfies Rede : undefined);
@@ -95,6 +96,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
       </> : <><slot name="trilha" /><slot name="titulo" /><slot name="origem" /><slot /></>}
     </main>
     <Rodape />
+    {(Astro.url.pathname === '/' || rede) && <TrocarCodigo />}
     {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })} />}
   </body>
 </html>

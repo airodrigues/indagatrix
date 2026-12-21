@@ -1,6 +1,12 @@
 # Órbita · codex/orbita
 
-**Pendência esclarecida · Codex, 21/12/2026.** O usuário procura uma busca para trocar o código dentro da órbita. Em teste a 390 px pelo Tailscale, digitar 5102 manteve a NCM 2203.00.00 no centro. Selecionar a sugestão abriu /cfop/5102. A troca no próprio mapa continua sem implementação. A barra global é uma questão separada.
+**Troca no próprio mapa · Codex, 21/12/2026 · testado**
+
+- A pedido do usuário, a capa e as fichas ganharam o botão Trocar código dentro da órbita. A seleção atualiza as conexões e o núcleo sem navegar. [Funcionamento e limites](SITE.md#busca-no-órbita). A apresentação da busca geral segue separada.
+- O teste inicial falhou na ausência do botão. Após a implementação, passaram `pnpm verificar`, `pnpm test` (264 testes) e `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` (140 testes). A suíte usa outra porta com `--ignore-lock` para preservar o acesso remoto. Testes da capa em 390 px e da ficha em 1.366 px cobriram troca, links, teclado, ausência de dados e restauração do mapa. A simulação de falha de rede preservou o mapa e permitiu nova tentativa.
+
+- Validado no build real pela API do Astro. A auditoria de 86.673 páginas e 85.544 mapas não apontou rotas perdidas ou destinos internos ausentes. O verificador `node ferramentas/conferir-orcamentos.ts --dist saida/troca-dist` passou antes da substituição de `site/dist`. Cópia local anterior em `saida/antes-da-troca-20261221`.
+- Disponível na prévia privada em 4350. Pelo endereço Tailscale no PC, em Chrome com 390 e 1.366 px, a troca para CFOP 5102 e depois NCM 0901.21.00 manteve título e URL. Conferidos os destinos dos satélites, a restauração e a largura da tela. Revisão no aparelho do usuário pendente. Nenhum deploy externo.
 
 **Revisão da busca e acesso privado · Codex, 21/12/2026**
 

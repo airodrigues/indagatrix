@@ -72,6 +72,11 @@ export const pt = {
   tabela: { valor: 'Valor', inicio: 'Início', fim: 'Fim', ato: 'Ato', vistoEm: 'Visto em', vistoAte: 'Visto até', atual: 'atual' },
   orbita: {
     catalogo: 'Todas as tabelas do Indagatrix e a quantidade de registros disponíveis.', fechar: 'Fechar',
+    trocar: 'Trocar código', restaurar: 'Restaurar mapa', pesquisar: 'Código ou descrição',
+    orientacao: 'Escolha uma ficha para atualizar só o mapa. Toque no centro para abrir a ficha.',
+    semMapa: 'Este resultado não tem mapa. Escolha outra ficha.',
+    falhaMapa: 'Não foi possível carregar o mapa. Tente novamente.',
+    atualizado: (nome: string) => 'Mapa atualizado para ' + nome,
     mapa: 'Mapa interativo', produto: 'Produto', operacao: 'Operação', servico: 'Serviço',
     etiqueta: 'CEST', reforma: 'Reforma', imposto: 'Imposto Seletivo', capitulo: 'Capítulo',
     consulta: 'Busque um código ou descrição', todas: 'Todas as tabelas', busca: 'Busca Fiscal',

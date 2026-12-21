@@ -54,11 +54,18 @@ O usuário relatou dificuldade para encontrar a pesquisa no celular. A implement
 | Local | Mockup navegável | Indagatrix |
 |---|---|---|
 | Capa | Campo abaixo da descrição, antes das três abas | Mesma posição relativa. O campo fica acima do mapa no celular e à esquerda dele no desktop. |
-| Centro do mapa na capa | Abre a ficha do exemplo | Abre a ficha correspondente. Para digitar, usar o campo da capa. |
+| Centro do mapa na capa | Abre a ficha do exemplo | Abre a ficha correspondente. Para mudar o núcleo sem navegar, usar Trocar código. |
 | Ficha NCM, 390 px | Barra de busca aberta abaixo do cabeçalho | A lupa do cabeçalho expande o campo. A coluna lateral fica oculta. |
 | Ficha NCM, 1.366 px | Barra de busca aberta abaixo do cabeçalho | Busca Fiscal no topo e campo Consultar outro código na lateral. |
 
-No mockup, Ctrl/Cmd+K dá foco ao campo e as setas percorrem sugestões. O componente `Busca.astro` atual trata Escape e não implementa esses atalhos. O acesso direto é `/busca`. O usuário esclareceu que procura **trocar o código central e atualizar as ligações na própria órbita**. Essa interação permanece pendente. No Indagatrix, a busca global abre outra ficha. As abas da capa alternam entre três exemplos predefinidos. O mockup navegável consultado também usa exemplos fixos. Ao validar a troca no mapa, conferir se a seleção altera o núcleo e os destinos relacionados sem exigir que o usuário saia da tela.
+No mockup, Ctrl/Cmd+K dá foco ao campo e as setas percorrem sugestões. O componente `Busca.astro` atual trata Escape e não implementa esses atalhos. O acesso direto é `/busca`.
+
+#### Troca de código no mapa · 21/12/2026
+
+- **Trocar código** abre o campo de pesquisa na capa e nas fichas com mapa. Aceita códigos com ou sem pontuação e texto. Toque em um resultado ou use as setas e Enter. A busca geral continua levando à página de destino.
+- O mapa ativo passa a exibir o código selecionado e todas as conexões de sua ficha. O centro abre essa ficha. Os links de seção apontam para ela mesmo quando outra página está aberta. O texto, o favorito e a URL da página atual ficam preservados.
+- A seleção é temporária e independente por aba. Recarregar a página reinicia os mapas. **Restaurar mapa** no diálogo recupera o estado inicial da aba. Uma pesquisa sem resultados, uma ficha sem mapa ou uma falha de rede preserva o último mapa.
+- `TrocarCodigo.astro` fornece um diálogo por página. `lib/trocar-codigo.ts` reutiliza o índice de `busca-cliente.ts` e lê o mapa do HTML estático da ficha selecionada na mesma origem. As relações vêm dos mesmos componentes Astro da ficha. Solicitações canceladas não podem substituir uma escolha posterior.
 
 ## Cobertura das rotas
 

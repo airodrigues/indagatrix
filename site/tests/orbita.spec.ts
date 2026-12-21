@@ -83,3 +83,37 @@ test('catálogo mantém os destinos e mostra as quantidades de cada tabela', asy
   await page.getByRole('button', { name: 'Fechar', exact: true }).click();
   await expect(page.locator('.aparencia .painel')).toBeHidden();
 });
+
+for (const [width, rota] of [[390, '/'], [1366, '/ncm/22030000/']] as const) {
+  test(`Troca de núcleo em ${rota} sem navegação`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(rota);
+    const url = page.url();
+    const mapa = page.locator('.mapa:visible');
+    const trocar = mapa.getByRole('button', { name: 'Trocar código' });
+    const painel = page.getByRole('dialog');
+    const campo = painel.getByRole('searchbox');
+    await trocar.click();
+    await campo.fill('5102');
+    await painel.getByRole('button', { name: /CFOP 5102/ }).first().click();
+    await expect(mapa.locator('.nucleo')).toContainText('5102');
+    await expect(mapa.locator('.nucleo')).toHaveAttribute('href', '/cfop/5102');
+    await expect(mapa.locator('a[href="/cfop/5102#t-transp"]')).toBeVisible();
+    await expect(mapa.locator('a[href*="t-cest"]')).toHaveCount(0);
+    await expect(page).toHaveURL(url);
+    await trocar.click();
+    await campo.fill('inexistente');
+    await expect(painel.getByText('Nenhum resultado.')).toBeVisible();
+    await campo.fill('2202.99.00');
+    await expect(painel.getByRole('button', { name: /NCM 2202/ }).first()).toBeVisible();
+    await campo.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(mapa.locator('.nucleo')).toContainText('2202.99.00');
+    await expect(mapa.locator('a[href="/ncm/22029900#t-ipi"]')).toContainText('Sem dado');
+    await expect(page).toHaveURL(url);
+    await trocar.click();
+    await painel.getByRole('button', { name: 'Restaurar mapa' }).click();
+    await expect(mapa.locator('.nucleo')).toContainText('2203.00.00');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
