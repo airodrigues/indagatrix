@@ -87,7 +87,8 @@ O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.m
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| ⚪ | Alíquotas de ICMS por UF | Lei de cada UF com as alíquotas interna, fundo e interestadual | UF, alíquota, produto ou regra, ato | SEFAZ de cada UF. Não use o Legisweb (é privado) |
+| — | ICMS interestadual e parâmetros DIFAL | — | — | Matriz nacional de 27 UFs validada contra atos e Portal Nacional DIFAL. [Ficha](fontes/icms-interestadual-nacional.md) |
+| 🔴 | ICMS interno por UF | Lei de cada UF com alíquotas internas, específicas e condições | UF, alíquota, produto ou regra, ato e vigência | SEFAZ/RICMS/Sintegra e [Portal Nacional DIFAL](https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas), obtido na Tarefa 3. Conferir datas e atos nas Tarefas 4–6; FCP na Tarefa 7. |
 | ⚪ | FCP por UF | Tabela de FCP | UF, percentual, produtos, ato | Portal NF-e (F081, bloqueado) e leis estaduais (F159) |
 | ⚪ | ICMS-ST e MVA | Planilhas do Portal Nacional da ST + atos de cada UF | CEST, NCM, UF, MVA, ato, vigência | CONFAZ (F095, F096, F122) e legislação das UFs (F040, F042) |
 | ⚪ | GNRE | Tabelas por UF | código de receita, produto, UF | Portal GNRE (F076) |

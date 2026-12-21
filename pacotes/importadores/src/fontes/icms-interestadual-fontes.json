@@ -1,0 +1,77 @@
+{
+  "rs22": {
+    "url": "https://www2.camara.leg.br/legin/fed/ressen/1989/resolucao-22-19-maio-1989-481183-publicacaooriginal-1-pl.html",
+    "seletor": ".textoNorma",
+    "hash": "9be587f15df3a68f79fa4a9df14ee597918c7ed733a82c3ee26e603bf2050547"
+  },
+  "rs13": {
+    "url": "https://legis.senado.leg.br/norma/586999/publicacao/15839317",
+    "seletor": "#conteudoPrincipal",
+    "hash": "2ddc1f22426c4e4988f77ca1eea2f940b03f1a67da795de69182f9df1b531fc0"
+  },
+  "rs95": {
+    "url": "https://legis.senado.leg.br/norma/564024/publicacao/15758402",
+    "seletor": "#conteudoPrincipal",
+    "hash": "d0bc6602da9520841d8cf1b0b1e350d91e8f69948252882ed9891bf914163708"
+  },
+  "rs95meta": {
+    "url": "https://legis.senado.leg.br/norma/564024",
+    "seletor": "#conteudoPrincipal",
+    "hash": "418c249458d4b0eff2a59f6ad5858769c1d0db3de06ef042a9dd9d2d3014ff37"
+  },
+  "lc87": {
+    "url": "https://legis.senado.leg.br/norma/572842/publicacao/34621002",
+    "seletor": "#conteudoPrincipal",
+    "hash": "affba5bab70ee0b9270fdc4b463bc9b720649d7d9898948986b3b208ff0f05d8"
+  },
+  "lc87original": {
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/1996/leicomplementar-87-13-setembro-1996-370965-publicacaooriginal-1-pl.html",
+    "seletor": ".textoNorma",
+    "hash": "f61e8d593ce39b79867233f9aa0203821951a253b994273c4b34d34defcc0097"
+  },
+  "lc190": {
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2022/leicomplementar-190-4-janeiro-2022-792209-publicacaooriginal-164316-pl.html",
+    "seletor": ".textoNorma",
+    "hash": "dd518e9b03f30af3e6d1e16f4e74daca68b536d0592e373e09f3d48fe440471f"
+  },
+  "ec87": {
+    "url": "https://www2.camara.leg.br/legin/fed/emecon/2015/emendaconstitucional-87-16-abril-2015-780548-publicacaooriginal-146682-pl.html",
+    "seletor": ".textoNorma",
+    "hash": "f4eb6359e75cb948eedf9346f69a5f2b86ddd79c3deff08608de9f50518dafd3"
+  },
+  "cv38": {
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2013/CV038_13",
+    "seletor": "#content-core",
+    "hash": "91e856fd39ef7c34de1cf85156d8f78f23239c2a38db0cd4bbb0ca77bcd9d890"
+  },
+  "cv236": {
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2021/CV236_21",
+    "seletor": "#content-core",
+    "hash": "4c77034996ca6f5de24b982216c3611cd8c1285bd528f702eebd5d0228066599"
+  },
+  "cv153": {
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2015/CV153_15",
+    "seletor": "#content-core",
+    "hash": "764b1f607852238c734cffb2cfda2152b4b0f2e7ee051cc171114eb5b8bc659b"
+  },
+  "lc192": {
+    "url": "https://legis.senado.leg.br/norma/35551782/publicacao/35552694",
+    "seletor": "#conteudoPrincipal",
+    "hash": "673ac94c466e5f15b819003e73ae90c9024b7cf7d1fc3a73957c6f8d0fddf8b1"
+  },
+  "lc192alteracao": {
+    "url": "https://legis.senado.leg.br/norma/42042119/publicacao/42256084",
+    "seletor": "#conteudoPrincipal",
+    "hash": "8819b9aa2eb49f33f0ae72cc5adb9616f5d89a2d819e10a3038fc53155738a60"
+  },
+  "cv199": {
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2022/CV199_22",
+    "seletor": "#content-core",
+    "hash": "66ea7b8751afa970bf4c0e7e75dcc4543b0616ef08474c2259c730472a85bd0f"
+  },
+  "cv15": {
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2023/CV015_23",
+    "seletor": "#content-core",
+    "hash": "3ac38c38ae4bbe72c41cb59da0830075f1277c1e329a6b985741cc5c5d2a4d1e"
+  }
+}

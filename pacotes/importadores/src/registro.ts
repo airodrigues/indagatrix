@@ -66,6 +66,7 @@ import { importadorEsocial } from './fontes/esocial.ts';
 import { importadorEfdAjustes,importadorEfdManual,manualEfdRr } from './fontes/sped-efd-ajustes.ts';
 import { importadorReinf } from './fontes/reinf-tabelas.ts';
 import { importadorMit } from './fontes/dctfweb-mit.ts';
+import { importadorIcmsInterestadual } from './fontes/icms-interestadual.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
@@ -85,3 +86,4 @@ manuais.push(manualEfdRr);
 importadores.push(importadorReinf,importadorEfdAjustes,importadorEfdManual);
 importadores.push(importadorMit);
 importadores.push(importadorRfbTipi);
+importadores.push(importadorIcmsInterestadual);

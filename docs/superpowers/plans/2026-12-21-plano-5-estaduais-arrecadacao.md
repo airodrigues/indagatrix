@@ -25,6 +25,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 ## Tarefa 3 — ICMS interestadual e parâmetros para DIFAL
 
 - Resoluções do Senado nº 22/1989 e nº 13/2012, atos modificadores, LC 87/1996 e LC 190/2022, convênios/legislação aplicáveis. Modelar origem e destino (27 UFs), escopo e exceções, operação, mercadoria importada e condições da fonte, alíquota, ato e vigência. Confrontar todas as combinações pertinentes e o fundamento. Dados para DIFAL ficam estruturados; cálculo, fórmula aplicada e simulador pertencem à fase 2.
+- Resultado em [ficha ICMS interestadual e DIFAL](../../fontes/icms-interestadual-nacional.md). O Portal Nacional DIFAL foi obtido e fornece referências para as próximas tarefas de alíquotas internas e FCP, com conferência obrigatória dos atos e datas estaduais.
 
 ## Tarefas 4 a 6 — ICMS interno nas 27 UFs
 

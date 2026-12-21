@@ -19,6 +19,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | rfb-dirbi | dirbi | P (PDF de leiaute difícil) | local (DOU) | [ficha](fontes/rfb-dirbi.md) |
 | monofasico | monofasico_ncm | P (.doc do SPED) | qualquer | [ficha](fontes/monofasico.md) |
 | rfb-tipi | tipi, tipi_nota | V (DOCX/PDF, 11.103 linhas e 122 registros documentais) | qualquer | [ficha](fontes/rfb-tipi.md) |
+| icms-interestadual-nacional | icms_interestadual, icms_interestadual_regra, difal_parametro | V (2.934 hipóteses, 21 regras e 40 parâmetros, atos nacionais e conferência SVRS; jurisprudência conferida manualmente) | qualquer | [ficha](fontes/icms-interestadual-nacional.md) |
 | rfb-nesh | nesh | sem-fonte | — | [ficha](fontes/rfb-nesh.md) |
 | suframa-zfm | zfm | sem-fonte (só listas de consulta pública) | — | [ficha](fontes/suframa-zfm.md) |
 | manual-secoes | — | substituída por `camex-tec` (Anexo I) | — | [ficha](fontes/manual-secoes.md) |
@@ -119,6 +120,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 4 | DCTFWeb (MIT) | F077 e documentação Serpro | V: 64 linhas em duas edições, 198 caminhos JSON, 52 domínios por edição, atos e exemplos. [Ficha](fontes/dctfweb-mit.md). |
 | 4 | NF-e ABI (domínios) | F108, F014; portal NF-e ABI SVRS | V: F108 indisponível no reconhecimento inicial, tabelas oficiais v1.00a revogada e v1.01 importadas pelo portal específico; 331 referências e 43 combinações por edição. [Ficha](fontes/dce-nfabi-moc.md). |
 | 4 | Tabelas auxiliares NF-e/NFC-e (cMun, tPag, tBand, cEnq, GS1, RECOPI, veículos, unidade, regimes, combustíveis) | F059, F082, F092–F094, F053, F107; Portal NF-e e MOC Visão Geral | V: 7.473 registros em 15 domínios, com 5.571 cMun vinculados ao IBGE. A tabela ANP nacional publica apenas códigos; o arquivo complementar I-SIMP/T012 não retornou o ZIP. [Ficha](fontes/nfe-leiaute.md). |
+| 5 | ICMS interestadual e parâmetros DIFAL | Senado, Câmara, CONFAZ, STF, Portal Nacional DIFAL/SVRS | V. 702 pares de UF por hipótese, 126 linhas históricas, 21 regras, 40 parâmetros. [Ficha](fontes/icms-interestadual-nacional.md) |
+| 5 | ICMS interno por UF | F040/F042, legislação SEFAZ e Portal Nacional DIFAL/SVRS | P. Portal obtido na Tarefa 3; dados estaduais e vigências a conferir nas Tarefas 4–6. |
 | 5 | MVA / ICMS-ST | F095, F096, F040, F042, F122 | P |
 | 5 | GNRE | F076 | P |
 | 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |

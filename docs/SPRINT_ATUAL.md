@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. A Tarefa 1 do Plano 5 foi integrada por fast-forward à main e enviada ao GitHub (`0c57284` em ambas as branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 e 2 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`442a945` em ambas as branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -10,7 +10,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 |---|---|---|---|
 | 1 | Abertura, inventário e orçamento | validado | Codex, 21/12/2026 |
 | 2 | TIPI e IPI | validado | Codex, 21/12/2026 |
-| 3 | ICMS interestadual e parâmetros DIFAL | pendente | — |
+| 3 | ICMS interestadual e parâmetros DIFAL | validado | Codex, 21/12/2026 |
 | 4 | ICMS interno Norte e Centro-Oeste | pendente | — |
 | 5 | ICMS interno Nordeste | pendente | — |
 | 6 | ICMS interno Sudeste e Sul | pendente | — |
@@ -30,12 +30,13 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 3 — ICMS interestadual e parâmetros para DIFAL. Usar os atos do Senado obtidos na Tarefa 1, conferir as regras, datas e exceções de cada operação e estruturar a consulta conforme o plano, sem cálculo de tributos. Desenvolvimento e testes locais.
+Tarefa 4 — ICMS interno Norte e Centro-Oeste (AC, AM, AP, PA, RO, RR, TO, DF, GO, MS, MT). Usar o [Portal Nacional DIFAL](https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas), obtido em `saida/tarefa3-plano5/fontes/portal-difal.html`, como referência inicial, conferir as leis, RICMS, atos, produtos, condições e vigências oficiais de cada UF. Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
 - Cobertura atual de 1.125 ausências (453 Plano 1, 662 Plano 2, 10 Plano 4), após recuperar 43 destinos TIPI da base inicial de 1.168. Nenhuma exclusão aprovada. A Tarefa 15 revê fontes e pendências dos quatro planos; Tarefa 18 amplia a verificação.
 - DIRBI vazia. TIPI até novembro de 2026 importada; edição 2027 ainda não disponibilizada pela RFB e alíquota de inventário `3.256` sem comprovação oficial. RJ cBenef e demais pendências antes registradas nos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md), [3](SPRINT_PLANO_3.md) e [4](SPRINT_PLANO_4.md).
+- ICMS interestadual nacional e parâmetros DIFAL importados. Alíquotas internas por UF e FCP aguardam Tarefas 4–7, com conferência dos atos estaduais e datas. Referências judiciais do DIFAL e do transporte aéreo conferidas manualmente na fonte oficial do STF (coletor local recebeu HTTP 403), devendo ser atualizadas quando houver novas decisões. Transição da Reforma Tributária e catálogos/vínculos ficam nas Tarefas 14, 16 e 17.
 - A auditoria da Órbita identifica ausência da camada estadual, alíquotas nominais de IBS/CBS, IS exibido apenas por contagem, vínculos e contexto do código central. Tarefas 2 a 17 incorporam os dados e funcionalidades. A apresentação visual será refinada depois por outro agente.
 - Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Build real atual com 89.327 arquivos (margem de 5.673), busca 2.000. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
 
@@ -60,6 +61,17 @@ Tarefa 3 — ICMS interestadual e parâmetros para DIFAL. Usar os atos do Senado
 - `node saida/tarefa2-plano5/conferir-html.mjs` → 10.516 fichas NCM, 587 EX, 95 páginas TIPI (46 alíquotas) sem erros, máximo 1.012 nós e 9.940 bytes gzip nas listagens. Conferência independente com os dados SQLite; relatório em `saida/tarefa2-plano5/conferencia-html.json`. Edge local conferiu cinco rotas reais em 390 e 1.366 px, inclusive NT, EX, paginação e IPI/TEC/II aplicado, sem overflow e com duas análises axe sem violações.
 - `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 141 testes passaram, incluindo a nova regressão de IPI/EX e fonte da alíquota. `pnpm cobertura --dist saida/tarefa2-plano5/dist-final` → exit 1 esperado (1.125 pendências, redução de 43). `pnpm orcamentos --dist saida/tarefa2-plano5/dist-final` → exit 0, 89.327 arquivos, 2.000 de busca e 95 rotas amostradas.
 - Documentação atualizada em FONTES, DADOS, BUSCA-DE-FONTES, SITE, INDEX, ERROS_E_CORRECOES, plano, ficha TIPI e sprint. Tarefa 2 validada localmente; Tarefa 3 é o próximo passo.
+
+### 21/12/2026 — Codex — Tarefa 3
+
+- Tarefa 2 integrada por fast-forward à `main` e enviada atomicamente a `main` e `plano-5` no GitHub (`442a945`, refs remotas conferidas). GitHub Actions desativado.
+- Conferidos atos nacionais e modificadores (Resoluções Senado 22/1989, 13/2012, 95/1996, EC 87/2015, LC 87/1996, LC 190/2022, Convênios ICMS 38/2013, 236/2021, 153/2015, 199/2022, 15/2023, LC 192/2022 e LC 227/2026). STF retornou HTTP 403 no download local; ADI 1600, Temas 1093 e 1266 e RE 1.618.130 foram conferidos na fonte oficial pela pesquisa web. Ver [ficha](fontes/icms-interestadual-nacional.md) e hashes em `saida/tarefa3-plano5/fontes/reconhecimento.json`.
+- TDD da matriz e dos parâmetros: falhou inicialmente por módulo ausente, quatro testes passaram após implementação. `pnpm importar --fonte icms-interestadual-nacional --forcar --local --dados saida/tarefa3-plano5/validado/dados` → 2.934 linhas de matriz (2.808 vigentes e 126 históricas com 8% em 1989), 21 regras e 40 parâmetros DIFAL. Repetição → sem mudança. Os registros TIPI e sua atualização no mesmo dia foram preservados.
+- `node ferramentas/conferir-icms-interestadual.ts --portal saida/tarefa3-plano5/fontes/portal-difal.html --dados saida/tarefa3-plano5/validado/dados --saida saida/tarefa3-plano5/conferencia-interestadual.json` → 7.020 comparações em quatro datas e zero divergências. Todos os 702 pares entre UFs cobertos em cada hipótese vigente (regional, duas hipóteses de mercadoria importada e transporte aéreo de carga). 126 pares a 7% e 576 a 12% na regra regional. Exceções de incidência preservadas.
+- `pnpm base --saida saida/tarefa3-plano5/indagatrix.sqlite` → exit 0. Conferência SQLite real: 27 origens e 27 destinos, nenhum par interno, duplicidade vigente ou regra órfã, 21 regras, 40 parâmetros, inclusão futura do IS na base do ICMS em 01/01/2027 e 11.103 linhas TIPI preservadas.
+- `pnpm test` → 65 arquivos, 271 testes passaram; `pnpm verificar` e tsc do site → exit 0. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 141 testes passaram com build de fixture. Tarefa exclusivamente de dados. Nenhuma rota nova e nenhum código visual alterado. Build real anterior e cobertura de 1.125 ausências preservados; a Tarefa 17 integra os catálogos e a Tarefa 18 verifica o build real do Grupo 5.
+- Fonte complementar SVRS obtida em HTML (3.524.277 bytes) com as 27 UFs. As datas e atos de alíquotas internas aguardam validação estadual, começando na Tarefa 4.
+- Documentação atualizada em FONTES, BUSCA-DE-FONTES, DADOS, INDEX, ERROS_E_CORRECOES, plano, ficha ICMS/DIFAL e sprint. Próximo passo: Tarefa 4.
 
 ## Recomendações
 

@@ -491,6 +491,18 @@
     "ultimo_hash": "cf005d0277172793bc3c3409a926aeae307dff6a3468d75c7edf8ffb7b49cf7a",
     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
   },
+  "icms-interestadual-nacional": {
+    "formato": "json",
+    "id": "icms-interestadual-nacional",
+    "nome": "ICMS interestadual e DIFAL — atos nacionais",
+    "orgao": "Senado Federal, Câmara dos Deputados e CONFAZ (referências STF)",
+    "registros": 2995,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "259badae3ae36a2866cfc1647ab2bb7dadfa349e0e74da996720169a13563735",
+    "url": "https://www2.camara.leg.br/legin/fed/ressen/1989/resolucao-22-19-maio-1989-481183-publicacaooriginal-1-pl.html"
+  },
   "manual-antidumping_ncm": {
     "formato": "xlsx",
     "id": "manual-antidumping_ncm",

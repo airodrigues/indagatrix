@@ -106,6 +106,9 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `mit_esquema_campo` | `mit_esquema_campo.csv` | versão+caminho | dctfweb-mit | 198 | propriedades, objetos, arrays e restrições declaradas |
 | `mit_dominio` | `mit_dominio.csv` | edição+seção+campo+código | dctfweb-mit | 104 | valores enumerados no leiaute |
 | `mit_referencia` | `mit_referencia.csv` | tipo+título+URL | dctfweb-mit | 13 | atos, manuais, índices, exemplos e nome do arquivo |
+| `icms_interestadual` | `icms_interestadual.csv` | origem+destino+regra+inicio | icms-interestadual-nacional | 2.934 | 2.808 hipóteses vigentes; 126 históricas de 1989 |
+| `icms_interestadual_regra` | `icms_interestadual_regra.csv` | codigo+inicio | icms-interestadual-nacional | 21 | regras, critérios, exceções e jurisprudência |
+| `difal_parametro` | `difal_parametro.csv` | codigo+inicio | icms-interestadual-nacional | 40 | parâmetros nacionais, históricos e futuros; sem cálculo |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -121,6 +124,8 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 - `ato` só recebe ato legal citado pela fonte (resolução, convênio, decreto). Cadastro, tabela técnica ou nome de arquivo não é ato: o campo fica vazio e a origem está em `fonte`.
 
 ## Regras específicas por tabela
+
+- ICMS interestadual e DIFAL: as linhas nominais são identificadas por par de UFs, hipótese e período. Um mesmo par possui alíquotas condicionais distintas. A classificação de CI, LESSIN, PPB, natureza da operação e exceções não pode ser deduzida do código NCM isolado. Os parâmetros distinguem destinatários contribuinte/não contribuinte, partilha, base, FCP máximo, responsabilidade, vigências e referências. Ver [ficha](fontes/icms-interestadual-nacional.md).
 
 - `producao_nacional`: a presença de contato na coluna Fabricante Nacional é armazenada apenas como indicativo. O recorte de teste foi sanitizado para remover contato e metadados pessoais.
 - `antidumping`: identificadores mantidos da fonte oficial. A correspondência entre slugs de inventários distintos permanece pendente de conferência.

@@ -54,6 +54,7 @@ export function gerarBase(o: OpcoesBase): void {
         WHERE r.tipo_codigo = 'NCM'`);
     }
     if (vistas.has('tipi')) db.exec('CREATE INDEX tipi_ncm ON tipi (ncm); CREATE INDEX tipi_aliquota ON tipi (aliquota);');
+    if (vistas.has('icms_interestadual')) db.exec('CREATE INDEX icms_interestadual_par ON icms_interestadual (origem, destino, regra);');
     if (['lc214_relacao', 'cclasstrib', 'nbs'].every((t) => vistas.has(t))) {
       // A NBS deve corresponder à identidade completa publicada, inclusive a forma pontuada.
       db.exec(`CREATE VIEW lc214_relacao_nbs_vigente AS

@@ -459,7 +459,8 @@ export const nfseAdesao = definir({
     ativo_ultimo_periodo: indicadorAdesao, publicacao_convenio: dataOpcionalAdesao, inicio_vigencia_convenio: dataOpcionalAdesao, data_fonte: dataOpcionalAdesao },
 });
 
-export const ufsIss = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'] as const;
+export const ufsBrasil = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'] as const;
+export const ufsIss = ufsBrasil;
 const ufIss = z.enum(ufsIss);
 const codigoServicoIss = z.string().regex(/^\d{2}\.\d{2}\.\d{2}\.\d{3}$/);
 const timestampIss = z.iso.datetime({ local: true });
@@ -837,6 +838,40 @@ export const mitReferencia=definir({nome:'mit_referencia',
   chave:r=>JSON.stringify([r.tipo,r.titulo,r.url_fonte]),
   formas:{tipo:z.enum(['ato','manual','indice','exemplo','nome-arquivo']),titulo:z.string().min(1),url_fonte:z.url(),url_indice:z.url()}});
 
+// Aliquotas nominais por hipótese, sem presumir incidência ou benefício na operação.
+const ufBrasil = z.enum(ufsBrasil);
+const dataOpcional = z.union([z.iso.date(), z.literal('')]);
+const operadorParametro = z.enum(['', '=', '>', '>=', '<', '<=']);
+export const icmsInterestadual = {
+  ...definir({
+    nome: 'icms_interestadual',
+    campos: ['origem', 'destino', 'regra', 'operacao', 'aliquota', 'inicio', 'url_fonte'] as const,
+    chave: r => `${r.origem}+${r.destino}+${r.regra}+${r.inicio}`,
+    formas: { origem: ufBrasil, destino: ufBrasil, regra: z.string().min(1), operacao: z.string().min(1),
+      aliquota: z.string().regex(/^\d+(?:\.\d+)?$/), inicio: z.iso.date(), url_fonte: z.url() },
+  }), preservarVigenciaDeclarada: true,
+};
+export const icmsInterestadualRegra = {
+  ...definir({
+    nome: 'icms_interestadual_regra',
+    campos: ['codigo', 'grupo', 'tipo', 'operacao', 'descricao', 'condicao', 'valor', 'unidade', 'operador', 'inicio', 'url_fonte'] as const,
+    chave: r => `${r.codigo}+${r.inicio}`,
+    formas: { codigo: z.string().min(1), grupo: z.enum(['regional', 'importados', 'aereo', 'geral']),
+      tipo: z.enum(['aliquota', 'criterio', 'excecao', 'jurisprudencia']), descricao: z.string().min(1),
+      operador: operadorParametro, inicio: dataOpcional, url_fonte: z.url() },
+  }), preservarVigenciaDeclarada: true,
+};
+export const difalParametro = {
+  ...definir({
+    nome: 'difal_parametro',
+    campos: ['codigo', 'escopo', 'tipo', 'descricao', 'condicao', 'valor', 'unidade', 'operador', 'inicio', 'url_fonte'] as const,
+    chave: r => `${r.codigo}+${r.inicio}`,
+    formas: { codigo: z.string().min(1), escopo: z.enum(['contribuinte', 'nao-contribuinte', 'ambos']),
+      tipo: z.enum(['responsabilidade','base','local','fato-gerador','fcp','beneficio','partilha','credito','recolhimento','excecao','jurisprudencia','vigencia','referencia']),
+      descricao: z.string().min(1), operador: operadorParametro, inicio: dataOpcional, url_fonte: z.url() },
+  }), preservarVigenciaDeclarada: true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -849,4 +884,5 @@ export const todas = [
   esocialEdicao,esocialTabela,esocialItem,esocialFpas,esocialRelacao,
   efdAjuste,efdAjusteFonte,efdAjusteManual,reinfPublicacao,reinfItem,reinfAlteracao,
   mitDocumento,mitLeiaute,mitEsquemaCampo,mitDominio,mitReferencia,
+  icmsInterestadual,icmsInterestadualRegra,difalParametro,
 ];
