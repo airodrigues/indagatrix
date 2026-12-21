@@ -25,14 +25,14 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 11 | DeRE | validado | Codex, 20/12/2026 | 52 publicações, seis versões, 759 correspondências, 232 entradas XSD. 361/361 campos, 810/810 codTrib, 298/298 erros, 31/31 eventos e 16/16 tabelas. |
 | 12 | eSocial | validado | Codex, 20/12/2026 | Quatro edições S-1.3, 116 tabelas, 13.700 linhas, 508 registros FPAS e 6.444 relações. 412/412 destinos da NT 08/2026. |
 | 13 | EFD-Reinf e EFD ICMS/IPI | validado | Codex, 20/12/2026 | 5.731 linhas Reinf, 298/298 naturezas; 11.088 ajustes de 26 UFs e genérica. RR sem tabela, modelo manual gerado. |
-| 14 | DCTFWeb / MIT | pendente | — | Leiaute e esquema de importação. |
+| 14 | DCTFWeb / MIT | validado | Codex, 20/12/2026 | Seis documentos, 64 linhas por edição, 198 caminhos JSON, 52 domínios por edição e 13 referências. |
 | 15 | Catálogo, fichas, busca e SEO | pendente | — | Novas coleções, identidades, história e sitemaps. |
 | 16 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Verificações com dados reais. |
 | 17 | Fechamento local | pendente | — | Revisão independente única, testes e registro final. |
 
 ## Próximo passo
 
-Tarefa 14 — DCTFWeb / MIT. Conferir documentação F077, leiaute de importação, esquema e atos/versões do MIT. Catalogar campos, tipos, obrigatoriedades, domínios e referências oficiais. Começar pelo [reconhecimento do Plano 4](fontes/reconhecimento-plano-4.md) e pelo plano. As fichas públicas e a busca serão implementadas na Tarefa 15.
+Tarefa 15 — Catálogo, fichas, busca e SEO do Grupo 4. Reusar os componentes Órbita e o catálogo existente para publicar localmente fichas e índices a partir das coleções oficiais das tarefas 2 a 14, preservando versões, fontes e regras. Priorizar pesquisa por código de rejeição, documento e mensagem, conforme o plano. Unificar enumerações de rotas, sitemap e busca; conferir o orçamento aprovado de 90.000 arquivos.
 
 ## Pendências preservadas
 
@@ -156,6 +156,14 @@ Tarefa 14 — DCTFWeb / MIT. Conferir documentação F077, leiaute de importaç�
 - `pnpm importar --fonte reinf-tabelas,sped-efd-ajustes --forcar --local --dados saida/tarefa13-plano4/validacao/dados` → duas fontes ok. Repetição isolada dos brutos aceitos em ordem inversa → sem mudança, 31 CSVs idênticos. SQLite confirmou 298/298 naturezas, cinco tabelas/eventos e 27/27 destinos de tabelas 5.1.1 do inventário. Histórico conserva 301 naturezas. Relatório local em `saida/tarefa13-plano4/cobertura-final.json`.
 - TDD com falha inicial pelos importadores ausentes. `pnpm test` → 61 arquivos, 253 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores dos Planos 1/2.
 - Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha EFD](fontes/efd-reinf-icms-ipi.md), plano e sprint. Coleta, desenvolvimento e testes no PC local. Próxima tarefa: DCTFWeb / MIT.
+
+### 20/12/2026 — Codex — Integração da Tarefa 13 e Tarefa 14
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Referências remotas em `4c6e3e4640ae4fb24eb4db311031cf2cb9db0f1d`. GitHub Actions desativado pela API.
+- F077 e documentação Serpro: quatro PDFs oficiais (leiaute 1.0 de 20/02/2025, esquema 1.0, exemplos retificados e manual) e dois HTML. 64 linhas por edição, 14 linhas retificadas no PDF, 198 caminhos JSON, 52 valores enumerados por edição, 13 referências. Identidades de campos e domínios coincidentes entre RFB e Serpro; condições divergentes e palavra-chave literal `mininum` preservadas. Confronto independente dos 198 caminhos e dos quatro exemplos oficiais. O único destino MIT do inventário tem dados disponíveis.
+- `pnpm importar --fonte dctfweb-mit --forcar --local --dados saida/tarefa14-plano4/validacao/dados` → fonte ok. Rodada isolada dos brutos aceitos com metadados anteriores e repetição → fonte sem mudança, cinco CSVs idênticos. SQLite confirmou as cinco coleções. Relatório em `saida/tarefa14-plano4/cobertura-final.json`.
+- TDD com falha inicial pelo importador ausente. `pnpm test` → 62 arquivos, 256 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores dos Planos 1/2.
+- Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha MIT](fontes/dctfweb-mit.md), plano e sprint. Coleta, desenvolvimento e testes locais. Próxima tarefa: catálogo, fichas, busca e SEO.
 
 ## Recomendações
 

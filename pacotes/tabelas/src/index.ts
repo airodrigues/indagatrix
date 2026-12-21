@@ -810,6 +810,26 @@ export const reinfAlteracao=definir({nome:'reinf_alteracao',
   chave:r=>JSON.stringify([r.nota,r.tabela,r.codigo,r.campo,r.operacao,r.valor]),
   formas:{codigo:z.union([digitos(5,5),z.literal('')]),operacao:z.enum(['inclusao','exclusao']),url_fonte:z.url()}});
 
+export const mitDocumento=definir({nome:'mit_documento',
+  campos:['documento','tipo','titulo','versao','data_fonte','sha256','url_fonte'] as const,
+  chave:r=>r.documento,formas:{documento:z.string().min(1),titulo:z.string().min(1),tipo:z.enum(['pdf','html']),sha256:z.string().regex(/^[a-f0-9]{64}$/),url_fonte:z.url()}});
+export const mitLeiaute=definir({nome:'mit_leiaute',
+  campos:['edicao','secao','ordem','pagina','campo','nivel','tipo','descricao','obrigatoriedade','retificacao','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.edicao,r.secao,r.ordem]),
+  formas:{edicao:z.string().min(1),secao:z.string().min(1),ordem:digitos(1,4),campo:z.string().min(1),nivel:digitos(1,1),tipo:z.string().min(1),descricao:z.string().min(1),obrigatoriedade:z.string().min(1),url_fonte:z.url()}});
+export const mitEsquemaCampo=definir({nome:'mit_esquema_campo',
+  campos:['versao','caminho','campo','tipo','obrigatorio','restricoes','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.versao,r.caminho]),
+  formas:{caminho:z.string().startsWith('$'),tipo:z.string().min(1),obrigatorio:z.enum(['sim','nao','']),url_fonte:z.url()}});
+export const mitDominio=definir({nome:'mit_dominio',
+  campos:['edicao','secao','campo','codigo','descricao','url_fonte'] as const,
+  chave:r=>JSON.stringify([r.edicao,r.secao,r.campo,r.codigo]),
+  formas:{codigo:z.string().regex(/^(?:\d+|true|false)$/),campo:z.string().min(1),descricao:z.string().min(1),url_fonte:z.url()}});
+export const mitReferencia=definir({nome:'mit_referencia',
+  campos:['tipo','titulo','descricao','url_fonte','url_indice'] as const,
+  chave:r=>JSON.stringify([r.tipo,r.titulo,r.url_fonte]),
+  formas:{tipo:z.enum(['ato','manual','indice','exemplo','nome-arquivo']),titulo:z.string().min(1),url_fonte:z.url(),url_indice:z.url()}});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -821,4 +841,5 @@ export const todas = [
   dereDocumento,dereEvento,dereCampo,dereCodtrib,dereErro,dereRegra,dereTabela,dereTabelaConteudo,dereCorrespondencia,dereCampoXml,dereEntradaXml,dereVersaoXml,
   esocialEdicao,esocialTabela,esocialItem,esocialFpas,esocialRelacao,
   efdAjuste,efdAjusteFonte,efdAjusteManual,reinfPublicacao,reinfItem,reinfAlteracao,
+  mitDocumento,mitLeiaute,mitEsquemaCampo,mitDominio,mitReferencia,
 ];

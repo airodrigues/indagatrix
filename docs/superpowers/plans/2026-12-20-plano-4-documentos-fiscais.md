@@ -79,6 +79,8 @@
 
 - Documentação da RFB F077: leiaute de importação, esquema e atos/versões do Módulo de Inclusão de Tributos. Identificar campos, tipos, obrigatoriedades e domínios publicados; disponibilizar catálogo documental e referências oficiais. Nenhuma transmissão de declaração ou execução de cálculo.
 
+- Execução local: seis documentos, 64 linhas em cada leiaute RFB e Serpro, 198 caminhos do esquema JSON, 52 valores enumerados por edição e 13 referências. Realces da retificação e divergências documentais preservados; os quatro exemplos oficiais conferidos. Ver [ficha MIT](../../fontes/dctfweb-mit.md).
+
 ## Tarefa 15 — Catálogo, fichas, busca e SEO do Grupo 4
 
 - Reutilizar layout Órbita, componentes de origem e histórico, listas paginadas, catálogo e busca. Rotas correspondentes às identidades oficiais e ao inventário (ex.: `/nfe/rejeicoes/<codigo>`, `/nfe/tags-xml/<tag>`, `/nfse/erros/<codigo>`, `/dere/codtrib/<codigo>`, `/esocial/rubrica/<codigo>`, `/efd-reinf/natureza/<codigo>`). Organizar ambiguidades de caminho XML e regras múltiplas na mesma página com navegação integral. Preservar URLs anteriores e links entre documentos/regras apenas com identidade comprovada. Sitemaps e busca usam a mesma enumeração de identidades que as fichas. Testar SEO, navegação por teclado, cinco paletas e dois modos.

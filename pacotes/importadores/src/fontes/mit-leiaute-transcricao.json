@@ -1,0 +1,607 @@
+[
+  {
+    "pagina": "2",
+    "campo": "PeriodoApuracao",
+    "nivel": "1",
+    "tipo": "Object",
+    "descricao": "Período da Apuração.",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "2",
+    "campo": "MesApuracao",
+    "nivel": "2",
+    "tipo": "Number",
+    "descricao": "Mês da Apuração com 1 ou 2 dígitos.\nExemplo: 4",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "2",
+    "campo": "AnoApuracao",
+    "nivel": "2",
+    "tipo": "Number",
+    "descricao": "Ano da Apuração no formato AAAA.\nExemplo: 2025",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "2",
+    "campo": "ListaEventosEspeciais",
+    "nivel": "1",
+    "tipo": "Array",
+    "descricao": "Lista dos eventos especiais da Apuração, informados em ordem\ncronológica e sem repetição do dia. Quantidade máxima: 5.",
+    "obrigatoriedade": "Não.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "2",
+    "campo": "(sem nome)",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Agrupa os dados do evento especial. Pode ocorrer mais de uma vez.",
+    "obrigatoriedade": "Sim, ao menos uma ocorrência, se houver o array\nListaEventosEspeciais.",
+    "retificacao": []
+  },
+  {
+    "pagina": "2",
+    "campo": "IdEvento",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Número de identificação do evento especial com 1 dígito. Número único\ne sequencial: de 1 a 5.\nExemplo: 1",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaEventosEspeciais.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "2",
+    "campo": "DiaEvento",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Dia do evento especial com 1 ou 2 dígitos.\nExemplo: 13",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaEventosEspeciais.",
+    "retificacao": []
+  },
+  {
+    "pagina": "2",
+    "campo": "TipoEvento",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Tipo do evento especial, sendo:\n1: Extinção;\n2: Fusão;\n3: Cisão Total;\n4: Cisão Parcial;\n5: Incorporação (incorporada);\n6: Incorporação (incorporadora).",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaEventosEspeciais.",
+    "retificacao": []
+  },
+  {
+    "pagina": "3",
+    "campo": "DadosIniciais",
+    "nivel": "1",
+    "tipo": "Object",
+    "descricao": "Dados iniciais da Apuração.",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "3",
+    "campo": "SemMovimento",
+    "nivel": "2",
+    "tipo": "Boolean",
+    "descricao": "Indicador de Apuração sem movimento, sendo:\nfalse: Não;\ntrue: Sim.",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "3",
+    "campo": "QualificacaoPj",
+    "nivel": "2",
+    "tipo": "Number",
+    "descricao": "Qualificação da pessoa jurídica, sendo:\n1: PJ em geral;\n2: Agência de Fomento, Banco ou outra PJ de que trata o § 1° do art. 22\nda Lei n° 8.212/1991;\n3: Cooperativa de Crédito;\n4: Sociedade Corretora de Seguros;\n5: Sociedade Seguradora e de Capitalização ou Entidade Aberta de\nPrevidência Complementar com fins lucrativos;\n6: Entidade Fechada de Previdência Complementar ou Entidade Aberta\nde Previdência Complementar sem fins lucrativos;\n7: Sociedade Cooperativa;\n8: Sociedade Cooperativa de Produção Agropecuária ou de Consumo;\n9: Autarquia ou Fundação Pública;\n10: Empresa Pública, Sociedade de Economia Mista ou PJ de que trata o\ninc. III do art. 34 da Lei n° 10.833/2003;\n11: Estado, Distrito Federal, Município ou Órgão Público da\nAdministração Direta;\n12: Mais de uma qualificação durante o mês.",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "TributacaoLucro",
+    "nivel": "2",
+    "tipo": "Number",
+    "descricao": "Forma de tributação do lucro, sendo:\n1: Real Anual;\n2: Real Trimestral;\n3: Presumido;\n4: Arbitrado;\n5: Imune do IRPJ;\n6: Isenta do IRPJ;\n7: Optante pelo Simples Nacional.",
+    "obrigatoriedade": "Sim, se SemMovimento for “false” e se\nQualificacaoPj for diferente de [11].",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "VariacoesMonetarias",
+    "nivel": "2",
+    "tipo": "Number",
+    "descricao": "Critério de reconhecimento das variações monetárias, sendo:\n1: Regime de Caixa;\n2: Regime de Competência;\n3: Regime de Caixa - Elevada oscilação da taxa de câmbio.",
+    "obrigatoriedade": "Sim, se SemMovimento for “false”.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "RegimePisCofins",
+    "nivel": "2",
+    "tipo": "Number",
+    "descricao": "Regime de apuração do PIS/Pasep e/ou da Cofins, sendo:\n1: Não-cumulativa;\n2: Cumulativa;\n3: Não-cumulativa e Cumulativa;\n4: Não se aplica.",
+    "obrigatoriedade": "Sim, se SemMovimento for “false” e (se\nQualificacaoPj for [9] ou (se QualificacaoPj for [1]\ne se TributacaoLucro for [1, 2, 5 ou 6]) ou (se\nQualificacaoPj for [4, 8 ou 10] e se\nTributacaoLucro for diferente de [3, 4, 5 e 7]) ou\n(se QualificacaoPj for [12] e se TributacaoLucro\nfor diferente de [7])).",
+    "retificacao": [
+      "obrigatoriedade"
+    ]
+  },
+  {
+    "pagina": "4",
+    "campo": "ResponsavelApuracao",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados do responsável pelo preenchimento da Apuração.",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "CpfResponsavel",
+    "nivel": "3",
+    "tipo": "String\n(11)",
+    "descricao": "CPF do responsável com 11 dígitos.\nExemplo: \"12345678900\"",
+    "obrigatoriedade": "Sim.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "TelResponsavel",
+    "nivel": "3",
+    "tipo": "Object",
+    "descricao": "Dados do telefone do responsável.",
+    "obrigatoriedade": "Não.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "Ddd",
+    "nivel": "4",
+    "tipo": "String\n(2)",
+    "descricao": "DDD do telefone do responsável com 2 dígitos.\nExemplo: “31”",
+    "obrigatoriedade": "Sim, se houver o objeto TelResponsavel.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "NumTelefone",
+    "nivel": "4",
+    "tipo": "String\n(9)",
+    "descricao": "Número do telefone do responsável com 8 ou 9 dígitos.\nExemplo: “999991111”",
+    "obrigatoriedade": "Sim, se houver o objeto TelResponsavel.",
+    "retificacao": []
+  },
+  {
+    "pagina": "4",
+    "campo": "EmailResponsavel",
+    "nivel": "3",
+    "tipo": "String\n(60)",
+    "descricao": "E-mail do responsável, com tamanho de 5 a 60 caracteres.\nExemplo: “responsavel@mail.com”",
+    "obrigatoriedade": "Não.",
+    "retificacao": []
+  },
+  {
+    "pagina": "5",
+    "campo": "RegistroCrc",
+    "nivel": "3",
+    "tipo": "Object",
+    "descricao": "Dados do registro profissional do responsável no Conselho Regional de\nContabilidade.",
+    "obrigatoriedade": "Não.",
+    "retificacao": []
+  },
+  {
+    "pagina": "5",
+    "campo": "UfRegistro",
+    "nivel": "4",
+    "tipo": "String\n(2)",
+    "descricao": "Sigla da unidade federativa do registro provisório ou definitivo originário\ndo responsável, com 2 caracteres.\nExemplo: “SP”",
+    "obrigatoriedade": "Sim, se houver o objeto RegistroCrc.",
+    "retificacao": []
+  },
+  {
+    "pagina": "5",
+    "campo": "NumRegistro",
+    "nivel": "4",
+    "tipo": "String\n(11)",
+    "descricao": "Número do registro profissional do responsável, podendo incluir sufixo\nno caso de registro transferido ou secundário, com tamanho de 6 a 11\ncaracteres.\nExemplos: “123456”, “SP123456”, “123456P3”, “123456TMG”,\n“SP123456P3” e “123456P3TMG”",
+    "obrigatoriedade": "Sim, se houver o objeto RegistroCrc.",
+    "retificacao": []
+  },
+  {
+    "pagina": "5",
+    "campo": "Debitos",
+    "nivel": "1",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos da Apuração, discriminados por grupo de tributo, os\nquais devem ser informados na ordem de apresentação desta tabela. Na\nApuração com movimento, deve ser informado ao menos um débito.",
+    "obrigatoriedade": "Sim, se SemMovimento for “false”.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "5",
+    "campo": "BalancoLucroReal",
+    "nivel": "2",
+    "tipo": "Boolean",
+    "descricao": "Indicador de que a PJ levantou balanço/balancete de suspensão ou\nredução no mês, sendo:\nfalse: Não;\ntrue: Sim.",
+    "obrigatoriedade": "Sim, se TributacaoLucro for [1], se não houver\nobjeto na ListaEventosEspeciais com TipoEvento\nigual a [1, 2, 3 ou 5] e se não houver objeto na\nListaEventosEspeciais com TipoEvento igual a [4\nou 6] e DiaEvento igual ao último dia do mês.",
+    "retificacao": []
+  },
+  {
+    "pagina": "5",
+    "campo": "Irpj",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo IRPJ.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos e se QualificacaoPj for diferente de [11].",
+    "retificacao": []
+  },
+  {
+    "pagina": "5",
+    "campo": "Csll",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo CSLL.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos, se QualificacaoPj for diferente de [11] e\n(se TributacaoLucro for diferente de [7] ou se\nMesApuracao for [3] ou (se MesApuracao for [1\nou 2] e se houver o array ListaEventosEspeciais)).",
+    "retificacao": [
+      "obrigatoriedade"
+    ]
+  },
+  {
+    "pagina": "6",
+    "campo": "Irrf",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo IRRF.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos, se QualificacaoPj for diferente de [9 e 11]\ne se TributacaoLucro for diferente de [7].",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "Ipi",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo IPI.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos, se QualificacaoPj for diferente de [2, 3, 4,\n5 e 6] e se TributacaoLucro for diferente de [7].",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "Iof",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo IOF.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos.",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "PisPasep",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo PIS/PASEP.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos.",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "Cofins",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo COFINS.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos.",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "ContribuicoesDiversas",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo CONTRIBUIÇÕES DIVERSAS.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos.",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "Cpss",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo CPSS.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos, se QualificacaoPj for [2, 9, 11 ou 12] e se\nTributacaoLucro for diferente de [7].",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "RetPagamentoUnificado",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Dados dos débitos do grupo RET/PAGAMENTO UNIFICADO.",
+    "obrigatoriedade": "Não, mas pode existir somente se houver o objeto\nDebitos, se QualificacaoPj for [1, 7, 10 ou 12] e se\nTributacaoLucro for diferente de [7].",
+    "retificacao": []
+  },
+  {
+    "pagina": "6",
+    "campo": "ListaDebitos",
+    "nivel": "3",
+    "tipo": "Array",
+    "descricao": "Lista dos débitos do grupo de tributo, exceto aqueles cujo fato gerador\nocorreu após a data do último evento especial do mês.",
+    "obrigatoriedade": "Sim, para os objetos Irpj, Csll, Irrf, Ipi, Iof,\nPisPasep, Cofins, ContribuicoesDiversas, Cpss e\nRetPagamentoUnificado.\nExceção: opcional se houver o array\nListaDebitosAposEvento no mesmo objeto.",
+    "retificacao": []
+  },
+  {
+    "pagina": "7",
+    "campo": "ListaDebitosAposEvento",
+    "nivel": "3",
+    "tipo": "Array",
+    "descricao": "Lista dos débitos do grupo de tributo cujo fato gerador ocorreu após a\ndata do último evento especial do mês.",
+    "obrigatoriedade": "Não, mas pode existir para os objetos Irpj, Csll,\nIrrf, Ipi, Iof, PisPasep, Cofins,\nContribuicoesDiversas, Cpss e\nRetPagamentoUnificado, se houver o array\nListaEventosEspeciais, se não houver objeto na\nListaEventosEspeciais com TipoEvento igual a [1,\n2, 3 ou 5] e se não houver objeto na\nListaEventosEspeciais com TipoEvento igual a [4\nou 6] e DiaEvento igual ao último dia do mês.",
+    "retificacao": []
+  },
+  {
+    "pagina": "7",
+    "campo": "(sem nome)",
+    "nivel": "4",
+    "tipo": "Object",
+    "descricao": "Agrupa os dados do débito. Pode ocorrer mais de uma vez.",
+    "obrigatoriedade": "Sim, ao menos uma ocorrência, para cada\nocorrência dos arrays ListaDebitos e\nListaDebitosAposEvento.",
+    "retificacao": []
+  },
+  {
+    "pagina": "7",
+    "campo": "IdDebito",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Número de identificação do débito com 1 ou mais dígitos. Número único\ne sequencial: de 1 até o valor correspondente à quantidade de débitos\nda Apuração.\nExemplo: 1",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitos e em ListaDebitosAposEvento.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "7",
+    "campo": "IdEventoDebito",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Número de identificação do evento especial até cuja data foram\nconsiderados os fatos geradores para a apuração do débito informado.\nFaz referência a um dos eventos da Apuração: valores de IdEvento.\nExemplo: 1",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitos, se houver o array\nListaEventosEspeciais.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "7",
+    "campo": "CodigoDebito",
+    "nivel": "5",
+    "tipo": "String\n(6)",
+    "descricao": "Código de receita do débito com 6 dígitos.\nExemplo: \"022012\"",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitos e em ListaDebitosAposEvento.",
+    "retificacao": []
+  },
+  {
+    "pagina": "7",
+    "campo": "PaDebito",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Período de apuração do débito com 1 ou 2 dígitos, sendo:\n1 a 31: para periodicidade diária;\n1 a 3: para periodicidade decendial;\n1 ou 2: para periodicidade quinzenal.",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitos e em ListaDebitosAposEvento, se\nperiodicidade do débito for diária, decendial ou\nquinzenal.",
+    "retificacao": []
+  },
+  {
+    "pagina": "7",
+    "campo": "AnoPostergado",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Ano do período de apuração do débito postergado no formato AAAA,\npodendo ser o mesmo ano da Apuração (apenas para débitos com\nperiodicidade trimestral) ou algum dos cinco anos anteriores.\nExemplo: 2020",
+    "obrigatoriedade": "Sim, para os objetos Irpj e Csll, para cada\nocorrência de objeto em ListaDebitos e em\nListaDebitosAposEvento, se código do débito tiver\nfinal “10”.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "8",
+    "campo": "TrimPostergado",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Trimestre do período de apuração do débito postergado, com 1 dígito.\nDeve ser anterior ao trimestre do mês da Apuração.\nExemplo: 2",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitos e em ListaDebitosAposEvento, se\nhouver o campo AnoPostergado e se\nperiodicidade do débito for trimestral.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "8",
+    "campo": "AnoDebito",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Ano de apuração do débito no formato AAAA, podendo ser o mesmo ano\nda Apuração ou o ano precedente. Aplica-se à hipótese em que os\ndébitos relativos ao ajuste anual do IRPJ e da CSLL de um determinado\nano podem ser declarados juntamente com os do ano anterior.\nExemplo: 2024",
+    "obrigatoriedade": "Sim, para os objetos Irpj e Csll, para cada\nocorrência de objeto em ListaDebitos, se\nMesApuracao for [1, 2 ou 3], se TributacaoLucro\nfor [1], se IdEventoDebito for [1], se periodicidade\ndo débito for anual e se código do débito não\ntiver final “10”.",
+    "retificacao": [
+      "descricao",
+      "obrigatoriedade"
+    ]
+  },
+  {
+    "pagina": "8",
+    "campo": "CnpjEstabelecimento",
+    "nivel": "5",
+    "tipo": "String\n(6)",
+    "descricao": "Últimos 6 dígitos (número de ordem + DV) do CNPJ do estabelecimento\ndo débito.\nExemplo: \"000100\"",
+    "obrigatoriedade": "Sim, para o objeto Ipi ou se código do débito for\ndo grupo CIDE, para cada ocorrência de objeto em\nListaDebitos e em ListaDebitosAposEvento.",
+    "retificacao": []
+  },
+  {
+    "pagina": "8",
+    "campo": "CnpjIncorporacao",
+    "nivel": "5",
+    "tipo": "String\n(14)",
+    "descricao": "Últimos 6 dígitos (número de ordem + DV) do CNPJ da incorporação, para\ndébitos de incorporação, ou CNPJ completo da incorporação com 14\ndígitos, para débitos de SCP do grupo RET/PAGAMENTO UNIFICADO.\nExemplos: “000100” e \"12345678000195\"",
+    "obrigatoriedade": "Sim, para o objeto RetPagamentoUnificado, para\ncada ocorrência de objeto em ListaDebitos e em\nListaDebitosAposEvento, se código do débito for\nde incorporação ou de SCP.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "8",
+    "campo": "CnpjScp",
+    "nivel": "5",
+    "tipo": "String\n(14)",
+    "descricao": "CNPJ da SCP a que corresponde o débito, com 14 dígitos.\nExemplo: \"12345678000195\"",
+    "obrigatoriedade": "Sim, para os objetos Irpj, Csll, PisPasep e Cofins,\npara cada ocorrência de objeto em ListaDebitos e\nem ListaDebitosAposEvento, se código do débito\nfor de SCP e se período de apuração do débito for\nposterior a 2024.",
+    "retificacao": [
+      "obrigatoriedade"
+    ]
+  },
+  {
+    "pagina": "8",
+    "campo": "CodigoMunicipioOuro",
+    "nivel": "5",
+    "tipo": "String\n(7)",
+    "descricao": "Código IBGE do município de origem do ouro, com 7 dígitos.\nExemplo: “3550308”",
+    "obrigatoriedade": "Sim, para o objeto Iof, para cada ocorrência de\nobjeto em ListaDebitos e em\nListaDebitosAposEvento, se CodigoDebito for\n“402802”.",
+    "retificacao": []
+  },
+  {
+    "pagina": "8",
+    "campo": "ValorDebito",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Valor do débito apurado com até 2 casas decimais.\nExemplo: 777.55",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitos e em ListaDebitosAposEvento.",
+    "retificacao": []
+  },
+  {
+    "pagina": "9",
+    "campo": "ListaSuspensoes",
+    "nivel": "1",
+    "tipo": "Array",
+    "descricao": "Lista das suspensões da Apuração.",
+    "obrigatoriedade": "Não, mas pode existir somente se SemMovimento\nfor “false” e se não houver o array\nListaEventosEspeciais.",
+    "retificacao": []
+  },
+  {
+    "pagina": "9",
+    "campo": "(sem nome)",
+    "nivel": "2",
+    "tipo": "Object",
+    "descricao": "Agrupa os dados da suspensão. Pode ocorrer mais de uma vez.",
+    "obrigatoriedade": "Sim, ao menos uma ocorrência, se houver o array\nListaSuspensoes.",
+    "retificacao": []
+  },
+  {
+    "pagina": "9",
+    "campo": "TipoSuspensao",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Tipo da suspensão, sendo:\n1: administrativa;\n2: judicial.",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes.",
+    "retificacao": []
+  },
+  {
+    "pagina": "9",
+    "campo": "MotivoSuspensao",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Motivo da suspensão judicial, sendo:\n1: Liminar em Mandado de Segurança;\n2: Depósito judicial do montante integral;\n4: Antecipação de tutela;\n5: Liminar em Medida Cautelar;\n8: Sentença em Mandado de Segurança favorável ao contribuinte;\n9: Sentença em Ação Ordinária favorável ao contribuinte e confirmada\npelo TRF;\n10: Acórdão do TRF favorável ao contribuinte;\n11: Acórdão do STJ em Recurso Especial favorável ao contribuinte;\n12: Acórdão do STF em Recurso Extraordinário favorável ao contribuinte;\n13: Sentença de 1ª Instância não transitada em julgado com efeito\nsuspensivo.",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes, se TipoSuspensao for [2].",
+    "retificacao": []
+  },
+  {
+    "pagina": "9",
+    "campo": "ComDeposito",
+    "nivel": "3",
+    "tipo": "Boolean",
+    "descricao": "Indicador de suspensão judicial com depósito, sendo:\nfalse: Não;\ntrue: Sim.",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes, se MotivoSuspensao for\ndiferente de [2].",
+    "retificacao": []
+  },
+  {
+    "pagina": "9",
+    "campo": "NumeroProcesso",
+    "nivel": "3",
+    "tipo": "String\n(20)",
+    "descricao": "Número do processo judicial ou administrativo, com 20 ou 17 dígitos\nrespectivamente.\nExemplos: \"98765431220251017777\" e “12345987654202450”",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes.",
+    "retificacao": []
+  },
+  {
+    "pagina": "10",
+    "campo": "ProcessoTerceiro",
+    "nivel": "3",
+    "tipo": "Boolean",
+    "descricao": "Indicador de que o processo judicial é de terceiro, sendo:\nfalse: Não (contribuinte é o autor);\ntrue: Sim.",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes, se TipoSuspensao for [2].",
+    "retificacao": []
+  },
+  {
+    "pagina": "10",
+    "campo": "DataDecisao",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Data da decisão judicial no formato AAAAMMDD.\nExemplo: 20240920",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes, se TipoSuspensao for [2].",
+    "retificacao": []
+  },
+  {
+    "pagina": "10",
+    "campo": "VaraJudiciaria",
+    "nivel": "3",
+    "tipo": "Number",
+    "descricao": "Número da Vara Judiciaria onde tramita o processo, com tamanho de 1 a\n4 dígitos.\nExemplo: 1",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes, se TipoSuspensao for [2].",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "10",
+    "campo": "CodigoMunicipioSj",
+    "nivel": "3",
+    "tipo": "String\n(7)",
+    "descricao": "Código IBGE do município sede da vara judiciária onde tramita o\nprocesso, com 7 dígitos.\nExemplo: \"5002704\"",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes, se TipoSuspensao for [2].",
+    "retificacao": []
+  },
+  {
+    "pagina": "10",
+    "campo": "ListaDebitosSuspensos",
+    "nivel": "3",
+    "tipo": "Array",
+    "descricao": "Lista dos débitos objeto da suspensão.",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaSuspensoes.",
+    "retificacao": []
+  },
+  {
+    "pagina": "10",
+    "campo": "(sem nome)",
+    "nivel": "4",
+    "tipo": "Object",
+    "descricao": "Agrupa os dados do débito suspenso. Pode ocorrer mais de uma vez.",
+    "obrigatoriedade": "Sim, ao menos uma ocorrência, para cada\nocorrência do array ListaDebitosSuspensos.",
+    "retificacao": []
+  },
+  {
+    "pagina": "10",
+    "campo": "IdDebitoSuspenso",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Número de identificação do débito suspenso. Faz referência a um dos\ndébitos da Apuração: valores de IdDebito.\nExemplo: 1",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitosSuspensos.",
+    "retificacao": [
+      "descricao"
+    ]
+  },
+  {
+    "pagina": "10",
+    "campo": "ValorSuspenso",
+    "nivel": "5",
+    "tipo": "Number",
+    "descricao": "Valor suspenso do débito com até 2 casas decimais.\nExemplo: 1000.00",
+    "obrigatoriedade": "Sim, para cada ocorrência de objeto em\nListaDebitosSuspensos.",
+    "retificacao": []
+  }
+]

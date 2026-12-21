@@ -99,6 +99,11 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `efd_ajuste` | `efd_ajuste-<uf>.csv` | UF+código+intervalo | sped-efd-ajustes | 11088 | ajustes, descrições, datas, versões |
 | `efd_ajuste_fonte` | `efd_ajuste_fonte.csv` | UF | sped-efd-ajustes | 28 | disponibilidade do arquivo 5.1.1 por pacote |
 | `efd_ajuste_manual` | `efd_ajuste_manual.csv` | UF+código+início | manual-efd-ajuste-rr | 0 | transcrição oficial de Roraima |
+| `mit_documento` | `mit_documento.csv` | documento | dctfweb-mit | 6 | publicações oficiais e hashes |
+| `mit_leiaute` | `mit_leiaute.csv` | edição+seção+ordem | dctfweb-mit | 128 | campos, tipos e condições documentais |
+| `mit_esquema_campo` | `mit_esquema_campo.csv` | versão+caminho | dctfweb-mit | 198 | propriedades, objetos, arrays e restrições declaradas |
+| `mit_dominio` | `mit_dominio.csv` | edição+seção+campo+código | dctfweb-mit | 104 | valores enumerados no leiaute |
+| `mit_referencia` | `mit_referencia.csv` | tipo+título+URL | dctfweb-mit | 13 | atos, manuais, índices, exemplos e nome do arquivo |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

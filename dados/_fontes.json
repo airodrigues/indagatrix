@@ -395,6 +395,18 @@
     "ultimo_hash": "0249cbe22b37468babda8ab8e30e9a1b6c9fff22b7b0c41ed5de22745f443ad7",
     "url": "https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_100_BT2024.001_SVD_v1.00.zip"
   },
+  "dctfweb-mit": {
+    "formato": "pdf/html",
+    "id": "dctfweb-mit",
+    "nome": "DCTFWeb/MIT — documentação de importação JSON",
+    "orgao": "Receita Federal / Serpro",
+    "registros": 449,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-20",
+    "ultima_mudanca": "2026-12-20",
+    "ultimo_hash": "dc9ca1187ff13408d6518930a9b1a75bda33027387cca10690997dafd7fa4ba0",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/declaracoes-e-demonstrativos/DCTFWeb"
+  },
   "dfe-indices-nts": {
     "formato": "html",
     "id": "dfe-indices-nts",

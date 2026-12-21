@@ -32,6 +32,7 @@ Monorepo pnpm implementado para Fundação, Mercadorias e Operações e tributa�
 - 2026-12-20 · DeRE: coleta documental integral do índice CGIBS com hashes conferidos; as identidades de edição, evento, codTrib, mensagem, tabela e pacote XSD preservam a revisão oficial e a proveniência. A matriz oficial de esquemas é confrontada com os ZIPs por nome e versão. Ver [ficha](fontes/dere.md).
 - 2026-12-20 · eSocial: as edições do Anexo I mantêm uma identidade própria, e as grades HTML conservam origem e extensão das células mescladas. Relações das matrizes, expressões condicionais e linhas de terceiros do FPAS usam a chave da linha documental. Ver [ficha](fontes/esocial.md).
 - 2026-12-20 · EFD-Reinf e EFD ICMS/IPI: edições das tabelas e alterações de NT têm identidade documental. Os ajustes 5.1.1 são particionados por UF e intervalo publicado; a disponibilidade de cada arquivo é registrada separadamente. Consultar a [ficha](fontes/efd-reinf-icms-ipi.md).
+- 2026-12-20 · DCTFWeb/MIT: o catálogo conserva as duas edições do leiaute e a retificação RFB por célula; o esquema JSON é enumerado por caminho efetivo e preserva as palavras-chave publicadas. As condições textuais têm proveniência própria. Ver [ficha MIT](fontes/dctfweb-mit.md).
 
 Formato: data · decisão · justificativa.
 

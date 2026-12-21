@@ -78,7 +78,7 @@ O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os port
 | ⚪ | cStat, atos, NTs e RTC | Nome XML `refdfe` a localizar em leiaute oficial | identificação, caminho, edição, URL oficial | F005, F034, F051, F185 conferidas. 763/763 cStat, 134/135 tags RTC e 50/50 erros. A API de erro consulta código individual. [Ficha](fontes/dfe-rtc-transversal.md). |
 | ⚪ | EFD-Reinf | Tabelas (natureza de rendimento) | código, descrição, vigência | SPED (F079), ZIPs, editáveis e NTs importados. [Ficha](fontes/efd-reinf-icms-ipi.md). |
 | 🔴 | EFD ICMS/IPI | Tabela 5.1.1 de Roraima | código de ajuste, descrição, vigência, UF, ato | SPED (F011), 26 UFs e genérica importadas. RR sem tabela; modelo manual disponível. [Ficha](fontes/efd-reinf-icms-ipi.md). |
-| 🔴 | DCTFWeb | MIT, leiaute e esquema do JSON | campos, tipos, domínios | **[eu]** RFB (F077), PDFs obtidos. |
+| ⚪ | DCTFWeb | MIT, leiaute e esquema do JSON | campos, tipos, domínios | RFB (F077) e Serpro, documentos e esquema conferidos. [Ficha](fontes/dctfweb-mit.md). |
 | ⚪ | Descrições complementares de produtos ANP | Tabela de apoio I-SIMP T012 (complemento de descrição) | código, descrição, datas oficiais | A lista de códigos NF-e e as descrições do MOC foram importadas. O [endereço ANP](https://csa.anp.gov.br/informacoes/simp) retornou o HTML do sistema no lugar do ZIP indicado no informe técnico. Ver [ficha](fontes/nfe-leiaute.md). |
 
 ## Grupo 5 — Estaduais e arrecadação (plano 5)
