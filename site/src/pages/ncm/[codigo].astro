@@ -1,4 +1,6 @@
 ---
+import { mapaNcm } from '../../lib/orbita.ts';
+import Icone from '../../components/Icone.astro';
 import Base from '../../layouts/Base.astro';
 import FaltaDeDado from '../../components/FaltaDeDado.astro';
 import Hierarquia from '../../components/Hierarquia.astro';
@@ -18,6 +20,7 @@ export function getStaticPaths() {
 }
 const { codigo } = Astro.params as { codigo: string };
 const d = dadosDaFicha(codigo);
+const rede = mapaNcm(d);
 const f = (id: string) => fonteOu(id) ?? { id, nome: id, url: '', ultima_coleta: '', orgao: '', situacao: 'sem-fonte' };
 const fontes = FONTES_DA_FICHA.map(fonteOu).filter((x) => x !== undefined);
 const inicio = fontes.reduce((m, x) => (x.ultima_coleta && (!m || x.ultima_coleta < m) ? x.ultima_coleta : m), '');
@@ -31,15 +34,29 @@ const migalhas = [
 ];
 const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunto: 'Nomenclatura Comum do Mercosul (NCM)', urlConjunto: '/ncm/' };
 ---
-<Base titulo={`NCM ${titulo}`} descricao={`NCM ${fmtNcm(codigo)}: ${d.ultima?.descricao ?? ''} Fonte oficial, vigência, TEC, CEST e atributos.`} migalhas={migalhas} termo={termo} favorito={{ codigo: fmtNcm(codigo), titulo: `NCM ${titulo}` }}>
-  <Hierarquia secao={d.secao as any} capitulo={d.capitulo as any} posicao={d.posicao as any} atual={fmtNcm(codigo)} />
-  <header class="topo">
-    <p class="rotulo">{pt.ncm.rotulo}</p>
-    <h1><span class="codigo">{fmtNcm(codigo)}</span> — {d.ultima?.descricao}</h1>
+<Base {rede} titulo={`NCM ${titulo}`} descricao={`NCM ${fmtNcm(codigo)}: ${d.ultima?.descricao ?? ''} Fonte oficial, vigência, TEC, CEST e atributos.`} migalhas={migalhas} termo={termo} favorito={{ codigo: fmtNcm(codigo), titulo: `NCM ${titulo}` }}>
+  <nav slot="trilha" class="migalhas" aria-label={pt.ficha.hierarquia}>
+    <a href="/ncm/">NCM</a> › <a href={`/ncm/capitulo/${codigo.slice(0,2)}`}>{pt.ncm.capitulo} {codigo.slice(0,2)}</a> › {fmtNcm(codigo)}
+  </nav>
+  <div slot="titulo">
+    <div class="selos"><span>NCM</span>
+      {rede.pontos.filter(p => ['IPI','II'].includes(p.titulo) && p.valor !== pt.ficha.semDado).reverse().map(p => <a href={p.href}>{p.titulo} {p.valor}</a>)}
+      <a href="#t-cest">{d.cests.length} CEST</a>
+      <a href={`/ncm/capitulo/${codigo.slice(0,2)}`}>Cap. {codigo.slice(0,2)}</a>
+    </div>
+    <h1><span class="codigo">{fmtNcm(codigo)}</span>
+      <button type="button" class="copiar" data-codigo={fmtNcm(codigo)} aria-label={pt.orbita.copiar}><Icone nome="copiar" /></button>
+      <span class="descricao">{d.ultima?.descricao}</span>
+    </h1>
+    <div class="cartao caminho"><strong>{pt.orbita.caminho}</strong>
+    <Hierarquia secao={d.secao as any} capitulo={d.capitulo as any} posicao={d.posicao as any} atual={fmtNcm(codigo)} />
+    </div>
+  </div>
+  <div slot="origem" class="origem-ncm">
     {!d.atual && <p class="aviso">{d.proximo ? pt.ficha.vigenciaFutura(data(d.proximo.efetivo_inicio)) : d.ultima?.efetivo_fim && d.ultima.efetivo_fim >= d.ultima.efetivo_inicio ? pt.ncm.extinto(data(d.ultima.efetivo_fim)) : pt.ficha.semVigencia}</p>}
     {d.ultima && <Origem fonte={f('siscomex-ncm').nome} url={f('siscomex-ncm').url} ato={d.ultima.ato || undefined} desde={d.atual ? data(d.atual.efetivo_inicio) : undefined} conferido={data(f('siscomex-ncm').ultima_coleta)} />}
     {!d.secao && <p class="mudo nota">{pt.ncm.semSecao}</p>}
-  </header>
+  </div>
 
   <div class="grade">
     <section class="cartao" aria-labelledby="t-ipi">
@@ -133,9 +150,33 @@ const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunt
   <Transparencia fontes={fontes} inicio={inicio} />
 </Base>
 <style>
-  .topo { margin-bottom: 1.2rem; }
+  .selos { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 17px; }
+  .selos > * { border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--accent); text-decoration: none; }
+  .selos > :nth-child(even) { background: var(--bg); color: var(--ink); }
+  .descricao { display: block; font: 500 19px/1.4 var(--fonte-texto); letter-spacing: -.01em; margin-top: 8px; }
+  .caminho { font-size: 13px; padding: 14px; }
+  .caminho :global(.migalhas) { margin: 6px 0 0; font-size: 13px; }
+  .origem-ncm { margin-top: 22px; padding: 14px 18px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 14px; background: var(--card); }
+  .copiar { background: transparent; border: none; color: inherit; font-size: 20px; vertical-align: middle; }
+  .copiar:hover { color: var(--accent); }
   .nota { font-size: 0.85rem; }
   .bloco { margin-top: var(--espaco); overflow-x: auto; }
   .grade { margin-top: var(--espaco); }
   .limpa { padding-left: 1.1rem; margin: 0.3rem 0; }
 </style>
+<script>
+  import { pt } from '../../i18n/pt.ts';
+  const botao = document.querySelector<HTMLButtonElement>('.copiar')!;
+  botao.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(botao.dataset.codigo!);
+      botao.textContent = '✓';
+      botao.setAttribute('aria-label', pt.orbita.copiado);
+    } catch {
+      const intervalo = document.createRange();
+      intervalo.selectNodeContents(document.querySelector('h1 .codigo')!);
+      window.getSelection()?.removeAllRanges();
+      window.getSelection()?.addRange(intervalo);
+    }
+  });
+</script>

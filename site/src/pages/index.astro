@@ -2,22 +2,32 @@
 import Base from '../layouts/Base.astro';
 import Busca from '../components/Busca.astro';
 import { pt } from '../i18n/pt.ts';
-import { catalogo, ultimasAtualizacoes } from '../lib/catalogo.ts';
+import GradeTabelas from '../components/GradeTabelas.astro';
+import { ultimasAtualizacoes } from '../lib/catalogo.ts';
 import { data } from '../lib/formato.ts';
-const secoes = catalogo();
+import Mapa from '../components/Mapa.astro';
+import Icone from '../components/Icone.astro';
+import { mapasCapa } from '../lib/orbita.ts';
+const redes = mapasCapa();
+const abas = ['produto', 'operacao', 'servico'] as const;
 const ultima = ultimasAtualizacoes()[0];
 ---
 <Base titulo={pt.site.nome} buscaNoTopo={false}>
   <section class="heroi">
-    <h1>{pt.capa.titulo}</h1>
-    <p class="mudo">{pt.capa.sub}</p>
-    <Busca destaque />
+    <div class="chamada">
+      <div class="etiqueta"><Icone nome="mapa" />{pt.orbita.mapa}</div>
+      <h1>{pt.capa.titulo}<br /><em>{pt.capa.destaque}</em></h1>
+      <p class="mudo">{pt.capa.sub}</p>
+      <div class="pesquisa"><Busca destaque /></div>
+      <div class="abas" role="group" aria-label={pt.orbita.mapa}>
+        {abas.map((a,i) => <button aria-pressed={i === 0 ? 'true' : 'false'}><Icone nome={a} />{pt.orbita[a]}</button>)}
+      </div>
+    </div>
+    <div>{redes.map((rede,i) => <Mapa {rede} oculto={i !== 0} />)}</div>
   </section>
   <section aria-labelledby="t-secoes">
-    <h2 id="t-secoes">{pt.capa.secoes}</h2>
-    <ul class="grade lista">
-      {secoes.map((s) => <li class="cartao"><a href={s.href}>{s.nome}</a><p class="mudo">{s.ok ? s.info : <span class="selo">{pt.capa.semFonte}</span>}</p></li>)}
-    </ul>
+    <div class="secao"><h2 id="t-secoes">{pt.capa.secoes}</h2><a href="/tabelas">{pt.orbita.todas} <Icone nome="seta" /></a></div>
+    <GradeTabelas capa />
   </section>
   {ultima && (
     <section aria-labelledby="t-atual" class="cartao atual">
@@ -27,11 +37,49 @@ const ultima = ultimasAtualizacoes()[0];
     </section>
   )}
 </Base>
+<script>
+  const abas = document.querySelectorAll('.abas button');
+  const mapas = document.querySelectorAll<HTMLElement>('.heroi .mapa');
+  abas.forEach((aba, i) => aba.addEventListener('click', () => {
+    abas.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    mapas.forEach((m, j) => m.hidden = i !== j);
+  }));
+</script>
 <style>
-  .heroi { padding: 2.5rem 0 2rem; max-width: 48rem; }
-  .heroi p { font-size: 1.1rem; margin: 0 0 1.4rem; }
-  .lista { list-style: none; padding: 0; margin: 0 0 2rem; }
-  .lista a { font-weight: 600; font-family: var(--fonte-titulo); }
-  .lista p { margin: 0.3rem 0 0; font-size: 0.9rem; }
+  .heroi { display: grid; grid-template-columns: 46% 54%; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .chamada { padding: 22px 0; }
+  .etiqueta, .abas, button, .secao, .secao a { display: flex; align-items: center; }
+  .etiqueta { color: var(--second); gap: 9px; font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
+  .etiqueta :global(svg) { font-size: 19px; }
+  h1 { margin: 20px 0 0; font-size: clamp(42px,4.65vw,74px); letter-spacing: -.06em; font-weight: 600; line-height: 1.04; }
+  em { font-style: normal; background: linear-gradient(95deg,var(--inicio),var(--meio) 65%,var(--second)); background-clip: text; color: transparent; }
+  .chamada p { font-size: 17px; line-height: 1.5; margin: 21px 0 29px; max-width: 420px; }
+  .pesquisa { max-width: 485px; }
+  .abas { gap: 8px; margin-top: 22px; }
+  button { font: 550 13px/19px var(--fonte-texto); color: var(--muted); border-radius: 23px; padding: 7px 13px; gap: 8px; border: 1px solid transparent; background: transparent; }
+  button :global(svg), .secao :global(svg) { font-size: 16px; }
+  button[aria-pressed=true], button:hover { color: var(--accent); border-color: var(--borda); background: var(--soft); }
+  .secao { justify-content: space-between; margin: 32px 0 18px; }
+  h2 { font-size: 27px; margin: 0; }
+  .secao a { font-size: 14px; gap: 9px; text-decoration: none; font-weight: 650; }
   .atual ul { margin: 0.3rem 0 0.8rem; padding-left: 1.1rem; }
+  @media(max-width: 850px) {
+    .heroi { grid-template-columns: 100%; gap: 22px; }
+    .chamada { text-align: center; }
+    .etiqueta, .abas { justify-content: center; }
+    .pesquisa, .chamada p { margin-inline: auto; }
+  }
+  @media(max-width: 620px) {
+    .heroi { padding: 35px 0 16px; gap: 10px; }
+    .chamada { padding: 0; }
+    .etiqueta { font-size: 11px; }
+    h1 { font-size: clamp(30px,8.7vw,44px); line-height: 1.12; }
+    .chamada p { font-size: 16px; margin: 15px auto 22px; }
+    .abas { gap: 2px; margin-top: 15px; }
+    button { padding: 7px 9px; font-size: 12px; line-height: 18px; gap: 4px; }
+    .secao { margin: 27px 0 15px; }
+    h2 { font-size: clamp(16px,5.4vw,22px); }
+    .secao a { font-size: 12px; gap: 4px; }
+  }
+  @media(max-width: 360px) { button { padding-inline: 5px; } .secao a { font-size: 11px; } }
 </style>

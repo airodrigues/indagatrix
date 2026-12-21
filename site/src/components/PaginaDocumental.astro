@@ -25,11 +25,16 @@ const nfceCompartilhado=r.raiz==='nfce'&&r.grupo==='/nfce/rejeicoes';
 const fonte=(l:Record<string,string>)=>fonteOu(l.fonte!);
 const compacto=['/efd-icms-ipi','/nfe/codigo-municipio'].includes(r.grupo);
 const ancoras=new Set<string>();
+const pontos: import('../lib/orbita.ts').Ponto[] = [];
+if (g?.lista) pontos.push({ titulo: root, valor: g.titulo, href: g.caminho, icone: 'nota' });
+if (secaoCstat) pontos.push({ titulo: 'cStat', valor: f!.codigo, href: secaoCstat.caminho, icone: 'doc' });
+if (f) pontos.push({ titulo: 'Registros', valor: f.registros.length.toLocaleString('pt-BR'), href: '#dados', icone: 'doc' });
 ---
-<Base titulo={`${titulo}${f&&g?.lista&&f.descricao?' — '+termDesc.slice(0,90):''}${r.pagina>1?' — página '+r.pagina:''}`} descricao={termDesc} {migalhas} {termo} favorito={f?{codigo:f.caminho.slice(1),titulo}:undefined}>
-  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((m,i)=><>{i>0&&' › '}{i===migalhas.length-1?<span aria-current="page">{m.nome}</span>:<a href={m.url}>{m.nome}</a>}</>)}</nav>
-  <p class="rotulo">Documentos fiscais</p>
-  <h1>{titulo}</h1>
+<Base {pontos} titulo={`${titulo}${f&&g?.lista&&f.descricao?' — '+termDesc.slice(0,90):''}${r.pagina>1?' — página '+r.pagina:''}`} descricao={termDesc} {migalhas} {termo} favorito={f?{codigo:f.caminho.slice(1),titulo}:undefined}>
+  <nav slot="trilha" aria-label="Hierarquia" class="migalhas">{migalhas.map((m,i)=><>{i>0&&' › '}{i===migalhas.length-1?<span aria-current="page">{m.nome}</span>:<a href={m.url}>{m.nome}</a>}</>)}</nav>
+  <p slot="titulo" class="rotulo">Documentos fiscais</p>
+  <h1 slot="titulo">{titulo}</h1>
+  {f?.descricao && <p slot="titulo" class="destaque">{f.descricao}</p>}
   {r.tipo==='raiz'&&<><p class="mudo">{descricao}</p><ul class="grade grupos">{grupos.map(sub=><li class="cartao"><a href={sub.caminho}>{sub.titulo}</a><p class="mudo">{sub.lista?`${sub.fichas.length.toLocaleString('pt-BR')} identidades`:`${sub.fichas[0]?.registros.length.toLocaleString('pt-BR')??0} referências`}</p></li>)}
     {r.raiz==='nfce'&&<li class="cartao"><a href="/nfe/tags-xml">Tags XML NF-e/NFC-e</a></li>}
   </ul>{!grupos.length&&<FaltaDeDado motivo="Nenhum dado oficial disponível nesta seção." />}</>}
@@ -38,7 +43,7 @@ const ancoras=new Set<string>();
     {g?.fichas.length?<><p class="mudo">{g.fichas.length.toLocaleString('pt-BR')} identidades oficiais.</p><div class="rolagem" role="region" aria-label="Lista de códigos" tabindex="0"><ListaCodigos itens={lista.map(x=>({codigo:x.codigo,rotulo:x.codigo,href:x.caminho,descricao:x.descricao.replace(/\s+/g,' ').slice(0,200)}))} pagina={r.pagina} paginas={r.paginas} base={r.base} /></div></>:<FaltaDeDado motivo="Nenhum código oficial disponível." />}
   </>}
   {f&&<>
-    {f.descricao&&<p class="destaque">{f.descricao}</p>}
+
     {f.aviso&&<p class="aviso">{f.aviso}</p>}
     {secaoCstat&&<p><a href={secaoCstat.caminho}>Consultar cStat em outros documentos fiscais</a></p>}
     <p class="mudo">{f.registros.length.toLocaleString('pt-BR')} registros documentais. {r.paginas>1&&`Mostrando ${(r.pagina-1)*limite+1}–${Math.min(r.pagina*limite,f.registros.length)}.`}</p>

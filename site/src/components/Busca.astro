@@ -4,13 +4,14 @@ import Icone from './Icone.astro';
 interface Props { destaque?: boolean }
 const { destaque = false } = Astro.props;
 ---
-<div class="consulta" data-consulta>
+<div data-consulta class:list={['consulta', { compacta: !destaque }]}>
 <form class:list={['busca', { destaque }]} action="/busca" method="get" role="search">
   <label for={destaque ? 'busca-destaque' : 'busca-topo'} class="visualmente-oculto">{pt.busca.rotulo}</label>
-  <input id={destaque ? 'busca-destaque' : 'busca-topo'} name="q" type="search" autocomplete="off" placeholder={pt.busca.placeholder} />
-  <button type="submit"><Icone nome="busca" /><span class="visualmente-oculto">{pt.busca.botao}</span></button>
+  <span class="lupa"><Icone nome="busca" /></span>
+  <input id={destaque ? 'busca-destaque' : 'busca-topo'} name="q" type="search" autocomplete="off" placeholder={destaque ? pt.orbita.consulta : pt.orbita.busca} />
+  <button type="submit"><Icone nome="seta" /><span class="visualmente-oculto">{pt.busca.botao}</span></button>
 </form>
-<div class:list={['painel', { flutuante: !destaque }]}>
+<div class:list={['painel', { flutuante: Astro.url.pathname === '/' || !destaque }]}>
   <div role="status" class="mudo"></div>
   <ul data-resultados></ul>
 </div>
@@ -80,11 +81,34 @@ const { destaque = false } = Astro.props;
   ul :global(strong) { color: var(--accent); }
   ul :global(a:hover), ul :global(a:focus-visible) { background: var(--soft); }
   ul :global(li + li) { border-top: 1px solid var(--line); }
-  .busca { display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; min-width: 0; }
-  .busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 0.45rem 0.9rem; }
+  .busca { display: flex; align-items: center; padding: 7px 7px 7px 16px; gap: 12px; background: var(--card); border: 1px solid var(--borda); border-radius: 15px; height: 62px; box-shadow: 0 6px 18px color-mix(in srgb,var(--sombra) 35%,transparent); }
+  .busca:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+  .lupa { display: flex; color: var(--muted); font-size: 21px; pointer-events: none; }
+  .busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; outline: none; padding: 0 5px; }
   .busca input::placeholder { color: var(--muted); opacity: 1; }
-  .busca button { border: 0; background: var(--accent); color: var(--card); padding: 0 0.95rem; cursor: pointer; font-size: 1.05rem; }
-  .destaque { border-radius: var(--raio); box-shadow: 0 0 0 6px var(--soft); }
-  .destaque input { padding: 0.9rem 1.1rem; font-size: 1.1rem; }
-  .destaque button { padding: 0 1.3rem; font-size: 1.3rem; }
+  .busca button { display: grid; place-items: center; height: 100%; border: 0; border-radius: 10px; background: var(--accent); color: var(--bg); padding: 0 15px; cursor: pointer; font-size: 20px; }
+  .busca button:hover { background: var(--ink); }
+  .compacta { width: 130px; height: 42px; }
+  .compacta .busca { position: absolute; top: 0; right: 0; width: 100%; height: 42px; border-radius: 10px; gap: 2px; padding: 4px 4px 4px 12px; }
+  .compacta:not(:focus-within) .busca { background: var(--accent); border-color: transparent; font-weight: 700; font-size: 14px; }
+  .compacta:not(:focus-within) input { position: absolute; inset: 0; width: 100%; cursor: pointer; padding-left: 33px; appearance: none; color: var(--bg); }
+  .compacta:not(:focus-within) input::-webkit-search-cancel-button { display: none; }
+  .compacta:not(:focus-within) input::placeholder, .compacta:not(:focus-within) .lupa { color: var(--bg); }
+  .compacta:not(:focus-within) button { display: none; }
+  .compacta .lupa { font-size: 16px; }
+  .compacta:focus-within .busca, .compacta .flutuante { width: min(440px, 60vw); z-index: 6; right: 0; }
+  .compacta .flutuante { top: 34px; }
+  .flutuante { margin-top: 8px; box-shadow: 0 16px 44px var(--sombra); font-size: 14px; font-weight: 450; }
+  @media (max-width: 700px) {
+    .destaque { height: 54px; gap: 6px; padding: 5px 5px 5px 12px; font-size: 14px; }
+    .destaque button { padding: 0 11px; }
+    .lupa { font-size: 17px; }
+    .compacta { width: 36px; }
+    .compacta:not(:focus-within) .busca { background: transparent; padding: 0; box-shadow: none; justify-content: center; }
+    .compacta:not(:focus-within) input { padding: 0; opacity: 0; }
+    .compacta:not(:focus-within) .lupa { color: var(--ink); font-size: 18px; }
+    .compacta:focus-within { position: static; }
+    .compacta:focus-within .busca, .compacta .flutuante { width: calc(100% - 32px); right: 16px; top: 12px; }
+    .compacta .flutuante { top: 50px; }
+  }
 </style>

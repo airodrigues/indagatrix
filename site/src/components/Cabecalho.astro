@@ -1,29 +1,110 @@
 ---
 import { pt } from '../i18n/pt.ts';
 import Busca from './Busca.astro';
+import Icone from './Icone.astro';
 import SeletorAparencia from './SeletorAparencia.astro';
 interface Props { busca?: boolean }
 const { busca = true } = Astro.props;
+const grupos = [
+  { ncm: 'NCM', cest: 'CEST', tec: 'TEC', tipi: 'TIPI', duimp: 'Duimp', medicamentos: 'CMED', nesh: 'NESH' },
+  { cfop: 'CFOP', cst: 'CST e CSOSN', cbenef: 'cBenef', monofasico: 'PIS/COFINS', dirbi: 'DIRBI' },
+  { lc116: 'LC 116', nbs: 'NBS', ctribnac: 'cTribNac', iss: 'ISS', cnae: 'CNAE', cbo: 'CBO', 'natureza-juridica': 'Natureza jurídica' },
+  { dfe: 'DF-e', nfe: 'NF-e', nfce: 'NFC-e', nfse: 'NFS-e', cte: 'CT-e', mdfe: 'MDF-e', esocial: 'eSocial', 'efd-reinf': 'EFD-Reinf', dctfweb: 'DCTFWeb' },
+  { reforma: 'LC 214', cclasstrib: 'cClassTrib', cindop: 'cIndOp', ccredpres: 'cCredPres', 'imposto-seletivo': pt.orbita.imposto },
+  { tabelas: pt.nav.tabelas, atualizacoes: pt.nav.atualizacoes, fontes: pt.nav.fontes },
+];
 ---
 <header class="cabecalho">
   <div class="faixa">
-    <a class="marca" href="/">{pt.site.nome}</a>
-    {busca && <div class="busca-topo"><Busca /></div>}
-    <nav aria-label="Principal">
-      <a href="/tabelas">{pt.nav.tabelas}</a>
-      <a href="/atualizacoes/">{pt.nav.atualizacoes}</a>
-      <a href="/fontes">{pt.nav.fontes}</a>
-      <a href="/favoritos">{pt.nav.favoritos}</a>
+    <a class="marca" href="/"><Icone nome="orbita" />{pt.site.nome}</a>
+    <nav aria-label="Principal" id="principal">
+      {grupos.map((grupo, i) => (
+        <details name="grupo">
+          <summary>{pt.orbita.grupos[i]} <Icone nome="baixo" /></summary>
+          <div class="links cartao">
+            {Object.entries(grupo).map(([rota, nome]) => <a href={'/' + rota}>{nome}</a>)}
+            {i !== grupos.length - 1 && <a class="todas" href="/tabelas">{pt.orbita.todas} →</a>}
+          </div>
+        </details>
+      ))}
     </nav>
-    <SeletorAparencia />
+    <div class="controles">
+      {busca && <div class="busca-topo"><Busca /></div>}
+      <a class="salvos" href="/favoritos" aria-label={pt.nav.favoritos}><Icone nome="favoritos" /><span>{pt.nav.favoritos}</span></a>
+      <SeletorAparencia />
+      <button class="menu" aria-controls="principal" aria-expanded="false" aria-label={pt.orbita.menu}><Icone nome="menu" /></button>
+    </div>
   </div>
 </header>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.cabecalho .menu')!;
+  const nav = document.querySelector('#principal')!;
+  const paineis = document.querySelectorAll<HTMLDetailsElement>('.cabecalho details');
+  function exibir(aberto: boolean) {
+    menu.setAttribute('aria-expanded', String(aberto));
+    nav.classList.toggle('aberto', aberto);
+  }
+  menu.addEventListener('click', () => {
+    exibir(!nav.classList.contains('aberto'));
+    if (nav.classList.contains('aberto')) nav.querySelector('summary')?.focus();
+  });
+  document.addEventListener('click', e => {
+    const alvo = e.target as Node;
+    for (const painel of paineis) if (!painel.contains(alvo)) painel.open = false;
+    if (!nav.contains(alvo) && !menu.contains(alvo)) exibir(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const aberto = [...paineis].find(p => p.open);
+    if (aberto) {
+      aberto.open = false;
+      aberto.querySelector('summary')?.focus();
+    } else if (nav.classList.contains('aberto')) {
+      exibir(false);
+      menu.focus();
+    }
+  });
+</script>
 <style>
-  .cabecalho { border-bottom: 1px solid var(--line); background: var(--card); }
-  .faixa { max-width: var(--largura); margin: 0 auto; padding: 0.6rem var(--espaco); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .marca { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
-  .busca-topo { flex: 1 1 16rem; min-width: 12rem; }
-  nav { display: flex; gap: 0.9rem; font-size: 0.95rem; }
-  nav a { color: var(--ink); text-decoration: none; }
-  nav a:hover { color: var(--accent); }
+  .cabecalho { z-index: 20; position: relative; height: 80px; background: var(--vidro); border-bottom: 1px solid var(--line); }
+  .faixa, .controles, .marca, nav, .salvos, summary, .menu { display: flex; align-items: center; }
+  .faixa { max-width: var(--largura); margin: auto; height: 100%; padding: 0 16px; gap: 24px; font-size: 14px; font-weight: 650; }
+  a { color: var(--ink); text-decoration: none; }
+  .marca { gap: 9px; margin-right: auto; font: 700 25px var(--fonte-titulo); letter-spacing: -.055em; }
+  .marca :global(svg) { font-size: 32px; color: var(--accent); }
+  .controles { gap: 10px; }
+  .salvos, .menu { justify-content: center; gap: 8px; height: 42px; padding: 0 14px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; }
+  .salvos :global(svg) { font-size: 18px; }
+  .menu { display: none; color: var(--ink); font-size: 20px; }
+  nav { gap: clamp(15px,1.9vw,30px); }
+  details { position: relative; }
+  summary { gap: 6px; color: var(--legenda); padding: 12px 0; }
+  summary :global(svg) { width: 13px; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  summary:hover, details[open] summary, a:hover, .todas { color: var(--accent); }
+  .links { position: absolute; top: 100%; left: -16px; padding: 7px; width: 218px; box-shadow: 0 15px 44px var(--sombra); max-height: 70vh; overflow: auto; }
+  .links a { display: block; padding: 9px 12px; border-radius: 9px; }
+  .links a:hover, .salvos:hover { background: var(--soft); }
+  @media (max-width: 1230px) {
+    .faixa { gap: 15px; font-size: 13px; }
+    nav { gap: 14px; }
+    .salvos span { display: none; }
+    .salvos { width: 42px; padding: 0; }
+  }
+  @media (max-width: 1060px) {
+    .menu { display: flex; }
+    .links a { padding: 10px; }
+    nav { display: none; position: absolute; top: 100%; inset-inline: 0; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 20px 24px var(--sombra); overflow: auto; max-height: calc(100dvh - 80px); }
+    nav.aberto { display: block; }
+    summary { justify-content: space-between; font-size: 15px; }
+    .links { position: static; width: 100%; border: none; box-shadow: none; max-height: none; padding: 0; }
+  }
+  @media (max-width: 700px) {
+    .cabecalho { height: 67px; }
+    .faixa { gap: 0; }
+    .marca { gap: 6px; font-size: 20px; }
+    .marca :global(svg) { font-size: 26px; }
+    .controles { gap: 1px; margin-right: -4px; }
+    .salvos, .menu { border: none; background: transparent; padding: 0; width: 36px; }
+  }
 </style>

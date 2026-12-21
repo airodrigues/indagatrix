@@ -1,7 +1,14 @@
 ---
-import ListaSimples from '../components/ListaSimples.astro';
-import { catalogo } from '../lib/catalogo.ts';
+import Base from '../layouts/Base.astro';
+import GradeTabelas from '../components/GradeTabelas.astro';
 import { pt } from '../i18n/pt.ts';
 ---
-<ListaSimples titulo="Tabelas" descricao="Todas as tabelas do Indagatrix e a quantidade de registros disponíveis." fontes={[]}
-  itens={catalogo().map((s) => ({ href: s.href, rotulo: s.nome, descricao: s.ok ? s.info : pt.capa.semFonte }))} />
+<Base titulo={pt.nav.tabelas} descricao={pt.orbita.catalogo}>
+  <h1>{pt.nav.tabelas}</h1>
+  <p class="mudo">{pt.orbita.catalogo}</p>
+  <GradeTabelas />
+  <section class="cartao" aria-labelledby="t-transp">
+    <h2 id="t-transp">{pt.ficha.transparencia}</h2>
+    <a href="/fontes">{pt.rodape.fontes}</a>
+  </section>
+</Base>

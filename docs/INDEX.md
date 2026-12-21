@@ -2,7 +2,7 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
-**Etapa atual:** Plano 4 (Documentos fiscais) fechado localmente na branch `plano-4` (20/12/2026). Planos 1, 2 e 3 fechados e integrados à `main`. Próximo: plano do redesenho Órbita (a escrever). As 1.158 ausências de cobertura dos Planos 1 e 2 continuam pendentes. Consulte as sprints e, no PC, o relatório `saida/cobertura.md` para as pendências de cobertura e das fontes. CI remota e publicação Cloudflare permanecem adiadas.
+**Etapa atual:** Plano 4 (Documentos fiscais) fechado localmente na branch `plano-4` (20/12/2026). Planos 1, 2 e 3 fechados e integrados à `main`. Redesenho Órbita implementado localmente na branch `codex/orbita`. As 1.158 ausências de cobertura dos Planos 1 e 2 continuam pendentes. Consulte as sprints e, no PC, o relatório `saida/cobertura.md` para as pendências de cobertura e das fontes. CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|
@@ -20,6 +20,7 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 | Reconhecimento inicial do Plano 3 | [`fontes/reconhecimento-plano-3.md`](fontes/reconhecimento-plano-3.md) | Inventário, arquivos oficiais, ISS, chaves e medições preliminares |
 | Plano 4 | [`superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md`](superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md) | Tarefas do Grupo 4 (Documentos fiscais) |
 | Reconhecimento inicial do Plano 4 | [`fontes/reconhecimento-plano-4.md`](fontes/reconhecimento-plano-4.md) | Inventário, fontes oficiais, formatos, versões e orçamento de arquivos |
+| Redesenho Órbita | [Plano local](superpowers/plans/2026-12-21-orbita.md) | Referências, integração e conferência do layout |
 | Arquitetura | [`ARQUITETURA.md`](ARQUITETURA.md) | Pacotes, fluxo de dados, decisões técnicas tomadas na execução |
 | Dados e vigência | [`DADOS.md`](DADOS.md) | Tabelas existentes, modelo de vigência, regras de validação |
 | Fontes oficiais | [`FONTES.md`](FONTES.md) | Situação de cada fonte, mapa do inventário F001–F200 e restrições de acesso; fichas detalhadas em `fontes/<id>.md` |

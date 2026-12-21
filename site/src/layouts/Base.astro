@@ -3,15 +3,34 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import Icone from '../components/Icone.astro';
+import Mapa from '../components/Mapa.astro';
+import type { Rede, Ponto } from '../lib/orbita.ts';
 import Favorito from '../components/Favorito.astro';
 import { pt } from '../i18n/pt.ts';
 import { jsonLd, secaoDaUrl, SITE, type Migalha, type Termo } from '../lib/seo.ts';
 interface Props {
+  rede?: Rede;
+  pontos?: Ponto[];
   titulo: string; descricao?: string; buscaNoTopo?: boolean; indexar?: boolean;
   /** Fichas: migalhas (JSON-LD BreadcrumbList), termo (DefinedTerm) e botão de favorito. */
   migalhas?: Migalha[]; termo?: Termo; favorito?: { codigo: string; titulo: string };
 }
 const { titulo, descricao = pt.site.descricao, buscaNoTopo = true, indexar = true, migalhas, termo, favorito } = Astro.props;
+const { pontos = [] } = Astro.props;
+const raiz = Astro.url.pathname.split('/')[1]!;
+const codigo = termo?.codigo ?? favorito?.codigo.split('/').at(-1) ?? '';
+const grupo = migalhas?.find(m => m.url === '/' + raiz || m.url === '/' + raiz + '/')?.nome ?? raiz.toUpperCase();
+const atalhos: Ponto[] = [
+  { titulo: pt.nav.tabelas, valor: grupo, href: '/' + raiz + '/', icone: 'livro' },
+  ...pontos,
+  { titulo: pt.nav.fontes, valor: pt.site.nome, href: '/fontes', icone: 'doc' },
+  { titulo: pt.nav.atualizacoes, valor: pt.site.nome, href: '/atualizacoes/', icone: 'relogio' },
+];
+const rede = Astro.props.rede ?? (favorito && codigo.length < 23 ? {
+  centro: { titulo: codigo, valor: raiz.toUpperCase(), href: '#dados', icone: 'mapa' },
+  pontos: atalhos.slice(0, 5),
+} satisfies Rede : undefined);
 const canonica = new URL(Astro.url.pathname, SITE).toString();
 const og = new URL(`/og/${secaoDaUrl(Astro.url.pathname)}.png`, SITE).toString();
 const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
@@ -21,6 +40,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/orbita.svg" />
     <title>{titulo} · {pt.site.nome}</title>
     <meta name="description" content={descricao} />
     {!indexar && <meta name="robots" content="noindex, nofollow" />}
@@ -33,13 +53,14 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
     <meta property="og:locale" content="pt_BR" />
     {migalhas && <script type="application/ld+json" set:html={jsonLd(Astro.url.pathname, migalhas, termo)} />}
     <link rel="preload" href="/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       (function () {
         var e = {};
         try { e = JSON.parse(localStorage.getItem('indagatrix:aparencia') || '{}'); } catch (_) {}
-        var t = e.tema || 'sistema';
+        var t = e?.tema || 'sistema';
         var escuro = t === 'escuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.paleta = e.paleta || 'ambar';
+        document.documentElement.dataset.paleta = ['ambar','atlantico','jade','hibisco','carbono'].includes(e?.paleta) ? e.paleta : 'ambar';
         document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
       })();
     </script>
@@ -47,12 +68,79 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
   <body>
     <a class="pular" href="#conteudo">{pt.nav.pular}</a>
     <Cabecalho busca={buscaNoTopo} />
-    <main id="conteudo">
-      {favorito && <div class="acoes"><Favorito codigo={favorito.codigo} titulo={favorito.titulo} /></div>}
-      <slot />
+    <main id="conteudo" class:list={{ inicio: Astro.url.pathname === "/", ficha: !!favorito }}>
+      {favorito ? <>
+        <div class="trilha"><a href="/" aria-label={pt.nav.inicio}><Icone nome="home" /></a> › <slot name="trilha" /></div>
+        <div class="colunas">
+          <div class="principal">
+            <header class="identidade cartao">
+              <div class:list={['dupla', { desenho: !!rede }]}>
+                <div class="identificacao"><slot name="titulo" /></div>
+                {rede && <Mapa rede={rede} pequeno />}
+              </div>
+              <slot name="origem" />
+              <div class="acoes"><Favorito codigo={favorito.codigo} titulo={favorito.titulo} /></div>
+            </header>
+            <div id="dados"><slot /></div>
+          </div>
+          <aside class="lateral">
+            <form action="/busca" class="cartao">
+              <label for="outra">{pt.orbita.outro}</label>
+              <input id="outra" name="q" placeholder="NCM, CEST, CFOP, CST…" required />
+              <button type="submit">{pt.busca.botao}</button>
+            </form>
+            <nav class="cartao capitulos" hidden><strong>{pt.orbita.nesta}</strong></nav>
+          </aside>
+        </div>
+      </> : <><slot name="trilha" /><slot name="titulo" /><slot name="origem" /><slot /></>}
     </main>
     <Rodape />
     {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })} />}
   </body>
 </html>
-<style>.acoes { float: right; margin-top: 0.8rem; }</style>
+<script>
+  const indice = document.querySelector<HTMLElement>('.capitulos');
+  if (indice) {
+    const titulos = document.querySelectorAll<HTMLElement>('#dados h2');
+    for (const [i, h] of [...titulos].slice(0, 16).entries()) {
+      if (!h.id) h.id = 'item-' + i;
+      const link = document.createElement('a');
+      link.href = '#' + h.id;
+      link.textContent = h.textContent;
+      indice.append(link);
+    }
+    indice.hidden = !titulos.length;
+  }
+</script>
+<style>
+  .ficha { padding-top: 0; }
+  .trilha { display: flex; gap: 9px; align-items: center; padding-block: 8px; min-height: 41px; background: var(--card); box-shadow: 0 0 0 100vmax var(--card); clip-path: inset(0 -100vmax); color: var(--muted); }
+  .trilha > a { display: flex; color: var(--muted); }
+  .trilha :global(.migalhas) { margin: 0; font-size: 14px; }
+  .colunas { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 32px; margin-top: 32px; }
+  .principal, .identificacao { min-width: 0; }
+  .identidade { padding: 28px; background: linear-gradient(112deg,var(--card),color-mix(in srgb,var(--card) 94%,var(--accent))); border: 1px solid var(--borda); border-radius: 19px; }
+  .dupla.desenho { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: center; gap: 24px; }
+  .identificacao :global(h1) { font-size: clamp(28px,3vw,44px); margin-bottom: 12px; line-height: 1.1; }
+  .identificacao :global(.rotulo) { font-weight: 700; color: var(--accent); background: var(--soft); font-size: 12px; display: inline-block; padding: 4px 9px; margin-bottom: 16px; border-radius: 4px; }
+  .acoes { margin-top: 14px; }
+  .lateral { position: sticky; top: 16px; align-self: start; display: grid; gap: 20px; font-size: 13px; }
+  .lateral form { display: grid; gap: 8px; }
+  .lateral label { font-weight: 650; }
+  .lateral input { font-size: 14px; width: 100%; }
+  .lateral input::placeholder { color: var(--muted); }
+  .lateral button { background: var(--accent); border: none; color: var(--bg); font-size: 14px; font-weight: 700; border-radius: 8px; padding: 7px; }
+  .capitulos { max-height: min(65vh, calc(100dvh - 214px)); overflow: auto; }
+  .capitulos strong { display: block; margin-bottom: 10px; }
+  .capitulos :global(a) { display: block; padding: 3px 0 3px 16px; position: relative; border-left: 1px solid var(--line); margin-left: 5px; text-decoration: none; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .capitulos :global(a)::before { content: '◦'; position: absolute; left: 1px; }
+  @media(max-height: 480px) { .lateral { position: static; } .capitulos { max-height: none; } }
+  @media(max-width: 1200px) { .colunas { grid-template-columns: minmax(0,1fr) 250px; gap: 20px; } }
+  @media(max-width: 1030px) { .colunas { grid-template-columns: 100%; } .lateral { display: none; } }
+  @media(max-width: 740px) {
+    .dupla.desenho { grid-template-columns: 100%; gap: 14px; }
+    .identidade { padding: 16px; }
+    .colunas { margin-top: 18px; }
+    .trilha :global(.migalhas) { font-size: 12px; }
+  }
+</style>

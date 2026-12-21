@@ -38,11 +38,20 @@ const favorito = ficha ? { codigo: `${g!.rota}/${ficha.codigo}`, titulo: ficha.t
 const versoes = ficha?.versoes.slice((pagina - 1) * TAMANHO_VERSOES, pagina * TAMANHO_VERSOES) ?? [];
 const limiteTabela = ficha ? limiteLinhasDaFicha(ficha) : TAMANHO_TABELA;
 const exibicaoFonte = (l: Record<string, string>) => { const f = fonteOu(l.fonte!); return { nome: f?.nome ?? l.fonte!, url: l.url_fonte || f?.url || '', conferido: data(f?.ultima_coleta || l.visto_em || '') }; };
+// Usar apenas relações presentes nas tabelas desta página da ficha.
+const pontos: import('../lib/orbita.ts').Ponto[] = [];
+for (const [i, t] of (ficha?.tabelas ?? []).entries()) {
+  if (t.linhas.length <= (pagina - 1) * limiteTabela) continue;
+  pontos.push({ titulo: t.cabecalho[0] || t.titulo, valor: String(t.linhas.length), href: '#relacao-' + i, icone: 'operacao' });
+}
+if (fontes[0]) pontos.push({ titulo: 'Fonte', valor: fontes[0].orgao || fontes[0].nome, href: '#t-transp', icone: 'doc' });
+if (versoes[0]) pontos.push({ titulo: situacao(versoes[0].registro), valor: data(versoes[0].registro.visto_em!), href: '#dados', icone: 'relogio' });
 ---
-<Base titulo={tituloSeo} descricao={descricao.slice(0, 240)} {migalhas} {termo} {favorito}>
-  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((m, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{m.nome}</span> : <a href={m.url}>{m.nome}</a>}</>)}</nav>
-  <p class="rotulo">{ficha ? g!.nome : (RAIZES_SERVICOS as readonly string[]).includes(raiz) ? 'Serviços e atividades' : 'Operações e tributação'}</p>
-  <h1>{titulo}</h1>
+<Base {pontos} titulo={tituloSeo} descricao={descricao.slice(0, 240)} {migalhas} {termo} {favorito}>
+  <nav slot="trilha" aria-label="Hierarquia" class="migalhas">{migalhas.map((m, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{m.nome}</span> : <a href={m.url}>{m.nome}</a>}</>)}</nav>
+  <p slot="titulo" class="rotulo">{ficha ? g!.nome : (RAIZES_SERVICOS as readonly string[]).includes(raiz) ? 'Serviços e atividades' : 'Operações e tributação'}</p>
+  <h1 slot="titulo">{titulo}</h1>
+  {ficha && ficha.versoes.length > 0 && <p slot="titulo" class="mudo">{descricao}</p>}
   {(!ficha || ficha.versoes.length === 0) && <p class="mudo">{descricao}</p>}
   {grupos.length > 0 && <ul class="grade grupos">{grupos.map(({ g: sub, total }) => <li class="cartao"><a href={`/${sub.rota}/`}>{sub.nome}</a><p class="mudo">{total ? `${total.toLocaleString('pt-BR')} códigos` : 'Sem dados oficiais carregados'}</p></li>)}</ul>}
   {raiz==='reforma'&&!g&&<ul class="grade grupos">{gruposDocs('reforma').map(grupo=><li class="cartao"><a href={grupo.caminho}>{grupo.titulo}</a></li>)}</ul>}
@@ -60,9 +69,9 @@ const exibicaoFonte = (l: Record<string, string>) => { const f = fonteOu(l.fonte
       <Origem fonte={exibicaoFonte(v.registro).nome} url={exibicaoFonte(v.registro).url} ato={v.registro.ato || undefined} conferido={exibicaoFonte(v.registro).conferido} />
       <dl class="campos">{v.campos.map(([k, vals]) => <><dt>{k}</dt><dd>{vals.length ? vals.map((c, i) => <>{i > 0 && ', '}<Celula c={c} /></>) : 'Não informado'}</dd></>)}</dl>
     </section>)}
-    {ficha.tabelas.map(t => {
+    {ficha.tabelas.map((t,i) => {
       const linhas = t.linhas.slice((pagina - 1) * limiteTabela, pagina * limiteTabela);
-      return linhas.length ? <section class="cartao bloco"><h2>{t.titulo} ({t.linhas.length.toLocaleString('pt-BR')})</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table>{t.linhas.length > limiteTabela && <p class="mudo">Mostrando {(pagina - 1) * limiteTabela + 1}–{(pagina - 1) * limiteTabela + linhas.length} de {t.linhas.length}.</p>}</section> : null;
+      return linhas.length ? <section id={`relacao-${i}`} class="cartao bloco"><h2>{t.titulo} ({t.linhas.length.toLocaleString('pt-BR')})</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table>{t.linhas.length > limiteTabela && <p class="mudo">Mostrando {(pagina - 1) * limiteTabela + 1}–{(pagina - 1) * limiteTabela + linhas.length} de {t.linhas.length}.</p>}</section> : null;
     })}
     <Paginacao {base} {pagina} {paginas} />
   </>}

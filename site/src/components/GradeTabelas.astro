@@ -1,0 +1,54 @@
+---
+import { pt } from '../i18n/pt.ts';
+import { catalogo } from '../lib/catalogo.ts';
+import Icone from './Icone.astro';
+
+interface Props { capa?: boolean }
+const { capa = false } = Astro.props;
+const atalhos = ['ncm','cfop','cest','cnae','cst','nbs','iss','lc116'];
+const icones = ['produto','operacao','etiqueta','empresa','nota','servico','local','livro'] as const;
+const secoes = catalogo();
+const indice = (href: string) => atalhos.indexOf(href.split('/')[1]!);
+secoes.sort((a,b) => (indice(a.href) < 0 ? 9 : indice(a.href)) - (indice(b.href) < 0 ? 9 : indice(b.href)));
+const demais = {
+  tec: 'globo', tipi: 'ipi', reforma: 'reforma', 'imposto-seletivo': 'reforma',
+  cbenef: 'etiqueta', dirbi: 'livro', nesh: 'livro', medicamentos: 'produto',
+  cclasstrib: 'etiqueta', cindop: 'operacao', cbo: 'servico', 'natureza-juridica': 'empresa',
+  'producao-nacional': 'empresa', 'regime-tarifario': 'globo', 'correlacao-ncm': 'operacao',
+  'zona-franca': 'local', 'efd-icms-ipi': 'nota', nfse: 'nota', nfe: 'nota', nfce: 'nota',
+} as const;
+---
+<ul class="lista">
+  {secoes.map((s, i) => {
+    const id = s.href.split('/')[1] as keyof typeof demais;
+    return (
+      <li class="cartao" title={s.ok ? s.info : pt.capa.semFonte}>
+        <span class="simbolo"><Icone nome={icones[i] ?? demais[id] ?? 'doc'} /></span>
+        <span><a href={s.href} aria-label={s.nome}><strong>{capa && s.href === '/iss/' ? 'ISS' : s.nome}</strong></a>
+          <small>{(capa && pt.orbita.atalhos[i]) || (s.ok ? s.info : pt.capa.semFonte)}</small>
+        </span>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .lista li { display: flex; align-items: center; }
+  .lista { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0 0 2rem; gap: 16px; }
+  .lista a { text-decoration: none; color: inherit; }
+  .lista a::after { position: absolute; content: ''; inset: 0; border-radius: var(--raio); }
+  .lista li { position: relative; text-decoration: none; height: 100%; padding: 21px 17px; gap: 13px; color: var(--ink); }
+  .lista li:hover { border-color: var(--accent); box-shadow: 0 6px 18px var(--sombra); color: var(--accent); }
+  .simbolo { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 13px; background: var(--soft); color: var(--accent); font-size: 22px; }
+  li:nth-child(even) .simbolo { background: var(--suave); color: var(--second); }
+  strong { font: 700 18px/1.25 var(--fonte-titulo); letter-spacing: -.04em; }
+  small { display: block; color: var(--muted); margin-top: 3px; font-size: 13px; }
+
+  @media(max-width:1080px) { .lista { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media(max-width:850px) { .lista { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width:620px) {
+    .lista { gap: 10px; }
+    .lista li { align-items: flex-start; flex-direction: column; padding: 15px; }
+    strong { font-size: 16px; }
+  }
+</style>

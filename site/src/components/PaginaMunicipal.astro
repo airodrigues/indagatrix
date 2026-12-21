@@ -39,10 +39,10 @@ const codigoHref = (codigo: string) => c ? caminhoCodigoMunicipal(c, codigo, ind
 const relacaoHref = (codigo: string) => caminhoPagina(`${base}/correlacoes`, Math.floor(primeiraRelacao.get(codigo)! / TAMANHO_MUNICIPAL) + 1) + `#${encodeURIComponent(`relacao-${codigo}`)}`;
 const basePagina = r.tipo === 'codigo' ? `${base}/${encodeURIComponent(r.codigo!)}` : r.tipo === 'correlacoes' ? `${base}/correlacoes` : base;
 ---
-<Base titulo={`${titulo}${r.pagina > 1 ? ` — página ${r.pagina}` : ''}`} {descricao} {migalhas} {termo} {favorito}>
-  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((l, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{l.nome}</span> : <a href={l.url}>{l.nome}</a>}</>)}</nav>
-  <p class="rotulo">Serviços e atividades</p>
-  <h1>{titulo}</h1>
+<Base pontos={c ? [{ titulo: nomeColecao, valor: c.nome, href: base, icone: 'local' }] : []} titulo={`${titulo}${r.pagina > 1 ? ` — página ${r.pagina}` : ''}`} {descricao} {migalhas} {termo} {favorito}>
+  <nav slot="trilha" aria-label="Hierarquia" class="migalhas">{migalhas.map((l, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{l.nome}</span> : <a href={l.url}>{l.nome}</a>}</>)}</nav>
+  <p slot="titulo" class="rotulo">Serviços e atividades</p>
+  <h1 slot="titulo">{titulo}</h1>
   <p class="mudo">{descricao}</p>
   {r.tipo === 'indice' && <ul class="grade grupos"><li class="cartao"><a href="/nfse/codigo-de-servico">Códigos municipais de serviço</a></li><li class="cartao"><a href="/nfse/ctiss">CTISS</a></li><li class="cartao"><a href="/ctribnac/">cTribNac — tributação nacional</a></li></ul>}
   {r.tipo === 'indice' && <section><h2>Documentação da NFS-e</h2><ul class="grade grupos">{gruposDocs('nfse').map(g=><li class="cartao"><a href={g.caminho}>{g.titulo}</a></li>)}</ul></section>}

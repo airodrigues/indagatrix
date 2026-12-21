@@ -8,6 +8,7 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 |---|---|---|
 | 19/12/2026 | Esboços da capa e da ficha NCM (plano 1, Tarefa 9) | **aprovados pelo usuário** (19/12/2026), sem ajustes; viram o padrão das demais páginas |
 | 20/12/2026 | Layout Órbita dos mockups do usuário (`FiscalWeb/mockups/orbita.html`) | **escolhido pelo usuário**; substitui os esboços de 19/12. Redesenho em plano próprio após o Plano 4 (spec 5.7) |
+| 21/12/2026 | Órbita nas rotas do portal | Implementação local com base nas prévias fiscalweb-inicio, fiscalweb-ficha e fiscalweb-celular. Revisão visual pelo usuário pendente. |
 
 ## Rotas existentes
 
@@ -25,6 +26,11 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 - Cabeçalhos de segurança em `public/_headers` (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy).
 
 ## Componentes existentes
+
+- Órbita (21/12/2026). A capa e o catálogo compartilham `GradeTabelas.astro`. A capa usa as três redes de navegação de `lib/orbita.ts`, seguidas pelo catálogo completo. Produtos usam a base da própria ficha, inclusive lacunas e distinção entre II aplicado e TEC. Operação e Serviço levam às respectivas classificações e oferecem atalhos às tabelas. Cabeçalho e menu móvel por grupo do Indagatrix.
+- A base Astro dispõe título, trilha de navegação, mapa de ligações e índice lateral das fichas. O componente Mapa usa SVG local sem requisições externas. Folhas de estilo compartilhadas seguem o modo automático do Astro para evitar repetir o CSS completo em cada HTML. Âmbar com modo do sistema é o padrão. As escolhas anteriores no navegador permanecem válidas.
+- Para conferir a composição, rode `pnpm --filter @indagatrix/site e2e orbita.spec.ts`. A suíte cobre 320, 390 e 1.440 px, persistência, atalhos das três abas, busca e menu. A referência de 1.440 px tem área útil de 1.248 px, topo de 80 px e coluna lateral de 300 px nas fichas.
+
 
 - `layouts/Base.astro` (aparência aplicada por script inline no `<head>`, chave `indagatrix:aparencia`), `Cabecalho`, `Rodape`, `Busca`, `SeletorAparencia`, `Icone` (Lucide inline), `FaltaDeDado`, `Origem` (fonte, ato, vigência, conferência).
 - Tarefa 13 · A capa, o cabeçalho e `/busca?q=...` (`noindex`) consultam o índice vigente no navegador. Códigos aceitam pontos e prefixos. Texto cruza os radicais dos termos sem acentos. A lista traz até 50 destinos, com NCM primeiro, depois CEST e as demais tabelas, por código crescente.
@@ -54,6 +60,8 @@ A revisão final adicionou links NCM exclusivamente para fichas existentes, mant
 - Cada entrada de `ferramentas/cobertura-exclusoes.json` precisa de `secao` (prefixo normalizado, por exemplo `cst/icms`), `codigo` como texto e `motivo`. A ausência justificada continua na contagem. Grupos futuros e rotas fora dos padrões ficam separados do total. Nenhuma exclusão está aprovada.
 
 ## Medições de orçamento (últimas)
+
+- 21/12/2026 · Órbita. Build local com 86.673 páginas e 89.229 arquivos. O verificador de orçamentos passou nas 95 rotas da amostra. A capa tem 10.746 bytes gzip e 1.028 elementos. A ficha de NCM 2203.00.00 tem 10.338 bytes gzip e 621 elementos. As medições anteriores de LCP da fase documental não foram refeitas nesta etapa.
 
 - 19/12/2026, build real: 10.635 páginas (10.640 arquivos). Fichas NCM mais pesadas (11010010, 19019090, 30049068): ~37 KB de HTML, **7,6 KB gzip**, **478 nós**. Build leva ~10 min na máquina do usuário.
 - 19/12/2026, build com o Grupo 1 inteiro: 46.237 páginas (11 min 10 s). Medicamentos 27.212, LESSIN 3.661, produção nacional 1.443, Duimp 1.315, CEST 1.069. Página de anexo de regime tarifário com mais de 1.000 linhas estoura os nós (Anexo VI: 12.801).

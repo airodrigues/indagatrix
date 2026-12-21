@@ -1,4 +1,17 @@
-# Sprint atual — Plano 4: Documentos fiscais
+# Órbita · codex/orbita
+
+**Testado localmente · Codex, 21/12/2026** · [Plano Órbita](superpowers/plans/2026-12-21-orbita.md), seção 5.7 do design. Solicitação direta do usuário após o fechamento do Plano 4. A implantação na Cloudflare e a CI remota permanecem adiadas.
+
+- Implementado no site Astro com a marca e a navegação do Indagatrix. A capa inclui os quatro grupos do catálogo, mapas de Produto, Operação e Serviço, busca e acesso aos favoritos. As fichas e os índices usam o layout comum. A escolha de Âmbar, Atlântico, Jade, Hibisco ou Carbono e o modo Sistema, Claro ou Escuro permanecem no navegador.
+- Teste inicial de composição registrou o cabeçalho provisório com 51,375 px. Na versão Órbita, a 1.440 px de largura, o cabeçalho tem 80 px, a capa 1.248 × 575 px, a busca 485 × 62 px e o centro do mapa 202 × 202 px. Comparação visual com as prévias da capa, do celular e da ficha NCM. Os testes de busca e CEST agora distinguem os resultados e a tabela dos atalhos do mapa.
+- `pnpm verificar` passou. `pnpm test` passou nos 264 testes. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` passou nos 138 testes. Chrome local conferiu a persistência nas dez combinações de aparência ao longo de seis páginas em 320 px e a troca do modo automático. Teste de largura em 30 rotas reais a 320 px sem rolagem horizontal da página.
+- Os dados fiscais permanecem os da base existente. A NCM 2203.00.00 mostra II aplicado de 18% separado da TEC de 20% na ficha. Sem TIPI carregada, o mapa identifica a ausência. Nenhum valor do mockup foi usado para preencher uma lacuna.
+- Build real local pela API do Astro (10 workers, 6min39s). `pnpm orcamentos` passou em 95 rotas. A auditoria local em `saida/orbita-final.json` comparou as 86.673 páginas com o log de fechamento do Plano 4, sem rotas novas ou ausentes. Os 18 aliases de ISS mantêm seus redirecionamentos. Foram conferidos os destinos internos e 228.111 âncoras dos mapas, sem erros. Conferido o percurso da capa até CFOP, busca de NCM e favoritos na versão gerada. Prévias locais em `saida/orbita-{capa,celular,ficha,tabelas,paletas}.jpg`.
+- A revisão visual pelo usuário é o próximo passo. As decisões de cobertura do Plano 4 e a medição do LCP em publicação continuam pendentes.
+
+## Histórico anterior
+
+# Plano 4 encerrado — Documentos fiscais
 
 **Branch:** `plano-4` · **Ambiente:** PC local.
 
@@ -32,14 +45,13 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 
 ## Próximo passo
 
-Plano 4 fechado localmente (Tarefas 1 a 17). Próxima etapa: escrever, com brainstorming, o plano do **redesenho para o layout Órbita** (spec 5.7), incorporando as Recomendações abaixo (peso das fichas documentais e capa com todos os grupos). Antes, o usuário decide as pendências listadas em "Para decisão do usuário".
+Plano 4 fechado localmente (Tarefas 1 a 17). O registro da etapa seguinte, Órbita, fica no início deste documento.
 
 ## Pendências preservadas
 
 - Cobertura do Plano 1: 496 ausências. Plano 2: 662 ausências. Total: 1.158, sem exclusões aprovadas (ver [Planos 1](SPRINT_PLANO_1.md) e [2](SPRINT_PLANO_2.md)).
 - Plano 3: 11.920 fichas comparáveis cobertas e 42 índices gerados. As 230 localidades sem linha de ISS na fonte nacional, as divergências da correlação NFS-e e os complementos de fontes municipais permanecem pendentes conforme [SPRINT_PLANO_3.md](SPRINT_PLANO_3.md). Sem presunção de alíquota ou enquadramento.
 - Registro de medicamentos da Anvisa (`anvisa-medicamentos`, Plano 1): decidido pelo usuário em 20/12/2026 — registro ativo se ao menos uma apresentação estiver ativa; linhas sem número de registro ficam de fora (ver [ficha](fontes/anvisa-medicamentos.md)). Importador e página ainda por fazer. Demais decisões do Plano 1 (contato, Seção III, produção nacional, fontes sem arquivo) seguem pendentes.
-- **Redesenho para o layout Órbita** (decisão do usuário em 20/12/2026): o site deve seguir `D:\IA\FiscalWeb\mockups\orbita.html`, obra do usuário, com logo de órbita, menu por seção, mapa interativo na capa e grade de tabelas com ícones. Plano próprio, depois do fechamento do Plano 4; as Tarefas 16 e 17 seguem no layout atual. Ver spec 5.7.
 - Infraestrutura e publicação: repositório privado, R2 e Worker placeholder disponíveis conforme a [operação](OPERACAO.md), CI desativada e publicação adiada.
 - A cobertura e os extras do Grupo 4 serão apurados a partir dos registros oficiais e da existência de fichas, não pela reprodução do espelho.
 - Comparação preliminar da Tarefa 15: 12.264 de 12.274 destinos selecionados, incluindo índices complementares. Dez divergências permanecem para conferência formal na Tarefa 16: duas tags `evtributacaosn` (CT-e e NFCom), seis tags GTV-e associadas ao modelo 67, o destino genérico NFS-e `codigo-do-emissor` e a tag RTC `refdfe`. Nenhuma exclusão aprovada.
@@ -207,4 +219,4 @@ Plano 4 fechado localmente (Tarefas 1 a 17). Próxima etapa: escrever, com brain
 ## Recomendações
 
 - **Peso das fichas documentais (para o redesenho Órbita).** 804 páginas HTML do Grupo 4 têm mais de 200 KB sem compressão; o maior caso, `/nfse/regras/pagina/*`, chega a 688 KB (cerca de 23 KB em gzip). Em `/nfse/regras/pagina/38`, 79% do HTML (520 de 655 KB) é o campo `contexto` de "Dados documentais completos": a matriz de cabeçalhos da planilha (6,1 KB) repetida em cada um dos 60 registros, contra 347 bytes de valores. Em `/dere/documentos` e `/nfse/tags-xml/algorithm` o peso vem de outros blocos `<pre>` de dados completos. Uma apresentação compacta (cabeçalhos uma vez por página, valores por coluna) reduziria o LCP sem mudar o número de arquivos. Testada e desfeita na Tarefa 16: rotular cada valor com o cabeçalho só reduziria 30% e exigiria novo build.
-- **Capa só com Mercadorias.** A capa e o texto de abertura citam apenas o Grupo 1; os Grupos 2 a 4 estão em `/tabelas`. Tratar no redesenho Órbita, com a grade "Explorar por tabela" de todos os grupos.
+- Grade com os quatro grupos implementada na etapa Órbita. O estudo de compactação dos dados documentais continua separado das alterações visuais.

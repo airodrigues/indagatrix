@@ -9,7 +9,7 @@ test('/ncm/22030000 mostra fonte, vigência e a mudança futura (fixture de 2027
   await expect(page.getByText('Vigente desde 01/04/2022')).toBeVisible();
   await expect(page.getByText('a partir de 01/01/2027: 16%')).toBeVisible();
   await expect(page.getByText('a partir de 01/01/2027: 5%')).toBeVisible();
-  await expect(page.getByRole('link', { name: '03.021.00' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '03.021.00', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.querySelectorAll('*').length)).toBeLessThan(1500);
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);

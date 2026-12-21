@@ -32,10 +32,10 @@ const ibge = fonteOu('ibge-municipios');
 const adesao = fonteOu('nfse-adesao');
 const indicador = (v?: string) => v === 'sim' ? 'Sim' : v === 'nao' ? 'Não' : v || 'Não informado';
 ---
-<Base titulo={`${titulo}${r.pagina > 1 ? ` — página ${r.pagina}` : ''}`} {descricao} {migalhas} {termo} {favorito}>
-  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((l, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{l.nome}</span> : <a href={l.url}>{l.nome}</a>}</>)}</nav>
-  <p class="rotulo">Serviços e atividades</p>
-  <h1>{titulo}</h1>
+<Base pontos={m ? [{titulo: "NFS-e", valor: m.uf, href: "#t-adesao", icone: "local"}, {titulo: "ISS", valor: "Alíquotas", href: "#t-fonte-aliquotas", icone: "ipi"}] : []} titulo={`${titulo}${r.pagina > 1 ? ` — página ${r.pagina}` : ''}`} {descricao} {migalhas} {termo} {favorito}>
+  <nav slot="trilha" aria-label="Hierarquia" class="migalhas">{migalhas.map((l, i) => <>{i > 0 && ' › '}{i === migalhas.length - 1 ? <span aria-current="page">{l.nome}</span> : <a href={l.url}>{l.nome}</a>}</>)}</nav>
+  <p slot="titulo" class="rotulo">Serviços e atividades</p>
+  <h1 slot="titulo">{titulo}</h1>
   <p class="mudo">{descricao}</p>
   {r.tipo === 'indice' && <>{estados.length ? <ul class="grade grupos">{estados.map(uf => <li class="cartao"><a href={`/iss/${uf.uf.toLowerCase()}`}>{uf.nome_uf} ({uf.uf})</a><p class="mudo">{uf.municipios.toLocaleString('pt-BR')} localidades</p></li>)}</ul> : <FaltaDeDado motivo="Cadastro de municípios ainda sem dados disponíveis." />}</>}
   {r.tipo === 'uf' && <ListaCodigos itens={lista.slice((r.pagina - 1) * POR_UF, r.pagina * POR_UF).map(l => ({ codigo: l.codigo_ibge, rotulo: l.nome, descricao: `IBGE ${l.codigo_ibge}`, href: caminhoIss(l) }))} pagina={r.pagina} paginas={r.paginas} base={`/iss/${r.uf}`} />}

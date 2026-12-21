@@ -27,6 +27,6 @@ export default defineConfig({
   output: 'static',
   site: process.env.PUBLIC_SITE ?? 'https://indagatrix.com.br',
   trailingSlash: 'ignore',
-  build: { format: 'directory', inlineStylesheets: 'always' },
+  build: { format: 'directory', inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
 });

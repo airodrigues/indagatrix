@@ -4,7 +4,7 @@ test('primeira busca por prefixo na capa transfere menos de 300 KB', async ({ pa
   await page.goto('/');
   await page.evaluate(() => performance.clearResourceTimings());
   await page.getByRole('searchbox').fill('2203');
-  await expect(page.getByRole('link', { name: /2203\.00\.00/ }).first()).toHaveAttribute('href', '/ncm/22030000');
+  await expect(page.locator('[data-resultados]').getByRole('link', { name: /2203\.00\.00/ }).first()).toHaveAttribute('href', '/ncm/22030000');
   const recursos = await page.evaluate(() => (performance.getEntriesByType('resource') as PerformanceResourceTiming[])
     .map(({ name, transferSize }) => ({ name, transferSize })));
   expect(recursos.filter(r => r.name.includes('/busca/')).map(r => new URL(r.name).pathname)).toEqual(['/busca/codigo/22.json']);

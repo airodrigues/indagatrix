@@ -1,0 +1,78 @@
+---
+import Icone from './Icone.astro';
+import { pt } from '../i18n/pt.ts';
+import type { Rede } from '../lib/orbita.ts';
+interface Props { rede: Rede; pequeno?: boolean; oculto?: boolean }
+const { rede: { centro, pontos }, pequeno, oculto } = Astro.props;
+const coords = [[20,19], [80,21], [86,65], [51,86], [14,65]] as const;
+// Agrupar as estrelas por cor mantém o desenho leve mesmo nas fichas maiores.
+const estrelas = [0,1].map(par => Array.from({ length: 82 }, (_, j) => {
+  const i = j * 2 + par;
+  const x = Math.sin(i * 638.173) * 48573 % 1 * 290 + 300;
+  const y = Math.cos(i * 37.41) * 13753 % 1 * 205 + 215;
+  return 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h.01';
+}).join(''));
+---
+<nav class:list={['mapa', { pequeno }]} aria-label={pt.orbita.mapa} hidden={oculto}>
+  <svg class="ceu" viewBox="0 0 600 440" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <g stroke="var(--accent)" opacity=".26">
+      <ellipse cx="300" cy="211" rx="222" ry="160" stroke-dasharray="3 6" />
+      <circle cx="300" cy="211" r="121" opacity=".65" />
+      <circle cx="300" cy="211" r="112" />
+    </g>
+    {estrelas.map((d, i) => <path d={d} stroke={i ? 'var(--accent)' : 'var(--second)'} opacity=".56" stroke-width="1.5" stroke-linecap="round" />)}
+    {pontos.map((_, i) => {
+      const [x,y] = coords[i]!;
+      return <path d={`M300 211 Q ${300+(x-50)*3+(i%2?35:-35)} ${211+(y-48)*1.5} ${x*6} ${y*4.4}`} stroke={i%2 ? 'var(--second)' : 'var(--accent)'} opacity=".8" />;
+    })}
+  </svg>
+  <a href={centro.href} class="nucleo">
+    <Icone nome={centro.icone} /><strong>{centro.titulo}</strong><small>{centro.valor}</small>
+  </a>
+  {pontos.map((p,i) => (
+    <a class="satelite" style={{ left: coords[i]![0]+'%', top: coords[i]![1]+'%' }} href={p.href} title={p.titulo + ' · ' + p.valor}>
+      <Icone nome={p.icone} /><span><b>{p.titulo}</b><small>{p.valor}</small></span>
+    </a>
+  ))}
+</nav>
+<style>
+  .mapa { width: 100%; position: relative; aspect-ratio: 600/440; margin: auto; container-type: inline-size; background: radial-gradient(circle at center,color-mix(in srgb,var(--accent) 21%,transparent),transparent 61%); }
+  .ceu { position: absolute; width: 100%; height: 100%; inset: 0; }
+  a { display: flex; align-items: center; position: absolute; transform: translate(-50%,-50%); box-shadow: 0 8px 27px var(--sombra); line-height: 1.3; font-size: 14px; text-decoration: none; transition: box-shadow .2s, border-color .2s; }
+  a:hover { border-color: var(--accent); box-shadow: 0 0 30px color-mix(in srgb,var(--accent) 23%,transparent); }
+  .nucleo { left: 50%; top: 48%; width: 30%; aspect-ratio: 1; justify-content: center; flex-direction: column; color: white; text-align: center; gap: 5px; border-radius: 50%; background: radial-gradient(circle at 38% 20%,var(--nucleo),var(--fundo-nucleo) 80%); border: 1px solid color-mix(in srgb,var(--accent) 72%,white); }
+  .nucleo strong { font: 650 clamp(11px,2.7cqw,18px)/1.15 var(--fonte-titulo); letter-spacing: -.035em; max-width: 95%; }
+  .nucleo small { max-width: 88%; font-size: 13px; }
+  .nucleo :global(svg) { font-size: 26px; margin-bottom: 6px; }
+  .satelite { padding: 12px 17px; gap: 12px; border-radius: 13px; color: var(--ink); border: 1px solid var(--borda); background: linear-gradient(145deg,var(--placa),var(--card)); }
+  .satelite :global(svg) { color: var(--accent); font-size: 18px; flex-shrink: 0; }
+  .satelite:nth-of-type(odd) :global(svg) { color: var(--second); }
+  .satelite:hover { color: var(--accent); }
+  .satelite small { display: block; font-size: 12px; color: var(--legenda); margin-top: 2px; }
+  .satelite span { min-width: 0; }
+  .satelite b, .satelite small, .nucleo strong, .nucleo small { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .satelite b { font-weight: 650; }
+  .pequeno .satelite { max-width: 28%; }
+  .pequeno .nucleo strong { max-width: 88%; }
+  .pequeno { max-width: 470px; aspect-ratio: 1.31; }
+  @container (max-width: 625px) {
+    .satelite { padding: 9px 12px; font-size: 13px; gap: 7px; }
+    .nucleo { width: 34%; }
+    .nucleo small { font-size: 12px; }
+  }
+  @container (max-width: 535px) {
+    .satelite { font-size: 11px; padding: 8px; border-radius: 10px; max-width: 28%; }
+    .satelite small, .nucleo small { font-size: 10px; }
+    .satelite :global(svg) { display: none; }
+    .nucleo { gap: 2px; }
+    .nucleo strong { font-size: clamp(10px,3.2cqw,14px); }
+    .nucleo :global(svg) { font-size: 22px; margin-bottom: 3px; }
+  }
+  @container (max-width: 345px) {
+    .satelite { padding: 7px 4px; font-size: 10px; }
+    .satelite small, .nucleo small { font-size: 9px; }
+    .nucleo strong { font-size: 2.95cqw; }
+  }
+  @media(max-width: 850px) { .mapa { max-width: 610px; } }
+  @media(max-width: 620px) { .mapa { aspect-ratio: 1.13; } }
+</style>

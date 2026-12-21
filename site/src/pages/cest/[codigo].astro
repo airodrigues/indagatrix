@@ -19,10 +19,10 @@ const segmentoExiste = consultar('SELECT 1 FROM cest_vigente WHERE segmento = ? 
 const ncms = atual ? consultar<{ ncm_prefixo: string; descricao: string | null }>('SELECT r.ncm_prefixo, n.descricao FROM cest_ncm_vigente r LEFT JOIN ncm_vigente n ON n.codigo = r.ncm_prefixo WHERE r.cest = ? ORDER BY r.ncm_prefixo', codigo) : [];
 const f = fonteOu('confaz-cest');
 ---
-<Base migalhas={[{ nome: 'CEST', url: '/cest/' }, ...(segmentoExiste ? [{ nome: `Segmento ${c.segmento}`, url: `/cest/segmento/${c.segmento}` }] : []), { nome: fmt(codigo), url: `/cest/${codigo}` }]} termo={{ codigo: fmt(codigo), nome: c.descricao!, conjunto: 'CEST — Convênio ICMS 142/2018', urlConjunto: '/cest/' }} favorito={{ codigo: fmt(codigo), titulo: `CEST ${fmt(codigo)} — ${c.descricao}` }} titulo={`CEST ${fmt(codigo)} — ${c.descricao}`} descricao={`CEST ${fmt(codigo)}: ${c.descricao}. Segmento ${c.segmento}, Anexo ${c.anexo} do Convênio ICMS 142/2018.`}>
-  <nav aria-label="Hierarquia" class="migalhas"><a href="/cest/">CEST</a> › {segmentoExiste ? <a href={`/cest/segmento/${c.segmento}`}>Segmento {c.segmento}</a> : <span>Segmento {c.segmento}</span>} › <span aria-current="page">{fmt(codigo)}</span></nav>
-  <p class="rotulo">CEST · Anexo {c.anexo} · item {c.item}</p>
-  <h1><span class="codigo">{fmt(codigo)}</span> — {c.descricao}</h1>
+<Base pontos={[{titulo: "NCM", valor: String(ncms.length), href: "#dados", icone: "produto"}, {titulo: "CEST", valor: fmt(codigo), href: "#t-transp", icone: "etiqueta"}]} migalhas={[{ nome: 'CEST', url: '/cest/' }, ...(segmentoExiste ? [{ nome: `Segmento ${c.segmento}`, url: `/cest/segmento/${c.segmento}` }] : []), { nome: fmt(codigo), url: `/cest/${codigo}` }]} termo={{ codigo: fmt(codigo), nome: c.descricao!, conjunto: 'CEST — Convênio ICMS 142/2018', urlConjunto: '/cest/' }} favorito={{ codigo: fmt(codigo), titulo: `CEST ${fmt(codigo)} — ${c.descricao}` }} titulo={`CEST ${fmt(codigo)} — ${c.descricao}`} descricao={`CEST ${fmt(codigo)}: ${c.descricao}. Segmento ${c.segmento}, Anexo ${c.anexo} do Convênio ICMS 142/2018.`}>
+  <nav slot="trilha" aria-label="Hierarquia" class="migalhas"><a href="/cest/">CEST</a> › {segmentoExiste ? <a href={`/cest/segmento/${c.segmento}`}>Segmento {c.segmento}</a> : <span>Segmento {c.segmento}</span>} › <span aria-current="page">{fmt(codigo)}</span></nav>
+  <p slot="titulo" class="rotulo">CEST · Anexo {c.anexo} · item {c.item}</p>
+  <h1 slot="titulo"><span class="codigo">{fmt(codigo)}</span> — {c.descricao}</h1>
   {!atual && <p class="aviso">{proximo ? pt.ficha.vigenciaFutura(data(proximo.efetivo_inicio)) : c.efetivo_fim && c.efetivo_fim >= c.efetivo_inicio ? pt.ncm.extinto(data(c.efetivo_fim)) : pt.ficha.semVigencia}</p>}
   {f && <Origem fonte={f.nome} url={f.url} ato={c.ato} desde={atual ? data(atual.efetivo_inicio) : undefined} conferido={data(f.ultima_coleta)} />}
   <section class="cartao bloco">

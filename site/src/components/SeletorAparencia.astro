@@ -1,47 +1,85 @@
 ---
 import { pt } from '../i18n/pt.ts';
+
 import Icone from './Icone.astro';
 const paletas = Object.entries(pt.aparencia.paletas);
 ---
 <details class="aparencia">
-  <summary><Icone nome="paleta" /><span class="visualmente-oculto">{pt.aparencia.titulo}</span></summary>
+  <summary><span class="amostra"></span><span class="visualmente-oculto">{pt.aparencia.titulo}</span></summary>
   <div class="painel cartao">
-    <fieldset>
-      <legend>{pt.aparencia.paleta}</legend>
-      {paletas.map(([id, nome]) => (
-        <label><input type="radio" name="paleta" value={id} /> {nome}</label>
-      ))}
+    <div class="titulo">
+      {pt.aparencia.titulo}
+      <button type="button" aria-label={pt.orbita.fechar}>×</button>
+    </div>
+    <fieldset class="modos">
+      <legend class="visualmente-oculto">{pt.aparencia.modo}</legend>
+      <label><input type="radio" name="tema" value="sistema" />{pt.aparencia.sistema}</label>
+      <label><input type="radio" name="tema" value="claro" /><Icone nome="sol" />{pt.aparencia.claro}</label>
+      <label><input type="radio" name="tema" value="escuro" /><Icone nome="lua" />{pt.aparencia.escuro}</label>
     </fieldset>
-    <fieldset>
-      <legend>{pt.aparencia.modo}</legend>
-      <label><input type="radio" name="tema" value="sistema" /> {pt.aparencia.sistema}</label>
-      <label><input type="radio" name="tema" value="claro" /> {pt.aparencia.claro}</label>
-      <label><input type="radio" name="tema" value="escuro" /> {pt.aparencia.escuro}</label>
+    <fieldset class="cores">
+      <legend class="visualmente-oculto">{pt.aparencia.paleta}</legend>
+      {paletas.map(([id, nome]) => (
+        <label>
+          <input type="radio" name="paleta" value={id} />
+          <span class="amostra" data-cor={id}></span>{nome}
+          <span class="visto" aria-hidden="true">✓</span>
+        </label>
+      ))}
     </fieldset>
   </div>
 </details>
 <script>
+  const painel = document.querySelector<HTMLDetailsElement>('.aparencia')!;
+  painel.querySelector('button')!.addEventListener('click', () => {
+    painel.open = false;
+    painel.querySelector('summary')!.focus();
+  });
   const CHAVE = 'indagatrix:aparencia';
   const raiz = document.documentElement;
   const lido = (() => { try { return JSON.parse(localStorage.getItem(CHAVE) ?? '{}'); } catch { return {}; } })();
-  const estado = { paleta: lido.paleta ?? 'ambar', tema: lido.tema ?? 'sistema' };
+  const estado = { paleta: raiz.dataset.paleta!, tema: lido?.tema ?? 'sistema' };
+  const sistema = matchMedia('(prefers-color-scheme: dark)');
+  function aplicar() {
+    const escuro = estado.tema === 'escuro' || (estado.tema === 'sistema' && sistema.matches);
+    raiz.dataset.paleta = estado.paleta;
+    raiz.dataset.tema = escuro ? 'escuro' : 'claro';
+  }
+  sistema.addEventListener('change', aplicar);
   for (const el of document.querySelectorAll<HTMLInputElement>('.aparencia input')) {
     el.checked = estado[el.name as 'paleta' | 'tema'] === el.value;
     el.addEventListener('change', () => {
       estado[el.name as 'paleta' | 'tema'] = el.value;
-      localStorage.setItem(CHAVE, JSON.stringify(estado));
-      const escuro = estado.tema === 'escuro' || (estado.tema === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
-      raiz.dataset.paleta = estado.paleta;
-      raiz.dataset.tema = escuro ? 'escuro' : 'claro';
+      aplicar();
+      try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch { /* modo privado */ }
     });
   }
 </script>
 <style>
   .aparencia { position: relative; }
-  .aparencia summary { list-style: none; cursor: pointer; font-size: 1.25rem; padding: 0.35rem; border-radius: 999px; color: var(--ink); display: flex; }
+  summary { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--card); width: 42px; height: 42px; }
+  .amostra { width: 21px; height: 21px; border-radius: 50%; background: linear-gradient(135deg, var(--par) 50%, var(--outro) 50%); }
+  :global([data-paleta="ambar"]) summary, [data-cor="ambar"] { --par: #ff985f; --outro: #b04217; }
+  :global([data-paleta="atlantico"]) summary, [data-cor="atlantico"] { --par: #73a6ff; --outro: #164ed5; }
+  :global([data-paleta="jade"]) summary, [data-cor="jade"] { --par: #55e3b5; --outro: #006954; }
+  :global([data-paleta="hibisco"]) summary, [data-cor="hibisco"] { --par: #ff83b3; --outro: #ae1455; }
+  :global([data-paleta="carbono"]) summary, [data-cor="carbono"] { --par: #c1f361; --outro: #272d25; }
+  @media(max-width:700px) { summary { background: transparent; border: none; width: 36px; } }
   .aparencia summary::-webkit-details-marker { display: none; }
-  .painel { position: absolute; right: 0; top: 2.4rem; z-index: 5; display: flex; gap: 1rem; min-width: 18rem; }
-  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
-  legend { font-weight: 600; margin-bottom: 0.3rem; }
-  label { white-space: nowrap; }
+  summary:hover, .aparencia[open] summary { border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+  .painel { position: absolute; right: 0; top: 50px; z-index: 5; box-shadow: 0 13px 50px var(--sombra),0 1px 4px var(--sombra); border-radius: 18px; width: min(310px, calc(100vw - 28px)); max-height: calc(100dvh - 82px); overflow: auto; }
+  .titulo { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px 4px; font: 600 19px var(--fonte-titulo); letter-spacing: -.04em; }
+  .titulo button { background: transparent; color: var(--muted); border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 22px; }
+  fieldset { display: grid; gap: 3px; margin: 0; border: 0; padding: 0; min-width: 0; }
+  label { position: relative; display: flex; align-items: center; padding: 9px 10px; gap: 12px; font-size: 15px; font-weight: 550; border-radius: 10px; }
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+  label:has(:focus-visible) { outline: 2px solid var(--accent); }
+  .modos { grid-template-columns: repeat(3, 1fr); border-radius: 12px; background: color-mix(in srgb,var(--ink) 6%,var(--card)); padding: 4px; }
+  .modos label { padding: 0; justify-content: center; gap: 5px; font-size: 14px; height: 35px; color: var(--muted); }
+  .modos label:has(:checked) { background: var(--card); box-shadow: 0 1px 4px var(--sombra); color: var(--ink); }
+  .cores { margin-top: 12px; }
+  .cores label:has(:checked), label:hover, .titulo button:hover { color: var(--accent); background: var(--soft); }
+  .visto { visibility: hidden; margin-left: auto; }
+  :checked ~ .visto { visibility: visible; }
+  @media(max-width:1060px) { .painel { right: -37px; } }
 </style>
