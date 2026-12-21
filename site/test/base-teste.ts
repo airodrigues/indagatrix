@@ -37,9 +37,12 @@ export function gerarBaseTeste(): string {
     { ...ctl('22030000', { fonte: 'camex-tec', ato: 'Resolução Gecex nº 999/2026', vigencia_inicio: '2027-01-01' }), ncm: '22030000', aliquota_ii: '16', bit_bk: '', aliquota_aplicada: '', fundamento: '' },
     { ...ctl('22050000', { fonte: 'camex-tec', vigencia_inicio: '2027-01-01' }), ncm: '22050000', aliquota_ii: '12', bit_bk: '', aliquota_aplicada: '', fundamento: '' },
   ]);
-  csv('tipi', ['ncm', 'ex', 'aliquota', 'descricao_ex'], [
+  csv('tipi', ['ncm', 'ex', 'aliquota', 'descricao_ex', 'descricao'], [
     { ...ctl('22030000+', { fonte: 'manual-tipi', vigencia_fim: '2026-12-31', visto_ate: '2026-12-19', visto_em: '2026-12-01' }), ncm: '22030000', ex: '', aliquota: '3.9', descricao_ex: '' },
     { ...ctl('22030000+', { fonte: 'manual-tipi', vigencia_inicio: '2027-01-01', ato: 'Decreto de teste' }), ncm: '22030000', ex: '', aliquota: '5', descricao_ex: '' },
+    { ...ctl('22021000+', { fonte: 'rfb-tipi', ato: 'Ato de teste' }), ncm: '22021000', ex: '', aliquota: 'NT', descricao: 'Águas — descrição de teste', descricao_ex: '' },
+    { ...ctl('22021000+01', { fonte: 'rfb-tipi', ato: 'Ato de teste' }), ncm: '22021000', ex: '01', aliquota: '0', descricao: 'Ex 01 - Exceção de teste', descricao_ex: 'Exceção de teste' },
+    { ...ctl('22021000+02', { fonte: 'rfb-tipi', ato: 'Ato de teste' }), ncm: '22021000', ex: '02', aliquota: '6.75', descricao: 'Ex 02 - Outra exceção de teste', descricao_ex: 'Outra exceção de teste' },
   ]);
   csv('cest', ['codigo', 'segmento', 'item', 'descricao', 'anexo'], [
     { ...ctl('0301000', { fonte: 'confaz-cest', ato: 'Convênio ICMS 142/2018' }), codigo: '0301000', segmento: '03', item: '10.0', descricao: 'Refrigerante em vidro', anexo: 'IV' },
@@ -174,6 +177,7 @@ export function gerarBaseTeste(): string {
   gravarFontes(dados, {
     'siscomex-ncm': f('siscomex-ncm', 'Nomenclatura Comum do Mercosul'), 'camex-tec': f('camex-tec', 'Tarifa Externa Comum'), 'confaz-cest': f('confaz-cest', 'CEST'),
     'nfe-utrib': f('nfe-utrib', 'uTrib'), 'manual-tipi': f('manual-tipi', 'Planilha mantida pelo Indagatrix'),
+    'rfb-tipi': f('rfb-tipi', 'TIPI — Receita Federal'),
     'gecex-lessin': f('gecex-lessin', 'LESSIN'), 'secex-producao-nacional': f('secex-producao-nacional', 'Produção nacional'), 'gecex-regime-tarifario': f('gecex-regime-tarifario', 'Regimes'),
     'siscomex-atributos-duimp': f('siscomex-atributos-duimp', 'Atributos'), 'gecex-correlacao': f('gecex-correlacao', 'Correlação'), 'mdic-antidumping': { ...f('mdic-antidumping', 'Defesa comercial', 'falhou'), mensagem: 'falha ao baixar: HTTP 503' }, 'anvisa-cmed': f('anvisa-cmed', 'CMED'),
     'manual-monofasico_ncm': f('manual-monofasico_ncm', 'Planilha manual de teste'), 'manual-zfm': f('manual-zfm', 'Planilha manual de teste'),

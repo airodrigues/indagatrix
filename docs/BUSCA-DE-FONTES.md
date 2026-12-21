@@ -14,7 +14,7 @@ Lista de trabalho do usuário. Para cada seção, ela diz **qual arquivo oficial
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🔴 | TIPI | Tabela TIPI vigente | NCM, ex-tarifário, descrição do ex, alíquota de IPI (incluindo "NT"), ato da última alteração | PDF e DOCX oficiais da RFB localizados na abertura do Plano 5. Extração e confronto na Tarefa 2. [Reconhecimento](fontes/reconhecimento-plano-5.md) |
+| 🟡 | TIPI 2027 | Edição oficial aplicável a partir de 2027 | NCM, EX, alíquota, vigências e atos | Edição de novembro de 2026 importada e conferida integralmente. A RFB ainda anuncia os arquivos de 2027 para breve. Conferir na Tarefa 15. [Ficha](fontes/rfb-tipi.md) |
 | 🔴 | TEC | Planilha da TEC vigente | NCM, alíquota do II, marca BIT/BK | MDIC/Camex, "tarifas vigentes" (F020) |
 | 🔴 | Exceções à TEC | Planilhas da LETEC, LEBITBK, DCC, desabastecimento, setor aeronáutico, ACE-14 e concessões OMC | NCM, alíquota aplicada, resolução Gecex, vigência | Mesma página (F021–F028) |
 | 🔴 | Ex-tarifários | Lista de ex-tarifários vigentes | NCM, número do ex, descrição, alíquota, resolução, vigência | MDIC, ex-tarifário (F039) |

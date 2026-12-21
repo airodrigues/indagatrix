@@ -1,5 +1,6 @@
 import { importadorAnvisaCmed } from './fontes/anvisa-cmed.ts';
 import { importadorCamexTec } from './fontes/camex-tec.ts';
+import { importadorRfbTipi } from './fontes/rfb-tipi.ts';
 import { importadorConfazCest } from './fontes/confaz-cest.ts';
 import { importadorConfazCfop } from './fontes/confaz-cfop.ts';
 import { importadorConfazCst } from './fontes/confaz-cst.ts';
@@ -83,3 +84,4 @@ importadores.push(importadorEsocial);
 manuais.push(manualEfdRr);
 importadores.push(importadorReinf,importadorEfdAjustes,importadorEfdManual);
 importadores.push(importadorMit);
+importadores.push(importadorRfbTipi);

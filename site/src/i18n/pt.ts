@@ -58,7 +58,7 @@ export const pt = {
     nenhum: (lista: string) => `${lista}: nenhum registro para esta NCM na lista em vigor.`,
   },
   falta: {
-    ipi: 'A TIPI ainda não foi carregada: o arquivo oficial da Receita Federal não foi localizado.',
+    ipi: 'Não há registro de alíquota da TIPI disponível para esta consulta.',
     ipiRegra: 'A alíquota do IPI de cada NCM é a da TIPI (Decreto nº 11.158/2022 e alterações).',
     ii: 'Esta NCM não aparece no Anexo I da Res. Gecex 272/2021 carregado.',
     utrib: 'Esta NCM não aparece na tabela de uTrib do Portal NF-e carregada.',

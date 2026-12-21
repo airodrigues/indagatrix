@@ -4,7 +4,7 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 
 [Auditoria da Órbita e cobertura tributária](AUDITORIA_ORBITA.md) · 21/12/2026
 
-**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 fechados e integrados à `main`. Layout Órbita preservado para refinamento visual posterior. As 1.168 ausências de cobertura anteriores continuam pendentes. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
+**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 e Tarefa 1 do Plano 5 integrados à `main`. Tarefa 2 (TIPI e IPI) validada localmente, com 43 destinos recuperados e 1.125 ausências de cobertura pendentes dos planos anteriores. Layout Órbita preservado para refinamento visual posterior. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|

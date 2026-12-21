@@ -20,6 +20,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 
 - Usar o DOCX e PDF oficiais RFB localizados na Tarefa 1 (Decreto 11.158/2022 e alterações), confrontar a edição consolidada e atos que determinam efeitos. Extrair NCM, EX, descrição apenas oficial, alíquota decimal, NT, notas, início/fim e proveniência. Conservar exceções para o mesmo NCM sem sobrescrever outras. Não interpretar vazio como zero. Reconhecer publicação 2027 quando disponível.
 - Reutilizar `tipi` e a reserva manual com ato; preservar dados já versionados. Conferir linha a linha e os 44 destinos de alíquota do inventário, códigos sem NCM correspondente e diferenças de edições. Validar fichas existentes da NCM e TIPI, mantendo II aplicado separado da TEC.
+- Resultado da coleta de 21/12/2026 na [ficha TIPI](../../fontes/rfb-tipi.md). Edição RFB até novembro de 2026 validada. Reavaliar edição de 2027 e destino de alíquota 3.256 na Tarefa 15, sem antecipar valores nem aprovar exclusão.
 
 ## Tarefa 3 — ICMS interestadual e parâmetros para DIFAL
 

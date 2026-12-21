@@ -21,6 +21,18 @@ test('ficha sem TEC mostra o texto de falta de dado', async ({ page }) => {
   await expect(page.getByText(pt.falta.ipi)).toBeVisible();
 });
 
+test('IPI distingue NT, zero e EX, e usa a descrição da TIPI na lista de alíquota', async ({ page }) => {
+  await page.goto('/ncm/22021000/');
+  const ipi = page.locator('section[aria-labelledby="t-ipi"]');
+  await expect(ipi.locator('.valor')).toHaveText('NT');
+  await expect(ipi.getByText('Ex 01: 0% Exceção de teste')).toBeVisible();
+  await expect(ipi.getByText('Ex 02: 6,75% Outra exceção de teste')).toBeVisible();
+  await expect(ipi.getByText('TIPI — Receita Federal')).toBeVisible();
+  await page.goto('/tipi/aliquota/6.75/');
+  await expect(page.getByRole('link', { name: '2202.10.00 ex 02' })).toBeVisible();
+  await expect(page.getByText('Ex 02 - Outra exceção de teste')).toBeVisible();
+});
+
 test('código extinto tem ficha que diz "extinto em"', async ({ page }) => {
   await page.goto('/ncm/22049999/');
   await expect(page.getByText(pt.ncm.extinto('09/12/2026'))).toBeVisible();

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ExcelJS from 'exceljs';
-import type { Coletado, DefinicaoTabela } from '@indagatrix/nucleo';
+import { lerCsv, type Coletado, type DefinicaoTabela } from '@indagatrix/nucleo';
 import { ErroSemFonte, type Importador, type Rejeicao } from './tipos.ts';
 
 export interface DefinicaoManual<T extends Record<string, string>> {
@@ -15,6 +15,10 @@ export interface DefinicaoManual<T extends Record<string, string>> {
   validar: (r: T, ctx: { dadosDir: string }) => string | null;
   /** Texto extra para a aba de instruções do modelo. */
   instrucoes?: string[];
+  /** Colunas adicionadas depois da primeira versão do modelo. */
+  colunasOpcionais?: string[];
+  /** Reserva usada somente enquanto não houver registros da fonte oficial. */
+  reservaDe?: string;
 }
 
 export const NOME_FONTE_MANUAL = 'Planilha mantida pelo Indagatrix';
@@ -66,13 +70,16 @@ export function importadorManual<T extends Record<string, string>>(d: DefinicaoM
       return { bytes: new Uint8Array(readFileSync(c)), url: d.arquivo, extensao: 'xlsx' };
     },
     extrair: async (b, ctx) => {
+      if (d.reservaDe && lerCsv(resolve(ctx.dadosDir, tabela.arquivo({} as T))).some(r => r.fonte === d.reservaDe && !r.visto_ate)) {
+        throw new Error(`reserva manual indisponível: há dados oficiais de ${d.reservaDe} em vigor`);
+      }
       const wb = new ExcelJS.Workbook();
       await wb.xlsx.load(Buffer.from(b.bytes) as unknown as ArrayBuffer);
       const ws = wb.getWorksheet('dados');
       if (!ws) throw new Error('a planilha não tem a aba "dados"');
       const cab = (ws.getRow(1).values as ExcelJS.CellValue[]).map((v) => texto(v));
       const idx = new Map(cab.map((n, i) => [n, i] as const).filter(([n]) => n));
-      const faltam = [...tabela.campos, 'ato', 'vigencia_inicio'].filter((c) => !idx.has(c));
+      const faltam = [...tabela.campos, 'ato', 'vigencia_inicio'].filter((c) => !idx.has(c) && !d.colunasOpcionais?.includes(c));
       if (faltam.length) throw new Error(`colunas obrigatórias ausentes: ${faltam.join(', ')}`);
 
       const coletados: Coletado<T>[] = [];

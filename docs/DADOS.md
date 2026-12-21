@@ -18,7 +18,9 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `atributo_duimp_ncm` | `atributo_duimp_ncm.csv` | ver `pacotes/tabelas/src/index.ts` | siscomex-atributos-duimp | 62744 | importado em 19/12/2026 |
 | `regime_tarifario` | `regime_tarifario.csv` | ver `pacotes/tabelas/src/index.ts` | gecex-regime-tarifario | 3093 | importado em 19/12/2026 |
 | `medicamento` | `medicamento.csv` | ver `pacotes/tabelas/src/index.ts` | anvisa-cmed | 27076 | importado em 19/12/2026 |
-| `tipi`, `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm` | (planilha manual) | | manual-<tabela> | 0 | sem fonte: aguardam `dados/manuais/<tabela>.xlsx` |
+| `tipi` | `tipi.csv` | ncm+ex | rfb-tipi (reserva manual-tipi) | 11.103 | DOCX consolidado até novembro de 2026, conferido contra PDF |
+| `tipi_nota` | `tipi_nota.csv` | escopo | rfb-tipi | 122 | notas gerais, seções, capítulos e três NC com vigência declarada |
+| `nesh`, `zfm`, `monofasico_ncm`, `antidumping_ncm` | (planilha manual) | | manual-<tabela> | 0 | sem fonte: aguardam `dados/manuais/<tabela>.xlsx` |
 | `antidumping` | `antidumping.csv` | id | mdic-antidumping | 97 | importado em 19/12/2026 |
 | `producao_nacional` | `producao_nacional.csv` | ncm+modelo+consulta | secex-producao-nacional | 36272 | importado em 19/12/2026 |
 | `dirbi`, `registro_medicamento` | — | | — | 0 | importador ainda não feito (ver SPRINT_ATUAL) |

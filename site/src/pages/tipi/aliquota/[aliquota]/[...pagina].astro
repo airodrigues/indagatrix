@@ -5,7 +5,7 @@ import { aliquota as fmtA, ncm as fmt } from '../../../../lib/formato.ts';
 import { LINHAS_LISTA as POR_PAGINA } from '../../../../lib/paginacao.ts';
 export function getStaticPaths() {
   return consultar<{ a: string }>('SELECT DISTINCT aliquota AS a FROM tipi_vigente').flatMap(x => {
-    const itens = consultar<{ ncm: string; ex: string; descricao: string }>('SELECT t.ncm, t.ex, n.descricao FROM tipi_vigente t LEFT JOIN ncm_vigente n ON n.codigo = t.ncm WHERE t.aliquota = ? ORDER BY t.ncm, t.ex', x.a);
+    const itens = consultar<{ ncm: string; ex: string; descricao: string; fonte: string }>("SELECT t.ncm, t.ex, t.fonte, coalesce(nullif(t.descricao, ''), nullif(t.descricao_ex, ''), n.descricao, '') AS descricao FROM tipi_vigente t LEFT JOIN ncm_vigente n ON n.codigo = t.ncm WHERE t.aliquota = ? ORDER BY t.ncm, t.ex", x.a);
     const paginas = Math.ceil(itens.length / POR_PAGINA);
     return Array.from({ length: paginas }, (_, i) => ({
       params: { aliquota: x.a, pagina: i ? `pagina/${i + 1}` : undefined },
@@ -16,6 +16,6 @@ export function getStaticPaths() {
 const { aliquota } = Astro.params as { aliquota: string };
 const { itens, pagina, paginas } = Astro.props;
 ---
-<ListaSimples titulo={`TIPI ${fmtA(aliquota)}`} descricao={`NCMs com IPI de ${fmtA(aliquota)}.`} voltar={{ href: '/tipi/', texto: 'TIPI' }} fontes={['manual-tipi']}
+<ListaSimples titulo={`TIPI ${fmtA(aliquota)}`} descricao={`Registros da TIPI com alíquota ${fmtA(aliquota)}.`} voltar={{ href: '/tipi/', texto: 'TIPI' }} fontes={[...new Set(itens.map(i => i.fonte))]}
   paginacao={{ base: `/tipi/aliquota/${aliquota}`, pagina, paginas }}
   itens={itens.map((i) => ({ href: temFichaNcm(i.ncm) ? `/ncm/${i.ncm}` : undefined, rotulo: `${fmt(i.ncm)}${i.ex ? ` ex ${i.ex}` : ''}`, descricao: i.descricao ?? '' }))} />

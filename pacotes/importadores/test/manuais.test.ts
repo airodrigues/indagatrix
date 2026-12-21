@@ -44,10 +44,14 @@ describe('planilhas manuais registradas', () => {
     const imp = importadorManual({ ...def, arquivo });
     const r = await imp.extrair(await imp.baixar({ fetch, hoje: '2026-12-19' }), { hoje: '2026-12-19', dadosDir: dados });
     expect(r.tabelas.tipi!.map((c) => c.dados)).toEqual([
-      { ncm: '22030000', ex: '', aliquota: 'NT', descricao_ex: '' },
-      { ncm: '22030000', ex: '01', aliquota: '3.9', descricao_ex: 'Exemplo de ex' },
+      { ncm: '22030000', ex: '', aliquota: 'NT', descricao_ex: '', descricao: '' },
+      { ncm: '22030000', ex: '01', aliquota: '3.9', descricao_ex: 'Exemplo de ex', descricao: '' },
     ]);
     expect(r.rejeitados.map((x) => x.motivo)).toEqual(['NCM 99999999 não existe na tabela ncm']);
+    escreverCsv(join(dados, 'tipi.csv'), [...CAMPOS_CONTROLE, ...def.tabela.campos], [
+      { chave: '22030000+', fonte: 'rfb-tipi', visto_em: '2026-12-19', visto_ate: '', ncm: '22030000', ex: '', aliquota: '0' },
+    ]);
+    await expect(imp.extrair(await imp.baixar({ fetch, hoje: '2026-12-19' }), { hoje: '2026-12-19', dadosDir: dados })).rejects.toThrow('há dados oficiais');
   });
 
   test('monofasico_ncm aceita prefixo existente (2203) e recusa prefixo sem NCM', async () => {

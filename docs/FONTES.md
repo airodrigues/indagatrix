@@ -18,7 +18,7 @@ O catálogo planejado de seções e fontes está na spec, seção 7. Aqui fica a
 | mdic-antidumping | antidumping | P (sem NCM; `antidumping_ncm` sem fonte) | qualquer | [ficha](fontes/mdic-antidumping.md) |
 | rfb-dirbi | dirbi | P (PDF de leiaute difícil) | local (DOU) | [ficha](fontes/rfb-dirbi.md) |
 | monofasico | monofasico_ncm | P (.doc do SPED) | qualquer | [ficha](fontes/monofasico.md) |
-| rfb-tipi | tipi | sem-fonte | — | [ficha](fontes/rfb-tipi.md) |
+| rfb-tipi | tipi, tipi_nota | V (DOCX/PDF, 11.103 linhas e 122 registros documentais) | qualquer | [ficha](fontes/rfb-tipi.md) |
 | rfb-nesh | nesh | sem-fonte | — | [ficha](fontes/rfb-nesh.md) |
 | suframa-zfm | zfm | sem-fonte (só listas de consulta pública) | — | [ficha](fontes/suframa-zfm.md) |
 | manual-secoes | — | substituída por `camex-tec` (Anexo I) | — | [ficha](fontes/manual-secoes.md) |
@@ -69,7 +69,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 |---|---|---|---|
 | 1 | NCM | F013 | **V**. 15.157 nós, 10.516 NCMs de 8 dígitos (igual ao espelho), 957 posições; vigência e ato por linha |
 | 1 | Atributos da Duimp | F010 | **V**. Zip com JSON de 14,7 MB, versão 370, 10.529 NCMs, 1.308 atributos com vigência |
-| 1 | TIPI | F083 e índice TIPI RFB | P. PDF e DOCX consolidados até novembro de 2026 localizados e baixados no Plano 5; extração e validação pendentes na Tarefa 2. [Reconhecimento](fontes/reconhecimento-plano-5.md) |
+| 1 | TIPI | F083 e índice TIPI RFB | V. 10.516 NCM, 587 EX, 46 alíquotas distintas e 122 registros documentais conferidos. Edição 2027 aguardada. [Ficha](fontes/rfb-tipi.md) |
 | 1 | TEC, regimes e exceções | F020–F028, F039 | P. Página "tarifas vigentes" (TEC, LETEC, LEBITBK, DCC, desabastecimento, aeronáutico, OMC, ACE-14) + página de ex-tarifários |
 | 1 | CEST | F060, F120 | P. HTML do Convênio 142/18 baixado (931 KB), incluindo o Anexo XXVII |
 | 1 | Monofásico PIS/COFINS | F163, F065, F187 | P. Tabelas externas do SPED (estruturadas); as leis no Planalto deram ✗ |

@@ -4,6 +4,7 @@ import { consultar } from '../../lib/dados.ts';
 import { aliquota } from '../../lib/formato.ts';
 import { pt } from '../../i18n/pt.ts';
 const al = consultar<{ a: string; n: number }>('SELECT aliquota AS a, count(*) AS n FROM tipi_vigente GROUP BY aliquota ORDER BY aliquota');
+const fontes = consultar<{ fonte: string }>('SELECT DISTINCT fonte FROM tipi_vigente ORDER BY fonte').map(x => x.fonte);
 ---
-<ListaSimples titulo="TIPI — IPI por alíquota" descricao="Alíquotas do IPI da TIPI (Decreto nº 11.158/2022 e alterações)." voltar={{ href: '/tabelas', texto: 'Tabelas' }} fontes={['manual-tipi']} semDado={pt.falta.ipi}
-  itens={al.map((x) => ({ href: `/tipi/aliquota/${x.a}`, rotulo: aliquota(x.a), descricao: `${x.n} NCMs` }))} />
+<ListaSimples titulo="TIPI — IPI por alíquota" descricao="Alíquotas do IPI da TIPI (Decreto nº 11.158/2022 e alterações)." voltar={{ href: '/tabelas', texto: 'Tabelas' }} fontes={fontes.length ? fontes : ['rfb-tipi', 'manual-tipi']} semDado={pt.falta.ipi}
+  itens={al.map((x) => ({ href: `/tipi/aliquota/${x.a}`, rotulo: aliquota(x.a), descricao: `${x.n} registros` }))} />

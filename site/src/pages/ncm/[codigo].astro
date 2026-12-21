@@ -20,6 +20,8 @@ export function getStaticPaths() {
 }
 const { codigo } = Astro.params as { codigo: string };
 const d = dadosDaFicha(codigo);
+const tipiBase = d.tipi.find(t => !t.ex);
+const tipiEx = d.tipi.filter(t => t.ex);
 const rede = mapaNcm(d);
 const f = (id: string) => fonteOu(id) ?? { id, nome: id, url: '', ultima_coleta: '', orgao: '', situacao: 'sem-fonte' };
 const fontes = FONTES_DA_FICHA.map(fonteOu).filter((x) => x !== undefined);
@@ -62,8 +64,8 @@ const termo = { codigo: fmtNcm(codigo), nome: d.ultima?.descricao ?? '', conjunt
     <section class="cartao" aria-labelledby="t-ipi">
       <h2 id="t-ipi">{pt.blocos.ipi}</h2>
       {d.tipi.length || d.tipiFuturo ? (
-        <ValorVigente valor={d.tipi[0] ? aliquota(d.tipi[0].aliquota!) : undefined} futuro={d.tipiFuturo ? { valor: aliquota(d.tipiFuturo.aliquota!), inicio: d.tipiFuturo.efetivo_inicio, ato: d.tipiFuturo.ato } : undefined} fonte={f('manual-tipi')} ato={d.tipi[0]?.ato} desde={d.tipi[0]?.efetivo_inicio}>
-          {d.tipi.slice(1).map((t) => <p>Ex {t.ex}: <strong>{aliquota(t.aliquota!)}</strong> {t.descricao_ex}</p>)}
+        <ValorVigente valor={tipiBase ? aliquota(tipiBase.aliquota!) : undefined} futuro={d.tipiFuturo ? { valor: aliquota(d.tipiFuturo.aliquota!), inicio: d.tipiFuturo.efetivo_inicio, ato: d.tipiFuturo.ato } : undefined} fonte={f(tipiBase?.fonte ?? tipiEx[0]?.fonte ?? d.tipiFuturo?.fonte ?? 'rfb-tipi')} ato={tipiBase?.ato} desde={tipiBase?.vigencia_inicio}>
+          {tipiEx.map((t) => <p>Ex {t.ex}: <strong>{aliquota(t.aliquota!)}</strong> {t.descricao_ex}</p>)}
         </ValorVigente>
       ) : <FaltaDeDado motivo={pt.falta.ipi} regra={pt.falta.ipiRegra} />}
     </section>

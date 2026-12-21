@@ -25,6 +25,8 @@ export const manuaisDoGrupo1: DefinicaoManual<any>[] = [
   {
     tabela: tipi,
     arquivo: 'dados/manuais/tipi.xlsx',
+    colunasOpcionais: ['descricao'],
+    reservaDe: 'rfb-tipi',
     validar: (r, c) => ncmExiste(r.ncm, c.dadosDir),
     instrucoes: [aviso, 'aliquota: "NT" (não tributado) ou número com ponto decimal (ex.: 3.9). Cada ex-tarifário em linha própria, com o número em "ex".'],
   },

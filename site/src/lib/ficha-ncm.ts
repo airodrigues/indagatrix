@@ -56,7 +56,7 @@ export function dadosDaFicha(codigo: string) {
 }
 
 export const FONTES_DA_FICHA = [
-  'siscomex-ncm', 'camex-tec', 'manual-tipi', 'nfe-utrib', 'confaz-cest', 'manual-monofasico_ncm', 'mdic-antidumping', 'manual-antidumping_ncm',
+  'siscomex-ncm', 'camex-tec', 'rfb-tipi', 'manual-tipi', 'nfe-utrib', 'confaz-cest', 'manual-monofasico_ncm', 'mdic-antidumping', 'manual-antidumping_ncm',
   'gecex-lessin', 'secex-producao-nacional', 'gecex-regime-tarifario', 'manual-zfm', 'siscomex-atributos-duimp', 'manual-nesh',
   'svrs-cclasstrib', 'nfe-ncmis',
 ];

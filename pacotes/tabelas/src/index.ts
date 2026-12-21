@@ -27,9 +27,16 @@ export const ncm = definir({
 
 export const tipi = definir({
   nome: 'tipi',
-  campos: ['ncm', 'ex', 'aliquota', 'descricao_ex'] as const,
+  campos: ['ncm', 'ex', 'aliquota', 'descricao_ex', 'descricao'] as const,
   chave: (r) => `${r.ncm}+${r.ex}`,
   formas: { ncm: ncm8, aliquota: z.union([z.literal('NT'), aliquota]) },
+});
+
+export const tipiNota = definir({
+  nome: 'tipi_nota',
+  campos: ['escopo', 'texto'] as const,
+  chave: r => r.escopo,
+  formas: { escopo: z.string().min(1), texto: z.string().min(1) },
 });
 
 export const tec = definir({
@@ -832,7 +839,7 @@ export const mitReferencia=definir({nome:'mit_referencia',
 
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
-  secao, ncm, tipi, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
+  secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
   lessin, producaoNacional, regimeTarifario, dirbi, atributoDuimp, atributoDuimpNcm, correlacaoNcm, zfm,
   medicamento, registroMedicamento, cfop, cst, cstIbsCbs, cclasstrib, cindop, ccredpres, ccredpresTributo, lc214Relacao, lc214AnexoItem,
   isNcm, cstIs, cclassIs, isAnexo2027, cbenef, lc116, lc116Veto, nbs, nebs, ctribnac, ctribnacGrupo, nfseCorrelacao, nfseCorrelacaoRegra, municipio, nfseMunicipio, nfseAdesao, issqn, issqnManual, servicoMunicipal, servicoMunicipalRelacao, cnae, cnaeRat, cnaeGrauRisco, cbo, cboSinonimo, naturezaJuridica, nfeRegra, nfeMensagem, nfeCronograma, nfeCampoXml, nfeCampoLeiaute, nfeDominio,
