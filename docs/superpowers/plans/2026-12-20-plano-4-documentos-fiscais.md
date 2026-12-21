@@ -97,3 +97,5 @@
 ## Tarefa 17 — Fechamento local
 
 - Fazer a única revisão independente prevista para o Plano 4, corrigir achados com testes e repetir a bateria local, conferir dados, proveniência, cobertura, artefatos e limites. Verificar diff, ausência de brutos, inventário e segredos versionados, e registrar pendências e fonte de cada ausência. Commit local de fechamento; CI remota e publicação ficam reservadas à autorização futura do usuário.
+
+- Execução local: revisão independente com um achado crítico (descrição de um contexto usada como significado de fichas multicontexto) e três importantes (grafias distintas, eventos NFS-e com códigos distintos, modelo não expresso), corrigidos com teste. Build 86.673 páginas e 89.225 arquivos, Playwright 131/131, auditoria sem erros, cobertura com 1.168 pendências registradas. Menores adiados na sprint.

@@ -1,6 +1,6 @@
 import { catalogoDocumental,rotasDocumentais,RAIZES_DOCUMENTAIS,limiteFichaDocumental,type RotaDocumental,type ReferenciaDocumental } from '@indagatrix/base';
 import { base,consultar } from './dados.ts';
-export { RAIZES_DOCUMENTAIS,LIMITE_LISTA_DOCUMENTAL,limiteFichaDocumental,type RotaDocumental } from '@indagatrix/base';
+export { RAIZES_DOCUMENTAIS,LIMITE_LISTA_DOCUMENTAL,limiteFichaDocumental,modeloNaoIndicado,type RotaDocumental } from '@indagatrix/base';
 
 export const documentos=()=>catalogoDocumental(base());
 export const rotasDocs=(raiz:string)=>rotasDocumentais(documentos(),raiz);
@@ -25,7 +25,7 @@ export function registrosDocs(r:RotaDocumental){
 
 const rotulos:Record<string,string>={
   cstat:'cStat / código de retorno',codigo_regra:'Regra de validação',modelo:'Modelo',modelos:'Modelos indicados',
-  modelo_fonte:'Modelo na fonte',modelos_tachados:'Modelos tachados',edicao_fonte:'Edição',tipo_edicao:'Tipo de edição',
+  modelo_fonte:'Origem do modelo na fonte',modelos_tachados:'Modelos tachados',edicao_fonte:'Edição',tipo_edicao:'Tipo de edição',
   situacao_documental:'Situação documental',trechos_tachados:'Trechos tachados',url_regra:'Referência da regra',linha_fonte:'Linha da fonte',
   linhas_fonte:'Linhas da fonte',min_ocorre:'Ocorrência mínima',max_ocorre:'Ocorrência máxima',tipo_base:'Tipo base',
   descricao_tipo:'Descrição do tipo',arquivo_declaracao:'Arquivo da declaração',arquivo_tipo:'Arquivo do tipo',namespace_caminho:'Namespaces no caminho',

@@ -7,7 +7,7 @@ Instruções para qualquer agente de IA que trabalhe neste repositório (Claude 
 O Indagatrix é um portal público de consulta fiscal com uma página por código oficial (NCM, CEST, CFOP, LC 116, CNAE etc.). Os dados vêm de fontes oficiais do governo, versionados com vigência e proveniência. O site é estático (Astro), publicado na Cloudflare. Um robô diário abre pull requests com as mudanças, que só vão ao ar depois da aprovação do usuário.
 
 - Design completo: `docs/superpowers/specs/2026-12-19-indagatrix-portal-design.md`
-- Plano em execução: `docs/superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md`
+- Último plano executado: `docs/superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md` (fechado localmente em 20/12/2026). Próximo: plano do redesenho Órbita, ainda a escrever (ver `docs/SPRINT_ATUAL.md`).
 
 ## 2. Ordem de leitura ao começar
 

@@ -13,7 +13,7 @@ export function limiteFichaDocumental(grupo:string):number{
 }
 type Linha=Record<string,string>;
 export type ReferenciaDocumental={tabela:string;id:number;ordem:number};
-export type FichaDocumental={caminho:string;grupo:string;codigo:string;titulo:string;descricao:string;registros:ReferenciaDocumental[];textos:string[]};
+export type FichaDocumental={caminho:string;grupo:string;codigo:string;titulo:string;descricao:string;registros:ReferenciaDocumental[];textos:string[];aviso?:string};
 export type ColecaoDocumental={caminho:string;titulo:string;lista:boolean;fichas:FichaDocumental[]};
 export type CatalogoDocumental={colecoes:Map<string,ColecaoDocumental>;fichas:Map<string,FichaDocumental>};
 export type RotaDocumental={tipo:'raiz'|'lista'|'ficha';caminho:string;base:string;raiz:string;grupo:string;pagina:number;paginas:number};
@@ -22,6 +22,8 @@ const raizDa=(s:string)=>s.split('/')[1]!;
 const identificador=(s:string)=>/^[a-z0-9_][a-z0-9_.-]*$/i.test(s)&&!s.endsWith('.');
 const texto=(l:Linha)=>l.mensagem||l.descricao||l.descricao_tipo||l.titulo||l.assunto||l.conteudo||l.regra||l.codigo||l.tag||l.campo||'';
 const modelos=(l:Linha,m:string)=>!l.modelos||l.modelos.split('/').includes(m);
+/** A fonte não expressa o modelo do registro; a página precisa dizer isso em vez de presumir. */
+export const modeloNaoIndicado=(l:Record<string,string|undefined>)=>'modelos' in l&&!l.modelos;
 const documentais=['nfe','nfce','cte','cte-os','gtve','mdfe','bpe','nf3e','nfcom','nfgas','nfag','dce','nfe-abi','nfse','nfsvia'];
 const eSocialSub:Record<string,string>={'01':'categoria','03':'rubrica','18':'afastamento','19':'desligamento'};
 const cache=new WeakMap<DatabaseSync,CatalogoDocumental>();
@@ -31,6 +33,9 @@ export function catalogoDocumental(db:DatabaseSync):CatalogoDocumental {
   const anterior=cache.get(db);if(anterior)return anterior;
   const colecoes=new Map<string,ColecaoDocumental>(),fichas=new Map<string,FichaDocumental>();
   const prioridadeDescricao=new Map<string,number>();
+  // Descrição prioritária por contexto oficial (documento, modelos, caminho XML), grafias e códigos de evento de cada ficha.
+  const contextos=new Map<string,Map<string,{d:string;ordem:number}>>();
+  const grafias=new Map<string,Set<string>>(),codigosEvento=new Map<string,Set<string>>();
   const tabelas=new Set((db.prepare("SELECT name FROM sqlite_master WHERE type IN ('table','view')").all() as {name:string}[]).map(r=>r.name));
   const grupo=(caminho:string,titulo:string,lista=true)=>{
     if(!colecoes.has(caminho))colecoes.set(caminho,{caminho,titulo,lista,fichas:[]});
@@ -48,6 +53,15 @@ export function catalogoDocumental(db:DatabaseSync):CatalogoDocumental {
     }
     const ordem=(l.visto_ate?20:0)+(['tachada','revogada'].includes(l.situacao_documental??'')?10:0)+(l.tipo_edicao==='edicao-anterior'?5:l.tipo_edicao==='documento-primario'?0:1);
     if(d&&(!f.descricao||ordem<(prioridadeDescricao.get(u)??Infinity))){f.descricao=d;prioridadeDescricao.set(u,ordem);}
+    if(g.lista){
+      if(d){
+        const ctx=`${tabela.startsWith('cte_')?'cte:'+(l.modelos??''):l.documento||tabela.split('_')[0]}|${l.caminho||''}`;
+        const porCtx=contextos.get(u)??new Map<string,{d:string;ordem:number}>();contextos.set(u,porCtx);
+        const atual=porCtx.get(ctx);if(!atual||ordem<atual.ordem)porCtx.set(ctx,{d,ordem});
+      }
+      if(!caminho){const gr=grafias.get(u)??new Set<string>();gr.add(codigo);grafias.set(u,gr);}
+      if(g.caminho==='/nfse/eventos'&&l.evento){const ev=codigosEvento.get(u)??new Set<string>();ev.add(l.evento);codigosEvento.set(u,ev);}
+    }
     f.registros.push({tabela,id,ordem});
     const termos=[d,l.codigo_regra,l.regra,l.modelos?.replaceAll('/',' '),l.modelo,l.variante,l.documento,l.tag,l.campo,l.codigo_receita,l.evento].filter(Boolean).join(' ');
     if(termos)f.textos.push(termos);
@@ -228,6 +242,20 @@ export function catalogoDocumental(db:DatabaseSync):CatalogoDocumental {
   rejeicoes('nfce').fichas= rejeicoes('nfe').fichas;
   grupo('/dfe/campos','DF-e — Campos XML por documento').fichas=[...fichas.values()].filter(f=>f.grupo.endsWith('/tags-xml')&&raizDa(f.grupo)!=='reforma');
   grupo('/reforma/rejeicoes','RTC — Regras e mensagens com referência a IBS/CBS/RTC').fichas=[...rejeicoesRtc].flatMap(u=>{const f=fichas.get(u);return f?[f]:[];});
+  // Uma identidade com significados diferentes por contexto não recebe um deles como título ou resumo (revisão do Plano 4).
+  for(const f of fichas.values()){
+    const avisos:string[]=[];
+    const gr=[...(grafias.get(f.caminho)??[])].sort();
+    if(gr.length>1){f.titulo=`${colecoes.get(f.grupo)!.titulo} ${gr.join(' / ')}`;avisos.push(`Identidade com grafias oficiais: ${gr.join(', ')}.`);}
+    const ev=[...(codigosEvento.get(f.caminho)??[])].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+    if(ev.length>1){f.titulo=`${f.titulo} — eventos ${ev.join(', ')}`;avisos.push(`Nome comum a códigos de evento distintos: ${ev.join(', ')}.`);}
+    const porCtx=[...(contextos.get(f.caminho)?.values()??[])];
+    if(new Set(porCtx.map(x=>x.d.replace(/\s+/g,' ').trim().replace(/[\s.;:]+$/,'').toLocaleLowerCase('pt-BR'))).size>1){
+      f.descricao='';
+      avisos.push(`Esta identidade aparece em ${porCtx.length} contextos oficiais com descrições diferentes; cada registro mostra a sua.`);
+    }
+    if(avisos.length)f.aviso=avisos.join(' ');
+  }
   for(const g of colecoes.values())g.fichas.sort((a,b)=>a.codigo.localeCompare(b.codigo,'pt-BR',{numeric:true}));
   for(const f of fichas.values())f.registros.sort((a,b)=>a.ordem-b.ordem);
   const resultado={colecoes,fichas};cache.set(db,resultado);return resultado;

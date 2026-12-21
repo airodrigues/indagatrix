@@ -6,7 +6,7 @@ import Origem from './Origem.astro';
 import FaltaDeDado from './FaltaDeDado.astro';
 import { fonteOu } from '../lib/ficha-ncm.ts';
 import { data } from '../lib/formato.ts';
-import { documentos,gruposDocs,registrosDocs,RAIZES_DOCUMENTAIS,LIMITE_LISTA_DOCUMENTAL,limiteFichaDocumental,rotuloCampo,tituloRegistro,camposRegistro,valorCampo,type RotaDocumental } from '../lib/documentos.ts';
+import { documentos,gruposDocs,registrosDocs,RAIZES_DOCUMENTAIS,LIMITE_LISTA_DOCUMENTAL,limiteFichaDocumental,rotuloCampo,tituloRegistro,camposRegistro,valorCampo,modeloNaoIndicado,type RotaDocumental } from '../lib/documentos.ts';
 interface Props { doc:RotaDocumental }
 const {doc:r}=Astro.props;
 const c=documentos(),g=c.colecoes.get(r.grupo),f=r.tipo==='ficha'?c.fichas.get(r.base):undefined;
@@ -39,6 +39,7 @@ const ancoras=new Set<string>();
   </>}
   {f&&<>
     {f.descricao&&<p class="destaque">{f.descricao}</p>}
+    {f.aviso&&<p class="aviso">{f.aviso}</p>}
     {secaoCstat&&<p><a href={secaoCstat.caminho}>Consultar cStat em outros documentos fiscais</a></p>}
     <p class="mudo">{f.registros.length.toLocaleString('pt-BR')} registros documentais. {r.paginas>1&&`Mostrando ${(r.pagina-1)*limite+1}–${Math.min(r.pagina*limite,f.registros.length)}.`}</p>
     <Paginacao base={r.base} pagina={r.pagina} paginas={r.paginas} />
@@ -57,6 +58,7 @@ const ancoras=new Set<string>();
         {l.mensagem&&l.mensagem!==tituloLinha&&<p class="literal"><strong>Mensagem oficial</strong><br />{l.mensagem}</p>}
         {l.regra&&<p class="literal"><strong>Regra de validação</strong><br />{l.regra}</p>}
         {l.obrigatoriedade&&<p class="literal"><strong>Obrigatoriedade / condição</strong><br />{l.obrigatoriedade}</p>}
+        {modeloNaoIndicado(l)&&<p class="mudo">Modelo não indicado na fonte.</p>}
         {principais.length>0&&<p class="literal metadados">{principais.filter(([k])=>k!=='obrigatoriedade').map(([k,v])=>`${rotuloCampo(k)}: ${v}`).join('\n')}</p>}
         {detalhes.filter(([k])=>k!=='regra'&&k!=='mensagem').length>0&&<details><summary>Dados documentais completos</summary><pre>{detalhes.filter(([k])=>k!=='regra'&&k!=='mensagem').map(([k,v])=>`${rotuloCampo(k)}: ${valorCampo(v)}`).join('\n\n')}</pre></details>}
         <p class="mudo">{status}</p>

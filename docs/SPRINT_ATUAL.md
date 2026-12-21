@@ -28,11 +28,11 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 14 | DCTFWeb / MIT | validado | Codex, 20/12/2026 | Seis documentos, 64 linhas por edição, 198 caminhos JSON, 52 domínios por edição e 13 referências. |
 | 15 | Catálogo, fichas, busca e SEO | validado | Codex, 20/12/2026 | 20.091 rotas novas, 17.910 fichas, 27.337 destinos de busca. Build 89.225 arquivos; auditoria das novas rotas sem erros. |
 | 16 | Cobertura, acessibilidade e orçamentos locais | testado | Claude Code, 20/12/2026 | Cobertura do Grupo 4: 12.136/12.146 fichas, dez pendências documentadas. Playwright 131/131, orçamentos e auditoria sem erros. LCP local: 13/16 abaixo de 2 s; três páginas pesadas acima, medição em publicação pendente. |
-| 17 | Fechamento local | pendente | — | Revisão independente única, testes e registro final. |
+| 17 | Fechamento local | testado | Claude Code, 20/12/2026 | Revisão independente única: um achado crítico e três importantes corrigidos com teste; build 86.673 páginas/89.225 arquivos, Playwright 131/131, auditoria sem erros. Pendências registradas abaixo. |
 
 ## Próximo passo
 
-Tarefa 17 — Fechamento local: revisão independente única do Plano 4 (`a9ca2d9..HEAD`, sem `dados/`, transcrições JSON e imagens), correções com teste, bateria local repetida, conferência de diff, brutos, inventário e segredos, e registro final das pendências.
+Plano 4 fechado localmente (Tarefas 1 a 17). Próxima etapa: escrever, com brainstorming, o plano do **redesenho para o layout Órbita** (spec 5.7), incorporando as Recomendações abaixo (peso das fichas documentais e capa com todos os grupos). Antes, o usuário decide as pendências listadas em "Para decisão do usuário".
 
 ## Pendências preservadas
 
@@ -184,6 +184,25 @@ Tarefa 17 — Fechamento local: revisão independente única do Plano 4 (`a9ca2d
 - Build real reaproveitado da Tarefa 15 (sem mudança em `site/` ou `dados/` desde então). `pnpm orcamentos` → exit 0, 89.225 arquivos (orçamento 90.000), 2.000 de busca. Auditoria das 20.091 rotas novas (`saida/tarefa16-plano4/auditoria.mjs`) → 322.412 links internos, 27.337 destinos de busca, 9.427 âncoras EFD e sitemaps sem erros; máximos 36.261 bytes gzip (`/dere/documentos`) e 1.124 elementos (`/nfse/regras/pagina/38`).
 - Lighthouse mobile, 4G simulado, 16 URLs do Grupo 4 e de referência (`saida/tarefa16-plano4/lighthouserc.json`, requisição do antivírus bloqueada como nos Planos anteriores): coleta exit 0, assert exit 1. 13/16 abaixo de 2 s (1.382 a 1.832 ms); acima: `/nfse/regras/pagina/38` 4.532 ms, `/dere/documentos` 2.582 ms e `/nfse/tags-xml/algorithm` 2.282 ms. Repetição com servidor local gzip deu os mesmos valores; o tempo vem de estilo e layout do HTML grande (ver Recomendações). LCP não validado; medição no ambiente de publicação pendente.
 - Atualizados SITE (regra da cobertura do Grupo 4) e esta sprint. Relatórios em `saida/tarefa16-plano4/`. Próxima tarefa: fechamento local.
+
+### 20/12/2026 — Claude Code — Tarefa 17 (fechamento local)
+
+- Revisão independente única do Plano 4 (`a9ca2d9..2a5919d`, 94 arquivos de código, sem `dados/`, fixtures, imagens, `site/public` e transcrições JSON). Veredito "com correções".
+- Corrigidos com TDD (cinco testes novos em `pacotes/base/test/documentos.test.ts`, todos falharam antes):
+  - **Crítico — significado único em ficha multicontexto.** A ficha adotava a descrição de um documento como título, meta e resumo da busca de todos (ex.: `/dfe/cstat/102` "Substituição de BP-e homologada" também para NF-e). Agora o catálogo compara a descrição prioritária de cada contexto oficial (documento, modelos no CT-e, caminho XML), ignorando só espaço, caixa e pontuação final; havendo diferença, a ficha fica sem descrição única e exibe aviso. Na base real: 4.748 fichas com aviso (749 cStat, 30 rejeições, 3.760 tags, 198 campos DeRE, 11 eventos).
+  - **Importante — grafias distintas no mesmo endereço.** `pIS`/`PIS`, `Id`/`id` etc. compartilham a URL em minúsculas (exigida pelo inventário e pelo NTFS); o título passa a listar todas as grafias e o aviso as identifica.
+  - **Importante — eventos NFS-e com nome comum a códigos distintos.** O título e o aviso listam os códigos (ex.: 305102, 305120); cada registro mostra o seu.
+  - **Importante — modelo não expresso.** Registro com `modelos` vazio passa a mostrar "Modelo não indicado na fonte" em vez de parecer aplicável ao documento da página.
+- Ruling (achado 5, escopo de modelo do CT-e): mantido no importador. `modelo_fonte` já guarda a seção do MOC ou as páginas da NT que expressam o modelo; o rótulo passou a "Origem do modelo na fonte". Custo se errado: escopo de modelo a rever por planilha manual com ato.
+- Adiados (menores, sem correção nesta tarefa): sufixos qualificados NFS-e ainda agrupam caminhos distintos (1.967 fichas); nomes oficiais descartados pelo filtro de identificador (acentos, quebras de linha); busca por código sem espaço (`cst000`) desviada da busca textual; pareamento posicional código–mensagem na NFS-e quando as contagens coincidem; verificador do Grupo 4 sem coluna de extras e sem falha para índice ausente.
+- `pnpm test` → 63 arquivos, 264 testes. `pnpm verificar` e tsc do site → exit 0. `pnpm site:build` → exit 0, 86.673 páginas em 16m35s (`saida/build-plano4-t17.log`). `pnpm orcamentos` → exit 0, 89.225 arquivos, 2.000 de busca. Auditoria das 20.091 rotas → 322.412 links, 27.337 destinos de busca, 9.427 âncoras, 0 erros. Playwright → 131 passaram. `pnpm cobertura` → exit 1 esperado, 1.168 ausências (1.158 dos Planos 1/2 e dez do Grupo 4), tabelas idênticas às da Tarefa 16. Conferência de higiene: sem brutos, inventário, `saida/` ou segredos versionados; `git diff --check` limpo; sem BOM.
+- Atualizados SITE, ERROS_E_CORRECOES, INDEX, AGENTS, plano e esta sprint. CI remota e publicação continuam adiadas.
+
+## Para decisão do usuário
+
+- **Dez ausências do Grupo 4** (sem exclusão aprovada): `cte/tags-xml/evtributacaosn` e `nfcom/tags-xml/evtributacaosn` (o XSD declara `evTribSN`); seis tags `gtve/tags-xml` do evento 110170, modelo 67, revogado; `nfse/erros/codigo-do-emissor` (sem código oficial); `reforma/tags-xml/refdfe` (nome não declarado; existe `refDFeAnt`). Opções: aprovar exclusão justificada, redirecionar para a identidade oficial ou manter pendente.
+- **Páginas complementares não geradas** do inventário: `/nfse/paises`, `/nfse/ctribmun` e `/dfe/cclass` parecem tabelas e podem merecer fonte; `/dfe/mudancas-confaz`, `/dfe/regras-de-emissao`, `/nfse/base-de-calculo`, `/nfse/chave-de-acesso`, `/nfse/mei`, `/nfse/notas-de-ajuste`, `/nfse/prazos-ibs-cbs` aparentam ser guias.
+- **1.158 ausências dos Planos 1 e 2** e as decisões do Plano 1 (contato, Seção III, produção nacional, fontes sem arquivo).
 
 ## Recomendações
 
