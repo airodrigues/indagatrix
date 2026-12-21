@@ -92,6 +92,8 @@
 
 - Ampliar verificador de cobertura e amostragem para todos os grupos documentais; separar índices, tags homônimas, coleções futuras, conteúdo editorial, calculadoras e casos sem fonte. Preservar as 1.158 ausências dos Planos 1 e 2 e demonstrar as métricas do Grupo 3. Rodar `pnpm test`, `pnpm verificar`, tsc do site, Playwright, build real, cobertura e orçamentos. Conferir todas as rotas novas, links, fragmentos, busca e limites (90.000 arquivos, demais limites preservados), e medir LCP local com a ressalva ambiental já documentada.
 
+- Execução local: verificador ampliado ao Grupo 4 com grafia exata; 12.136/12.146 fichas e as dez divergências documentadas como pendentes, sem exclusão; 1.158 ausências anteriores preservadas. Playwright 131/131, orçamentos (89.225 arquivos) e auditoria das rotas novas sem erros. LCP local 13/16 abaixo de 2 s; três páginas documentais pesadas acima, registradas em Recomendações.
+
 ## Tarefa 17 — Fechamento local
 
 - Fazer a única revisão independente prevista para o Plano 4, corrigir achados com testes e repetir a bateria local, conferir dados, proveniência, cobertura, artefatos e limites. Verificar diff, ausência de brutos, inventário e segredos versionados, e registrar pendências e fonte de cada ausência. Commit local de fechamento; CI remota e publicação ficam reservadas à autorização futura do usuário.

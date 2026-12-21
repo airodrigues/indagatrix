@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
 
 // A chave é o prefixo de inventário normalizado. O diretório é o que o Astro gera.
@@ -57,12 +57,38 @@ const raizesServicos = new Set(servicos.map(([secao]) => secao.split('/')[0]));
 const indicesServicos = new Set([...raizesServicos, ...servicos.map(([secao]) => secao),
   'nfse/codigo-de-servico', 'nfse/codigo-de-servico/rio-de-janeiro', 'nfse/ctiss', 'nfse/ctiss/belo-horizonte', 'nfse/ctiss/salvador']);
 
-const futuras = new Set([
-  'reforma/tags-xml', 'reforma/erros-calculadora', 'simples-nacional',
-  'nfe', 'nfce', 'cte', 'cte-os', 'mdfe', 'bpe', 'nf3e', 'nfcom', 'nfgas', 'nfag', 'nfse',
-  'nfsvia', 'nfe-abi', 'dce', 'dfe', 'gtve', 'dere', 'dctfweb', 'esocial', 'efd-reinf', 'efd-icms-ipi',
-  'icms', 'icms-st', 'darf', 'gnre',
-]);
+const futuras = new Set(['simples-nacional', 'icms', 'icms-st', 'darf', 'gnre']);
+
+// Grupo 4: as identidades documentais são textuais e conferidas com a grafia exata do build.
+const raizesDocumentos = new Set(['nfe', 'nfce', 'cte', 'cte-os', 'mdfe', 'bpe', 'nf3e', 'nfcom', 'nfgas', 'nfag',
+  'nfsvia', 'nfe-abi', 'dce', 'dfe', 'gtve', 'dere', 'dctfweb', 'esocial', 'efd-reinf', 'efd-icms-ipi']);
+const colecoesNfse = new Set(['erros', 'eventos', 'tags-xml']);
+const colecoesReforma = new Set(['tags-xml', 'erros-calculadora']);
+const identidadeDocumental = /^[a-z0-9][a-z0-9._-]*$/i;
+const ferramenta = /^(?:transmissao|simulador|validador-[a-z0-9-]+|danfe-[a-z0-9-]+|gerar-danfse)$/;
+
+/** Classifica um caminho do inventário no Grupo 4: ficha (coleção + identidade) ou página (raiz, índice, complemento). */
+export function documento(caminho: string): { colecao: string; codigo: string } | { pagina: string } | undefined {
+  const partes = caminho.split('/');
+  const [raiz, segunda] = partes;
+  const nfse = raiz === 'nfse' && partes.length > 1 && (colecoesNfse.has(segunda!) || partes.length === 2);
+  const reforma = raiz === 'reforma' && colecoesReforma.has(segunda!);
+  if (!raizesDocumentos.has(raiz!) && !nfse && !reforma) return undefined;
+  if (partes.length < 3 || (raiz === 'nfse' && !colecoesNfse.has(segunda!))) return { pagina: caminho };
+  return { colecao: partes.slice(0, 2).join('/'), codigo: partes.slice(2).join('/') };
+}
+
+function paginasGeradas(dist: string) {
+  const gerados = new Set<string>();
+  for (const raiz of [...raizesDocumentos, 'nfse', 'reforma']) {
+    const dir = join(dist, raiz);
+    if (!existsSync(dir)) continue;
+    for (const item of readdirSync(dir, { recursive: true, withFileTypes: true }))
+      if (item.isFile() && item.name === 'index.html')
+        gerados.add([raiz, relative(dir, item.parentPath).replaceAll('\\', '/')].filter(Boolean).join('/'));
+  }
+  return gerados;
+}
 
 interface Exclusao { secao: string; codigo: string; motivo: string }
 
@@ -78,6 +104,7 @@ function inventario(espelho: string) {
   const futuros = new Map<string, Set<string>>();
   const fora = new Map<string, Set<string>>();
   const indices = new Set<string>();
+  const documentos = new Set<string>();
   for (const arquivo of readdirSync(espelho, { withFileTypes: true })) {
     if (!arquivo.isFile() || !/^sitemap.*\.xml$/i.test(arquivo.name)) continue;
     const xml = readFileSync(join(espelho, arquivo.name), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
@@ -96,6 +123,10 @@ function inventario(espelho: string) {
         continue;
       }
       const regra = rotas.find(([nome, , padrao]) => normalizado.startsWith(nome + '/') && padrao.test(normalizado.slice(nome.length + 1)));
+      if (!regra && caminho && documento(caminho)) {
+        documentos.add(caminho);
+        continue;
+      }
       const [secao, ...partes] = normalizado.split('/');
       if (!secao || !partes.length || secao === 'blog') continue;
       const subsecao = secao + '/' + partes[0];
@@ -108,8 +139,8 @@ function inventario(espelho: string) {
     }
     if (!total) throw new Error('Sitemap sem URLs: ' + arquivo.name);
   }
-  if (!codigos.size && !futuros.size) throw new Error('Nenhum código encontrado nos sitemaps de ' + espelho);
-  return { codigos, futuros, fora, indices };
+  if (!codigos.size && !futuros.size && !documentos.size) throw new Error('Nenhum código encontrado nos sitemaps de ' + espelho);
+  return { codigos, futuros, fora, indices, documentos };
 }
 
 /** Os aliases municipais gerados pelo Astro contam somente se o redirecionamento leva à ficha existente. */
@@ -149,16 +180,23 @@ function paginas(dist: string, secao: string, pasta: string, padrao: RegExp, ali
 export function verificarCobertura(espelho: string, dist: string, exclusoes: Exclusao[]) {
   if (!existsSync(dist)) throw new Error('Diretório do build ausente: ' + dist);
   const motivos = new Map<string, string>();
+  const exclusoesDocumentais: string[] = [];
   for (const { secao, codigo, motivo } of exclusoes) {
     const regra = rotas.find(([nome]) => nome === secao);
-    if (typeof codigo !== 'string' || !regra?.[2].test(codigo) || typeof motivo !== 'string' || !motivo.trim())
+    const ficha = typeof codigo === 'string' && identidadeDocumental.test(codigo) ? documento(secao + '/' + codigo) : undefined;
+    const documental = !!ficha && 'colecao' in ficha && ficha.colecao === secao;
+    if (typeof codigo !== 'string' || !(regra?.[2].test(codigo) || documental) || typeof motivo !== 'string' || !motivo.trim())
       throw new Error('Exclusão exige seção, código e motivo válidos: ' + secao + '/' + codigo);
-    motivos.set(secao + '/' + codigoCanonico(secao, codigo), motivo.trim());
+    motivos.set(secao + '/' + (documental ? codigo : codigoCanonico(secao, codigo)), motivo.trim());
+    if (documental) exclusoesDocumentais.push(secao + '/' + codigo);
   }
 
-  const { codigos, futuros, fora, indices } = inventario(espelho);
+  const { codigos, futuros, fora, indices, documentos } = inventario(espelho);
+  // Uma exclusão documental só vale para uma ficha que o inventário realmente lista.
+  for (const caminho of exclusoesDocumentais)
+    if (!documentos.has(caminho)) throw new Error('Exclusão exige seção, código e motivo válidos: ' + caminho);
   const linhas = [
-    '# Cobertura das fichas de mercadorias, operações tributárias, serviços e atividades', '',
+    '# Cobertura das fichas de mercadorias, operações tributárias, serviços, atividades e documentos fiscais', '',
     'Ausentes incluem as exclusões justificadas. Apenas os pendentes causam falha.', '',
     '| Seção | Cobertos | Ausentes | Extras | Justificados | Pendentes |',
     '|---|---:|---:|---:|---:|---:|',
@@ -196,6 +234,43 @@ export function verificarCobertura(espelho: string, dist: string, exclusoes: Exc
     for (const rota of lista) linhas.push(`| /${rota}/ | ${existsSync(join(dist, rota, 'index.html')) ? 'gerado' : 'ausente'} |`);
     linhas.push('');
   }
+  if (documentos.size) {
+    const gerados = paginasGeradas(dist);
+    const porColecao = new Map<string, string[]>();
+    const paginasG4: [string, string][] = [];
+    for (const caminho of documentos) {
+      const item = documento(caminho)!;
+      if ('pagina' in item) {
+        const ultimo = caminho.split('/').at(-1)!;
+        paginasG4.push(gerados.has(caminho) ? ['/' + caminho + '/', 'gerado']
+          : ['/' + caminho, ferramenta.test(ultimo) ? 'ferramenta fora do produto' : 'página complementar não gerada']);
+        continue;
+      }
+      porColecao.set(item.colecao, [...(porColecao.get(item.colecao) ?? []), item.codigo]);
+    }
+    linhas.push('## Grupo 4: documentos fiscais', '',
+      'Fichas por coleção, com a grafia exata do inventário. Ferramentas e páginas complementares não entram na contagem.', '',
+      '| Coleção | Cobertos | Ausentes | Justificados | Pendentes |', '|---|---:|---:|---:|---:|');
+    let cobertosG4 = 0, ausentesG4 = 0, pendentesG4 = 0;
+    for (const [colecao, lista] of [...porColecao].sort(([a], [b]) => a.localeCompare(b))) {
+      const ausentes = lista.filter(c => !gerados.has(colecao + '/' + c)).sort();
+      const faltantes = ausentes.filter(c => !motivos.has(colecao + '/' + c));
+      cobertosG4 += lista.length - ausentes.length;
+      ausentesG4 += ausentes.length;
+      pendentesG4 += faltantes.length;
+      linhas.push(`| ${colecao} | ${lista.length - ausentes.length} | ${ausentes.length} | ${ausentes.length - faltantes.length} | ${faltantes.length} |`);
+      if (!ausentes.length) continue;
+      detalhes.push('## ' + colecao, '');
+      if (faltantes.length) detalhes.push('### Ausentes sem justificativa', '', ...faltantes.map(c => '- ' + c), '');
+      const aceitos = ausentes.filter(c => motivos.has(colecao + '/' + c));
+      if (aceitos.length) detalhes.push('### Ausentes justificados', '', ...aceitos.map(c => '- ' + c + ' — ' + motivos.get(colecao + '/' + c)), '');
+    }
+    linhas.push(`| **Total do Grupo 4** | ${cobertosG4} | ${ausentesG4} | ${ausentesG4 - pendentesG4} | ${pendentesG4} |`, '');
+    pendentes += pendentesG4;
+    linhas.push('### Índices e páginas do Grupo 4 (fora da contagem de fichas)', '', '| Rota | Situação |', '|---|---|');
+    for (const [rota, situacao] of paginasG4.sort(([a], [b]) => a.localeCompare(b))) linhas.push(`| ${rota} | ${situacao} |`);
+    linhas.push('');
+  }
   if (redirecionamentos.length) {
     linhas.push('## Variantes municipais redirecionadas', '', '| Rota anterior | Ficha canônica |', '|---|---|');
     for (const [alias, destino] of redirecionamentos.sort(([a],[b]) => a.localeCompare(b))) linhas.push(`| ${alias} | ${destino} |`);
@@ -204,7 +279,7 @@ export function verificarCobertura(espelho: string, dist: string, exclusoes: Exc
   if (futuros.size || fora.size) {
     linhas.push('## Outras rotas dos sitemaps', '', '| Seção | Rotas distintas | Situação |', '|---|---:|---|');
     for (const [nome, itens] of [...futuros].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | grupo futuro |');
-    for (const [nome, itens] of [...fora].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | fora dos padrões de fichas dos Planos 1 a 3 |');
+    for (const [nome, itens] of [...fora].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | fora dos padrões de fichas dos Planos 1 a 4 |');
     linhas.push('');
   }
   return { pendentes, markdown: [...linhas, ...detalhes].join('\n') };

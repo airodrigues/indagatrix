@@ -67,7 +67,7 @@ test('mapeia rotas, preserva zeros e decimais, separa extras e grupos futuros', 
   expect(md).toContain('| ncm | 0 | 0 | 1 |');
   expect(md).toContain('22030000');
   expect(md).toContain('| iss/sp | 1 | 0 | 0 |');
-  expect(md).toMatch(/dctfweb.*grupo futuro/);
+  expect(md).toContain('| /dctfweb/mit | página complementar não gerada |');
   expect(md).not.toContain('artigo');
 });
 
@@ -96,7 +96,7 @@ test('Grupo 3 normaliza identidades legais, verifica redirecionamentos ISS e sep
   expect(md).toContain('| /iss/rn/acu | /iss/rn/assu |');
   expect(md).toContain('- alias-quebrado');
   expect(md).toMatch(/lc116.*fora dos padrões/);
-  expect(md).toMatch(/nfse.*grupo futuro/);
+  expect(md).toContain('| nfse/erros | 0 | 1 | 0 | 1 |');
 });
 
 test('normaliza fichas do Grupo 2 sem misturar índices, sistemas, UFs e rotas editoriais', () => {
@@ -122,8 +122,8 @@ test('normaliza fichas do Grupo 2 sem misturar índices, sistemas, UFs e rotas e
   expect(md).toContain('Índices');
   expect(md).toMatch(/reforma.*fora dos padrões/);
   expect(md).toMatch(/operacao.*fora dos padrões/);
-  expect(md).toMatch(/reforma\/tags-xml.*grupo futuro/);
-  expect(md).toMatch(/reforma\/erros-calculadora.*grupo futuro/);
+  expect(md).toContain('| reforma/tags-xml | 0 | 1 | 0 | 1 |');
+  expect(md).toContain('| reforma/erros-calculadora | 0 | 1 | 0 | 1 |');
 });
 
 test('não dá cobertura verde com inventário vazio', () => {
@@ -142,4 +142,37 @@ test('ignora o índice de sitemaps, comentários e arquivos alheios ao inventár
   pagina('ncm/01012100');
   expect(executar().status).toBe(0);
   expect(relatorio()).toContain('| **Total** | 1 | 0 | 0 | 0 | 0 |');
+});
+
+test('Grupo 4 confere fichas documentais com grafia exata, separa ferramentas e aceita só exclusão específica', () => {
+  mapa(1, ['/nfe', '/nfe/rejeicoes', '/nfe/rejeicoes/539', '/nfe/tags-xml/cnpj', '/gtve/tags-xml/demi',
+    '/nfse/erros/e001', '/nfse/tags-xml/infdps', '/reforma/tags-xml/refdfe', '/reforma/erros-calculadora/cal-001',
+    '/nfe/simulador', '/nfse/validador-xml', '/bpe/transmissao', '/dfe/cclass', '/darf/0013', '/nfse/ctribnac/010101']);
+  for (const rota of ['nfe', 'nfe/rejeicoes', 'nfe/rejeicoes/539', 'nfe/tags-xml/CNPJ', 'nfse/erros/e001',
+    'nfse/tags-xml/infdps', 'reforma/erros-calculadora/cal-001', 'ctribnac/010101']) pagina(rota);
+  const rodada = executar();
+  expect(rodada.status).toBe(1);
+  expect(rodada.stdout).toContain('Ausências sem justificativa: 3');
+  const md = relatorio();
+  expect(md).toContain('## Grupo 4: documentos fiscais');
+  for (const linha of ['nfe/rejeicoes | 1 | 0 | 0 | 0', 'nfe/tags-xml | 0 | 1 | 0 | 1', 'gtve/tags-xml | 0 | 1 | 0 | 1',
+    'nfse/erros | 1 | 0 | 0 | 0', 'nfse/tags-xml | 1 | 0 | 0 | 0', 'reforma/tags-xml | 0 | 1 | 0 | 1',
+    'reforma/erros-calculadora | 1 | 0 | 0 | 0', '**Total do Grupo 4** | 4 | 3 | 0 | 3', 'ctribnac | 1 | 0 | 0'])
+    expect(md).toContain('| ' + linha + ' |');
+  expect(md).toContain('| /nfe/ | gerado |');
+  expect(md).toContain('| /nfe/rejeicoes/ | gerado |');
+  for (const rota of ['/nfe/simulador', '/nfse/validador-xml', '/bpe/transmissao'])
+    expect(md).toContain('| ' + rota + ' | ferramenta fora do produto |');
+  expect(md).toContain('| /dfe/cclass | página complementar não gerada |');
+  expect(md).toMatch(/darf.*grupo futuro/);
+  expect(md).toContain('- cnpj');
+
+  const exclusoes = [{ secao: 'gtve/tags-xml', codigo: 'demi', motivo: 'Evento 110170 do modelo 67' },
+    { secao: 'nfe/tags-xml', codigo: 'cnpj', motivo: 'Teste' }, { secao: 'reforma/tags-xml', codigo: 'refdfe', motivo: 'Teste' }];
+  writeFileSync(join(raiz, 'cobertura-exclusoes.json'), JSON.stringify(exclusoes), 'utf8');
+  expect(executar().status).toBe(0);
+  expect(relatorio()).toContain('| gtve/tags-xml | 0 | 1 | 1 | 0 |');
+  expect(relatorio()).toContain('- demi — Evento 110170 do modelo 67');
+  writeFileSync(join(raiz, 'cobertura-exclusoes.json'), JSON.stringify([{ secao: 'gtve/eventos', codigo: 'demi', motivo: 'x' }]), 'utf8');
+  expect(executar().stderr).toMatch(/exclusão/i);
 });
