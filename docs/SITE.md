@@ -58,7 +58,7 @@ O usuário relatou dificuldade para encontrar a pesquisa no celular. A implement
 | Ficha NCM, 390 px | Barra de busca aberta abaixo do cabeçalho | A lupa do cabeçalho expande o campo. A coluna lateral fica oculta. |
 | Ficha NCM, 1.366 px | Barra de busca aberta abaixo do cabeçalho | Busca Fiscal no topo e campo Consultar outro código na lateral. |
 
-No mockup, Ctrl/Cmd+K dá foco ao campo e as setas percorrem sugestões. O componente `Busca.astro` atual trata Escape e não implementa esses atalhos. O acesso direto é `/busca`. Ao retomar a revisão, comparar a capa e a ficha `/ncm/22030000` nos dois tamanhos e distinguir a barra global de uma eventual busca no próprio círculo. O usuário ainda vai conferir no notebook.
+No mockup, Ctrl/Cmd+K dá foco ao campo e as setas percorrem sugestões. O componente `Busca.astro` atual trata Escape e não implementa esses atalhos. O acesso direto é `/busca`. O usuário esclareceu que procura **trocar o código central e atualizar as ligações na própria órbita**. Essa interação permanece pendente. No Indagatrix, a busca global abre outra ficha. As abas da capa alternam entre três exemplos predefinidos. O mockup navegável consultado também usa exemplos fixos. Ao validar a troca no mapa, conferir se a seleção altera o núcleo e os destinos relacionados sem exigir que o usuário saia da tela.
 
 ## Cobertura das rotas
 

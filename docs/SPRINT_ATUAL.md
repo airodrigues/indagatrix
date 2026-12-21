@@ -1,5 +1,7 @@
 # Órbita · codex/orbita
 
+**Pendência esclarecida · Codex, 21/12/2026.** O usuário procura uma busca para trocar o código dentro da órbita. Em teste a 390 px pelo Tailscale, digitar 5102 manteve a NCM 2203.00.00 no centro. Selecionar a sugestão abriu /cfop/5102. A troca no próprio mapa continua sem implementação. A barra global é uma questão separada.
+
 **Revisão da busca e acesso privado · Codex, 21/12/2026**
 
 - Testado em Chrome com larguras de 390 e 1.366 px. Comparação do mockup navegável com a prévia pelo IP Tailscale na porta 4350. A partir do mapa da capa, abri a ficha NCM e pesquisei 22030000 no cabeçalho. A sugestão levou a `/ncm/22030000` nas duas larguras. Teste feito no PC, sem validação no aparelho físico do usuário.
