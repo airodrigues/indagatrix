@@ -47,6 +47,19 @@ As regras de páginas, rotas, busca, design e qualidade estão na spec, seções
 - Testes: Vitest (`site/test/`, projeto `site`) e Playwright (`site/tests/`), este sobre uma base de fixture gerada por `site/test/base-teste.ts` e construída em `site/dist-teste/`.
 - Tokens em `styles/tokens.css`, gerados dos valores de `mirror/orbita/paletas.js` (`--line` e `--soft` pelas misturas de `aparencia.css`). Fontes DM Sans e Space Grotesk (OFL) e licença Lucide em `public/fontes/`.
 
+### Busca no Órbita
+
+O usuário relatou dificuldade para encontrar a pesquisa no celular. A implementação de `7956268` segue a composição da prévia `fiscalweb-ficha.jpg` no desktop. A experiência da busca diverge do mockup navegável `FiscalWeb/mockups/orbita.html`. A equivalência visual permanece em revisão.
+
+| Local | Mockup navegável | Indagatrix |
+|---|---|---|
+| Capa | Campo abaixo da descrição, antes das três abas | Mesma posição relativa. O campo fica acima do mapa no celular e à esquerda dele no desktop. |
+| Centro do mapa na capa | Abre a ficha do exemplo | Abre a ficha correspondente. Para digitar, usar o campo da capa. |
+| Ficha NCM, 390 px | Barra de busca aberta abaixo do cabeçalho | A lupa do cabeçalho expande o campo. A coluna lateral fica oculta. |
+| Ficha NCM, 1.366 px | Barra de busca aberta abaixo do cabeçalho | Busca Fiscal no topo e campo Consultar outro código na lateral. |
+
+No mockup, Ctrl/Cmd+K dá foco ao campo e as setas percorrem sugestões. O componente `Busca.astro` atual trata Escape e não implementa esses atalhos. O acesso direto é `/busca`. Ao retomar a revisão, comparar a capa e a ficha `/ncm/22030000` nos dois tamanhos e distinguir a barra global de uma eventual busca no próprio círculo. O usuário ainda vai conferir no notebook.
+
 ## Cobertura das rotas
 
 `pnpm cobertura` compara as URLs de `sitemap*.xml` com as pastas que contêm `index.html` no build estático. Aceita `--espelho` e `--dist`. O relatório local fica em `saida/cobertura.md`. A execução retorna 1 se houver ausências sem justificativa.

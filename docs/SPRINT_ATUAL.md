@@ -1,5 +1,11 @@
 # Órbita · codex/orbita
 
+**Revisão da busca e acesso privado · Codex, 21/12/2026**
+
+- Testado em Chrome com larguras de 390 e 1.366 px. Comparação do mockup navegável com a prévia pelo IP Tailscale na porta 4350. A partir do mapa da capa, abri a ficha NCM e pesquisei 22030000 no cabeçalho. A sugestão levou a `/ncm/22030000` nas duas larguras. Teste feito no PC, sem validação no aparelho físico do usuário.
+- O usuário sentiu falta da pesquisa no Órbita. A barra aberta nas fichas do mockup foi substituída por lupa no celular e busca compacta no desktop. [Comparação e pendências](SITE.md#busca-no-órbita). Aguardar a conferência no notebook antes de considerar o layout aprovado. Nesta revisão, apenas documentação foi alterada.
+- Prévia local reiniciada e acessível pelo [Tailscale privado](OPERACAO.md#prévia-privada-pelo-tailscale). Preservar o acesso remoto durante a revisão. Sem publicação externa.
+
 **Testado localmente · Codex, 21/12/2026** · [Plano Órbita](superpowers/plans/2026-12-21-orbita.md), seção 5.7 do design. Solicitação direta do usuário após o fechamento do Plano 4. A implantação na Cloudflare e a CI remota permanecem adiadas.
 
 - Implementado no site Astro com a marca e a navegação do Indagatrix. A capa inclui os quatro grupos do catálogo, mapas de Produto, Operação e Serviço, busca e acesso aos favoritos. As fichas e os índices usam o layout comum. A escolha de Âmbar, Atlântico, Jade, Hibisco ou Carbono e o modo Sistema, Claro ou Escuro permanecem no navegador.

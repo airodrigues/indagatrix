@@ -33,6 +33,16 @@ Na raiz do repositório, com Node e pnpm do projeto:
 - `pnpm test`, `pnpm verificar` e `pnpm --filter @indagatrix/site e2e` verificam a implementação.
 - `pnpm site:build`, `pnpm orcamentos` e `pnpm cobertura` conferem a versão estática. A cobertura pode falhar pelas ausências ainda pendentes de aprovação.
 
+### Prévia privada pelo Tailscale
+
+O servidor Astro usa o build real de `site/dist` e escuta em `127.0.0.1:4350`. O Tailscale Serve encaminha TCP na mesma porta, restrito à rede privada. O acesso pelo celular ou notebook exige Tailscale conectado e o PC de origem ligado. Esta prévia é independente da Cloudflare.
+
+- Conferir `tailscale status`, `tailscale serve status` e `tailscale ip -4`. Abrir `http://<IPv4-do-Tailscale>:4350/` ou acrescentar `busca` ao endereço. Usar o IPv4, pois o Astro recusou o nome DNS na configuração atual.
+- Se a prévia estiver parada, executar na raiz `pnpm --filter @indagatrix/site exec astro preview --host 127.0.0.1 --port 4350`. Manter o processo ativo. Para reiniciar, identificar o processo da prévia real antes de pará-lo.
+- Se faltar o encaminhamento, verificar a disponibilidade da porta e executar `tailscale serve --bg --tcp=4350 tcp://127.0.0.1:4350`. A regra pode persistir após reiniciar o PC, enquanto o Astro precisa estar em execução.
+- Para encerrar somente o encaminhamento, usar `tailscale serve --tcp=4350 off`. Não é necessário ativar Funnel ou expor o servidor à internet.
+- O teste de navegador do projeto inicia outra prévia na porta 4321 com base de teste. O Astro recusou uma segunda prévia simultânea no mesmo projeto. Agendar a suíte para quando a prévia remota puder ser interrompida e restaurar a versão real ao terminar.
+
 ## Retomada no Codex Cloud
 
 - Repositório privado `airodrigues/indagatrix`, branch de trabalho `plano-3`. Escolha essa branch e confira o estado de `docs/SPRINT_ATUAL.md` no commit sincronizado antes de iniciar a próxima tarefa do Plano 3.
