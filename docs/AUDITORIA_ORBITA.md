@@ -31,7 +31,7 @@ A capa está próxima da referência. A ficha ainda não oferece a mesma consult
 
 O inventário contém 73 endereços de ICMS, inclusive 27 caminhos diretos por UF, e 1.740 de ICMS-ST. Destes, 1.066 são de MVA, incluindo 1.039 por CEST. Há ainda 45 caminhos GNRE e um DIFAL. Contagens incluem páginas de entrada.
 
-No Indagatrix, a NCM 22030000 leva ao CEST 0302103, que volta à NCM. Não há seleção de UF, MVA ou ligação direta ao ICMS nessa ficha. Há 160 códigos distintos em CST ICMS, CSOSN em grupo próprio, 2.856 registros cBenef em oito UFs e 11.088 ajustes EFD ICMS/IPI em 26 UFs mais a tabela genérica. Esses conjuntos não fornecem a consulta de alíquotas estaduais. Ver /cst/icms/00/, /cst/csosn/, /cbenef/sp/ e /efd-icms-ipi/.
+No Indagatrix, a NCM 22030000 leva ao CEST 0302103, que volta à NCM. Não há seleção de UF, MVA ou ligação direta ao ICMS nessa ficha. Há 160 códigos distintos em CST ICMS, CSOSN em grupo próprio, 2.856 registros cBenef em sete UFs (RJ pendente) e 11.088 ajustes EFD ICMS/IPI em 26 UFs mais a tabela genérica. Esses conjuntos não fornecem a consulta de alíquotas estaduais. Ver /cst/icms/00/, /cst/csosn/, /cbenef/sp/ e /efd-icms-ipi/.
 
 O [Grupo 5 da especificação](superpowers/specs/2026-12-19-indagatrix-portal-design.md#grupo-5--estaduais-e-arrecadação) prevê a camada estadual. [Fontes](FONTES.md) registra pendências em MVA, FCP e GNRE. Separar consulta de dados das calculadoras da fase 2. Uma entrada ICMS já pode reunir os conjuntos disponíveis, sinalizar a cobertura de cada UF e identificar o que aguarda fonte. Uma consulta por produto exige validar CEST, segmento, UF, período e condições antes de indicar valores.
 
@@ -61,7 +61,20 @@ Reprodução com diretórios de oito dígitos em site/dist/ncm, prefixos de 2 a 
 
 TIPI está vazia. O nó IPI indica ausência de dado. A ficha diferencia TEC e II aplicado, enquanto o mapa usa primeiro o aplicado. Manter essa distinção no resumo. Não transportar números do protótipo.
 
-## Sequência de correção e critérios de aceite
+## Quando executar cada correção
+
+Revisão de 21/12/2026. O usuário vai concluir a construção e retomar o layout depois. O [roteiro de construção](superpowers/specs/2026-12-19-indagatrix-portal-design.md#8-ordem-de-construção-um-plano-por-etapa-usuário-organização-minha-decisão-ordem) prevê o Grupo 5. Ainda falta escrever o plano detalhado dessa etapa. O Plano 6 é de lançamento.
+
+| Momento | Escopo confirmado | O que precisa ser explicitado na execução |
+|---|---|---|
+| Construção do Grupo 5 | ICMS interno e interestadual, FCP, ICMS-ST por segmento e UF, MVA, GNRE, DARF e Simples Nacional | Prever a ligação de ida e volta entre NCM, CEST, segmento e UF. Manter ato, condições e vigência de cada registro. A [lista de fontes](BUSCA-DE-FONTES.md#grupo-5--estaduais-e-arrecadação-plano-5) ainda tem pendências. A previsão de planilha manual não garante preenchimento. |
+| Pendências dos Planos 1 e 2 | IPI depende da TIPI. O [Plano 2](SPRINT_PLANO_2.md) entregou classificações e reduções de IBS/CBS e parâmetros de IS | Se o objetivo inclui alíquotas nominais de IBS e CBS, prever tarefa de dados para fonte, período e contexto aplicável. O tipo de alíquota e as reduções não bastam. Para IS, reaproveitar as linhas por NCM e EX com as respectivas datas. |
+| Revisão Órbita após a construção | O plano visual inicial foi executado. A equivalência das fichas continua pendente | Retomar o resumo, a navegação pelos tributos, a sincronização após a troca de código e os testes descritos abaixo. Conferir os vínculos disponíveis antes de montar cada mapa. |
+| Fase 2 | Calculadoras de IBS/CBS, ICMS-ST e DIFAL | Manter o cálculo de operações separado da consulta dos valores publicados. |
+
+**Capacidade para o Grupo 5.** A versão local tem 89.231 dos 90.000 arquivos permitidos pelo projeto e 2.000 dos 2.000 arquivos de busca. Restam 769 arquivos no total. O Grupo 5 estima 2.993 páginas, somadas as cinco linhas da especificação. Se cada página acrescentar um arquivo, a projeção ultrapassa o orçamento em 2.224 arquivos, antes de índices e recursos adicionais. Ao detalhar o Plano 5, dimensionar a geração de páginas e as partições de busca. Nenhum limite foi alterado.
+
+## Correções e critérios de aceite por tema
 
 1. **Evitar mistura de produtos.** Ao trocar entre as duas NCMs de teste, conferir mapa, título, resumo, links, favorito e restauração. Se for apenas prévia, identificar claramente cada código e oferecer abertura da ficha.
 2. **Recuperar o resumo fiscal acima das tabelas.** Tornar ICMS, ICMS-ST, IBS, CBS, IS, IPI e II localizáveis também sem correspondência. Mostrar vigência futura, ausência de fonte e ausência de vínculo separadamente. Levar fonte e data de coleta para uma linha de apoio. Preservar acesso ao histórico.

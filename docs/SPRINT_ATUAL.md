@@ -1,10 +1,16 @@
 # Órbita · codex/orbita
 
+**Planejamento conferido · Codex, 21/12/2026 · layout adiado a pedido do usuário**
+
+- O usuário concluirá a construção e retomará a revisão visual depois. [Divisão por etapa e pendências de dados](AUDITORIA_ORBITA.md#quando-executar-cada-correção). O Grupo 5 está na especificação, ainda sem plano de tarefas. Ao detalhá-lo, dimensionar páginas e busca, prever vínculos estaduais e avaliar a fonte das alíquotas de IBS/CBS.
+- Conferidos os planos, as sprints e a base local em leitura com `node:sqlite`. Corrigida a contagem de UFs com dados cBenef na auditoria. `node ferramentas/conferir-orcamentos.ts --dist site/dist` passou nas 95 rotas da amostra. Contagem com `fs.readdirSync` confirmou 89.231 arquivos, 2.000 de busca. Sem alteração de site, dados, prévia ou limites.
+- A revisão e os documentos da Órbita estão em `codex/orbita`. A `main` local está no fechamento do Plano 4. Ao retomar, conferir a integração das branches antes de editar as fichas.
+
 **Auditoria da Órbita · Codex, 21/12/2026 · testado localmente**
 
 - [Comparação, achados e próximos passos](AUDITORIA_ORBITA.md). Sem alteração do portal, base ou publicação. O comparativo visual local está em `saida/diagnostico/index.html`.
 - `node` via entrada padrão com Playwright e Chrome na porta 4350, 38 caminhos em 1440 e 390 px, 34 respostas 200 e quatro 404 por largura. Troca entre duas NCMs reproduzida. Nove abas do relatório verificadas nas duas larguras. `node:sqlite` em leitura e inventário dos sitemaps para cobertura. Sem validação fiscal externa ou conferência de cada URL.
-- Próximo passo recomendado — alinhar a ficha ao código selecionado, restaurar resumo fiscal e preparar o Grupo 5 para ICMS por UF e ICMS-ST. Aguardar decisão sobre implementação.
+- Próximo passo recomendado — alinhar a ficha ao código selecionado, restaurar resumo fiscal e preparar o Grupo 5 para ICMS por UF e ICMS-ST. Revisão visual adiada até o fim da construção.
 
 **Troca no próprio mapa · Codex, 21/12/2026 · testado**
 
