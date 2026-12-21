@@ -2,6 +2,8 @@
 
 Comece por aqui. Leia só o que a tarefa atual pede.
 
+[Auditoria da Órbita e cobertura tributária](AUDITORIA_ORBITA.md) · 21/12/2026
+
 **Etapa atual:** Plano 4 (Documentos fiscais) fechado localmente na branch `plano-4` (20/12/2026). Planos 1, 2 e 3 fechados e integrados à `main`. Redesenho Órbita implementado localmente na branch `codex/orbita`. A troca de código na própria órbita está implementada. A apresentação da busca geral nas fichas aguarda revisão visual do usuário. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). As 1.158 ausências de cobertura dos Planos 1 e 2 continuam pendentes. Consulte as sprints e, no PC, o relatório `saida/cobertura.md` para as pendências de cobertura e das fontes. CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |

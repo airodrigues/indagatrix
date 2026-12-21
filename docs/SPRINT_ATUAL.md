@@ -1,5 +1,11 @@
 # Órbita · codex/orbita
 
+**Auditoria da Órbita · Codex, 21/12/2026 · testado localmente**
+
+- [Comparação, achados e próximos passos](AUDITORIA_ORBITA.md). Sem alteração do portal, base ou publicação. O comparativo visual local está em `saida/diagnostico/index.html`.
+- `node` via entrada padrão com Playwright e Chrome na porta 4350, 38 caminhos em 1440 e 390 px, 34 respostas 200 e quatro 404 por largura. Troca entre duas NCMs reproduzida. Nove abas do relatório verificadas nas duas larguras. `node:sqlite` em leitura e inventário dos sitemaps para cobertura. Sem validação fiscal externa ou conferência de cada URL.
+- Próximo passo recomendado — alinhar a ficha ao código selecionado, restaurar resumo fiscal e preparar o Grupo 5 para ICMS por UF e ICMS-ST. Aguardar decisão sobre implementação.
+
 **Troca no próprio mapa · Codex, 21/12/2026 · testado**
 
 - A pedido do usuário, a capa e as fichas ganharam o botão Trocar código dentro da órbita. A seleção atualiza as conexões e o núcleo sem navegar. [Funcionamento e limites](SITE.md#busca-no-órbita). A apresentação da busca geral segue separada.
