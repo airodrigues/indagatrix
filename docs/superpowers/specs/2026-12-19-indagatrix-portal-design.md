@@ -200,8 +200,11 @@ Metas:
   - ícones Lucide.
 - As fontes e os ícones vêm com as licenças que já estão em `mirror/orbita/`.
 - A Órbita é reescrita como **tokens CSS** (cores, tipografia, espaçamento, raios, sombras) e **componentes Astro**. O `compat.css` e qualquer seletor que dependa da marcação do original ficam de fora.
-- O **layout de cada tipo de página é desenhado do zero**. Ponto de controle: no primeiro plano, a capa e a ficha de NCM são entregues como esboço navegável para a sua aprovação antes de virarem modelo. Os demais tipos seguem o padrão aprovado.
-- O `mockups/` do FiscalWeb serve de inspiração visual. Não há cópia de marcação.
+- **Layout (decisão do usuário, 20/12/2026):** o site segue o layout **Órbita** de `D:\IA\FiscalWeb\mockups\` (`orbita.html`, prévias em `mockups/previas/fiscalweb-*.jpg`). Os mockups são obra do usuário, que criou cinco propostas e escolheu esta; não vêm do site original, cujo visual é outro. A marcação e o CSS dos mockups podem ser reaproveitados. Elementos: logo com ícone de órbita, menu por seção, capa com o mapa interativo (produto ao centro ligado às tabelas relacionadas), busca com abas e grade "Explorar por tabela" com ícones.
+  - Os valores do mapa e das fichas vêm só dos dados oficiais; os números de exemplo dos mockups não entram. Sem dado, o nó mostra a falta.
+  - O menu é organizado pelos grupos do Indagatrix, sem repetir a sequência de itens do menu do site original.
+  - A pasta `mirror/` continua restrita à regra 1 do `AGENTS.md`.
+  - Os esboços aprovados na Tarefa 9 do Plano 1 (19/12/2026) foram feitos do zero e ficam substituídos. O redesenho é um plano próprio, executado depois do fechamento do Plano 4.
 
 ### 5.8 Qualidade (verificada no CI) [minha decisão]
 
