@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "CE",
+        "[\"CE\",\"bebidas-armas-tabacaria\",\"\"]",
+        "[\"CE\",\"comunicacao-transporte\",\"2024-01-01\"]",
+        "[\"CE\",\"contadores\",\"\"]",
+        "[\"CE\",\"energia-combustiveis\",\"2024-01-01\"]",
+        "[\"CE\",\"energia-combustiveis-2023\",\"\"]",
+        "[\"CE\",\"esporte\",\"\"]",
+        "[\"CE\",\"joias-alcool\",\"\"]",
+        "[\"CE\",\"medidores-vazao\",\"\"]",
+        "[\"CE\",\"modal\",\"\"]",
+        "[\"CE\",\"modal\",\"2024-01-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-ce"
+    }
+  ],
+  "fontes": [
+    "icms-interno-ce"
+  ]
+}

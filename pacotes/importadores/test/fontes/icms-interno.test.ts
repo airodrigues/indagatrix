@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { gerarIcmsInterno, importadoresIcmsInterno, manuaisIcmsInterno } from '../../src/fontes/icms-interno.ts';
 
 const contexto = { hoje: '2026-12-21', dadosDir: 'dados' };
-const modais = { AC: '19', AM: '20', AP: '18', PA: '19', RO: '19.5', RR: '20', TO: '20', DF: '20', GO: '19', MS: '17', MT: '17' };
+const modais = { AC: '19', AM: '20', AP: '18', PA: '19', RO: '19.5', RR: '20', TO: '20', DF: '20', GO: '19', MS: '17', MT: '17', AL: '20.5', BA: '20.5', CE: '20', MA: '23', PB: '20', PE: '20.5', PI: '22.5', RN: '20', SE: '19' };
 
 test('cada UF tem uma única regra modal aplicável na data de referência', () => {
   for (const [uf, aliquota] of Object.entries(modais)) {
@@ -11,7 +11,11 @@ test('cada UF tem uma única regra modal aplicável na data de referência', () 
       (!l.vigencia_inicio || l.vigencia_inicio <= contexto.hoje) && (!l.vigencia_fim || l.vigencia_fim >= contexto.hoje));
     expect(modal.map(l => l.dados.aliquota)).toEqual([aliquota]);
     expect(linhas.every(l => l.dados.uf === uf && l.ato && l.dados.url_fonte.startsWith('https://'))).toBe(true);
-    expect(linhas.some(l => l.dados.tipo === 'especifica')).toBe(true);
+    if (uf === 'MA') {
+      expect(linhas.find(l => l.dados.codigo === 'cesta-basica')?.dados).toMatchObject({ natureza: 'regime', aliquota: '' });
+    } else {
+      expect(linhas.some(l => l.dados.tipo === 'especifica')).toBe(true);
+    }
   }
 });
 
@@ -33,12 +37,20 @@ test('histórico e futuro preservam intervalos, condições e classificações e
   const go = gerarIcmsInterno('GO').tabelas.icms_interno!;
   expect(go.filter(l => l.dados.codigo.startsWith('anexo-i-'))).toHaveLength(74);
   expect(go.find(l => l.dados.codigo === 'anexo-i-2203.00.00')?.dados).toMatchObject({aliquota:'25',ncm_fonte:''});
+  const al = gerarIcmsInterno('AL').tabelas.icms_interno!;
+  expect(al.find(l => l.dados.codigo === 'cesta-reducao')?.dados).toMatchObject({natureza:'regime',aliquota:''});
+  const pi = gerarIcmsInterno('PI').tabelas.icms_interno!;
+  expect(pi.find(l => l.dados.codigo === 'cesta-reduzida')?.dados).toMatchObject({aliquota:'12',natureza:'percentual'});
+  expect(pi.find(l => l.dados.codigo === 'cesta-isenta')?.dados).toMatchObject({natureza:'isencao',aliquota:''});
+  const se = gerarIcmsInterno('SE').tabelas.icms_interno!;
+  expect(se.find(l => l.dados.codigo === 'armas')?.dados).toMatchObject({ncm_fonte:'93.01 a 9304',inicio:'2024-01-01'});
+  expect(se.find(l => l.dados.codigo === 'remessas-rts')?.dados).toMatchObject({operacao:'importacao',aliquota:'20'});
 });
 
 test('fontes isoladas por UF, arquivo incompleto recusado e modelos manuais isolados', async () => {
-  expect(importadoresIcmsInterno).toHaveLength(11);
-  expect(manuaisIcmsInterno).toHaveLength(11);
-  expect(new Set(importadoresIcmsInterno.map(i => i.id)).size).toBe(11);
+  expect(importadoresIcmsInterno).toHaveLength(20);
+  expect(manuaisIcmsInterno).toHaveLength(20);
+  expect(new Set(importadoresIcmsInterno.map(i => i.id)).size).toBe(20);
   await expect(importadoresIcmsInterno[0]!.extrair({ bytes: Buffer.from('{}'), url: 'fixture:', extensao: 'json' }, contexto)).rejects.toThrow();
   const modelo = manuaisIcmsInterno.find(m => m.nomeModelo === 'icms-interno-ac')!;
   const registro = gerarIcmsInterno('MS').tabelas.icms_interno![0]!.dados;

@@ -19,11 +19,11 @@ export interface RegraInterna {
 }
 
 type Detalhes = Omit<Partial<RegraInterna>, 'codigo' | 'aliquota' | 'descricao' | 'dispositivo'>;
-const taxa = (codigo: string, aliquota: string, descricao: string, dispositivo: string, detalhes: Detalhes = {}): RegraInterna =>
+export const taxa = (codigo: string, aliquota: string, descricao: string, dispositivo: string, detalhes: Detalhes = {}): RegraInterna =>
   ({ codigo, tipo: 'especifica', natureza: 'percentual', aliquota, descricao, dispositivo, ...detalhes });
-const modal = (aliquota: string, dispositivo: string, detalhes: Detalhes = {}) =>
+export const modal = (aliquota: string, dispositivo: string, detalhes: Detalhes = {}) =>
   taxa('modal', aliquota, 'Demais operações e prestações internas, ressalvadas as hipóteses específicas.', dispositivo, { tipo: 'modal', ...detalhes });
-const excecao = (codigo: string, descricao: string, dispositivo: string, detalhes: Detalhes = {}) =>
+export const excecao = (codigo: string, descricao: string, dispositivo: string, detalhes: Detalhes = {}) =>
   taxa(codigo, '', descricao, dispositivo, { tipo: 'excecao', natureza: 'regime', ...detalhes });
 
 const ac2023 = { inicio: '2023-04-01' };

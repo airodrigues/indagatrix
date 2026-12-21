@@ -89,6 +89,7 @@ O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.m
 |---|---|---|---|---|
 | — | ICMS interestadual e parâmetros DIFAL | — | — | Matriz nacional de 27 UFs validada contra atos e Portal Nacional DIFAL. [Ficha](fontes/icms-interestadual-nacional.md) |
 | F040/F042 | ICMS interno Norte e Centro-Oeste | — | — | Onze alíquotas modais confrontadas com atos estaduais; quatro divergências frente ao Portal DIFAL, 289 registros e 11 modelos. Cobertura específica parcial. [Ficha](fontes/icms-interno-norte-centro-oeste.md) |
+| F040/F042 | ICMS interno Nordeste | — | — | Nove modais confrontadas com fontes estaduais; quatro divergências frente ao Portal DIFAL, 81 registros e nove modelos. Cobertura específica parcial. [Ficha](fontes/icms-interno-nordeste.md) |
 | 🔴 | ICMS interno por UF | Lei de cada UF com alíquotas internas, específicas e condições | UF, alíquota, produto ou regra, ato e vigência | SEFAZ/RICMS/Sintegra e [Portal Nacional DIFAL](https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas), obtido na Tarefa 3. Conferir datas e atos nas Tarefas 4–6; FCP na Tarefa 7. |
 | ⚪ | FCP por UF | Tabela de FCP | UF, percentual, produtos, ato | Portal NF-e (F081, bloqueado) e leis estaduais (F159) |
 | ⚪ | ICMS-ST e MVA | Planilhas do Portal Nacional da ST + atos de cada UF | CEST, NCM, UF, MVA, ato, vigência | CONFAZ (F095, F096, F122) e legislação das UFs (F040, F042) |

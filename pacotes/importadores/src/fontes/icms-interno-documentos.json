@@ -184,5 +184,113 @@
     "formato": "html",
     "encoding": "utf-8",
     "hash": "b8b9d68b4ad98ac17703acc6bb480f61b76b904e44c2bb103c4b6a428cff803a"
+  },
+  "al": {
+    "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "d76ff8b68be2230602e67ceebd4cf79658e0093bcd01f6d8331297d59e2ceb99"
+  },
+  "al-8779": {
+    "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2022/2419/lei_no_8.779_de_20_de_dezembro_de_2022.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "cb50136bce75f7300516aa9113764fd2e71d9b909df1246a36f521f176bfe2ec"
+  },
+  "ba": {
+    "url": "https://mbusca.sefaz.ba.gov.br/DITRI/leis/leis_estaduais/legest_1996_7014_icmscomnotas.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "a8635e0d10dc03f6b15ad15400998b5f3fd2a1326d8cc0f27d677e23eee89755"
+  },
+  "ce": {
+    "url": "https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=a131b7f7-c712-47a5-843f-57a37b11d319",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "a6bcbd49a21f7b92bd8a677d08e6fc254d7836d053c96cbb2a37d041ed10f537"
+  },
+  "ce-ricms": {
+    "url": "https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=6e01bfd1-bbd2-49d3-bc27-0d44b5147803",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "d270390e654d392eb8e1fb67ba1aef0ca610a504197a7783b48f64abd6bdcf6d"
+  },
+  "ma": {
+    "url": "https://imesc.ma.gov.br/wp-content/uploads/2026/01/boletim_conjuntura_V13N3-1.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "e526b5cf7e77ed97ae59109fbb31c4d851fd1d9ccfd0a099b3a7297f34050347"
+  },
+  "pb": {
+    "url": "https://www.sefaz.pb.gov.br/legislacao/64-leis/icms/13798-lei-n-6-379-de-2-de-dezembro-de-1996-atualizada-em-06-09-2023",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "da21aebc2f974ccac77c71aef50b0e262c23efc89b9c1ba3a56aabbb00b67215"
+  },
+  "pe": {
+    "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2016/Lei15730_2016.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "29a8823ae65fa1f99023e34e78271a3d7d6283f4fa512208f52e420f0ce5c463"
+  },
+  "pi": {
+    "url": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/f784c39b-3443-4a43-9b80-275dd09b08ae/DOEPI_250_2024.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "9cf2543577291bf27b908835724a47b1d4161c912441bb052e770cd7bd5cfd14"
+  },
+  "pi-comunicado": {
+    "url": "https://portal-admin.sefaz.pi.gov.br/wp-content/uploads/2025/03/SEI_GOV-PI-017374270-SEFAZ_-Comunicado-UNATRI.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "d7c4307d5cac2dfe5234845bb775734ef1d81aa7ae5921e75399675389870907"
+  },
+  "rn": {
+    "url": "https://webdisk.diariooficial.rn.gov.br/Jornal/12024-12-20.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "b479b46bdf975673bf91eea3c1c0631386efb05309f5a0f70933197e594291a6"
+  },
+  "rn-ricms": {
+    "url": "https://diariooficial.rn.gov.br/dei/dorn3/documentos/00000001/20220819/783131.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "d57f47cb272dcd3d48189a20ca572addc8aff8d461c998bc7b2918cfb04627ff"
+  },
+  "rn-decreto": {
+    "url": "https://webdisk.diariooficial.rn.gov.br/Jornal/12024-12-31.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "a745db66a69b0e52ace9e3f1121a158cddad8c520cb6c206bfa1c2ce2a16b1cb"
+  },
+  "se": {
+    "url": "https://al.se.leg.br/Legislacao/Ordinaria/2023/O91762023.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "cfa0d59039bbbdfcb37c4b9a1d8d1899bd30a1add920f8863f8a2867ffefbc73"
+  },
+  "ma-2024-modal": {
+    "url": "https://imesc.ma.gov.br/wp-content/uploads/2025/02/V-12-N-2-2024.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "34498e89641728b6fa7694dcea4cdd0d22966f10843389b7d697c1d7b73bcdc8"
+  },
+  "rn-2025-modal": {
+    "url": "https://www.rn.gov.br/materia/governo-do-rn-divulga-calendario-de-pagamento-de-2025/",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "d445016de1bc61c55fae83dba0582316431da00525bdc3ecbdf0867b32d8cd71"
+  },
+  "pi-portal": {
+    "url": "https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "b8b9d68b4ad98ac17703acc6bb480f61b76b904e44c2bb103c4b6a428cff803a"
+  },
+  "se-9577-alt": {
+    "url": "https://al.se.leg.br/Legislacao/Ordinaria/2024/O95772024.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "b87ab051458fa84f730d2db5da0f863bd19f7b54d4a80fe7b267762dbd6b05d1"
   }
 }

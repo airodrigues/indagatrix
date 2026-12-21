@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "PB",
+        "[\"PB\",\"armas\",\"\"]",
+        "[\"PB\",\"automoveis-importados\",\"\"]",
+        "[\"PB\",\"bebidas\",\"\"]",
+        "[\"PB\",\"cafe\",\"2024-01-01\"]",
+        "[\"PB\",\"cesta\",\"2024-01-01\"]",
+        "[\"PB\",\"embarcacoes\",\"\"]",
+        "[\"PB\",\"etanol-hidratado\",\"2023-01-01\"]",
+        "[\"PB\",\"fumo\",\"\"]",
+        "[\"PB\",\"gas-canalizado\",\"2023-01-01\"]",
+        "[\"PB\",\"modal\",\"\"]",
+        "[\"PB\",\"modal\",\"2016-01-01\"]",
+        "[\"PB\",\"modal\",\"2024-01-01\"]",
+        "[\"PB\",\"ultraleves\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-pb"
+    }
+  ],
+  "fontes": [
+    "icms-interno-pb"
+  ]
+}

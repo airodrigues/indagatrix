@@ -5,9 +5,14 @@ import { load } from 'cheerio';
 import { lerCsv, type Controle, efetivo } from '@indagatrix/nucleo';
 
 const {values} = parseArgs({options:{portal:{type:'string'},dados:{type:'string',default:'dados'},
-  saida:{type:'string',default:'saida/conferencia-icms-interno.json'},hoje:{type:'string',default:'2026-12-21'}}});
+  saida:{type:'string',default:'saida/conferencia-icms-interno.json'},hoje:{type:'string',default:'2026-12-21'},
+  regiao:{type:'string',default:'norte-centro-oeste'}}});
 if (!values.portal) throw new Error('Informe --portal com o HTML oficial baixado');
-const ufs: Record<string, string> = {AC:'Acre',AM:'Amazonas',AP:'Amapá',PA:'Para',RO:'Rondônia',RR:'Roraima',TO:'Tocantins',DF:'Distrito Federal',GO:'Goiás',MS:'Mato Grosso do Sul',MT:'Mato Grosso'};
+const norteCentroOeste = {AC:'Acre',AM:'Amazonas',AP:'Amapá',PA:'Para',RO:'Rondônia',RR:'Roraima',TO:'Tocantins',DF:'Distrito Federal',GO:'Goiás',MS:'Mato Grosso do Sul',MT:'Mato Grosso'};
+const nordeste = {AL:'Alagoas',BA:'Bahia',CE:'Ceará',MA:'Maranhão',PB:'Paraíba',PE:'Pernambuco',PI:'Piaui',RN:'Rio Grande do Norte',SE:'Sergipe'};
+const regioes: Record<string, Record<string, string>> = {'norte-centro-oeste':norteCentroOeste,nordeste,todas:{...norteCentroOeste,...nordeste}};
+const ufs = regioes[values.regiao!];
+if (!ufs) throw new Error('Região desconhecida');
 const $ = load(readFileSync(values.portal,'utf8'));
 const quadro = $('table').filter((_i,el)=>$(el).find('tr').first().text().trim()==='UF');
 if (quadro.length !== 1) throw new Error('Quadro por UF do Portal DIFAL não identificado');
@@ -24,7 +29,13 @@ for (const [uf,nome] of Object.entries(ufs)) {
     const dados = Object.fromEntries($(tr[i+1]).find('tr').toArray().map(t => $(t).children('td').map((_i,td) => $(td).text().replace(/\s+/g,' ').trim()).get()).filter(c=>c.length===2));
     portal.push({descricao,aliquota:dados['Alíquota interna']??'',data:dados['Data da atualização']??'',observacao:dados.Observação??'',classificacao:dados['NCM/SH (se aplicável)']??''});
   }
-  const modalPortal = portal.find(r=>/regra geral|alíquota modal|^demais mercadorias$/i.test(r.descricao));
+  const candidatasModal = portal.filter(r=>/regra geral|alíquota modal|^demais mercadorias$/i.test(r.descricao));
+  // PI publica três períodos explícitos da modal; selecione o aplicável à data.
+  const modalPortal = uf === 'PI' ? candidatasModal.find(r=>{
+    if (r.descricao.includes('01/04/2025')) return values.hoje >= '2025-04-01';
+    if (r.descricao.includes('08/03/2023')) return values.hoje >= '2023-03-08' && values.hoje <= '2025-03-31';
+    return values.hoje <= '2023-03-07';
+  }) : candidatasModal[0];
   if(!modalPortal) throw new Error(`Modal ausente no portal: ${uf}`);
   const r = lerCsv(join(values.dados,`icms_interno-${uf.toLowerCase()}.csv`)).filter(l=>!l.visto_ate);
   const fontes = lerCsv(join(values.dados,`icms_interno_fonte-${uf.toLowerCase()}.csv`)).filter(l=>!l.visto_ate);

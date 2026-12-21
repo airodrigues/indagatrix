@@ -1,0 +1,28 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "BA",
+        "[\"BA\",\"armas\",\"\"]",
+        "[\"BA\",\"bebidas\",\"2014-01-31\"]",
+        "[\"BA\",\"cesta\",\"2001-12-13\"]",
+        "[\"BA\",\"embarcacoes\",\"\"]",
+        "[\"BA\",\"fabricante-simples\",\"2017-12-22\"]",
+        "[\"BA\",\"fumo\",\"\"]",
+        "[\"BA\",\"modal\",\"\"]",
+        "[\"BA\",\"modal\",\"2016-03-10\"]",
+        "[\"BA\",\"modal\",\"2023-03-22\"]",
+        "[\"BA\",\"modal\",\"2024-02-07\"]",
+        "[\"BA\",\"ultraleves\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-ba"
+    }
+  ],
+  "fontes": [
+    "icms-interno-ba"
+  ]
+}

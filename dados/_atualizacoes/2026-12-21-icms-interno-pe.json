@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "PE",
+        "[\"PE\",\"alcool-industria\",\"2023-06-01\"]",
+        "[\"PE\",\"anexo-2\",\"2024-01-01\"]",
+        "[\"PE\",\"bunker\",\"2023-05-01\"]",
+        "[\"PE\",\"chapas-gesso\",\"2024-01-01\"]",
+        "[\"PE\",\"gesso\",\"2024-01-01\"]",
+        "[\"PE\",\"gipsita\",\"2024-01-01\"]",
+        "[\"PE\",\"modal\",\"\"]",
+        "[\"PE\",\"modal\",\"2024-01-01\"]",
+        "[\"PE\",\"transporte-aereo\",\"\"]",
+        "[\"PE\",\"trigo\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-pe"
+    }
+  ],
+  "fontes": [
+    "icms-interno-pe"
+  ]
+}

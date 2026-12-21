@@ -1,0 +1,25 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "PI",
+        "[\"PI\",\"cesta-isenta\",\"2025-04-01\"]",
+        "[\"PI\",\"cesta-reduzida\",\"2025-04-01\"]",
+        "[\"PI\",\"frutas-excecao\",\"2025-04-01\"]",
+        "[\"PI\",\"graos\",\"2025-04-01\"]",
+        "[\"PI\",\"leite-uht\",\"2025-04-01\"]",
+        "[\"PI\",\"modal\",\"2023-03-08\"]",
+        "[\"PI\",\"modal\",\"2025-04-01\"]",
+        "[\"PI\",\"ovos-caprinos-ovinos\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-pi"
+    }
+  ],
+  "fontes": [
+    "icms-interno-pi"
+  ]
+}

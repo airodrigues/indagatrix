@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 3 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`f558065` em ambas as branches antes da Tarefa 4). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 4 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`c28c5d3` em ambas as branches antes da Tarefa 5). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -12,7 +12,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 2 | TIPI e IPI | validado | Codex, 21/12/2026 |
 | 3 | ICMS interestadual e parâmetros DIFAL | validado | Codex, 21/12/2026 |
 | 4 | ICMS interno Norte e Centro-Oeste | testado (modal validada, cobertura específica parcial) | Codex, 21/12/2026 |
-| 5 | ICMS interno Nordeste | pendente | — |
+| 5 | ICMS interno Nordeste | testado (modal validada, cobertura específica parcial) | Codex, 21/12/2026 |
 | 6 | ICMS interno Sudeste e Sul | pendente | — |
 | 7 | FCP e benefícios estaduais | pendente | — |
 | 8 | ICMS-ST: Convênio, segmentos e protocolos | pendente | — |
@@ -30,13 +30,13 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 5 — ICMS interno Nordeste (AL, BA, CE, MA, PB, PE, PI, RN, SE). Reutilizar a estrutura particionada por UF da Tarefa 4, confrontando o [Portal Nacional DIFAL](https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas) com legislação estadual atual e modificadores. A [ficha da Tarefa 4](fontes/icms-interno-norte-centro-oeste.md) lista as pendências de complementação por UF. Desenvolvimento e testes locais.
+Tarefa 6 — ICMS interno Sudeste e Sul (ES, MG, RJ, SP, PR, RS, SC). Reutilizar a estrutura particionada por UF das Tarefas 4 e 5, conferindo o Portal Nacional DIFAL e a legislação estadual. As fichas [Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md) e [Nordeste](fontes/icms-interno-nordeste.md) listam as pendências de complementação por UF. Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
 - Cobertura atual de 1.125 ausências (453 Plano 1, 662 Plano 2, 10 Plano 4), após recuperar 43 destinos TIPI da base inicial de 1.168. Nenhuma exclusão aprovada. A Tarefa 15 revê fontes e pendências dos quatro planos; Tarefa 18 amplia a verificação.
 - DIRBI vazia. TIPI até novembro de 2026 importada; edição 2027 ainda não disponibilizada pela RFB e alíquota de inventário `3.256` sem comprovação oficial. RJ cBenef e demais pendências antes registradas nos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md), [3](SPRINT_PLANO_3.md) e [4](SPRINT_PLANO_4.md).
-- ICMS interestadual nacional e parâmetros DIFAL importados. Norte e Centro-Oeste com 11 alíquotas modais conferidas, hipóteses específicas parciais e pendências documentadas por UF. Alíquotas internas das demais UFs e FCP aguardam Tarefas 5–7. Referências judiciais do DIFAL e do transporte aéreo conferidas manualmente na fonte oficial do STF (coletor local recebeu HTTP 403), devendo ser atualizadas quando houver novas decisões. Transição da Reforma Tributária e catálogos/vínculos ficam nas Tarefas 14, 16 e 17.
+- ICMS interestadual nacional e parâmetros DIFAL importados. Norte, Centro-Oeste e Nordeste com 20 alíquotas modais conferidas, hipóteses específicas parciais e pendências documentadas por UF. Alíquotas internas das sete UFs restantes e FCP aguardam Tarefas 6–7. Referências judiciais do DIFAL e do transporte aéreo conferidas manualmente na fonte oficial do STF (coletor local recebeu HTTP 403), devendo ser atualizadas quando houver novas decisões. Transição da Reforma Tributária e catálogos/vínculos ficam nas Tarefas 14, 16 e 17.
 - A auditoria da Órbita identifica ausência da camada estadual, alíquotas nominais de IBS/CBS, IS exibido apenas por contagem, vínculos e contexto do código central. Tarefas 2 a 17 incorporam os dados e funcionalidades. A apresentação visual será refinada depois por outro agente.
 - Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Build real atual com 89.327 arquivos (margem de 5.673), busca 2.000. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
 
@@ -85,3 +85,11 @@ Tarefa 5 — ICMS interno Nordeste (AL, BA, CE, MA, PB, PE, PI, RN, SE). Reutili
 - node ferramentas/conferir-icms-interno.ts --portal saida/tarefa3-plano5/fontes/portal-difal.html --dados dados --saida saida/tarefa4-plano5/conferencia.json → 11 modais, 289 registros (273 vigentes pela data, 14 históricos, 2 futuros, 97 com NCM expressa, 27 isenções), 311 registros de confronto do portal, quatro divergências modais e quatro pares de classificação literal sobrepostos com descrição própria. Zero erros estruturais. 205 registros sem início declarado; conservados como observação ou histórico com fim expresso.
 - pnpm base --saida saida/tarefa4-plano5/indagatrix-final.sqlite → exit 0. Consultas SQLite conferiram 289 linhas, 273 vigentes, duas futuras de MS, uma modal por UF, 11 referências e tabela manual vazia. pnpm test → 66 arquivos, 274 testes passaram. pnpm verificar e pnpm --filter @indagatrix/site exec tsc --noEmit → exit 0.
 - Layout e código do site preservados; build real de páginas será atualizado na Tarefa 17. Não houve novo build nesta tarefa de dados. Fontes, dados, busca de fontes, erros, plano, índice e sprint atualizados. Cobertura modal validada; especificidades, datas históricas e lacunas regulamentares permanecem pendentes por UF, sem presumir NCM nem incidência. Próximo passo: Tarefa 5.
+
+### 21/12/2026 — Codex — Tarefa 5
+
+- Tarefa 4 integrada por fast-forward à main e enviada atomicamente ao GitHub nas duas branches (c28c5d3, refs conferidas). GitHub Actions desativado.
+- TDD: a expectativa de nove novas UFs falhou antes da implementação. Importadores particionados, nove modelos manuais e referências por UF. Coleta real com `pnpm importar --fonte icms-interno-al,icms-interno-ba,icms-interno-ce,icms-interno-ma,icms-interno-pb,icms-interno-pe,icms-interno-pi,icms-interno-rn,icms-interno-se --forcar --local` → nove fontes OK, 81 linhas e nove referências incluídas, sem rejeição. Repetição → nove fontes sem mudança.
+- `node ferramentas/conferir-icms-interno.ts --regiao nordeste --portal saida/tarefa3-plano5/fontes/portal-difal.html --dados dados --saida saida/tarefa5-plano5/conferencia.json` → 81 linhas (67 vigentes, 14 históricas, 18 com NCM expressa, quatro isenções e 26 sem início declarado), quatro divergências modais e zero erros estruturais. 173 registros de confronto no Portal DIFAL.
+- `pnpm base --saida saida/tarefa5-plano5/indagatrix-final.sqlite` → exit 0; SQLite com 370 linhas, 20 UFs e 20 referências, uma modal vigente por UF e tabela manual vazia. `pnpm test` → 66 arquivos, 274 testes passaram. `pnpm verificar` e `pnpm --filter @indagatrix/site exec tsc --noEmit` → exit 0. Testes focados repetidos após reforço das expectativas de MA, AL, PI e SE: seis passaram.
+- A cobertura específica e histórica continua parcial. MA com lei e RICMS indisponíveis por erro de certificado (modal e redução da cesta confirmadas pelo boletim oficial IMESC); RN com RICMS original e consolidação pendente; portal AL em manutenção; RICMS PB excedeu o tempo de coleta. Ver [ficha de fontes](fontes/icms-interno-nordeste.md) e relatório local. FCP e benefícios na Tarefa 7. Layout preservado, build de páginas estaduais na Tarefa 17. Próximo passo: Tarefa 6.

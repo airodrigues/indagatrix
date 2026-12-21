@@ -515,6 +515,18 @@
     "ultimo_hash": "ace6752a7c18c8fda5718282d8e6e9c7047bc364fbe35d1ac5ce3009d2be29fd",
     "url": "https://legis.ac.gov.br/detalhar/191-1"
   },
+  "icms-interno-al": {
+    "formato": "json",
+    "id": "icms-interno-al",
+    "nome": "ICMS interno AL — legislação estadual",
+    "orgao": "Fisco e legislação estadual AL",
+    "registros": 7,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "70d3a077aea10f15081601ec34b8095b9e857b1bb3f95c806bea6b2adc888013",
+    "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf"
+  },
   "icms-interno-am": {
     "formato": "json",
     "id": "icms-interno-am",
@@ -539,6 +551,30 @@
     "ultimo_hash": "ed68e28dab04e683c8f631918ab6d7b230a027b2962be6fff24dbcbc82332d9e",
     "url": "https://elegis.al.ap.leg.br/portal/legislacao/2012"
   },
+  "icms-interno-ba": {
+    "formato": "json",
+    "id": "icms-interno-ba",
+    "nome": "ICMS interno BA — legislação estadual",
+    "orgao": "Fisco e legislação estadual BA",
+    "registros": 12,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "bbeb79b01e98f526ed4576df48c588669dc2aec212f756686dd09af7e921aad3",
+    "url": "https://mbusca.sefaz.ba.gov.br/DITRI/leis/leis_estaduais/legest_1996_7014_icmscomnotas.pdf"
+  },
+  "icms-interno-ce": {
+    "formato": "json",
+    "id": "icms-interno-ce",
+    "nome": "ICMS interno CE — legislação estadual",
+    "orgao": "Fisco e legislação estadual CE",
+    "registros": 11,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "a117bbc1efaf2563a00ef5712bcbc50af81542197d1eea504512d000d6f91d4d",
+    "url": "https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=a131b7f7-c712-47a5-843f-57a37b11d319"
+  },
   "icms-interno-df": {
     "formato": "json",
     "id": "icms-interno-df",
@@ -562,6 +598,18 @@
     "ultima_mudanca": "2026-12-21",
     "ultimo_hash": "97b44f63b71c9c3259cd1e6b14d0c5d73cac37e33fe2f75c0016e5c2fa246922",
     "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/RCTE.htm"
+  },
+  "icms-interno-ma": {
+    "formato": "json",
+    "id": "icms-interno-ma",
+    "nome": "ICMS interno MA — legislação estadual",
+    "orgao": "Fisco e legislação estadual MA",
+    "registros": 4,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "bab3d719d978a6058da9e193c1d95109aa66b6e602da2653914f5833f980704f",
+    "url": "https://imesc.ma.gov.br/wp-content/uploads/2026/01/boletim_conjuntura_V13N3-1.pdf"
   },
   "icms-interno-ms": {
     "formato": "json",
@@ -599,6 +647,54 @@
     "ultimo_hash": "c1ce44cf59d13c108a9cc558a034aca88974952ac350c49408eb7ed5eabf6c53",
     "url": "https://www.legispara.pa.gov.br/lei/3356"
   },
+  "icms-interno-pb": {
+    "formato": "json",
+    "id": "icms-interno-pb",
+    "nome": "ICMS interno PB — legislação estadual",
+    "orgao": "Fisco e legislação estadual PB",
+    "registros": 14,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "76c275a1bc9c1b81885dae1167ffe4f2e5a5b6cafecf53b2b57500d3142b3e62",
+    "url": "https://www.sefaz.pb.gov.br/legislacao/64-leis/icms/13798-lei-n-6-379-de-2-de-dezembro-de-1996-atualizada-em-06-09-2023"
+  },
+  "icms-interno-pe": {
+    "formato": "json",
+    "id": "icms-interno-pe",
+    "nome": "ICMS interno PE — legislação estadual",
+    "orgao": "Fisco e legislação estadual PE",
+    "registros": 11,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "cd4f6c2fd70b249913f870ea114c69d37788dc3d359d5e2c9e6828bbd5bd2a2c",
+    "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2016/Lei15730_2016.htm"
+  },
+  "icms-interno-pi": {
+    "formato": "json",
+    "id": "icms-interno-pi",
+    "nome": "ICMS interno PI — legislação estadual",
+    "orgao": "Fisco e legislação estadual PI",
+    "registros": 9,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "85ca5adc4dccbe0d28b2be13c1a742615eec3c3b09e104e39a6f817a44aa272a",
+    "url": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/f784c39b-3443-4a43-9b80-275dd09b08ae/DOEPI_250_2024.pdf"
+  },
+  "icms-interno-rn": {
+    "formato": "json",
+    "id": "icms-interno-rn",
+    "nome": "ICMS interno RN — legislação estadual",
+    "orgao": "Fisco e legislação estadual RN",
+    "registros": 5,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "6de1e3e7d3515422e49f44fbf258e4aeb5226b9ac7cf1e41e32beb6f70fd80e3",
+    "url": "https://webdisk.diariooficial.rn.gov.br/Jornal/12024-12-20.pdf"
+  },
   "icms-interno-ro": {
     "formato": "json",
     "id": "icms-interno-ro",
@@ -622,6 +718,18 @@
     "ultima_mudanca": "2026-12-21",
     "ultimo_hash": "a46fcf3b1991288fd98cc9c35d7bfe9cfd4bb244ce1003b43cdd55f79b8e9f99",
     "url": "https://sefaz.rr.gov.br/downloads/legislacao?file=02+-+LEGISLACAO+ESTADUAL%2F02+-+CODIGO+TRIBUTARIO+ESTADUAL+-+ATUALIZADO+-+LEI+N+59-93%2FCODIGO+TRIBUTARIO+ESTADUAL+Lei+n.+059+de+28.12.93+-+Atualizado+at+MAIO+2025.pdf"
+  },
+  "icms-interno-se": {
+    "formato": "json",
+    "id": "icms-interno-se",
+    "nome": "ICMS interno SE — legislação estadual",
+    "orgao": "Fisco e legislação estadual SE",
+    "registros": 17,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "ba3e4c85ffb9b7b11325051605d4650123d8ae72ce0dbec09464c05b753e2f16",
+    "url": "https://al.se.leg.br/Legislacao/Ordinaria/2023/O91762023.pdf"
   },
   "icms-interno-to": {
     "formato": "json",

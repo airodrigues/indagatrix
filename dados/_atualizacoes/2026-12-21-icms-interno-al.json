@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "AL",
+        "[\"AL\",\"bebidas-alcoolicas\",\"2023-04-01\"]",
+        "[\"AL\",\"cesta-isencao\",\"2026-04-01\"]",
+        "[\"AL\",\"cesta-isencao-al\",\"2026-04-01\"]",
+        "[\"AL\",\"cesta-reducao\",\"2026-04-01\"]",
+        "[\"AL\",\"modal\",\"2023-04-01\"]",
+        "[\"AL\",\"modal\",\"2026-04-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-al"
+    }
+  ],
+  "fontes": [
+    "icms-interno-al"
+  ]
+}

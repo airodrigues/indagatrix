@@ -1,0 +1,33 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "SE",
+        "[\"SE\",\"armas\",\"2024-01-01\"]",
+        "[\"SE\",\"barcos-inflaveis\",\"2024-01-01\"]",
+        "[\"SE\",\"barcos-motor\",\"2024-01-01\"]",
+        "[\"SE\",\"barcos-remo\",\"2024-01-01\"]",
+        "[\"SE\",\"barcos-vela\",\"2024-01-01\"]",
+        "[\"SE\",\"bebidas\",\"2023-03-31\"]",
+        "[\"SE\",\"cachimbos\",\"2024-01-01\"]",
+        "[\"SE\",\"comunicacoes\",\"2023-04-01\"]",
+        "[\"SE\",\"energia\",\"2023-04-01\"]",
+        "[\"SE\",\"esquis\",\"2024-01-01\"]",
+        "[\"SE\",\"fogos\",\"2024-01-01\"]",
+        "[\"SE\",\"iates\",\"2024-01-01\"]",
+        "[\"SE\",\"joias-bijuterias\",\"2024-01-01\"]",
+        "[\"SE\",\"modal\",\"2023-04-01\"]",
+        "[\"SE\",\"municoes\",\"2024-01-01\"]",
+        "[\"SE\",\"remessas-rts\",\"2025-04-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-se"
+    }
+  ],
+  "fontes": [
+    "icms-interno-se"
+  ]
+}

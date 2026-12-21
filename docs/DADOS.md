@@ -115,7 +115,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
-- `icms_interno` separa alíquota nominal percentual, isenção e regime; `ncm_fonte` conserva somente a classificação expressa e sua delimitação textual. O percentual nominal não identifica a carga efetiva em presença de benefício. Os códigos NBM/SH permanecem na descrição. Quando houver mais de uma hipótese para o mesmo código, consultar descrição, condição, operação, dispositivo e vigência. Partições por UF e tabela manual separada, sem aplicar precedência automática. [Ficha Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md).
+- `icms_interno` separa alíquota nominal percentual, isenção e regime; `ncm_fonte` conserva somente a classificação expressa e sua delimitação textual. O percentual nominal não identifica a carga efetiva em presença de benefício. Os códigos NBM/SH permanecem na descrição. Quando houver mais de uma hipótese para o mesmo código, consultar descrição, condição, operação, dispositivo e vigência. Partições por UF e tabela manual separada, sem aplicar precedência automática, com 20 UFs nas Tarefas 4 e 5. [Ficha Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md), [Ficha Nordeste](fontes/icms-interno-nordeste.md).
 
 - Campos comparados para decidir se houve mudança: as colunas de dado da tabela, `ato`, `vigencia_inicio` e `vigencia_fim`. A `fonte` não conta.
 - Chave repetida numa mesma coleta é erro (o importador deve consolidar antes).

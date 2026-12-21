@@ -1,0 +1,20 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "MA",
+        "[\"MA\",\"cesta-basica\",\"\"]",
+        "[\"MA\",\"modal\",\"2024-02-19\"]",
+        "[\"MA\",\"modal\",\"2025-02-23\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-ma"
+    }
+  ],
+  "fontes": [
+    "icms-interno-ma"
+  ]
+}

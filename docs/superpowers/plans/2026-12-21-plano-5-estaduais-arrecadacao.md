@@ -33,6 +33,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 - Para cada UF, obter legislação estadual consolidada e atos de mudança, identificar alíquota geral, internas específicas por produto/serviço/regime e operações quando oficialmente expressas, exceções e condições. Interna por NCM só com NCM/range expressa e descrição/condição conjuntamente preservada; sem presunção de enquadramento. Registrar RICMS, Sintegra e portais oficiais por UF; diferenciar data de publicação, vigência e observação, histórico e sobreposição. Usar modelos manuais por UF para fontes indisponíveis. Aceite por UF com relatório de cobertura, ato/artigo e confronto dos dados.
 
 - Tarefa 4 (21/12/2026): esquema e importadores particionados, 11 modais conferidas, 289 hipóteses e 11 modelos manuais. As 14 hipóteses históricas, duas futuras e 97 linhas com NCM expressa preservam os respectivos dispositivos. A cobertura específica permanece parcial e as pendências por UF constam na [ficha de fontes](../../fontes/icms-interno-norte-centro-oeste.md), para retomada junto às demais verificações estaduais.
+- Tarefa 5 (21/12/2026): nove modais conferidas em fontes estaduais, 81 registros, 14 históricos, 18 com NCM expressa e nove modelos manuais. A cobertura específica permanece parcial, especialmente no MA e no RN, e o relatório registra quatro divergências modais frente ao Portal DIFAL. Ver [ficha Nordeste](../../fontes/icms-interno-nordeste.md).
 
 ## Tarefa 7 — FCP e benefícios estaduais
 
