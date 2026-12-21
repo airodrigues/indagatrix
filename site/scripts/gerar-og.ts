@@ -1,12 +1,15 @@
 // Gera public/og/<secao>.png (1200×630), uma imagem por seção (spec 5.5). Rodar à mão: node scripts/gerar-og.ts
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { RAIZES_DOCUMENTAIS } from '@indagatrix/base';
 
 const nomes: Record<string, string> = {
   ncm: 'NCM', tec: 'TEC — Imposto de Importação', tipi: 'TIPI — IPI', cest: 'CEST', lessin: 'LESSIN', 'producao-nacional': 'Produção nacional',
   'regime-tarifario': 'Regimes tarifários', duimp: 'Atributos da Duimp', 'correlacao-ncm': 'Correlação NCM', antidumping: 'Antidumping', medicamentos: 'Medicamentos (CMED)', geral: 'Consulta fiscal com fonte oficial',
-  cfop: 'CFOP', cst: 'CST e CSOSN', cclasstrib: 'cClassTrib', cindop: 'cIndOp', ccredpres: 'cCredPres', reforma: 'Anexos da LC 214', 'imposto-seletivo': 'Imposto Seletivo 2027', cbenef: 'cBenef por UF',
-  lc116: 'LC 116', nbs: 'NBS', ctribnac: 'cTribNac', cnae: 'CNAE', cbo: 'CBO', 'natureza-juridica': 'Natureza jurídica', iss: 'ISS por município', nfse: 'Códigos municipais e CTISS',
+  cfop: 'CFOP', cst: 'CST e CSOSN', cclasstrib: 'cClassTrib', cindop: 'cIndOp', ccredpres: 'cCredPres', reforma: 'Reforma tributária', 'imposto-seletivo': 'Imposto Seletivo 2027', cbenef: 'cBenef por UF',
+  lc116: 'LC 116', nbs: 'NBS', ctribnac: 'cTribNac', cnae: 'CNAE', cbo: 'CBO', 'natureza-juridica': 'Natureza jurídica', iss: 'ISS por município', nfse: 'NFS-e',
+  ...Object.fromEntries(Object.entries(RAIZES_DOCUMENTAIS).filter(([raiz])=>raiz!=='reforma'&&raiz!=='nfse')),
+  nfe: 'NF-e e NFC-e',
 };
 const fonte = (f: string) => `data:font/woff2;base64,${readFileSync(`public/fontes/${f}`).toString('base64')}`;
 const b = await chromium.launch(process.env.CI ? {} : { channel: 'msedge' });

@@ -1,7 +1,9 @@
 ---
 import PaginaMunicipal from '../../components/PaginaMunicipal.astro';
+import PaginaDocumental from '../../components/PaginaDocumental.astro';
 import { caminhosAstroMunicipais, type RotaMunicipal } from '../../lib/municipios.ts';
-export function getStaticPaths() { return caminhosAstroMunicipais(); }
-const { r } = Astro.props as { r: RotaMunicipal };
+import { caminhosAstroDocs,type RotaDocumental } from '../../lib/documentos.ts';
+export function getStaticPaths() { return [...caminhosAstroMunicipais(),...caminhosAstroDocs('nfse')]; }
+const { r,doc } = Astro.props as { r?: RotaMunicipal;doc?:RotaDocumental };
 ---
-<PaginaMunicipal {r} />
+{doc?<PaginaDocumental {doc} />:<PaginaMunicipal r={r!} />}

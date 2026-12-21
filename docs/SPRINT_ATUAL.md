@@ -26,13 +26,13 @@ Os fechamentos dos [Planos 1](SPRINT_PLANO_1.md), [2](SPRINT_PLANO_2.md) e [3](S
 | 12 | eSocial | validado | Codex, 20/12/2026 | Quatro edições S-1.3, 116 tabelas, 13.700 linhas, 508 registros FPAS e 6.444 relações. 412/412 destinos da NT 08/2026. |
 | 13 | EFD-Reinf e EFD ICMS/IPI | validado | Codex, 20/12/2026 | 5.731 linhas Reinf, 298/298 naturezas; 11.088 ajustes de 26 UFs e genérica. RR sem tabela, modelo manual gerado. |
 | 14 | DCTFWeb / MIT | validado | Codex, 20/12/2026 | Seis documentos, 64 linhas por edição, 198 caminhos JSON, 52 domínios por edição e 13 referências. |
-| 15 | Catálogo, fichas, busca e SEO | pendente | — | Novas coleções, identidades, história e sitemaps. |
+| 15 | Catálogo, fichas, busca e SEO | validado | Codex, 20/12/2026 | 20.091 rotas novas, 17.910 fichas, 27.337 destinos de busca. Build 89.225 arquivos; auditoria das novas rotas sem erros. |
 | 16 | Cobertura, acessibilidade e orçamentos locais | pendente | — | Verificações com dados reais. |
 | 17 | Fechamento local | pendente | — | Revisão independente única, testes e registro final. |
 
 ## Próximo passo
 
-Tarefa 15 — Catálogo, fichas, busca e SEO do Grupo 4. Reusar os componentes Órbita e o catálogo existente para publicar localmente fichas e índices a partir das coleções oficiais das tarefas 2 a 14, preservando versões, fontes e regras. Priorizar pesquisa por código de rejeição, documento e mensagem, conforme o plano. Unificar enumerações de rotas, sitemap e busca; conferir o orçamento aprovado de 90.000 arquivos.
+Tarefa 16 — Cobertura, acessibilidade e orçamentos locais. Expandir o verificador de cobertura e a amostra de orçamentos para o Grupo 4, conferindo os destinos de tags homônimas, as dez divergências documentais e as 1.158 pendências dos Planos 1 e 2. Rodar os testes completos, build, validações de links e fragmentos, busca, acessibilidade e Lighthouse local. Usar os relatórios da Tarefa 15 e preservar o máximo de 90.000 arquivos.
 
 ## Pendências preservadas
 
@@ -40,6 +40,7 @@ Tarefa 15 — Catálogo, fichas, busca e SEO do Grupo 4. Reusar os componentes �
 - Plano 3: 11.920 fichas comparáveis cobertas e 42 índices gerados. As 230 localidades sem linha de ISS na fonte nacional, as divergências da correlação NFS-e e os complementos de fontes municipais permanecem pendentes conforme [SPRINT_PLANO_3.md](SPRINT_PLANO_3.md). Sem presunção de alíquota ou enquadramento.
 - Infraestrutura e publicação: repositório privado, R2 e Worker placeholder disponíveis conforme a [operação](OPERACAO.md), CI desativada e publicação adiada.
 - A cobertura e os extras do Grupo 4 serão apurados a partir dos registros oficiais e da existência de fichas, não pela reprodução do espelho.
+- Comparação preliminar da Tarefa 15: 12.264 de 12.274 destinos selecionados, incluindo índices complementares. Dez divergências permanecem para conferência formal na Tarefa 16: duas tags `evtributacaosn` (CT-e e NFCom), seis tags GTV-e associadas ao modelo 67, o destino genérico NFS-e `codigo-do-emissor` e a tag RTC `refdfe`. Nenhuma exclusão aprovada.
 
 ## Registro de sessões
 
@@ -164,6 +165,14 @@ Tarefa 15 — Catálogo, fichas, busca e SEO do Grupo 4. Reusar os componentes �
 - `pnpm importar --fonte dctfweb-mit --forcar --local --dados saida/tarefa14-plano4/validacao/dados` → fonte ok. Rodada isolada dos brutos aceitos com metadados anteriores e repetição → fonte sem mudança, cinco CSVs idênticos. SQLite confirmou as cinco coleções. Relatório em `saida/tarefa14-plano4/cobertura-final.json`.
 - TDD com falha inicial pelo importador ausente. `pnpm test` → 62 arquivos, 256 testes passaram. `pnpm verificar`, tsc do site e `pnpm base` → exit 0. `pnpm cobertura` → exit 1 pelas 1.158 ausências anteriores dos Planos 1/2.
 - Atualizados DADOS, ARQUITETURA, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, [ficha MIT](fontes/dctfweb-mit.md), plano e sprint. Coleta, desenvolvimento e testes locais. Próxima tarefa: catálogo, fichas, busca e SEO.
+
+### 20/12/2026 — Codex — Integração da Tarefa 14 e Tarefa 15
+
+- `git fetch origin`, `git switch main`, `git merge --ff-only plano-4`, `git push --atomic origin main plano-4` e retorno a `plano-4` → exit 0. Referências remotas em `dd6c7c0a216c354fd6bebcd92f22e5099e14e121`. GitHub Actions desativado pela API.
+- Catálogo documental comum a páginas, busca e sitemaps. 20.091 novas rotas e 17.910 fichas, com origem, condições e estados das publicações. NF-e/NFC-e compartilham fichas de cStat; os modelos são expressos por regra. Tags NFS-e qualificadas derivam dos ancestrais declarados, abrangendo os 289 destinos qualificados. As 9.427 identidades de ajuste EFD apontam a âncoras nas tabelas por UF. As listas de DeRE, eSocial, EFD-Reinf, RTC, MIT e atos complementares conservam os registros documentais e páginas de continuação.
+- TDD com falha inicial pelo catálogo ausente. `pnpm test` → 63 arquivos, 258 testes passaram. `pnpm verificar`, tsc do site → exit 0. Playwright com fixture, testes dos Grupos 2 a 4, busca e páginas gerais → 34 passaram, inclusive dez combinações de paleta/tema com axe. NF-e/NFC-e e CT-e cStat 539 conferidos visualmente em 390 e 1.280 px. Seis consultas reais frias no Edge via gzip → máximo 108.480 bytes.
+- `pnpm site:build` → exit 0, 86.673 páginas em 16m13s e 89.225 arquivos; `pnpm orcamentos` passou na amostra de 95 rotas, 2.000 arquivos de busca e nenhum arquivo acima do limite individual. Auditoria das 20.091 rotas novas: 322.412 links internos, 27.337 destinos de busca, 9.427 âncoras e 22 sitemaps de seção conferidos, sem erros. Máximos 36.261 bytes gzip e 1.124 elementos. `pnpm cobertura` → exit 1 exclusivamente pelas 1.158 ausências históricas; comparação preliminar específica do Grupo 4 mantém dez divergências de fonte, sem exclusões. Relatórios locais em `saida/tarefa15-plano4/`.
+- Atualizados SITE, ARQUITETURA, ERROS_E_CORRECOES, plano e sprint. Desenvolvimento, build e testes locais. Próxima tarefa: cobertura, acessibilidade e orçamentos locais.
 
 ## Recomendações
 

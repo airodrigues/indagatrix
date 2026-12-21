@@ -9,6 +9,7 @@ export function normalizar(s: string): string {
 
 /** Formatos oficiais numéricos (NCM, LC 116, CNAE, CBO, natureza jurídica). */
 export const codigoBusca = (s: string): string => s.replace(/[.\/-]/g, '').toLowerCase();
+export const formatoCodigoBusca = (s:string):boolean => /^(?:\d+(?:[.\/-]\d+)*|[a-z]{1,3}-?\d+)$/i.test(s);
 export const codigosDoResultado = (r: Resultado): string[] => [...new Set([codigoBusca(r.c), ...(r.codigosAlternativos ?? [])])];
 
 export function radical(t: string): string {

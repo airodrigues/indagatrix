@@ -180,6 +180,21 @@ export function gerarBaseTeste(): string {
     'nfse-iss-sp': f('nfse-iss-sp', 'ISS SP de teste', 'falhou'),
     ...Object.fromEntries(['confaz-cfop','confaz-cst','svrs-cclasstrib','nfse-cindop','svrs-ccredpres','camara-lc214-anexos','nfe-ncmis','nfe-cclasstribis','camara-is-2027','sefaz-sp-cbenef','camara-lc116','mdic-nbs','rfb-nebs-manual','nfse-ctribnac','nfse-correlacao','mte-cbo','ibge-cnae','camara-rat','manual-cnae-nr04','manual-natureza-juridica','ibge-municipios','nfse-adesao','nfse-iss-ro','manual-issqn_manual','manual-servico-municipal-3550308','manual-servico-municipal-3106200','manual-servico-municipal-relacao-3550308','manual-servico-municipal-relacao-3106200'].map(id => [id, f(id, id)])),
   });
+  // Coleções documentais de teste: códigos iguais, condições diferentes e caminhos homônimos.
+  op('nfe_mensagem','nfe_mensagem',[
+    {...ctl('539-mensagem',{fonte:'nfe-moc'}),cstat:'539',mensagem:'Duplicidade de documento de teste',situacao_documental:'publicada',tipo_edicao:'consolidacao',edicao_fonte:'MOC teste',url_fonte:'https://exemplo.gov.br/moc'},
+  ]);
+  op('nfe_regra','nfe_regra',[
+    {...ctl('539-regra',{fonte:'nfe-moc'}),cstat:'539',codigo_regra:'TESTE01',mensagem:'Duplicidade de documento de teste',regra:'Condição fiscal oficial de teste',modelos:'55/65',situacao_documental:'publicada',tipo_edicao:'documento-primario',edicao_fonte:'NT teste',url_fonte:'https://exemplo.gov.br/nt'},
+  ]);
+  op('dfe_mensagem-nfse','dfe_mensagem',[
+    {...ctl('E0123-mensagem',{fonte:'nfse-documentacao'}),documento:'nfse',cstat:'E0123',mensagem:'Erro de envio de teste',situacao_documental:'publicada',url_fonte:'https://exemplo.gov.br/nfse'},
+  ]);
+  op('dfe_campo_xml-nfse-102','dfe_campo_xml',[
+    {...ctl('cnpj-emit',{fonte:'nfse-xsd'}),documento:'nfse',tag:'CNPJ',caminho:'/NFSe/emit/CNPJ',natureza:'elemento',descricao:'Emitente fictício',url_fonte:'https://exemplo.gov.br/schema'},
+    {...ctl('cnpj-dest',{fonte:'nfse-xsd'}),documento:'nfse',tag:'CNPJ',caminho:'/NFSe/dest/CNPJ',natureza:'elemento',descricao:'Destinatário fictício',url_fonte:'https://exemplo.gov.br/schema'},
+  ]);
+  op('efd_ajuste-ac','efd_ajuste',[{...ctl('AC000001',{fonte:'sped-efd-ajustes'}),uf:'AC',codigo:'AC000001',descricao:'Crédito de teste',inicio_fonte:'01012026',url_fonte:'https://exemplo.gov.br/sped'}]);
   mkdirSync(join(dados, '_atualizacoes'));
   writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }] }));
   gerarBase({ dadosDir: dados, saida: BASE_TESTE, hoje: '2026-12-19', tabelas: todas });

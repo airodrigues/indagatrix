@@ -1,7 +1,9 @@
 ---
 import PaginaOperacao from '../../components/PaginaOperacao.astro';
+import PaginaDocumental from '../../components/PaginaDocumental.astro';
 import { caminhosAstro, type RotaOperacao } from '../../lib/operacoes.ts';
-export function getStaticPaths() { return caminhosAstro('reforma'); }
-const { r } = Astro.props as { r: RotaOperacao };
+import { caminhosAstroDocs,type RotaDocumental } from '../../lib/documentos.ts';
+export function getStaticPaths() { return [...caminhosAstro('reforma'),...caminhosAstroDocs('reforma')]; }
+const { r,doc } = Astro.props as { r?: RotaOperacao;doc?:RotaDocumental };
 ---
-<PaginaOperacao {r} />
+{doc?<PaginaDocumental {doc} />:<PaginaOperacao r={r!} />}

@@ -16,7 +16,7 @@ export function usarBase(nova: DatabaseSync): void {
   db = nova;
   cache.clear();
 }
-function base(): DatabaseSync {
+export function base(): DatabaseSync {
   return (db ??= abrirBase());
 }
 function sql(texto: string): StatementSync {

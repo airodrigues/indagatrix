@@ -1,7 +1,8 @@
 import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
-import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, termos, type Resultado } from '@indagatrix/nucleo/busca';
+import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, formatoCodigoBusca,termos, type Resultado } from '@indagatrix/nucleo/busca';
+import { catalogoDocumental,limiteFichaDocumental } from './documentos.ts';
 import { caminhoOperacao, GRUPOS_FICHAS, sqlOperacoes } from './operacoes.ts';
 import { ALIASES_ISS, CIDADES_MUNICIPAIS, SQL_CODIGOS_MUNICIPAIS, SQL_MUNICIPIOS, baseMunicipal, caminhoCodigoMunicipal, caminhoIss, type MunicipioPublico, type CodigoMunicipalPublico } from './municipios.ts';
 export { normalizar, radical } from '@indagatrix/nucleo/busca';
@@ -85,6 +86,34 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
       fichas.set(u, { c: codigo, t: `${t} ${cidade.nome}`, d: d.length > 90 ? d.slice(0, 89) + '…' : d, u, palavras });
     }
   }
+  const documentos=catalogoDocumental(db);
+  for(const f of documentos.fichas.values()){
+    const g=documentos.colecoes.get(f.grupo)!;
+    const c=f.codigo,t=g.titulo,u=f.caminho;
+    const d=(f.descricao||f.titulo).replace(/\s+/g,' ');
+    const palavras=new Set(termos(`${c} ${t} ${u} ${f.grupo==='/nfe/rejeicoes'?'nfe nfce NF-e NFC-e rejeição':''}`));
+    for(const s of new Set(f.textos))for(const palavra of termos(s))palavras.add(palavra);
+    fichas.set(u,{c,t,d:d.length>90?d.slice(0,89)+'…':d,u,palavras});
+  }
+  // Os ajustes por UF usam o registro ancorado na página da tabela, sem multiplicar HTMLs por código.
+  const ajustes=new Map<string,{codigo:string;descricao:string;uf:string}>();
+  for(const tabela of ['efd_ajuste','efd_ajuste_manual']){
+    if(!db.prepare("SELECT 1 FROM sqlite_master WHERE name=?").get(tabela))continue;
+    for(const l of db.prepare(`SELECT rowid id,codigo,descricao,uf FROM ${tabela}`).iterate() as Iterable<{id:number;codigo:string;descricao:string;uf:string}>)
+      ajustes.set(`${tabela}/${l.id}`,l);
+  }
+  const ajustesVistos=new Set<string>();
+  for(const f of documentos.colecoes.get('/efd-icms-ipi')?.fichas??[]){
+    for(const [i,ref] of f.registros.entries()){
+      const l=ajustes.get(`${ref.tabela}/${ref.id}`);
+      if(!l||ajustesVistos.has(`${l.uf}/${l.codigo}`))continue;
+      ajustesVistos.add(`${l.uf}/${l.codigo}`);
+      const pagina=Math.floor(i/limiteFichaDocumental(f.grupo))+1;
+      const u=f.caminho+(pagina>1?`/pagina/${pagina}`:'')+'#ajuste-'+l.codigo.toLowerCase();
+      const t=`EFD ICMS/IPI — ${l.uf}`;
+      fichas.set(u,{c:l.codigo,t,d:l.descricao.slice(0,90),u,palavras:new Set(termos(`${t} ${l.codigo} ${l.descricao}`))});
+    }
+  }
   const prioridade = (t: string) => t === 'NCM' ? 0 : t === 'CEST' ? 1 : 2;
   const ordenadas = [...fichas.values()].sort((a, b) =>
     prioridade(a.t) - prioridade(b.t) || a.c.localeCompare(b.c, 'pt-BR', { numeric: true }));
@@ -93,7 +122,7 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
   const texto = new Map<string, Map<string, number[]>>();
   for (const { palavras, ...doc } of ordenadas) {
     const id = docs.push(doc) - 1;
-    if (/^\d+(?:[.\/-]\d+)*$|^[A-Z]{2}\d{6}$/.test(doc.c)) {
+    if (formatoCodigoBusca(doc.c)) {
       const chaves = codigosDoResultado(doc);
       for (const inicial of new Set(chaves.map(c => c.charAt(0)))) {
         const primeiros = codigos.get(inicial) ?? [];

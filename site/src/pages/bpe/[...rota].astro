@@ -1,0 +1,7 @@
+---
+import PaginaDocumental from '../../components/PaginaDocumental.astro';
+import { caminhosAstroDocs,type RotaDocumental } from '../../lib/documentos.ts';
+export function getStaticPaths(){return caminhosAstroDocs('bpe');}
+const {doc}=Astro.props as {doc:RotaDocumental};
+---
+<PaginaDocumental {doc} />

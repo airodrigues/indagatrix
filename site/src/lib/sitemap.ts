@@ -3,12 +3,14 @@ import { POR_PAGINA, SECOES } from './secoes.ts';
 import { SECOES_SITE, SITE } from './seo.ts';
 import { ROOTS, rotasOperacao } from './operacoes.ts';
 import { rotasIss, rotasMunicipais } from './municipios.ts';
+import { RAIZES_DOCUMENTAIS,rotasDocs } from './documentos.ts';
 
 const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
 
 /** Caminhos publicados de cada seção (sem /favoritos e 404, que não são indexados). */
 export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
-  if (Object.hasOwn(ROOTS, secao)) return rotasOperacao(secao).map(r => r.caminho);
+  if (Object.hasOwn(ROOTS, secao)) return [...rotasOperacao(secao).map(r => r.caminho),...(secao==='reforma'?rotasDocs(secao).map(r=>r.caminho):[])];
+  if(Object.hasOwn(RAIZES_DOCUMENTAIS,secao)&&secao!=='nfse')return rotasDocs(secao).map(r=>r.caminho);
   const generica = (id: string) => {
     const s = SECOES.find((x) => x.id === id)!;
     const n = Math.ceil(s.lista().length / POR_PAGINA);
@@ -16,7 +18,7 @@ export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
   };
   switch (secao) {
     case 'iss': return rotasIss().filter(r => r.tipo !== 'alias').map(r => r.caminho);
-    case 'nfse': return rotasMunicipais().map(r => r.caminho);
+    case 'nfse': return [...rotasMunicipais().map(r => r.caminho),...rotasDocs('nfse').map(r=>r.caminho)];
     case 'ncm':
       return ['/ncm/', ...col('SELECT DISTINCT codigo FROM ncm WHERE length(codigo) = 2 ORDER BY codigo', 'codigo').map((c) => `/ncm/capitulo/${c}`),
         ...col('SELECT numero FROM secao_vigente ORDER BY capitulo_inicio', 'numero').map((n) => `/secao/${n}`),

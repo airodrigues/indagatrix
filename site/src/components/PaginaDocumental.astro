@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaCodigos from './ListaCodigos.astro';
+import Paginacao from './Paginacao.astro';
+import Origem from './Origem.astro';
+import FaltaDeDado from './FaltaDeDado.astro';
+import { fonteOu } from '../lib/ficha-ncm.ts';
+import { data } from '../lib/formato.ts';
+import { documentos,gruposDocs,registrosDocs,RAIZES_DOCUMENTAIS,LIMITE_LISTA_DOCUMENTAL,limiteFichaDocumental,rotuloCampo,tituloRegistro,camposRegistro,valorCampo,type RotaDocumental } from '../lib/documentos.ts';
+interface Props { doc:RotaDocumental }
+const {doc:r}=Astro.props;
+const c=documentos(),g=c.colecoes.get(r.grupo),f=r.tipo==='ficha'?c.fichas.get(r.base):undefined;
+const root=RAIZES_DOCUMENTAIS[r.raiz]!;
+const grupos=r.tipo==='raiz'?gruposDocs(r.raiz):[];
+const titulo=f?.titulo??g?.titulo??root;
+const descricao=f?.descricao||`${titulo} — dados das publicações oficiais.`;
+const registros=r.tipo==='ficha'?registrosDocs(r):[];
+const limite=limiteFichaDocumental(r.grupo);
+const lista=r.tipo==='lista'?(g?.fichas??[]).slice((r.pagina-1)*LIMITE_LISTA_DOCUMENTAL,r.pagina*LIMITE_LISTA_DOCUMENTAL):[];
+const migalhas=[{nome:'Tabelas',url:'/tabelas'},{nome:root,url:`/${r.raiz}`},...(g&&g.caminho!==`/${r.raiz}`?[{nome:g.titulo,url:g.caminho}]:[]),...(f&&f.caminho!==g?.caminho?[{nome:f.codigo,url:f.caminho}]:[]),...(r.pagina>1?[{nome:`Página ${r.pagina}`,url:r.caminho}]:[])];
+const termo=f&&g?.lista?{codigo:f.codigo,nome:f.descricao||f.titulo,conjunto:g.titulo,urlConjunto:g.caminho}:undefined;
+const termDesc=descricao.replace(/\s+/g,' ').slice(0,155);
+const secaoCstat=f&&r.grupo.endsWith('/rejeicoes')?c.fichas.get(`/dfe/cstat/${f.codigo.toLowerCase()}`):undefined;
+const nfceCompartilhado=r.raiz==='nfce'&&r.grupo==='/nfce/rejeicoes';
+const fonte=(l:Record<string,string>)=>fonteOu(l.fonte!);
+const compacto=['/efd-icms-ipi','/nfe/codigo-municipio'].includes(r.grupo);
+const ancoras=new Set<string>();
+---
+<Base titulo={`${titulo}${f&&g?.lista&&f.descricao?' — '+termDesc.slice(0,90):''}${r.pagina>1?' — página '+r.pagina:''}`} descricao={termDesc} {migalhas} {termo} favorito={f?{codigo:f.caminho.slice(1),titulo}:undefined}>
+  <nav aria-label="Hierarquia" class="migalhas">{migalhas.map((m,i)=><>{i>0&&' › '}{i===migalhas.length-1?<span aria-current="page">{m.nome}</span>:<a href={m.url}>{m.nome}</a>}</>)}</nav>
+  <p class="rotulo">Documentos fiscais</p>
+  <h1>{titulo}</h1>
+  {r.tipo==='raiz'&&<><p class="mudo">{descricao}</p><ul class="grade grupos">{grupos.map(sub=><li class="cartao"><a href={sub.caminho}>{sub.titulo}</a><p class="mudo">{sub.lista?`${sub.fichas.length.toLocaleString('pt-BR')} identidades`:`${sub.fichas[0]?.registros.length.toLocaleString('pt-BR')??0} referências`}</p></li>)}
+    {r.raiz==='nfce'&&<li class="cartao"><a href="/nfe/tags-xml">Tags XML NF-e/NFC-e</a></li>}
+  </ul>{!grupos.length&&<FaltaDeDado motivo="Nenhum dado oficial disponível nesta seção." />}</>}
+  {r.tipo==='lista'&&<>
+    {nfceCompartilhado&&<p>Catálogo conjunto de NF-e e NFC-e. Cada ficha apresenta os modelos expressos na regra e as mensagens oficiais sem indicação individual de modelo.</p>}
+    {g?.fichas.length?<><p class="mudo">{g.fichas.length.toLocaleString('pt-BR')} identidades oficiais.</p><div class="rolagem" role="region" aria-label="Lista de códigos" tabindex="0"><ListaCodigos itens={lista.map(x=>({codigo:x.codigo,rotulo:x.codigo,href:x.caminho,descricao:x.descricao.replace(/\s+/g,' ').slice(0,200)}))} pagina={r.pagina} paginas={r.paginas} base={r.base} /></div></>:<FaltaDeDado motivo="Nenhum código oficial disponível." />}
+  </>}
+  {f&&<>
+    {f.descricao&&<p class="destaque">{f.descricao}</p>}
+    {secaoCstat&&<p><a href={secaoCstat.caminho}>Consultar cStat em outros documentos fiscais</a></p>}
+    <p class="mudo">{f.registros.length.toLocaleString('pt-BR')} registros documentais. {r.paginas>1&&`Mostrando ${(r.pagina-1)*limite+1}–${Math.min(r.pagina*limite,f.registros.length)}.`}</p>
+    <Paginacao base={r.base} pagina={r.pagina} paginas={r.paginas} />
+    {compacto?<div class="rolagem" role="region" aria-label="Registros oficiais" tabindex="0"><table>
+      <thead><tr><th scope="col">Código</th><th scope="col">Descrição ou situação</th><th scope="col">Vigência e versão</th><th scope="col">Fonte oficial</th></tr></thead>
+      <tbody>{registros.map(({linha:l,ref})=>{
+        const ancora=l.codigo&&r.grupo==='/efd-icms-ipi'?`ajuste-${l.codigo.toLowerCase()}`:'';
+        const id=ancora&&!ancoras.has(ancora)?ancora:undefined;if(id)ancoras.add(id);
+        return <tr id={id}><td class="codigo">{l.codigo||l.uf}</td><td>{l.descricao||l.titulo||l.estado}{l.estado==='sem-tabela'&&<p>Tabela indisponível na fonte consultada.</p>}</td><td>{[l.vigencia_inicio&&data(l.vigencia_inicio),l.vigencia_fim&&data(l.vigencia_fim),l.versao||l.edicao_fonte,l.arquivo_fonte,l.visto_ate&&`Observação encerrada em ${data(l.visto_ate)}`].filter(Boolean).join(' · ')||'Não informada'}</td><td>{l.url_fonte&&<a href={l.url_fonte} rel="external">Documento oficial</a>}{l.ato&&<p>{l.ato}</p>}<details><summary>Registro</summary><pre>{Object.entries(l).filter(([k,v])=>v&&!['_id','chave','efetivo_inicio','efetivo_fim','url_fonte'].includes(k)).map(([k,v])=>`${rotuloCampo(k)}: ${valorCampo(v)}`).join('\n')}</pre></details></td></tr>
+      })}</tbody>
+    </table></div>:registros.map(({linha:l,ref})=>{
+      const tituloLinha=tituloRegistro(l,ref),{principais,detalhes}=camposRegistro(l,tituloLinha),fr=fonte(l);
+      const status=[l.visto_ate?`Observação encerrada em ${data(l.visto_ate)}`:'Observação aberta',l.vigencia_inicio&&`Vigência a partir de ${data(l.vigencia_inicio)}`,l.vigencia_fim&&`até ${data(l.vigencia_fim)}`].filter(Boolean).join(' · ');
+      return <article class="cartao registro">
+        <h2>{tituloLinha}</h2>
+        {l.mensagem&&l.mensagem!==tituloLinha&&<p class="literal"><strong>Mensagem oficial</strong><br />{l.mensagem}</p>}
+        {l.regra&&<p class="literal"><strong>Regra de validação</strong><br />{l.regra}</p>}
+        {l.obrigatoriedade&&<p class="literal"><strong>Obrigatoriedade / condição</strong><br />{l.obrigatoriedade}</p>}
+        {principais.length>0&&<p class="literal metadados">{principais.filter(([k])=>k!=='obrigatoriedade').map(([k,v])=>`${rotuloCampo(k)}: ${v}`).join('\n')}</p>}
+        {detalhes.filter(([k])=>k!=='regra'&&k!=='mensagem').length>0&&<details><summary>Dados documentais completos</summary><pre>{detalhes.filter(([k])=>k!=='regra'&&k!=='mensagem').map(([k,v])=>`${rotuloCampo(k)}: ${valorCampo(v)}`).join('\n\n')}</pre></details>}
+        <p class="mudo">{status}</p>
+        {(l.url_fonte||fr?.url)&&<Origem fonte={fr?.nome||l.fonte||'Publicação oficial'} url={l.url_fonte||fr?.url||''} ato={l.ato||undefined} desde={l.vigencia_inicio?data(l.vigencia_inicio):undefined} conferido={data(l.visto_em||fr?.ultima_coleta||'')} />}
+        {ref.tabela==='efd_ajuste_fonte'&&l.estado==='sem-tabela'&&<FaltaDeDado motivo="Tabela 5.1.1 indisponível na fonte oficial consultada." />}
+      </article>;
+    })}
+    <Paginacao base={r.base} pagina={r.pagina} paginas={r.paginas} />
+  </>}
+</Base>
+<style>
+  .migalhas{font-size:.9rem;margin:.8rem 0;overflow-wrap:anywhere}
+  .grupos{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));padding:0;list-style:none;gap:var(--espaco)}
+  .grupos li{padding:1rem}
+  .registro{padding:1rem;margin:var(--espaco) 0;overflow-wrap:anywhere}
+  .registro h2{font-size:1.05rem;margin:0 0 .65rem;white-space:pre-line}
+  .literal{white-space:pre-line;overflow-wrap:anywhere;margin:.6rem 0}
+  .metadados{font-size:.9rem}
+  .destaque{white-space:pre-line;overflow-wrap:anywhere}
+  details{margin:.75rem 0}
+  summary{cursor:pointer;font-weight:600}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;margin:.7rem 0}
+  .rolagem{overflow-x:auto}
+</style>

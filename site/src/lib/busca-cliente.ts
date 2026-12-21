@@ -1,4 +1,4 @@
-import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, termos, type Resultado } from '@indagatrix/nucleo/busca';
+import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, formatoCodigoBusca,termos, type Resultado } from '@indagatrix/nucleo/busca';
 
 const cache = new Map<string, Promise<unknown>>();
 function carregar(arquivo: string): Promise<unknown> {
@@ -18,7 +18,7 @@ function carregar(arquivo: string): Promise<unknown> {
 
 export async function buscar(consulta: string, ler = carregar): Promise<Resultado[]> {
   const q = consulta.trim();
-  if (/^[\d.\/-]*$/.test(q) || /^[a-z]{2}\d+$/i.test(q)) {
+  if (formatoCodigoBusca(q) || /^[\d.\/-]*$/.test(q)) {
     const codigo = codigoBusca(q);
     if (!codigo) return [];
     let prefixo = codigo.slice(0, 2);

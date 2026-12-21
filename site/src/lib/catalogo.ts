@@ -1,5 +1,6 @@
 import { consultar } from './dados.ts';
 import { ROOTS, resumoRaiz } from './operacoes.ts';
+import { RAIZES_DOCUMENTAIS,gruposDocs } from './documentos.ts';
 
 /** Seções para a capa e o índice de tabelas. O Grupo 2 inclui códigos históricos e futuros. */
 export function catalogo(): { nome: string; href: string; info: string; ok: boolean }[] {
@@ -28,7 +29,11 @@ export function catalogo(): { nome: string; href: string; info: string; ok: bool
     const total = resumoRaiz(raiz).reduce((s, x) => s + x.total, 0);
     return { nome: r.nome, href: `/${raiz}/`, info: total ? `${fmt(total)} ${raiz === 'reforma' ? 'anexos' : 'códigos ou agrupamentos'}` : '', ok: total > 0 };
   });
-  return [...itens.map(([nome, href, q, rot]) => ({ nome, href, info: q ? `${fmt(q)} ${rot}` : '', ok: q > 0 })), ...operacoes];
+  const documentais=Object.entries(RAIZES_DOCUMENTAIS).filter(([raiz])=>raiz!=='reforma').map(([raiz,nome])=>{
+    const total=gruposDocs(raiz).reduce((n,g)=>n+(g.lista?g.fichas.length:g.fichas[0]?.registros.length??0),0);
+    return {nome,href:`/${raiz}/`,info:total?`${fmt(total)} códigos ou referências`:'',ok:total>0};
+  });
+  return [...itens.map(([nome, href, q, rot]) => ({ nome, href, info: q ? `${fmt(q)} ${rot}` : '', ok: q > 0 })), ...operacoes,...documentais];
 }
 
 export function ultimasAtualizacoes(): { data: string; tabelas: { tabela: string; incluidos: number; alterados: number; excluidos: number }[] }[] {
