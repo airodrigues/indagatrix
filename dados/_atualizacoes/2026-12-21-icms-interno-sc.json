@@ -1,0 +1,41 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "SC",
+        "[\"SC\",\"alimentacao\",\"\"]",
+        "[\"SC\",\"armas\",\"\"]",
+        "[\"SC\",\"asas-delta\",\"\"]",
+        "[\"SC\",\"baloes\",\"\"]",
+        "[\"SC\",\"bebidas\",\"\"]",
+        "[\"SC\",\"cerveja\",\"\"]",
+        "[\"SC\",\"cesta-construcao\",\"\"]",
+        "[\"SC\",\"concreto\",\"\"]",
+        "[\"SC\",\"consumo-popular\",\"\"]",
+        "[\"SC\",\"coque\",\"\"]",
+        "[\"SC\",\"destinacao-contribuinte\",\"\"]",
+        "[\"SC\",\"energia-domestica\",\"\"]",
+        "[\"SC\",\"energia-rural\",\"\"]",
+        "[\"SC\",\"fumo\",\"\"]",
+        "[\"SC\",\"ladrilhos\",\"\"]",
+        "[\"SC\",\"manjuba\",\"\"]",
+        "[\"SC\",\"misturas-paes\",\"\"]",
+        "[\"SC\",\"modal\",\"\"]",
+        "[\"SC\",\"peleteria\",\"\"]",
+        "[\"SC\",\"perfumaria\",\"\"]",
+        "[\"SC\",\"primarios\",\"\"]",
+        "[\"SC\",\"sanitarios\",\"\"]",
+        "[\"SC\",\"transporte-passageiros\",\"\"]",
+        "[\"SC\",\"veiculos\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-sc"
+    }
+  ],
+  "fontes": [
+    "icms-interno-sc"
+  ]
+}

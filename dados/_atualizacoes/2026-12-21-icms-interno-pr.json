@@ -1,0 +1,46 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "PR",
+        "[\"PR\",\"aeronaves\",\"\"]",
+        "[\"PR\",\"animais\",\"\"]",
+        "[\"PR\",\"armas\",\"\"]",
+        "[\"PR\",\"bebidas\",\"\"]",
+        "[\"PR\",\"calcario-gesso\",\"\"]",
+        "[\"PR\",\"embarcacoes\",\"\"]",
+        "[\"PR\",\"energia-demais\",\"2024-03-18\"]",
+        "[\"PR\",\"energia-rural\",\"2024-03-18\"]",
+        "[\"PR\",\"etanol-hidratado\",\"\"]",
+        "[\"PR\",\"farinha-trigo\",\"\"]",
+        "[\"PR\",\"fumo\",\"\"]",
+        "[\"PR\",\"gas-natural\",\"2024-01-01\"]",
+        "[\"PR\",\"joias-consumidor\",\"2024-03-18\"]",
+        "[\"PR\",\"maquinas-agricolas\",\"\"]",
+        "[\"PR\",\"maquinas-industriais\",\"\"]",
+        "[\"PR\",\"massas\",\"\"]",
+        "[\"PR\",\"merenda\",\"\"]",
+        "[\"PR\",\"modal\",\"2023-03-13\"]",
+        "[\"PR\",\"modal\",\"2024-03-18\"]",
+        "[\"PR\",\"padaria\",\"\"]",
+        "[\"PR\",\"peleteria\",\"\"]",
+        "[\"PR\",\"perfumaria\",\"\"]",
+        "[\"PR\",\"refeicoes\",\"\"]",
+        "[\"PR\",\"refrigerantes\",\"2023-03-13\"]",
+        "[\"PR\",\"semen-embrioes\",\"\"]",
+        "[\"PR\",\"tabacaria-consumidor\",\"2024-03-18\"]",
+        "[\"PR\",\"tilapia-importada\",\"\"]",
+        "[\"PR\",\"veiculos-st\",\"\"]",
+        "[\"PR\",\"vinho-agua-consumidor\",\"2024-03-18\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-pr"
+    }
+  ],
+  "fontes": [
+    "icms-interno-pr"
+  ]
+}

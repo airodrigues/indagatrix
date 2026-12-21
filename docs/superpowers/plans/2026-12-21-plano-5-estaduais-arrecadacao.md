@@ -34,6 +34,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 
 - Tarefa 4 (21/12/2026): esquema e importadores particionados, 11 modais conferidas, 289 hipóteses e 11 modelos manuais. As 14 hipóteses históricas, duas futuras e 97 linhas com NCM expressa preservam os respectivos dispositivos. A cobertura específica permanece parcial e as pendências por UF constam na [ficha de fontes](../../fontes/icms-interno-norte-centro-oeste.md), para retomada junto às demais verificações estaduais.
 - Tarefa 5 (21/12/2026): nove modais conferidas em fontes estaduais, 81 registros, 14 históricos, 18 com NCM expressa e nove modelos manuais. A cobertura específica permanece parcial, especialmente no MA e no RN, e o relatório registra quatro divergências modais frente ao Portal DIFAL. Ver [ficha Nordeste](../../fontes/icms-interno-nordeste.md).
+- Tarefa 6 (21/12/2026): sete modais conferidas, 167 registros, seis históricos, 28 com NCM expressa e sete modelos manuais. As 27 UFs somam 537 registros e 27 referências, com uma modal vigente por UF e cobertura específica parcial. Duas divergências do Portal DIFAL na região e dez no Brasil, detalhadas em [ficha Sudeste e Sul](../../fontes/icms-interno-sul-sudeste.md).
 
 ## Tarefa 7 — FCP e benefícios estaduais
 

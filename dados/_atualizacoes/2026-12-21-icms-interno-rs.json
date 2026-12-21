@@ -1,0 +1,52 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [
+        {
+          "campos": [
+            "pendencias"
+          ],
+          "chave": "RS"
+        },
+        {
+          "campos": [
+            "condicao",
+            "url_fonte"
+          ],
+          "chave": "[\"RS\",\"bebidas\",\"2016-01-01\"]"
+        }
+      ],
+      "excluidos": [],
+      "incluidos": [
+        "RS",
+        "[\"RS\",\"antiquarios\",\"2016-01-01\"]",
+        "[\"RS\",\"armas\",\"2016-01-01\"]",
+        "[\"RS\",\"avioes\",\"2016-01-01\"]",
+        "[\"RS\",\"bebidas\",\"2016-01-01\"]",
+        "[\"RS\",\"brinquedos-armas\",\"2016-01-01\"]",
+        "[\"RS\",\"carnes\",\"1999-01-01\"]",
+        "[\"RS\",\"cesta\",\"1999-01-01\"]",
+        "[\"RS\",\"cigarreiras\",\"2016-01-01\"]",
+        "[\"RS\",\"embarcacoes\",\"2016-01-01\"]",
+        "[\"RS\",\"energia\",\"2022-06-23\"]",
+        "[\"RS\",\"frutas-verduras\",\"1999-01-01\"]",
+        "[\"RS\",\"fumo\",\"2016-01-01\"]",
+        "[\"RS\",\"joias-acordo\",\"1998-08-19\"]",
+        "[\"RS\",\"modal\",\"2016-01-01\"]",
+        "[\"RS\",\"modal\",\"2021-01-01\"]",
+        "[\"RS\",\"modal\",\"2022-01-01\"]",
+        "[\"RS\",\"ovos\",\"1999-01-01\"]",
+        "[\"RS\",\"perfumaria\",\"2016-01-01\"]",
+        "[\"RS\",\"pescado\",\"1999-01-01\"]",
+        "[\"RS\",\"refrigerante\",\"2024-01-01\"]",
+        "[\"RS\",\"refrigerante-2016\",\"2016-01-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-rs"
+    }
+  ],
+  "fontes": [
+    "icms-interno-rs"
+  ]
+}

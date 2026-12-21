@@ -587,6 +587,18 @@
     "ultimo_hash": "43a42b98839ac27a63a4ddbd0769613698eaa92db52bff31ce9b890a30a227e7",
     "url": "https://www.sinj.df.gov.br/sinj/Norma/49208/Lei_1254_RET.html"
   },
+  "icms-interno-es": {
+    "formato": "json",
+    "id": "icms-interno-es",
+    "nome": "ICMS interno ES — legislação estadual",
+    "orgao": "Fisco e legislação estadual ES",
+    "registros": 21,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "addcd0ed0a40ccefccaf9290a5ad52830585dc8fe1c3210c67146411b8050410",
+    "url": "https://sefaz.es.gov.br/media/Legisla%C3%A7%C3%A3o/Destaques/document-send-php-7.pdf?v=1788207188000"
+  },
   "icms-interno-go": {
     "formato": "json",
     "id": "icms-interno-go",
@@ -610,6 +622,18 @@
     "ultima_mudanca": "2026-12-21",
     "ultimo_hash": "bab3d719d978a6058da9e193c1d95109aa66b6e602da2653914f5833f980704f",
     "url": "https://imesc.ma.gov.br/wp-content/uploads/2026/01/boletim_conjuntura_V13N3-1.pdf"
+  },
+  "icms-interno-mg": {
+    "formato": "json",
+    "id": "icms-interno-mg",
+    "nome": "ICMS interno MG — legislação estadual",
+    "orgao": "Fisco e legislação estadual MG",
+    "registros": 36,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "e4ec4d5a6bf0f32984fd2fa0a1f87569c5bd1cc4a9f78113ec381c9228aea0f2",
+    "url": "https://www.fazenda.mg.gov.br/export/sites/fazenda/empresas/legislacao_tributaria/ricms2023/anexoi2023.pdf"
   },
   "icms-interno-ms": {
     "formato": "json",
@@ -683,6 +707,30 @@
     "ultimo_hash": "85ca5adc4dccbe0d28b2be13c1a742615eec3c3b09e104e39a6f817a44aa272a",
     "url": "https://www.diario.pi.gov.br/doe/files/diarios/anexo/f784c39b-3443-4a43-9b80-275dd09b08ae/DOEPI_250_2024.pdf"
   },
+  "icms-interno-pr": {
+    "formato": "json",
+    "id": "icms-interno-pr",
+    "nome": "ICMS interno PR — legislação estadual",
+    "orgao": "Fisco e legislação estadual PR",
+    "registros": 30,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "9c2a2034062a182ac836938168582cf52abd6eef53e3a03375b7d43a20c4cc0d",
+    "url": "https://www.sefanet.pr.gov.br/dados/SEFADOCUMENTOS/7199611580.pdf"
+  },
+  "icms-interno-rj": {
+    "formato": "json",
+    "id": "icms-interno-rj",
+    "nome": "ICMS interno RJ — legislação estadual",
+    "orgao": "Fisco e legislação estadual RJ",
+    "registros": 17,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "a1013f7fc89a132d0699c58e91e9948b6d6bdc667aeea2f3e82caddee1062f60",
+    "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=87&url=L2NvbnRsZWkubnNmL2M4YWEwOTAwMDI1ZmVlZjYwMzI1NjRlYzAwNjBkZmZmLzAxY2MwNGVlZTUzYjNiMzAwMzI1NjRmYjAwNWMyZGRmP09wZW5Eb2N1bWVudCZTdGFydD0xJkNvdW50PTE1JkV4cGFuZD0xJkV4cGFuZFNlY3Rpb249LTIjX1NlY3Rpb24y"
+  },
   "icms-interno-rn": {
     "formato": "json",
     "id": "icms-interno-rn",
@@ -719,6 +767,30 @@
     "ultimo_hash": "a46fcf3b1991288fd98cc9c35d7bfe9cfd4bb244ce1003b43cdd55f79b8e9f99",
     "url": "https://sefaz.rr.gov.br/downloads/legislacao?file=02+-+LEGISLACAO+ESTADUAL%2F02+-+CODIGO+TRIBUTARIO+ESTADUAL+-+ATUALIZADO+-+LEI+N+59-93%2FCODIGO+TRIBUTARIO+ESTADUAL+Lei+n.+059+de+28.12.93+-+Atualizado+at+MAIO+2025.pdf"
   },
+  "icms-interno-rs": {
+    "formato": "json",
+    "id": "icms-interno-rs",
+    "nome": "ICMS interno RS — legislação estadual",
+    "orgao": "Fisco e legislação estadual RS",
+    "registros": 22,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "cae5bdaef2f3e428d023e0632d13a85792bfd645e04b6e77d6f7d89fe6af67e6",
+    "url": "https://www.legislacao.sefaz.rs.gov.br/Site/DocumentView.aspx?inpKey=109362&inpCodDispositive=0&inpStToValidateDoc=&inpForceEdit=&inpDtTimeTunnel=&inpDsKeywords=&Debug="
+  },
+  "icms-interno-sc": {
+    "formato": "json",
+    "id": "icms-interno-sc",
+    "nome": "ICMS interno SC — legislação estadual",
+    "orgao": "Fisco e legislação estadual SC",
+    "registros": 25,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "c402990c081fbf5e169eea650d3bcd9311bdb735fc2e390c2500b890bb65ecc2",
+    "url": "https://legislacao.sef.sc.gov.br/html/leis/1996/lei_96_10297.htm"
+  },
   "icms-interno-se": {
     "formato": "json",
     "id": "icms-interno-se",
@@ -730,6 +802,18 @@
     "ultima_mudanca": "2026-12-21",
     "ultimo_hash": "ba3e4c85ffb9b7b11325051605d4650123d8ae72ce0dbec09464c05b753e2f16",
     "url": "https://al.se.leg.br/Legislacao/Ordinaria/2023/O91762023.pdf"
+  },
+  "icms-interno-sp": {
+    "formato": "json",
+    "id": "icms-interno-sp",
+    "nome": "ICMS interno SP — legislação estadual",
+    "orgao": "Fisco e legislação estadual SP",
+    "registros": 23,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "4bb1b30281d59c09eec7fe6cd85c1ed3a817c3015a0a998489a651b84477aca7",
+    "url": "https://legislacao.fazenda.sp.gov.br/Paginas/art052.aspx"
   },
   "icms-interno-to": {
     "formato": "json",

@@ -1,0 +1,33 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "RJ",
+        "[\"RJ\",\"aguardente\",\"\"]",
+        "[\"RJ\",\"alimentacao\",\"\"]",
+        "[\"RJ\",\"aliquotas-especiais-decreto\",\"\"]",
+        "[\"RJ\",\"arroz\",\"\"]",
+        "[\"RJ\",\"deficiencia-medicamentos\",\"\"]",
+        "[\"RJ\",\"energia-rural\",\"\"]",
+        "[\"RJ\",\"energia-transporte\",\"\"]",
+        "[\"RJ\",\"equipamentos-industriais\",\"\"]",
+        "[\"RJ\",\"feijao-pao-sal\",\"\"]",
+        "[\"RJ\",\"gado-aves-coelhos\",\"\"]",
+        "[\"RJ\",\"gnv-transporte\",\"\"]",
+        "[\"RJ\",\"importacao\",\"\"]",
+        "[\"RJ\",\"informatica\",\"\"]",
+        "[\"RJ\",\"modal\",\"\"]",
+        "[\"RJ\",\"modal\",\"2024-03-20\"]",
+        "[\"RJ\",\"refrigerante\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-rj"
+    }
+  ],
+  "fontes": [
+    "icms-interno-rj"
+  ]
+}

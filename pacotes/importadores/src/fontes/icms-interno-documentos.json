@@ -292,5 +292,83 @@
     "formato": "pdf",
     "encoding": "utf8",
     "hash": "b87ab051458fa84f730d2db5da0f863bd19f7b54d4a80fe7b267762dbd6b05d1"
+  },
+  "es": {
+    "url": "https://sefaz.es.gov.br/media/Legisla%C3%A7%C3%A3o/Destaques/document-send-php-7.pdf?v=1788207188000",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "8864f6b327654deeb017630cba14b8ed9678cbd5224d2eeb857ff60edfb3766a"
+  },
+  "mg": {
+    "url": "https://www.fazenda.mg.gov.br/export/sites/fazenda/empresas/legislacao_tributaria/ricms2023/anexoi2023.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "2c60316a453a72d554c42d84bdc82caea0ed845163cb0f6defa3592ef4a4db53"
+  },
+  "rj": {
+    "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=87&url=L2NvbnRsZWkubnNmL2M4YWEwOTAwMDI1ZmVlZjYwMzI1NjRlYzAwNjBkZmZmLzAxY2MwNGVlZTUzYjNiMzAwMzI1NjRmYjAwNWMyZGRmP09wZW5Eb2N1bWVudCZTdGFydD0xJkNvdW50PTE1JkV4cGFuZD0xJkV4cGFuZFNlY3Rpb249LTIjX1NlY3Rpb24y",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "5ac823521daeab0b551f01bcddc49404c4b2969fbb8f1391fd06d072b68e6ff2"
+  },
+  "rj-lei10253": {
+    "url": "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=87&url=L2NvbnRsZWkubnNmL2M4YWEwOTAwMDI1ZmVlZjYwMzI1NjRlYzAwNjBkZmZmLzVhMmI5MzUzOTc1MDYyN2UwMzI1OGE5MjAwNmQ4NWM2P09wZW5Eb2N1bWVudA%3D%3D",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "d01f5e5c4166d39b9865f2bfef80de83383fdc016da2e4705bde3a88336cc623"
+  },
+  "sp": {
+    "url": "https://legislacao.fazenda.sp.gov.br/Paginas/art052.aspx",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "e990aeb1ffd0ea62f6b4ec4eae26e6f71571f19de01e9ad539e10fbc553ed2f1"
+  },
+  "sp-lei": {
+    "url": "https://www.al.sp.gov.br/repositorio/legislacao/lei/1989/lei-6374-01.03.1989.html",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "7a795c282554b653469e947ad8694b7c69f6353c2bea29cfd52648415edde746"
+  },
+  "pr": {
+    "url": "https://www.sefanet.pr.gov.br/dados/SEFADOCUMENTOS/7199611580.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "c4b9156beffd31938c308cf351a60c6eef7554b01c2c7edc178231a3f8ac788f"
+  },
+  "pr-5143": {
+    "url": "https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=321803&codItemAto=2038037",
+    "formato": "html",
+    "encoding": "utf8",
+    "hash": "eb99591d8da436b9e9751d27bfeeabf5e0d39b5729add931799701eeb47fa46e"
+  },
+  "rs": {
+    "url": "https://www.legislacao.sefaz.rs.gov.br/Site/DocumentView.aspx?inpKey=109362&inpCodDispositive=0&inpStToValidateDoc=&inpForceEdit=&inpDtTimeTunnel=&inpDsKeywords=&Debug=",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "ce1922e9c6f1abd1b8b5f66d638ed65013016072052231bf5aaf8cb53146b3bc"
+  },
+  "rs-manual": {
+    "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202601/28143454-manual-seprim-de-janeiro-de-2026.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "df68fc5c4a86ac0e47223228952c93237274c635a24a74ab60bb42890af037c8"
+  },
+  "sc": {
+    "url": "https://legislacao.sef.sc.gov.br/html/leis/1996/lei_96_10297.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "951f05be5b05515bb2666cee4d2d746f271f3adf8f2006904bf3c755618eaa0e"
+  },
+  "sc-ricms": {
+    "url": "https://legislacao.sef.sc.gov.br/html/regulamentos/icms/ricms_01_00.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "b78edad612f078f31b5f87ccea4fa6bd05fec00fe2618cbb9157071cd1d9b44c"
+  },
+  "pr-22962": {
+    "url": "https://www.sefanet.pr.gov.br/dados/SEFADOCUMENTOS/107202522962.pdf",
+    "formato": "pdf",
+    "encoding": "utf8",
+    "hash": "48e7432ce2c06bcb325148c611cab58d2c61fbfec013fe9ee18c2ba4e59b3753"
   }
 }

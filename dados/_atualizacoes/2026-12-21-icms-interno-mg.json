@@ -1,0 +1,59 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [
+        {
+          "campos": [
+            "pendencias"
+          ],
+          "chave": "MG"
+        }
+      ],
+      "excluidos": [],
+      "incluidos": [
+        "MG",
+        "[\"MG\",\"arbitramento\",\"2023-07-01\"]",
+        "[\"MG\",\"armas\",\"2023-07-01\"]",
+        "[\"MG\",\"bebidas\",\"2023-07-01\"]",
+        "[\"MG\",\"bolsa-sangue\",\"2023-07-01\"]",
+        "[\"MG\",\"bucha\",\"2023-07-01\"]",
+        "[\"MG\",\"cerveja\",\"2023-07-01\"]",
+        "[\"MG\",\"cesta\",\"2023-07-01\"]",
+        "[\"MG\",\"chapas-plasticas\",\"2023-07-01\"]",
+        "[\"MG\",\"concreto\",\"2023-07-01\"]",
+        "[\"MG\",\"embalagens\",\"2023-07-01\"]",
+        "[\"MG\",\"embarcacoes\",\"2023-07-01\"]",
+        "[\"MG\",\"energia-ensino\",\"2023-07-01\"]",
+        "[\"MG\",\"energia-irrigacao-diurna\",\"2023-07-01\"]",
+        "[\"MG\",\"energia-irrigacao-noturna\",\"2023-07-01\"]",
+        "[\"MG\",\"etanol-hidratado\",\"2024-03-01\"]",
+        "[\"MG\",\"etanol-hidratado-2023\",\"2023-07-01\"]",
+        "[\"MG\",\"fogos\",\"2023-07-01\"]",
+        "[\"MG\",\"frutas\",\"2023-07-01\"]",
+        "[\"MG\",\"fumo\",\"2023-07-01\"]",
+        "[\"MG\",\"joias-importadas\",\"2023-07-01\"]",
+        "[\"MG\",\"kit-gnv\",\"2023-07-01\"]",
+        "[\"MG\",\"leite\",\"2023-07-01\"]",
+        "[\"MG\",\"maquinas-parte-3\",\"2023-07-01\"]",
+        "[\"MG\",\"medicamentos-genericos\",\"2023-07-01\"]",
+        "[\"MG\",\"mel\",\"2023-07-01\"]",
+        "[\"MG\",\"merenda\",\"2023-07-01\"]",
+        "[\"MG\",\"modal\",\"2023-07-01\"]",
+        "[\"MG\",\"perfumaria\",\"2023-07-01\"]",
+        "[\"MG\",\"refrigerante-importado\",\"2023-07-01\"]",
+        "[\"MG\",\"remessa-rts\",\"2023-07-01\"]",
+        "[\"MG\",\"solucao-parenteral\",\"2023-07-01\"]",
+        "[\"MG\",\"solvente\",\"2023-07-01\"]",
+        "[\"MG\",\"transporte-aereo\",\"2023-07-01\"]",
+        "[\"MG\",\"veiculos-anexo-vii\",\"2023-07-01\"]",
+        "[\"MG\",\"veiculos-carga\",\"2024-01-30\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-mg"
+    }
+  ],
+  "fontes": [
+    "icms-interno-mg"
+  ]
+}

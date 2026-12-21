@@ -4,7 +4,7 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 
 [Auditoria da Órbita e cobertura tributária](AUDITORIA_ORBITA.md) · 21/12/2026
 
-**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 e Tarefas 1 a 4 do Plano 5 integrados à `main`. Tarefas 4 e 5 testadas no PC, com as 20 alíquotas modais do Norte, Centro-Oeste e Nordeste conferidas e cobertura específica parcial explicitada nas fichas [Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md) e [Nordeste](fontes/icms-interno-nordeste.md). Próximo: Tarefa 6. As 1.125 ausências de cobertura do último build real permanecem registradas. Layout Órbita preservado para refinamento visual posterior. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
+**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 e Tarefas 1 a 5 do Plano 5 integrados à `main`. Tarefas 4 a 6 testadas no PC, com as 27 alíquotas modais conferidas e cobertura específica parcial explicitada nas fichas [Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md), [Nordeste](fontes/icms-interno-nordeste.md) e [Sudeste e Sul](fontes/icms-interno-sul-sudeste.md). Próximo: Tarefa 7. As 1.125 ausências de cobertura do último build real permanecem registradas. Layout Órbita preservado para refinamento visual posterior. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|

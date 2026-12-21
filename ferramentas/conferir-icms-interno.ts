@@ -10,7 +10,8 @@ const {values} = parseArgs({options:{portal:{type:'string'},dados:{type:'string'
 if (!values.portal) throw new Error('Informe --portal com o HTML oficial baixado');
 const norteCentroOeste = {AC:'Acre',AM:'Amazonas',AP:'Amapá',PA:'Para',RO:'Rondônia',RR:'Roraima',TO:'Tocantins',DF:'Distrito Federal',GO:'Goiás',MS:'Mato Grosso do Sul',MT:'Mato Grosso'};
 const nordeste = {AL:'Alagoas',BA:'Bahia',CE:'Ceará',MA:'Maranhão',PB:'Paraíba',PE:'Pernambuco',PI:'Piaui',RN:'Rio Grande do Norte',SE:'Sergipe'};
-const regioes: Record<string, Record<string, string>> = {'norte-centro-oeste':norteCentroOeste,nordeste,todas:{...norteCentroOeste,...nordeste}};
+const sulSudeste = {ES:'Espírito Santo',MG:'Minas Gerais',RJ:'Rio de Janeiro',SP:'São Paulo',PR:'Paraná',RS:'Rio Grande do Sul',SC:'Santa Catarina'};
+const regioes: Record<string, Record<string, string>> = {'norte-centro-oeste':norteCentroOeste,nordeste,'sul-sudeste':sulSudeste,todas:{...norteCentroOeste,...nordeste,...sulSudeste}};
 const ufs = regioes[values.regiao!];
 if (!ufs) throw new Error('Região desconhecida');
 const $ = load(readFileSync(values.portal,'utf8'));
@@ -29,7 +30,7 @@ for (const [uf,nome] of Object.entries(ufs)) {
     const dados = Object.fromEntries($(tr[i+1]).find('tr').toArray().map(t => $(t).children('td').map((_i,td) => $(td).text().replace(/\s+/g,' ').trim()).get()).filter(c=>c.length===2));
     portal.push({descricao,aliquota:dados['Alíquota interna']??'',data:dados['Data da atualização']??'',observacao:dados.Observação??'',classificacao:dados['NCM/SH (se aplicável)']??''});
   }
-  const candidatasModal = portal.filter(r=>/regra geral|alíquota modal|^demais mercadorias$/i.test(r.descricao));
+  const candidatasModal = portal.filter(r=>/regra geral|alíquota modal|^demais mercadorias$|^demais operações e prestações de serviço$|^alíquota padrão para operações ou prestações internas$/i.test(r.descricao));
   // PI publica três períodos explícitos da modal; selecione o aplicável à data.
   const modalPortal = uf === 'PI' ? candidatasModal.find(r=>{
     if (r.descricao.includes('01/04/2025')) return values.hoje >= '2025-04-01';
@@ -47,10 +48,12 @@ for (const [uf,nome] of Object.entries(ufs)) {
   if (new Set(r.map(l=>l.chave)).size!==r.length) erros.push(`${uf}: chaves abertas duplicadas`);
   const modal=modais[0];
   const percentualPortal=modalPortal.aliquota.replace('%','').replace(',','.').trim();
+  const coincidePortal = !!modal?.aliquota && /^\d+(?:\.\d+)?$/.test(percentualPortal) &&
+    Number(modal.aliquota) === Number(percentualPortal);
   const candidatasNcm = vigentes.filter(l=>l.ncm_fonte);
   const sobreposicoes = candidatasNcm.flatMap((a,i)=>candidatasNcm.slice(i+1).filter(b=>a.ncm_fonte===b.ncm_fonte).map(b=>({codigo:a.ncm_fonte,hipoteses:[a.codigo,b.codigo]})));
   resumo.push({uf,modal:modal?.aliquota??'',atoModal:modal?.ato??'',inicioModal:modal?.inicio??'',portalModal:modalPortal,
-    coincidePortal:modal?.aliquota===percentualPortal,portalRegistros:portal.length,registros:r.length,vigentes:vigentes.length,
+    coincidePortal,portalRegistros:portal.length,registros:r.length,vigentes:vigentes.length,
     historicos:r.filter(l=>l.fim&&l.fim<values.hoje).length,futuros:r.filter(l=>l.inicio&&l.inicio>values.hoje).length,
     semInicioDeclarado:r.filter(l=>!l.inicio).length,ncmExpresso:r.filter(l=>l.ncm_fonte).length,isencoes:r.filter(l=>l.natureza==='isencao').length,
     sobreposicoesClassificacaoLiteral:sobreposicoes,cobertura:fontes[0]?.cobertura,pendencias:fontes[0]?.pendencias,portal});

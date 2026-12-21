@@ -1,0 +1,39 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "SP",
+        "[\"SP\",\"alimentacao\",\"\"]",
+        "[\"SP\",\"armas\",\"\"]",
+        "[\"SP\",\"bebidas\",\"\"]",
+        "[\"SP\",\"carnes\",\"\"]",
+        "[\"SP\",\"cerveja\",\"2016-02-23\"]",
+        "[\"SP\",\"embalagens-ovos\",\"2008-02-23\"]",
+        "[\"SP\",\"embarcacoes\",\"\"]",
+        "[\"SP\",\"farinha-massas\",\"\"]",
+        "[\"SP\",\"fogos\",\"\"]",
+        "[\"SP\",\"fumo\",\"2016-02-23\"]",
+        "[\"SP\",\"maquinas\",\"\"]",
+        "[\"SP\",\"modal\",\"2009-01-01\"]",
+        "[\"SP\",\"motocicletas\",\"\"]",
+        "[\"SP\",\"moveis\",\"\"]",
+        "[\"SP\",\"ovos-processados\",\"2008-02-23\"]",
+        "[\"SP\",\"pedra-areia\",\"\"]",
+        "[\"SP\",\"perfumaria\",\"\"]",
+        "[\"SP\",\"preservativos\",\"2008-02-23\"]",
+        "[\"SP\",\"solvente\",\"2010-03-24\"]",
+        "[\"SP\",\"transporte\",\"\"]",
+        "[\"SP\",\"veiculo-87049000\",\"\"]",
+        "[\"SP\",\"veiculos-st\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-sp"
+    }
+  ],
+  "fontes": [
+    "icms-interno-sp"
+  ]
+}

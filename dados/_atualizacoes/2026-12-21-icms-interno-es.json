@@ -1,0 +1,37 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "ES",
+        "[\"ES\",\"aguardente-artesanal\",\"2019-01-01\"]",
+        "[\"ES\",\"alcool-nao-carburante\",\"2024-12-23\"]",
+        "[\"ES\",\"armas\",\"\"]",
+        "[\"ES\",\"banana\",\"2018-06-01\"]",
+        "[\"ES\",\"bebidas\",\"\"]",
+        "[\"ES\",\"embarcacoes\",\"\"]",
+        "[\"ES\",\"energia-50kwh\",\"\"]",
+        "[\"ES\",\"energia-agricola\",\"\"]",
+        "[\"ES\",\"essencialidade\",\"2024-12-23\"]",
+        "[\"ES\",\"fertilizantes\",\"\"]",
+        "[\"ES\",\"fogos\",\"\"]",
+        "[\"ES\",\"fumo\",\"\"]",
+        "[\"ES\",\"joias\",\"\"]",
+        "[\"ES\",\"leite\",\"2025-01-01\"]",
+        "[\"ES\",\"modal\",\"\"]",
+        "[\"ES\",\"oleo-maritimo\",\"2021-12-16\"]",
+        "[\"ES\",\"perfumaria\",\"\"]",
+        "[\"ES\",\"transporte-intermunicipal\",\"\"]",
+        "[\"ES\",\"veiculos\",\"2023-01-01\"]",
+        "[\"ES\",\"vinho-artesanal\",\"2019-01-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-es"
+    }
+  ],
+  "fontes": [
+    "icms-interno-es"
+  ]
+}

@@ -125,6 +125,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | ICMS interestadual e parâmetros DIFAL | Senado, Câmara, CONFAZ, STF, Portal Nacional DIFAL/SVRS | V. 702 pares de UF por hipótese, 126 linhas históricas, 21 regras, 40 parâmetros. [Ficha](fontes/icms-interestadual-nacional.md) |
 | 5 | ICMS interno Norte e Centro-Oeste | legislação de AC, AM, AP, PA, RO, RR, TO, DF, GO, MS e MT; Portal DIFAL e SINTEGRA | P. 11 modais, 289 registros, 97 com NCM expressa; conferir pendências por UF. [Ficha](fontes/icms-interno-norte-centro-oeste.md) |
 | 5 | ICMS interno Nordeste | legislação de AL, BA, CE, MA, PB, PE, PI, RN e SE; Portal DIFAL e SINTEGRA | P. 9 modais, 81 registros, 18 com NCM expressa; cobertura específica parcial. [Ficha](fontes/icms-interno-nordeste.md) |
+| 5 | ICMS interno Sudeste e Sul | legislação de ES, MG, RJ, SP, PR, RS e SC; Portal DIFAL e SINTEGRA | P. 7 modais, 167 registros, 28 com NCM expressa; cobertura específica parcial. [Ficha](fontes/icms-interno-sul-sudeste.md) |
 | 5 | ICMS interno por UF | F040/F042, legislação SEFAZ e Portal Nacional DIFAL/SVRS | P. Portal obtido na Tarefa 3; dados estaduais e vigências a conferir nas Tarefas 4–6. |
 | 5 | MVA / ICMS-ST | F095, F096, F040, F042, F122 | P |
 | 5 | GNRE | F076 | P |
