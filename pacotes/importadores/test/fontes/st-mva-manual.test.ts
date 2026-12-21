@@ -41,4 +41,10 @@ test('modelos por UF abrangem os segmentos e preservam zero, condição e vigên
   ws.getRow(3).values = linha({ ...dados });
   await wb.xlsx.writeFile(arquivo);
   await expect(extrair()).rejects.toThrow(/duplic/i);
+  ws.getRow(3).values = linha({ ...dados, inicio: '2020-12-31', fim: '2021-12-31' });
+  await wb.xlsx.writeFile(arquivo);
+  await expect(extrair()).rejects.toThrow(/sobrepos/i);
+  ws.getRow(3).values = linha({ ...dados, inicio: '2021-01-01', fim: '' });
+  await wb.xlsx.writeFile(arquivo);
+  expect((await extrair()).tabelas.st_mva_manual).toHaveLength(2);
 });

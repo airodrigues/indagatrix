@@ -47,12 +47,27 @@ export function criarImportadorMvaManual(modelo: DefinicaoManual<Linha>): Import
       const resultado = await manual.extrair(bruto, ctx);
       if (resultado.rejeitados.length) throw new Error(resultado.rejeitados[0]!.motivo);
       const chaves = new Set<string>();
+      const periodos = new Map<string, Linha[]>();
       for (const linha of resultado.tabelas.st_mva_manual!) {
         const dados = stMvaManual.esquema.parse(linha.dados);
         if (dados.inicio !== linha.vigencia_inicio || dados.fim !== (linha.vigencia_fim ?? '')) throw new Error('Vigências de controle e da planilha divergem');
         const chave = stMvaManual.chave(dados);
         if (chaves.has(chave)) throw new Error('Hipótese duplicada: ' + chave);
         chaves.add(chave);
+        const identidade = JSON.stringify([dados.uf, dados.codigo]);
+        const grupo = periodos.get(identidade) ?? [];
+        grupo.push(dados);
+        periodos.set(identidade, grupo);
+      }
+      for (const [identidade, grupo] of periodos) {
+        grupo.sort((a, b) => a.inicio.localeCompare(b.inicio));
+        for (let i = 1; i < grupo.length; i++) {
+          const anterior = grupo[i - 1]!;
+          const atual = grupo[i]!;
+          if (!anterior.fim || anterior.fim >= atual.inicio) {
+            throw new Error(`Sobreposição de vigências da hipótese ${identidade}: ${anterior.inicio} e ${atual.inicio}`);
+          }
+        }
       }
       return resultado;
     },

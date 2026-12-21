@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 8 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`d639225` em ambas as branches antes da Tarefa 9). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 9 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`21b0e9c` em ambas as branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -138,3 +138,9 @@ Tarefa 10 — continuar a conferência ST/MVA. Modelos por UF/segmento, XLS de c
 - `node ferramentas/conferir-st-mva.ts --saida saida/tarefa10-plano5/conferencia.json` → exit 0, 675 combinações UF/segmento, 412 sem ocorrência normalizada, 3.144 grupos candidatos de sobreposição, 45 classificações literais divergentes e zero erros estruturais. Matriz `saida/tarefa10-plano5/matriz-uf-segmento.csv`. `pnpm base --saida saida/tarefa10-plano5/indagatrix-final.sqlite` → exit 0, 279 documentos, 17.017 itens, 74.317 campos, 27 UFs com planilha de combustível, 1.043 CESTs e 34 benefícios; `PRAGMA quick_check` → `ok`.
 - `pnpm test` → 70 arquivos, 290 testes passaram. `pnpm verificar`, `pnpm --filter @indagatrix/site exec tsc --noEmit` e `git diff --check` → exit 0. Código visual e dados anteriores preservados. Nenhum build real novo, CI remota ou deploy. Não foi aprovado qualquer descarte de pendências.
 - Atualizados DADOS, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, INDEX, plano, ficha ST/MVA e sprint. A Tarefa 10 permanece em andamento: revisar atos estaduais, sobreposições e vigências de hipóteses, e implementar as rotas previstas. O último build real com TIPI está em `saida/tarefa2-plano5/dist-final`; o diretório padrão `site/dist` é anterior à TIPI e o primeiro comando de cobertura nele retornou 1.168 ausências. `pnpm cobertura --dist saida/tarefa2-plano5/dist-final` → exit 1 esperado, 1.125 ausências, preservadas as 43 recuperações da Tarefa 2.
+
+### 21/12/2026 — Codex — Tarefa 10 (retomada)
+
+- Tarefa 9 integrada por fast-forward à main e enviada atomicamente a main e plano-5 (21b0e9c), refs remotas conferidas. GitHub Actions desativado. O commit local 7264e01 da Tarefa 10 foi preservado.
+- TDD da validação de períodos do mesmo código de hipótese: a regressão aceitou inicialmente duas vigências sobrepostas. O importador agora recusa a interseção inclusive na data limite e aceita intervalos consecutivos disjuntos. O relatório local foi regenerado, com 675 combinações, 412 sem ocorrência e zero erros estruturais; 3.144 candidatos a sobreposição documental continuam pendentes de revisão legal.
+- pnpm test: 70 arquivos, 290 testes passaram; pnpm verificar: exit 0. Nenhuma alteração visual. Tarefa 10 em andamento, próxima etapa de conferência legal e rotas conforme descrito acima.
