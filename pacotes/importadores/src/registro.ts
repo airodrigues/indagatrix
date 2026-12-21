@@ -73,6 +73,7 @@ import { importadorFcpPortal, importadoresFcp, importadoresFcpManuais, manuaisFc
 
 import { importadorConvenioSt, importadorPortalSt, importadoresIndiceSt, importadoresAtosSt } from './fontes/confaz-st.ts';
 import { importadoresMvaPnst, importadoresMvaCombustivel, importadoresMvaEstadual, importadorMvaFontes } from './fontes/st-mva.ts';
+import { importadoresMvaManuais, manuaisMva } from './fontes/st-mva-manual.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
@@ -101,3 +102,5 @@ importadores.push(importadorFcpPortal, ...importadoresFcp, ...importadoresFcpMan
 
 importadores.push(importadorConvenioSt, importadorPortalSt, ...importadoresIndiceSt, ...importadoresAtosSt);
 importadores.push(...importadoresMvaPnst, ...importadoresMvaCombustivel, ...importadoresMvaEstadual, importadorMvaFontes);
+manuais.push(...manuaisMva);
+importadores.push(...importadoresMvaManuais);

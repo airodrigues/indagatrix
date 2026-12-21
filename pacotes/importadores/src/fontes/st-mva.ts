@@ -1,4 +1,4 @@
-import type ExcelJS from 'exceljs';
+import ExcelJS from 'exceljs';
 import * as cheerio from 'cheerio';
 import type { Coletado } from '@indagatrix/nucleo';
 import { stMvaDocumento, stMvaItem, stMvaValor, stMvaFonte, ufsBrasil } from '@indagatrix/tabelas';
@@ -7,6 +7,7 @@ import { lerXlsx, limpar, textoCelula } from '../util.ts';
 import type { Importador, ResultadoExtracao } from '../tipos.ts';
 import { extrairPublicacoesUf } from './confaz-st.ts';
 import fontes from './st-mva-fontes.json' with {type:'json'};
+import transcricoesXls from './st-mva-xls.json' with {type:'json'};
 
 type Origem='pnst'|'combustivel'|'estadual';
 type Publicacao={uf:string;url:string;versao:string;inicio:string};
@@ -72,7 +73,8 @@ function linhasReais(ws:ExcelJS.Worksheet):LinhaAba[]{
 const textoLinha=(r:LinhaAba)=>r.celulas.map(c=>c.texto).join(' | ');
 function meta(ws:ExcelJS.Worksheet, p:Publicacao) {
   const iniciais:Array<string>=[];
-  for(let i=1;i<=Math.min(ws.rowCount,8);i++)iniciais.push(celulas(ws.getRow(i),true).map(c=>c.texto).join(' '));
+  const limite=/\.xls$/i.test(p.url)?12:8;
+  for(let i=1;i<=Math.min(ws.rowCount,limite);i++)iniciais.push(celulas(ws.getRow(i),true).map(c=>c.texto).join(' '));
   const inicial=iniciais.join('\n');
   const nomes=Object.keys(nomesUfs).sort((a,b)=>b.length-a.length).join('|');
   const ufFonte=new RegExp(`DESTINATARIA\\s*\\/\\s*DECLARANTE\\s*:\\s*(${nomes}|[A-Z]{2})(?![A-Z])`,'i').exec(norm(inicial))?.[1]??'';
@@ -359,6 +361,27 @@ export function pacotePlanilha(p:Publicacao,bytes:Uint8Array):Uint8Array{
   return Buffer.from(JSON.stringify({publicacao:p,bytes:Buffer.from(bytes).toString('base64')}),'utf8');
 }
 
+/** Duas publicações XLS legadas foram lidas e conferidas localmente. Só a edição
+ * com hash reconhecido pode usar a transcrição, mantendo valores e mesclas. */
+async function converterXls(original: Uint8Array, uf: string): Promise<Uint8Array> {
+  const transcricao = transcricoesXls[uf as keyof typeof transcricoesXls];
+  if (!transcricao || sha256(original) !== transcricao.sha256) throw new Error('XLS de edição ou hash desconhecido: revisar a transcrição');
+  const wb = new ExcelJS.Workbook();
+  for (const aba of transcricao.abas) {
+    const ws = wb.addWorksheet(aba.nome);
+    for (const c of aba.celulas) {
+      const celula = ws.getCell(c.linha, c.coluna);
+      if (c.tipo === 'data') celula.value = new Date(String(c.valor) + 'Z');
+      else if (c.tipo === 'booleano') celula.value = Boolean(c.valor);
+      else if (c.tipo === 'erro') celula.value = { error: String(c.valor) as ExcelJS.CellErrorValue['error'] };
+      else celula.value = c.valor;
+      celula.numFmt = c.formato;
+    }
+    for (const [r1,c1,r2,c2] of aba.mesclas) ws.mergeCells(r1!,c1!,r2!,c2!);
+  }
+  return new Uint8Array(await wb.xlsx.writeBuffer());
+}
+
 function criarImportadorPlanilha(tipo:'pnst'|'combustivel',fonte:PublicacaoComIndice):Importador{
   const id='confaz-st-mva-'+tipo+'-'+fonte.uf.toLowerCase();
   return {id,nome:`ICMS-ST/MVA — ${tipo} ${fonte.uf}`,orgao:'CONFAZ',url:fonte.url_indice,formato:'json',
@@ -381,7 +404,7 @@ function criarImportadorPlanilha(tipo:'pnst'|'combustivel',fonte:PublicacaoComIn
         }else p={uf:fonte.uf,...selecionarPublicacaoCombustivel(html,fonte.url_indice)};
       }
       conferirPublicacao(p,fonte.uf);
-      const b=await baixarUrl(ctx.fetch,p.url,{extensao:'xlsx'});
+      const b=await baixarUrl(ctx.fetch,p.url);
       ctx.guardarBrutoAuxiliar?.(id+'-planilha',sha256(b.bytes),b);
       return {bytes:pacotePlanilha(p,b.bytes),url:p.url,extensao:'json'};
     },
@@ -389,8 +412,10 @@ function criarImportadorPlanilha(tipo:'pnst'|'combustivel',fonte:PublicacaoComIn
       const {publicacao:p,bytes}=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(b.bytes)) as PacotePlanilha;
       conferirPublicacao(p,fonte.uf);
       const original=Buffer.from(bytes,'base64');
-      if(original.subarray(0,4).toString('hex')!=='504b0304')throw new Error('A publicação não contém uma planilha XLSX reconhecida');
-      return tipo==='pnst'?extrairPlanilhaPnst(original,p):extrairPlanilhaCombustivel(original,p);
+      const assinatura=original.subarray(0,4).toString('hex');
+      const planilha=tipo==='combustivel'&&assinatura==='d0cf11e0'?await converterXls(original,p.uf):original;
+      if(Buffer.from(planilha).subarray(0,4).toString('hex')!=='504b0304')throw new Error('A publicação não contém uma planilha XLSX reconhecida');
+      return tipo==='pnst'?extrairPlanilhaPnst(planilha,p):extrairPlanilhaCombustivel(planilha,p);
     },
   };
 }

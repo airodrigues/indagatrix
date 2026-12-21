@@ -1,6 +1,13 @@
 import { expect, test } from 'vitest';
 import ExcelJS from 'exceljs';
-import { extrairPlanilhaPnst, extrairPlanilhaCombustivel, normalizarValorMva, selecionarPublicacaoCombustivel } from '../../src/fontes/st-mva.ts';
+import { extrairPlanilhaPnst, extrairPlanilhaCombustivel, normalizarValorMva, selecionarPublicacaoCombustivel, importadoresMvaCombustivel, pacotePlanilha } from '../../src/fontes/st-mva.ts';
+
+test('registra também as duas fontes legadas, recusando arquivo XLS de edição desconhecida', async () => {
+  expect(importadoresMvaCombustivel).toHaveLength(27);
+  const imp = importadoresMvaCombustivel.find(i => i.id === 'confaz-st-mva-combustivel-es')!;
+  const bytes = pacotePlanilha({ uf: 'ES', url: 'https://www.confaz.fazenda.gov.br/exemplo.xls', versao: '001', inicio: '2020-03-01' }, Buffer.from('d0cf11e00000', 'hex'));
+  await expect(imp.extrair({ bytes, url: imp.url, extensao: 'json' }, { hoje: '2026-12-21', dadosDir: 'dados' })).rejects.toThrow(/XLS.*edição|XLS.*hash/i);
+});
 
 test('percentual formatado preserva zero e não transforma vazio em zero', () => {
   expect(normalizarValorMva('0.7178', '0.00%', 'percentual')).toMatchObject({ valor: '71.78', estado: 'numerico' });

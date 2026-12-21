@@ -127,7 +127,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | ICMS interno Nordeste | legislação de AL, BA, CE, MA, PB, PE, PI, RN e SE; Portal DIFAL e SINTEGRA | P. 9 modais, 81 registros, 18 com NCM expressa; cobertura específica parcial. [Ficha](fontes/icms-interno-nordeste.md) |
 | 5 | ICMS interno Sudeste e Sul | legislação de ES, MG, RJ, SP, PR, RS e SC; Portal DIFAL e SINTEGRA | P. 7 modais, 167 registros, 28 com NCM expressa; cobertura específica parcial. [Ficha](fontes/icms-interno-sul-sudeste.md) |
 | 5 | ICMS interno por UF | F040/F042, legislação SEFAZ e Portal Nacional DIFAL/SVRS | P. Portal obtido na Tarefa 3; dados estaduais e vigências a conferir nas Tarefas 4–6. |
-| 5 | MVA / ICMS-ST | F060, F095, F096, F040, F042, F122 | P — [segmentos, índices e atos](fontes/confaz-icms-st.md), [planilhas e legislação estadual](fontes/icms-st-mva-uf.md), cobertura legal parcial |
+| 5 | MVA / ICMS-ST | F060, F095, F096, F040, F042, F122 | P — [segmentos, índices e atos](fontes/confaz-icms-st.md), [planilhas e legislação estadual](fontes/icms-st-mva-uf.md), 27 UFs com publicações de combustíveis, modelos manuais e conferência por segmento; cobertura legal parcial |
 | 5 | GNRE | F076 | P |
 | 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |
 | 5 | Simples Nacional (anexos) | F118, F019 | ✗ Planalto / DOU |

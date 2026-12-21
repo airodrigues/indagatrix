@@ -419,6 +419,18 @@
     "ultimo_hash": "a550b0824317d3dc0810172fa95fcddfcf10c258ee6fd0a0239cd69c44105153",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/distrito-federal"
   },
+  "confaz-st-mva-combustivel-es": {
+    "formato": "json",
+    "id": "confaz-st-mva-combustivel-es",
+    "nome": "ICMS-ST/MVA — combustivel ES",
+    "orgao": "CONFAZ",
+    "registros": 149,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "19f5f4bf33750168c57f1449bd025326647e3fd8b2a5d5519807d3784d9949d7",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/espirito-santo"
+  },
   "confaz-st-mva-combustivel-go": {
     "formato": "json",
     "id": "confaz-st-mva-combustivel-go",
@@ -502,6 +514,18 @@
     "ultima_mudanca": "2026-12-21",
     "ultimo_hash": "83041f0d5de0508d428ddfa2fdce12c0183811690a5a5be59c74fad0fb881bff",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/paraiba"
+  },
+  "confaz-st-mva-combustivel-pe": {
+    "formato": "json",
+    "id": "confaz-st-mva-combustivel-pe",
+    "nome": "ICMS-ST/MVA — combustivel PE",
+    "orgao": "CONFAZ",
+    "registros": 178,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "bb55a369a019acc9a1fe0fa30c42176eba975988d90b7694e7997e10006ef0f0",
+    "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/pernambuco"
   },
   "confaz-st-mva-combustivel-pi": {
     "formato": "json",
@@ -3136,7 +3160,7 @@
     "situacao": "sem-mudanca",
     "ultima_coleta": "2026-12-21",
     "ultima_mudanca": "2026-12-21",
-    "ultimo_hash": "23206b0fdd81cbbd55f643120b17dad48536729c0764937c377cfb26c927e6bb",
+    "ultimo_hash": "f47c05f6fbd6d0ace4979983496c683fa8ad8ccd722426b646391a3f15d38b06",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria"
   },
   "st-mva-estadual-mg": {

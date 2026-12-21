@@ -49,6 +49,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 - Tarefa 9: legislação estadual das 27 UFs, incluindo F040/F042 e outras fontes oficiais. Preservar MVA original e modalidades ajustadas/específicas que o documento publique, bases/pautas, condições, exceções, período e abrangência interestadual. Não calcular MVA ajustada nem determinar aplicação por NCM isoladamente.
 - Registro da Tarefa 9: [ICMS-ST e MVA por UF](../../fontes/icms-st-mva-uf.md), observações documentais e modalidades importadas; revisão normativa e sobreposição de fontes ainda parciais.
 - Tarefa 10: planilhas manuais estruturadas para cada UF/segmento sem automatização, com ato, artigo/anexo, período, CEST/NCM e escopo, modalidade e valor, condição e fonte. Validar duplicidades, conflitos, relação NCM–CEST–segmento–UF e histórico. Relatório por UF/segmento, matriz de pendências e rotas `/icms-st/`, `/icms-st/mva/` e fichas por CEST, sem lacunas preenchidas por estimativa.
+- Registro parcial da Tarefa 10: [modelos, XLS legados e matriz de conferência](../../fontes/icms-st-mva-uf.md#tarefa-10--modelos-arquivos-legados-e-matriz-de-conferência). Revisão de atos/hipóteses estaduais, escopos, vigências e rotas permanece em andamento.
 
 ## Tarefa 11 — GNRE
 

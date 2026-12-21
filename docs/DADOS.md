@@ -127,9 +127,10 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `st_ato_indice` | `st_ato_indice-{tipo}.csv` | tipo+ano+número | confaz-st-indice-{tipo} | 2.269 | ementas oficiais, atos referenciados e links publicados |
 | `st_ato_documento` | `st_ato_documento-{tipo}.csv` | tipo+ano+número | confaz-st-atos-{tipo}-2026 | 150 | textos de 2026, publicação, efeitos e referências documentais |
 | `st_mva_fonte` | `st_mva_fonte.csv` | UF | st-mva-disponibilidade | 27 | índices, fontes estaduais, disponibilidade e pendências |
-| `st_mva_documento` | `st_mva_documento-{tipo}-{uf}.csv` | UF+tipo+documento | confaz-st-mva / st-mva-estadual | 277 | edição, aba, UF declarada, notas e cabeçalhos |
-| `st_mva_item` | `st_mva_item-{tipo}-{uf}.csv` | UF+tipo+linha documental | confaz-st-mva / st-mva-estadual | 16.989 | CEST/NCM originais, descrição, escopo e células brutas |
-| `st_mva_valor` | `st_mva_valor-{tipo}-{uf}.csv` | UF+tipo+valor documental | confaz-st-mva / st-mva-estadual | 74.020 | margens, preços, alíquotas e marcadores, com valores originais |
+| `st_mva_documento` | `st_mva_documento-{tipo}-{uf}.csv` | UF+tipo+documento | confaz-st-mva / st-mva-estadual | 279 | edição, aba, UF declarada, notas e cabeçalhos |
+| `st_mva_item` | `st_mva_item-{tipo}-{uf}.csv` | UF+tipo+linha documental | confaz-st-mva / st-mva-estadual | 17.017 | CEST/NCM originais, descrição, escopo e células brutas |
+| `st_mva_valor` | `st_mva_valor-{tipo}-{uf}.csv` | UF+tipo+valor documental | confaz-st-mva / st-mva-estadual | 74.317 | margens, preços, alíquotas e marcadores, com valores originais |
+| `st_mva_manual` | `st_mva_manual-{uf}.csv` | UF+hipótese+início | manual-st-mva-{uf} | 0 | hipótese legal por segmento, escopo, modalidade, fonte e vigências expressas |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

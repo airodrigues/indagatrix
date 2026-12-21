@@ -1,0 +1,7134 @@
+{
+  "ES": {
+    "sha256": "35ac3cf0c907af411f2b23ce8843bf861ac76563143db2c4b564db5f9e1be2e9",
+    "abas": [
+      {
+        "nome": "Plan1",
+        "celulas": [
+          {
+            "linha": 1,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "(ATO COTEPE/ICMS 61/2019, de 20 de novembro de 2019)",
+            "formato": "General"
+          },
+          {
+            "linha": 3,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "UF DESTINATÁRIA/DECLARANTE:",
+            "formato": "General"
+          },
+          {
+            "linha": 3,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "ES",
+            "formato": "General"
+          },
+          {
+            "linha": 4,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "VERSÃO:",
+            "formato": "General"
+          },
+          {
+            "linha": 4,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1,
+            "formato": "General"
+          },
+          {
+            "linha": 5,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "PRODUÇÃO DE EFEITOS A PARTIR DE:",
+            "formato": "General"
+          },
+          {
+            "linha": 5,
+            "coluna": 2,
+            "tipo": "data",
+            "valor": "2020-03-01T00:00:00",
+            "formato": "m/d/yy"
+          },
+          {
+            "linha": 8,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE I - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO",
+            "formato": "General"
+          },
+          {
+            "linha": 9,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 9,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 9,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 9,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 9,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Gás Natural Veicular",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 10,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.07,
+            "formato": "0%"
+          },
+          {
+            "linha": 14,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.12,
+            "formato": "0%"
+          },
+          {
+            "linha": 14,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Importação 4%",
+            "formato": "General"
+          },
+          {
+            "linha": 15,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.8541,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1.5399,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.8541,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.5399,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.4814,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.7808,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.7808,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 15,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.7808,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 18,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE II - OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Gás Natural Veicular",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 20,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 21,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.4333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.3333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.4333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.3333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.4586,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.6575,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.4586,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.6575,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 21,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 24,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE III - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 26,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 27,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.4333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.3333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.4333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.3333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.4586,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.6575,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.4586,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.6575,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.3392,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 27,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 0.7333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 30,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE IV - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM COMPUTAR NO PREÇO O VALOR DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 31,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 31,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 31,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 32,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 32,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 32,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 32,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 32,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 32,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 33,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.5271,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 33,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.4618,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 33,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.5271,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 33,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.4618,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 36,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE V - OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS SEM COMPUTAR NO PREÇO O VALOR DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 38,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 39,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 2.3778,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 3.6271,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 2.3778,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 3.6271,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5554,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.7675,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.5554,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.7675,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 39,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 42,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE VI - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 43,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 43,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 43,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 44,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 44,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 44,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 44,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 44,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 44,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 45,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.4682,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 45,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.3811,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 45,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.4682,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 45,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.3811,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 48,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE VII -  OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 50,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 51,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 2.2938,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 3.512,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 2.2938,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 3.512,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.6796,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.9087,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.6796,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.9087,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.2251,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 51,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 2.2251,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 54,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE VIII - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP, DA CONFINS E DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 55,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 55,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 55,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 56,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 56,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 56,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 56,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 56,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 56,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 57,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.4682,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 57,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 4.2381,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 57,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.4682,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 57,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 4.2381,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 60,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE IX - OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP, DA CONFINS E DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 62,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 63,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 4.2996,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 6.2597,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 4.2996,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 6.2597,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.8093,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 1.056,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.8093,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 1.056,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.2551,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 63,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 2.2551,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 66,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE X - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS SEM O PAGAMENTO DO VALOR DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 68,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 69,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 2.3778,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 3.6271,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 2.3778,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 3.6271,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5554,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.7675,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.5554,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.7675,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.1607,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.6032,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.4698,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 69,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 0.7085,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 72,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XI - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS SEM O PAGAMENTO DA CONTRIBUIÇÃO PARA PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 74,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 75,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 2.2938,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 3.512,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 2.2938,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 3.512,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.6796,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.9087,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.6796,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.9087,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.2251,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 2.2251,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.5573,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 75,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 0.8056,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 78,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XII - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS SEM O PAGAMENTO DA CONTRIBUIÇÃO PARA PIS/PASEP, DA CONFINS E DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 80,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 81,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 4.2996,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 6.2597,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 4.2996,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 6.2597,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.8093,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 1.056,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.8093,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 1.056,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.2251,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 1.6768,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 2.2251,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.4128,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 81,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 0.7333,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 84,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XIII - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM O PAGAMENTO DA CONTRIBUIÇÃO PARA PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 85,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 86,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 86,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 87,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.07,
+            "formato": "0%"
+          },
+          {
+            "linha": 87,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.12,
+            "formato": "0%"
+          },
+          {
+            "linha": 87,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Importação 4%",
+            "formato": "General"
+          },
+          {
+            "linha": 88,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.6138,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 88,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.6082,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 88,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.7085,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 88,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.8056,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 91,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XIV - OPERAÇÕES REALIZADAS POR DISTRIBUIDORAS DE COMBUSTÍVEIS, PRODUTOR NACIONAL DE LUBRIFICANTES, IMPORTADOR DE LUBRIFICANTES E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO",
+            "formato": "General"
+          },
+          {
+            "linha": 92,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Lubrificantes Derivados de Petróleo",
+            "formato": "General"
+          },
+          {
+            "linha": 92,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Lubrificantes Não Derivados de Petróleo",
+            "formato": "General"
+          },
+          {
+            "linha": 93,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 93,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 93,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 93,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 94,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.07,
+            "formato": "0%"
+          },
+          {
+            "linha": 94,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.12,
+            "formato": "0%"
+          },
+          {
+            "linha": 94,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Importação 4%",
+            "formato": "General"
+          },
+          {
+            "linha": 95,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.6131,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 95,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.9435,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 95,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.5663,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 95,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.8074,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 95,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.7103,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 95,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.8658,
+            "formato": "0.00%"
+          }
+        ],
+        "mesclas": [
+          [
+            78,
+            1,
+            78,
+            16
+          ],
+          [
+            79,
+            1,
+            79,
+            2
+          ],
+          [
+            79,
+            3,
+            79,
+            4
+          ],
+          [
+            79,
+            5,
+            79,
+            6
+          ],
+          [
+            79,
+            7,
+            79,
+            8
+          ],
+          [
+            79,
+            9,
+            79,
+            10
+          ],
+          [
+            79,
+            11,
+            79,
+            12
+          ],
+          [
+            79,
+            13,
+            79,
+            14
+          ],
+          [
+            84,
+            1,
+            84,
+            4
+          ],
+          [
+            85,
+            1,
+            85,
+            4
+          ],
+          [
+            86,
+            1,
+            87,
+            1
+          ],
+          [
+            86,
+            2,
+            86,
+            4
+          ],
+          [
+            91,
+            1,
+            91,
+            6
+          ],
+          [
+            92,
+            1,
+            92,
+            2
+          ],
+          [
+            92,
+            3,
+            92,
+            6
+          ],
+          [
+            73,
+            15,
+            73,
+            16
+          ],
+          [
+            67,
+            13,
+            67,
+            14
+          ],
+          [
+            37,
+            13,
+            37,
+            14
+          ],
+          [
+            8,
+            1,
+            8,
+            12
+          ],
+          [
+            93,
+            1,
+            94,
+            1
+          ],
+          [
+            93,
+            2,
+            94,
+            2
+          ],
+          [
+            93,
+            3,
+            94,
+            3
+          ],
+          [
+            93,
+            4,
+            93,
+            6
+          ],
+          [
+            9,
+            3,
+            9,
+            4
+          ],
+          [
+            10,
+            4,
+            14,
+            4
+          ],
+          [
+            79,
+            15,
+            79,
+            16
+          ],
+          [
+            67,
+            15,
+            67,
+            16
+          ],
+          [
+            72,
+            1,
+            72,
+            16
+          ],
+          [
+            73,
+            1,
+            73,
+            2
+          ],
+          [
+            73,
+            3,
+            73,
+            4
+          ],
+          [
+            73,
+            5,
+            73,
+            6
+          ],
+          [
+            73,
+            7,
+            73,
+            8
+          ],
+          [
+            73,
+            9,
+            73,
+            10
+          ],
+          [
+            73,
+            11,
+            73,
+            12
+          ],
+          [
+            73,
+            13,
+            73,
+            14
+          ],
+          [
+            61,
+            11,
+            61,
+            12
+          ],
+          [
+            61,
+            13,
+            61,
+            14
+          ],
+          [
+            66,
+            1,
+            66,
+            16
+          ],
+          [
+            67,
+            1,
+            67,
+            2
+          ],
+          [
+            67,
+            3,
+            67,
+            4
+          ],
+          [
+            67,
+            5,
+            67,
+            6
+          ],
+          [
+            67,
+            7,
+            67,
+            8
+          ],
+          [
+            67,
+            9,
+            67,
+            10
+          ],
+          [
+            67,
+            11,
+            67,
+            12
+          ],
+          [
+            54,
+            1,
+            54,
+            6
+          ],
+          [
+            55,
+            1,
+            55,
+            2
+          ],
+          [
+            55,
+            3,
+            55,
+            4
+          ],
+          [
+            55,
+            5,
+            55,
+            6
+          ],
+          [
+            60,
+            1,
+            60,
+            14
+          ],
+          [
+            61,
+            1,
+            61,
+            2
+          ],
+          [
+            61,
+            3,
+            61,
+            4
+          ],
+          [
+            61,
+            5,
+            61,
+            6
+          ],
+          [
+            61,
+            7,
+            61,
+            8
+          ],
+          [
+            61,
+            9,
+            61,
+            10
+          ],
+          [
+            49,
+            13,
+            49,
+            14
+          ],
+          [
+            37,
+            11,
+            37,
+            12
+          ],
+          [
+            42,
+            1,
+            42,
+            6
+          ],
+          [
+            43,
+            1,
+            43,
+            2
+          ],
+          [
+            43,
+            3,
+            43,
+            4
+          ],
+          [
+            43,
+            5,
+            43,
+            6
+          ],
+          [
+            49,
+            1,
+            49,
+            2
+          ],
+          [
+            49,
+            3,
+            49,
+            4
+          ],
+          [
+            49,
+            5,
+            49,
+            6
+          ],
+          [
+            49,
+            7,
+            49,
+            8
+          ],
+          [
+            49,
+            9,
+            49,
+            10
+          ],
+          [
+            49,
+            11,
+            49,
+            12
+          ],
+          [
+            37,
+            1,
+            37,
+            2
+          ],
+          [
+            37,
+            3,
+            37,
+            4
+          ],
+          [
+            37,
+            5,
+            37,
+            6
+          ],
+          [
+            37,
+            7,
+            37,
+            8
+          ],
+          [
+            37,
+            9,
+            37,
+            10
+          ],
+          [
+            48,
+            1,
+            48,
+            14
+          ],
+          [
+            25,
+            15,
+            25,
+            16
+          ],
+          [
+            30,
+            1,
+            30,
+            6
+          ],
+          [
+            31,
+            1,
+            31,
+            2
+          ],
+          [
+            31,
+            3,
+            31,
+            4
+          ],
+          [
+            31,
+            5,
+            31,
+            6
+          ],
+          [
+            36,
+            1,
+            36,
+            14
+          ],
+          [
+            19,
+            13,
+            19,
+            14
+          ],
+          [
+            19,
+            15,
+            19,
+            16
+          ],
+          [
+            24,
+            1,
+            24,
+            16
+          ],
+          [
+            25,
+            1,
+            25,
+            2
+          ],
+          [
+            25,
+            3,
+            25,
+            4
+          ],
+          [
+            25,
+            5,
+            25,
+            6
+          ],
+          [
+            25,
+            7,
+            25,
+            8
+          ],
+          [
+            25,
+            9,
+            25,
+            10
+          ],
+          [
+            25,
+            11,
+            25,
+            12
+          ],
+          [
+            25,
+            13,
+            25,
+            14
+          ],
+          [
+            10,
+            1,
+            14,
+            1
+          ],
+          [
+            10,
+            2,
+            14,
+            2
+          ],
+          [
+            10,
+            3,
+            14,
+            3
+          ],
+          [
+            18,
+            1,
+            18,
+            16
+          ],
+          [
+            19,
+            1,
+            19,
+            2
+          ],
+          [
+            19,
+            3,
+            19,
+            4
+          ],
+          [
+            19,
+            5,
+            19,
+            6
+          ],
+          [
+            19,
+            7,
+            19,
+            8
+          ],
+          [
+            19,
+            9,
+            19,
+            10
+          ],
+          [
+            19,
+            11,
+            19,
+            12
+          ],
+          [
+            10,
+            5,
+            14,
+            5
+          ],
+          [
+            10,
+            6,
+            13,
+            8
+          ],
+          [
+            10,
+            9,
+            14,
+            9
+          ],
+          [
+            10,
+            10,
+            14,
+            10
+          ],
+          [
+            10,
+            11,
+            14,
+            11
+          ],
+          [
+            10,
+            12,
+            14,
+            12
+          ],
+          [
+            9,
+            1,
+            9,
+            2
+          ],
+          [
+            9,
+            5,
+            9,
+            8
+          ],
+          [
+            9,
+            9,
+            9,
+            10
+          ],
+          [
+            9,
+            11,
+            9,
+            12
+          ],
+          [
+            2,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "nome": "Plan2",
+        "celulas": [],
+        "mesclas": []
+      },
+      {
+        "nome": "Plan3",
+        "celulas": [],
+        "mesclas": []
+      }
+    ]
+  },
+  "PE": {
+    "sha256": "331a5da37eba5da87c06dbac52df902b9c0a2d888222a1b0bd416d181bb45589",
+    "abas": [
+      {
+        "nome": "PERNAMBUCO",
+        "celulas": [
+          {
+            "linha": 1,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "ANEXO ÚNICO",
+            "formato": "General"
+          },
+          {
+            "linha": 3,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "(ATO COTEPE/ICMS 61/19, de 20 de novembro de 2019)",
+            "formato": "General"
+          },
+          {
+            "linha": 5,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "UF DESTINATÁRIA/DECLARANTE: PE",
+            "formato": "General"
+          },
+          {
+            "linha": 7,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "VERSÃO: 001",
+            "formato": "General"
+          },
+          {
+            "linha": 9,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "PRODUÇÃO DE EFEITOS A PARTIR DE: 01/03/2020",
+            "formato": "General"
+          },
+          {
+            "linha": 12,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE I - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO",
+            "formato": "General"
+          },
+          {
+            "linha": 13,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 13,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 13,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 13,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 13,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Gás Natural Veicular",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 14,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 18,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.07,
+            "formato": "0%"
+          },
+          {
+            "linha": 18,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.12,
+            "formato": "0%"
+          },
+          {
+            "linha": 18,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Importação 4%",
+            "formato": "General"
+          },
+          {
+            "linha": 19,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.3919,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.9884,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.3919,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.9884,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.1569,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.537,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.4544,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 0.5866,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 0.4347,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.7497,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 19,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "General"
+          },
+          {
+            "linha": 22,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE II - OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 23,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Gás Natural Veicular",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 24,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 25,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.0211,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1.8873,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.9672,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.8103,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5014,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.8309,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.524,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.8585,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.7183,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.315,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.6083,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 0.9614,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 13,
+            "tipo": "numero",
+            "valor": 0.3343,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 14,
+            "tipo": "numero",
+            "valor": 0.6272,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 25,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 28,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE III - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 29,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 30,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 31,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.0211,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1.8873,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.9672,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.8103,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5014,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.8309,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.524,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.8585,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.7183,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.315,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.6083,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 0.9614,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "General"
+          },
+          {
+            "linha": 31,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "General"
+          },
+          {
+            "linha": 31,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.6456,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 31,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 1.0687,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 34,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE IV - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM COMPUTAR NO PREÇO O VALOR DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 35,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 35,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 35,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 36,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 36,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 36,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 36,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 36,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 36,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 37,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.5614,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 37,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1.2306,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 37,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.5614,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 37,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.2306,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 37,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.4347,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 37,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.7497,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 40,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE V - OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS SEM COMPUTAR NO PREÇO O VALOR DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 41,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 42,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 43,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.139,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.0557,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.0819,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.9742,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5454,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.8846,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.5687,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.913,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.7183,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.315,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.6083,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 0.9614,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 13,
+            "tipo": "numero",
+            "valor": 0.3343,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 43,
+            "coluna": 14,
+            "tipo": "numero",
+            "valor": 0.6272,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 46,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE VI - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 47,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 47,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 47,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 48,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 48,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 48,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 48,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 48,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 48,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 49,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.8683,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 49,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1.6689,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 49,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.8683,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 49,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.6689,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 49,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5932,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 49,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.9429,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 52,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE VII -  OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS SEM CUPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 53,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 54,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 55,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.5593,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.6561,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.491,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.5586,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.7485,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 1.1323,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.7748,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 1.1644,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 2.1757,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.8728,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.7582,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.1441,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 13,
+            "tipo": "numero",
+            "valor": 0.4817,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 55,
+            "coluna": 14,
+            "tipo": "numero",
+            "valor": 0.8069,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 58,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE VIII - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP, DA CONFINS E DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 59,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 59,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium e Álcool Anidro",
+            "formato": "General"
+          },
+          {
+            "linha": 59,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 60,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 60,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 60,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 60,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 60,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 60,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 61,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.0084,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 61,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 1.8692,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 61,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.0084,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 61,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.8692,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 61,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5932,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 61,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.9429,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 64,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE IX - OPERAÇÕES REALIZADAS POR PRODUTOR NACIONAL DE COMBUSTÍVEIS SEM COMPUTAR NO PREÇO O VALOR DA CONTRIBUIÇÃO PARA O PIS/PASEP, DA CONFINS E DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 65,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Óleo Combustível",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 66,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 67,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.7512,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.9304,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.6779,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.8255,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.8085,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 1.2055,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.8357,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 1.2387,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 2.1757,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.8728,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.7582,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.1441,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 13,
+            "tipo": "numero",
+            "valor": 0.4817,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 67,
+            "coluna": 14,
+            "tipo": "numero",
+            "valor": 0.8069,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 70,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE X - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS SEM O PAGAMENTO DO VALOR DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 71,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 72,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 73,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.139,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.0557,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.0819,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 1.9742,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.5454,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.8846,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.5687,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 0.913,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 1.7183,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.315,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.6083,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 0.9614,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.6456,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 73,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 1.0687,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 76,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XI - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS SEM O PAGAMENTO DA CONTRIBUIÇÃO PARA PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 77,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 78,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 79,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.5593,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.6561,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.491,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.5586,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.7485,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 1.1323,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.7748,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 1.1644,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 2.1757,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.8728,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.7582,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.1441,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.7275,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 79,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 1.1717,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 82,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XII - OPERAÇÕES REALIZADAS POR IMPORTADORES DE COMBUSTÍVEIS SEM O PAGAMENTO DA CONTRIBUIÇÃO PARA PIS/PASEP, DA CONFINS E DA CIDE",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Comum",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Gasolina Automotiva Premium",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Óleo Diesel",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Óleo Diesel S10",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "GLP (P13)",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "GLP",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "QAV",
+            "formato": "General"
+          },
+          {
+            "linha": 83,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 5,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 7,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 8,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 9,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 10,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 11,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 12,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 15,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 84,
+            "coluna": 16,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 85,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 1.7512,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 2.9303,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 1.6779,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 2.8255,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.8085,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 1.2055,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 7,
+            "tipo": "numero",
+            "valor": 0.8357,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 8,
+            "tipo": "numero",
+            "valor": 1.2387,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 9,
+            "tipo": "numero",
+            "valor": 2.1757,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 10,
+            "tipo": "numero",
+            "valor": 2.8728,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 11,
+            "tipo": "numero",
+            "valor": 0.7582,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 12,
+            "tipo": "numero",
+            "valor": 1.1441,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 13,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 14,
+            "tipo": "texto",
+            "valor": "-",
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 15,
+            "tipo": "numero",
+            "valor": 0.7275,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 85,
+            "coluna": 16,
+            "tipo": "numero",
+            "valor": 1.1717,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 88,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XIII - OPERAÇÕES REALIZADAS PELAS DISTRIBUIDORAS E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO SEM O PAGAMENTO DA CONTRIBUIÇÃO PARA PIS/PASEP E DA CONFINS",
+            "formato": "General"
+          },
+          {
+            "linha": 89,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Álcool Hidratado",
+            "formato": "General"
+          },
+          {
+            "linha": 90,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 90,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 91,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.07,
+            "formato": "0%"
+          },
+          {
+            "linha": 91,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.12,
+            "formato": "0%"
+          },
+          {
+            "linha": 91,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Importação 4%",
+            "formato": "General"
+          },
+          {
+            "linha": 92,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.2603,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 92,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.6743,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 92,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.5844,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 92,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.7284,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 95,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "APÊNDICE XIV - OPERAÇÕES REALIZADAS POR DISTRIBUIDORAS DE COMBUSTÍVEIS, PRODUTOR NACIONAL DE LUBRIFICANTES, IMPORTADOR DE LUBRIFICANTES E DEMAIS REMETENTES DE OUTRAS UNIDADES DA FEDERAÇÃO",
+            "formato": "General"
+          },
+          {
+            "linha": 96,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Lubrificantes Derivados de Petróleo",
+            "formato": "General"
+          },
+          {
+            "linha": 96,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Lubrificantes Não Derivados de Petróleo",
+            "formato": "General"
+          },
+          {
+            "linha": 97,
+            "coluna": 1,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 97,
+            "coluna": 2,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 97,
+            "coluna": 3,
+            "tipo": "texto",
+            "valor": "Internas",
+            "formato": "General"
+          },
+          {
+            "linha": 97,
+            "coluna": 4,
+            "tipo": "texto",
+            "valor": "Interestaduais",
+            "formato": "General"
+          },
+          {
+            "linha": 98,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.07,
+            "formato": "0%"
+          },
+          {
+            "linha": 98,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.12,
+            "formato": "0%"
+          },
+          {
+            "linha": 98,
+            "coluna": 6,
+            "tipo": "texto",
+            "valor": "Importação 4%",
+            "formato": "General"
+          },
+          {
+            "linha": 99,
+            "coluna": 1,
+            "tipo": "numero",
+            "valor": 0.6131,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 99,
+            "coluna": 2,
+            "tipo": "numero",
+            "valor": 0.9672,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 99,
+            "coluna": 3,
+            "tipo": "numero",
+            "valor": 0.6131,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 99,
+            "coluna": 4,
+            "tipo": "numero",
+            "valor": 0.8295,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 99,
+            "coluna": 5,
+            "tipo": "numero",
+            "valor": 0.7311,
+            "formato": "0.00%"
+          },
+          {
+            "linha": 99,
+            "coluna": 6,
+            "tipo": "numero",
+            "valor": 0.8885,
+            "formato": "0.00%"
+          }
+        ],
+        "mesclas": [
+          [
+            96,
+            3,
+            96,
+            6
+          ],
+          [
+            82,
+            1,
+            82,
+            16
+          ],
+          [
+            83,
+            1,
+            83,
+            2
+          ],
+          [
+            83,
+            3,
+            83,
+            4
+          ],
+          [
+            83,
+            5,
+            83,
+            6
+          ],
+          [
+            83,
+            7,
+            83,
+            8
+          ],
+          [
+            83,
+            9,
+            83,
+            10
+          ],
+          [
+            83,
+            11,
+            83,
+            12
+          ],
+          [
+            83,
+            13,
+            83,
+            14
+          ],
+          [
+            1,
+            1,
+            1,
+            16
+          ],
+          [
+            88,
+            1,
+            88,
+            4
+          ],
+          [
+            89,
+            1,
+            89,
+            4
+          ],
+          [
+            90,
+            1,
+            91,
+            1
+          ],
+          [
+            90,
+            2,
+            90,
+            4
+          ],
+          [
+            95,
+            1,
+            95,
+            6
+          ],
+          [
+            77,
+            15,
+            77,
+            16
+          ],
+          [
+            3,
+            1,
+            3,
+            16
+          ],
+          [
+            5,
+            1,
+            5,
+            16
+          ],
+          [
+            7,
+            1,
+            7,
+            16
+          ],
+          [
+            9,
+            1,
+            9,
+            16
+          ],
+          [
+            97,
+            1,
+            98,
+            1
+          ],
+          [
+            97,
+            2,
+            98,
+            2
+          ],
+          [
+            97,
+            3,
+            98,
+            3
+          ],
+          [
+            97,
+            4,
+            97,
+            6
+          ],
+          [
+            96,
+            1,
+            96,
+            2
+          ],
+          [
+            83,
+            15,
+            83,
+            16
+          ],
+          [
+            71,
+            15,
+            71,
+            16
+          ],
+          [
+            76,
+            1,
+            76,
+            16
+          ],
+          [
+            77,
+            1,
+            77,
+            2
+          ],
+          [
+            77,
+            3,
+            77,
+            4
+          ],
+          [
+            77,
+            5,
+            77,
+            6
+          ],
+          [
+            77,
+            7,
+            77,
+            8
+          ],
+          [
+            77,
+            9,
+            77,
+            10
+          ],
+          [
+            77,
+            11,
+            77,
+            12
+          ],
+          [
+            77,
+            13,
+            77,
+            14
+          ],
+          [
+            65,
+            11,
+            65,
+            12
+          ],
+          [
+            65,
+            13,
+            65,
+            14
+          ],
+          [
+            70,
+            1,
+            70,
+            16
+          ],
+          [
+            71,
+            1,
+            71,
+            2
+          ],
+          [
+            71,
+            3,
+            71,
+            4
+          ],
+          [
+            71,
+            5,
+            71,
+            6
+          ],
+          [
+            71,
+            7,
+            71,
+            8
+          ],
+          [
+            71,
+            9,
+            71,
+            10
+          ],
+          [
+            71,
+            11,
+            71,
+            12
+          ],
+          [
+            71,
+            13,
+            71,
+            14
+          ],
+          [
+            58,
+            1,
+            58,
+            6
+          ],
+          [
+            59,
+            1,
+            59,
+            2
+          ],
+          [
+            59,
+            3,
+            59,
+            4
+          ],
+          [
+            59,
+            5,
+            59,
+            6
+          ],
+          [
+            64,
+            1,
+            64,
+            14
+          ],
+          [
+            65,
+            1,
+            65,
+            2
+          ],
+          [
+            65,
+            3,
+            65,
+            4
+          ],
+          [
+            65,
+            5,
+            65,
+            6
+          ],
+          [
+            65,
+            7,
+            65,
+            8
+          ],
+          [
+            65,
+            9,
+            65,
+            10
+          ],
+          [
+            41,
+            11,
+            41,
+            12
+          ],
+          [
+            41,
+            13,
+            41,
+            14
+          ],
+          [
+            46,
+            1,
+            46,
+            6
+          ],
+          [
+            47,
+            1,
+            47,
+            2
+          ],
+          [
+            47,
+            3,
+            47,
+            4
+          ],
+          [
+            47,
+            5,
+            47,
+            6
+          ],
+          [
+            52,
+            1,
+            52,
+            14
+          ],
+          [
+            53,
+            1,
+            53,
+            2
+          ],
+          [
+            53,
+            3,
+            53,
+            4
+          ],
+          [
+            53,
+            5,
+            53,
+            6
+          ],
+          [
+            53,
+            7,
+            53,
+            8
+          ],
+          [
+            53,
+            9,
+            53,
+            10
+          ],
+          [
+            53,
+            11,
+            53,
+            12
+          ],
+          [
+            53,
+            13,
+            53,
+            14
+          ],
+          [
+            34,
+            1,
+            34,
+            6
+          ],
+          [
+            35,
+            1,
+            35,
+            2
+          ],
+          [
+            35,
+            3,
+            35,
+            4
+          ],
+          [
+            35,
+            5,
+            35,
+            6
+          ],
+          [
+            40,
+            1,
+            40,
+            14
+          ],
+          [
+            41,
+            1,
+            41,
+            2
+          ],
+          [
+            41,
+            3,
+            41,
+            4
+          ],
+          [
+            41,
+            5,
+            41,
+            6
+          ],
+          [
+            41,
+            7,
+            41,
+            8
+          ],
+          [
+            41,
+            9,
+            41,
+            10
+          ],
+          [
+            29,
+            13,
+            29,
+            14
+          ],
+          [
+            29,
+            15,
+            29,
+            16
+          ],
+          [
+            23,
+            1,
+            23,
+            2
+          ],
+          [
+            23,
+            3,
+            23,
+            4
+          ],
+          [
+            23,
+            5,
+            23,
+            6
+          ],
+          [
+            23,
+            7,
+            23,
+            8
+          ],
+          [
+            23,
+            9,
+            23,
+            10
+          ],
+          [
+            23,
+            11,
+            23,
+            12
+          ],
+          [
+            23,
+            13,
+            23,
+            14
+          ],
+          [
+            14,
+            2,
+            18,
+            2
+          ],
+          [
+            14,
+            3,
+            18,
+            3
+          ],
+          [
+            23,
+            15,
+            23,
+            16
+          ],
+          [
+            28,
+            1,
+            28,
+            16
+          ],
+          [
+            29,
+            1,
+            29,
+            2
+          ],
+          [
+            29,
+            3,
+            29,
+            4
+          ],
+          [
+            29,
+            5,
+            29,
+            6
+          ],
+          [
+            29,
+            7,
+            29,
+            8
+          ],
+          [
+            29,
+            9,
+            29,
+            10
+          ],
+          [
+            29,
+            11,
+            29,
+            12
+          ],
+          [
+            19,
+            4,
+            19,
+            5
+          ],
+          [
+            14,
+            4,
+            18,
+            5
+          ],
+          [
+            22,
+            1,
+            22,
+            16
+          ],
+          [
+            14,
+            6,
+            18,
+            6
+          ],
+          [
+            14,
+            7,
+            17,
+            9
+          ],
+          [
+            14,
+            10,
+            18,
+            10
+          ],
+          [
+            14,
+            11,
+            18,
+            11
+          ],
+          [
+            14,
+            12,
+            18,
+            12
+          ],
+          [
+            14,
+            13,
+            18,
+            13
+          ],
+          [
+            14,
+            1,
+            18,
+            1
+          ],
+          [
+            12,
+            1,
+            12,
+            13
+          ],
+          [
+            13,
+            1,
+            13,
+            2
+          ],
+          [
+            13,
+            3,
+            13,
+            5
+          ],
+          [
+            13,
+            6,
+            13,
+            9
+          ],
+          [
+            13,
+            10,
+            13,
+            11
+          ],
+          [
+            13,
+            12,
+            13,
+            13
+          ]
+        ]
+      }
+    ]
+  }
+}

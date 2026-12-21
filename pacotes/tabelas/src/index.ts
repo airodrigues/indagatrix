@@ -1035,6 +1035,19 @@ export const stMvaValor = {
 export const stMvaFonte = definir({nome:'st_mva_fonte',campos:['uf','url_pnst','url_combustivel','url_estadual','situacao_pnst','situacao_combustivel','situacao_estadual','pendencias'] as const,
   chave:r=>r.uf,formas:{uf:ufBrasil,url_pnst:z.union([z.url(),z.literal('')]),url_combustivel:z.url(),url_estadual:z.url(),pendencias:z.string().min(1)}});
 
+/** Hipóteses transcritas dos atos estaduais, separadas das observações documentais. */
+export const stMvaManual = {
+  ...definir({nome:'st_mva_manual',
+    campos:['uf','segmento','codigo','cest','ncm_fonte','descricao','origem','escopo','modalidade','aliquota_referencia','valor','unidade','condicao','url_fonte','dispositivo','inicio','fim'] as const,
+    chave:r=>JSON.stringify([r.uf,r.codigo,r.inicio]),
+    formas:{uf:ufBrasil,segmento:digitos(2,2),codigo:z.string().min(1),cest:z.union([digitos(7,7),z.literal('')]),
+      descricao:z.string().min(1),escopo:z.string().min(1),modalidade:z.enum(['mva-original','mva-ajustada','mva-especifica','mva-informada','preco-final','pmpf','pauta','aliquota-interna']),
+      aliquota_referencia:aliquota,valor:z.string().regex(/^-?\d+(?:\.\d+)?$/),unidade:z.enum(['percentual','BRL']),
+      url_fonte:z.url({protocol:/^https?$/}),dispositivo:z.string().min(1),inicio:z.iso.date(),fim:dataOpcional}}),
+  arquivo:(r:{uf?:string})=>'st_mva_manual-'+ufBrasil.parse(r.uf).toLowerCase()+'.csv',
+  arquivos:ufsBrasil.map(uf=>'st_mva_manual-'+uf.toLowerCase()+'.csv'),
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -1050,5 +1063,5 @@ export const todas = [
   icmsInterestadual,icmsInterestadualRegra,difalParametro,icmsInterno,icmsInternoManual,icmsInternoFonte,
   fcp,fcpManual,fcpPortal,fcpFonte,beneficioEstadual,beneficioEstadualManual,
   stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
-  stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,
+  stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,stMvaManual,
 ];

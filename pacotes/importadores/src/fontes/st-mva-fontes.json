@@ -150,6 +150,14 @@
       "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/distrito-federal"
     },
     {
+      "uf": "ES",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/espirito-santo/es-v001-01-03-20.xls",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "ES - V001 - 01.03.20",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/espirito-santo"
+    },
+    {
       "uf": "GO",
       "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/goias/go-v002-01-01-26.xlsx",
       "versao": "002",
@@ -204,6 +212,14 @@
       "inicio": "2020-03-01",
       "rotulo": "PB - V001 - 01.03.20",
       "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/paraiba"
+    },
+    {
+      "uf": "PE",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/pernambuco/PEV00101.03.20.xls",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "PE - V001 - 01.03.2020",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/pernambuco"
     },
     {
       "uf": "PI",
@@ -408,9 +424,9 @@
       "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/espirito-santo",
       "url_estadual": "https://sefaz.es.gov.br/legislacao-destaque",
       "situacao_pnst": "planilha-extraida",
-      "situacao_combustivel": "xls-pendente",
+      "situacao_combustivel": "planilha-extraida",
       "situacao_estadual": "revisao-pendente",
-      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual. MVA combustível em XLS binário pendente de leitura."
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
     },
     {
       "uf": "GO",
@@ -488,9 +504,9 @@
       "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/pernambuco",
       "url_estadual": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/",
       "situacao_pnst": "planilha-extraida",
-      "situacao_combustivel": "xls-pendente",
+      "situacao_combustivel": "planilha-extraida",
       "situacao_estadual": "revisao-pendente",
-      "pendencias": "Aba Bicicleta declara SP na planilha PE, isolada sem dados normalizados. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual. MVA combustível em XLS binário pendente de leitura."
+      "pendencias": "Aba Bicicleta declara SP na planilha PE, isolada sem dados normalizados. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
     },
     {
       "uf": "PI",

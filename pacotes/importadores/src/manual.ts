@@ -17,6 +17,8 @@ export interface DefinicaoManual<T extends Record<string, string>> {
   instrucoes?: string[];
   /** Colunas adicionadas depois da primeira versão do modelo. */
   colunasOpcionais?: string[];
+  /** Colunas que devem ser digitadas como texto para conservar zeros e representação. */
+  colunasTexto?: string[];
   /** Reserva usada somente enquanto não houver registros da fonte oficial. */
   reservaDe?: string;
 }
@@ -117,6 +119,7 @@ export async function gerarModelo(d: DefinicaoManual<any>, destino: string): Pro
   ws.addRow(colunas);
   ws.getRow(1).font = { bold: true };
   ws.columns.forEach((c) => (c.width = 24));
+  for (const c of d.colunasTexto ?? []) ws.getColumn(colunas.indexOf(c) + 1).numFmt = '@';
   const inst = wb.addWorksheet('instrucoes');
   const linhas = [
     `Planilha manual da tabela "${d.tabela.nome}" do Indagatrix.`,
