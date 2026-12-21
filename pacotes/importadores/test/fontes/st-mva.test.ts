@@ -1,6 +1,22 @@
 import { expect, test } from 'vitest';
 import ExcelJS from 'exceljs';
-import { extrairPlanilhaPnst, extrairPlanilhaCombustivel, normalizarValorMva, selecionarPublicacaoCombustivel, importadoresMvaCombustivel, pacotePlanilha } from '../../src/fontes/st-mva.ts';
+import { extrairPlanilhaPnst, extrairPlanilhaCombustivel, extrairPbSt, extrairAmSt, normalizarValorMva, selecionarPublicacaoCombustivel, importadoresMvaCombustivel, importadoresMvaEstadual, pacotePlanilha } from '../../src/fontes/st-mva.ts';
+
+test('Anexo 05 PB conserva a transcrição vinculada à edição oficial', () => {
+  expect(importadoresMvaEstadual.map(i => i.id)).toContain('st-mva-estadual-pb');
+  expect(() => extrairPbSt(Buffer.from('%PDF-1.7 edição diversa'))).toThrow(/edição ou hash desconhecido/);
+});
+
+test('AM separa a redação original e consolidada e exclui o anexo de antecipação', () => {
+  const versao = (id: string, valor: string) => `<div id="${id}">${Array.from({ length: 26 }, (_, i) => `<div class="anexo"><p class="titulo_padrao">ANEXO ${['I','II'][i] ?? i + 1}</p><p class="titulo_padrao_descricao">Segmento</p><table><tr><th>ITEM</th><th>CEST</th><th>NCM/SH</th><th>DESCRIÇÃO</th><th>MVA</th></tr><tr><td>1.</td><td>01.001.00</td><td>3815.12.10</td><td>Produto</td><td><p class="v2_nota_nova_redacao">Nota legal</p><p>${valor}%</p></td></tr></table></div>`).join('')}</div>`;
+  const r = extrairAmSt(versao('multivigente', '99') + versao('vigente', '30') + versao('original', '20'));
+  expect(r.tabelas.st_mva_item).toHaveLength(48);
+  expect(r.tabelas.st_mva_valor!.map(v => v.dados)).toEqual(expect.arrayContaining([
+    expect.objectContaining({ valor: '30', versao: 'Lei 6.108/2022 — redação consolidada', condicao: 'Nota legal 30%' }),
+    expect.objectContaining({ valor: '20', versao: 'Lei 6.108/2022 — redação original', inicio_fonte: '2022-12-23' }),
+  ]));
+  expect(r.tabelas.st_mva_valor!.some(v => (v.dados as { valor: string }).valor === '99')).toBe(false);
+});
 
 test('registra também as duas fontes legadas, recusando arquivo XLS de edição desconhecida', async () => {
   expect(importadoresMvaCombustivel).toHaveLength(27);

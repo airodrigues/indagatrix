@@ -3160,8 +3160,20 @@
     "situacao": "sem-mudanca",
     "ultima_coleta": "2026-12-21",
     "ultima_mudanca": "2026-12-21",
-    "ultimo_hash": "f47c05f6fbd6d0ace4979983496c683fa8ad8ccd722426b646391a3f15d38b06",
+    "ultimo_hash": "ccfbcac801f14d60d2d115d6b413d4a9c6284b247b01bd8ebdb49bb11d968f27",
     "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria"
+  },
+  "st-mva-estadual-am": {
+    "formato": "html",
+    "id": "st-mva-estadual-am",
+    "nome": "ICMS-ST/MVA — Lei 6.108/2022 AM",
+    "orgao": "SEFAZ AM",
+    "registros": 3824,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "8666e21daec85b8b9eae0ce60cf06eeaf6688f40a46a62e9e962fe2af7367213",
+    "url": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=84be7172-451e-4ca0-802e-1a0303e5f0b2"
   },
   "st-mva-estadual-mg": {
     "formato": "json",
@@ -3174,6 +3186,18 @@
     "ultima_mudanca": "2026-12-21",
     "ultimo_hash": "7de91b9e381b29b4c2063e04913b44732151f458d509787a2a2ba76f8c5272e0",
     "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexovii2023_4.html"
+  },
+  "st-mva-estadual-pb": {
+    "formato": "pdf",
+    "id": "st-mva-estadual-pb",
+    "nome": "ICMS-ST/MVA — Anexo 05 PB",
+    "orgao": "SEFAZ PB",
+    "registros": 1861,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-21",
+    "ultima_mudanca": "2026-12-21",
+    "ultimo_hash": "2dbd381703ca43d9819a134366f009ee805b67bd28cd084325471be72989d69b",
+    "url": "https://sefaz.pb.gov.br/images/anexos/2026/12/ANEXO%20%2005%20REL-%20MERC-EF-%20SUBST-%20TRIB-%20E%20RESP-%20TAX-%20VAL-%20%20AGREG-%20NR%20A%20PARTIR%20DE%2001-01-2024%20-%20ATUALIZADO%20EM%2018-12-2026.pdf"
   },
   "st-mva-estadual-sp": {
     "formato": "json",

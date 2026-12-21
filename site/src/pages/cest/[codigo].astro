@@ -26,6 +26,10 @@ const f = fonteOu('confaz-cest');
   {!atual && <p class="aviso">{proximo ? pt.ficha.vigenciaFutura(data(proximo.efetivo_inicio)) : c.efetivo_fim && c.efetivo_fim >= c.efetivo_inicio ? pt.ncm.extinto(data(c.efetivo_fim)) : pt.ficha.semVigencia}</p>}
   {f && <Origem fonte={f.nome} url={f.url} ato={c.ato} desde={atual ? data(atual.efetivo_inicio) : undefined} conferido={data(f.ultima_coleta)} />}
   <section class="cartao bloco">
+    <h2>ICMS-ST e MVA</h2>
+    <p><a href={`/icms-st/mva/${codigo}`}>Consultar margens, condições e fontes estaduais deste CEST</a></p>
+  </section>
+  <section class="cartao bloco">
     <h2>NCMs citadas ({ncms.length})</h2>
     {atual ? <table><tbody>{ncms.map((n) => <tr><td>{temFichaNcm(n.ncm_prefixo) ? <a class="codigo" href={`/ncm/${n.ncm_prefixo}`}>{fmtNcm(n.ncm_prefixo)}</a> : <span class="codigo">{fmtNcm(n.ncm_prefixo)}</span>}</td><td>{n.descricao ?? (n.ncm_prefixo.length < 8 ? 'e todas as NCMs que começam com este código' : '')}</td></tr>)}</tbody></table> : <p class="mudo">{pt.ficha.semVigencia}</p>}
   </section>

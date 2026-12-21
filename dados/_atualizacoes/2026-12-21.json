@@ -17765,6 +17765,29 @@
         {
           "campos": [
             "pendencias",
+            "situacao_estadual"
+          ],
+          "chave": "AL"
+        },
+        {
+          "campos": [
+            "pendencias",
+            "situacao_estadual",
+            "url_estadual"
+          ],
+          "chave": "AM"
+        },
+        {
+          "campos": [
+            "pendencias",
+            "situacao_estadual",
+            "url_estadual"
+          ],
+          "chave": "DF"
+        },
+        {
+          "campos": [
+            "pendencias",
             "situacao_combustivel"
           ],
           "chave": "ES"
@@ -17772,9 +17795,45 @@
         {
           "campos": [
             "pendencias",
+            "situacao_estadual",
+            "url_estadual"
+          ],
+          "chave": "MT"
+        },
+        {
+          "campos": [
+            "pendencias",
+            "situacao_estadual",
+            "url_estadual"
+          ],
+          "chave": "PB"
+        },
+        {
+          "campos": [
+            "pendencias",
             "situacao_combustivel"
           ],
           "chave": "PE"
+        },
+        {
+          "campos": [
+            "pendencias",
+            "situacao_estadual"
+          ],
+          "chave": "RJ"
+        },
+        {
+          "campos": [
+            "pendencias"
+          ],
+          "chave": "SP"
+        },
+        {
+          "campos": [
+            "pendencias",
+            "situacao_estadual"
+          ],
+          "chave": "TO"
         }
       ],
       "excluidos": [],

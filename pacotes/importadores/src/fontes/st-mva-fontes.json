@@ -365,18 +365,18 @@
       "url_estadual": "https://www.sefaz.al.gov.br/legislacao/",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "revisao-pendente",
-      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "referencia-verificada",
+      "pendencias": "SEFAZ confirma RICMS (Decreto 35.245/1991) e decretos específicos por mercadoria. Consolidação e taxas por item pendentes."
     },
     {
       "uf": "AM",
       "url_pnst": "",
       "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amazonas",
-      "url_estadual": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=cc3888c0-e1b9-4433-b513-3c0f29cc625a",
+      "url_estadual": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=84be7172-451e-4ca0-802e-1a0303e5f0b2",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "revisao-pendente",
-      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "tabela-extraida",
+      "pendencias": "Lei 6.108/2022, anexos III a XXVI: redações original e consolidada extraídas. RICMS, Decreto 20.686/1999, redação do Decreto 55.302/2026 com efeitos em 03/09/2026 remete às MVA da lei. Conferir incidência, exceções e efeitos de cada alteração; Anexo I trata de antecipação sem encerramento."
     },
     {
       "uf": "AP",
@@ -412,11 +412,11 @@
       "uf": "DF",
       "url_pnst": "",
       "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/distrito-federal",
-      "url_estadual": "https://ww1.receita.fazenda.df.gov.br/legislacao/visualizar-legislacao?txtNumero=18955&txtAno=1997&txtTipo=6&txtParte=ANEXO%2004%20CADERNO%2001",
+      "url_estadual": "https://sinj.df.gov.br/sinj/Norma/33077/Decreto_18955_22_12_1997.html",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "revisao-pendente",
-      "pendencias": "Caderno I do Anexo IV identificado; resposta HTML sem corpo legal suficiente. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "referencia-verificada",
+      "pendencias": "Decreto 18.955/1997, Anexo IV, Caderno I. Verificar redações e atos específicos de atribuição de substituto, inclusive Decreto 39.818/2019."
     },
     {
       "uf": "ES",
@@ -472,11 +472,11 @@
       "uf": "MT",
       "url_pnst": "",
       "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso/mato-grosso",
-      "url_estadual": "https://www.sefaz.mt.gov.br/legislacao/SubIndice.aspx?ID=23",
+      "url_estadual": "https://www.sefaz.mt.gov.br/legislacao/SubIndice.aspx?ID=409",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "revisao-pendente",
-      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "referencia-verificada",
+      "pendencias": "Anexo X do RICMS e Portaria 195/2019-SEFAZ, inclusive art. 2-A com redução condicionada a atacadistas. Conferir percentuais do anexo único e alterações."
     },
     {
       "uf": "PA",
@@ -492,11 +492,11 @@
       "uf": "PB",
       "url_pnst": "",
       "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/paraiba",
-      "url_estadual": "https://www.sefaz.pb.gov.br/attachments/article/1519/ANEXO%20%2005%20REL.%20MERC.EF.%20SUBST.%20TRIB.%20E%20RESP.%20TAX.%20VAL.%20%20AGREG.%20NR%20A%20PARTIR%20DE%2001.01.2024%20-%20ATUALIZADO%20EM%2005.02.2025.pdf",
+      "url_estadual": "https://sefaz.pb.gov.br/legislacao/36-regulamentos/99-anexos-icms/1519-anexo-05-relacao-de-mercadorias-para-efeito-de-substituicao-tributaria-e-respectivas-taxas-de-valor-agregado",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "arquivo-pendente",
-      "pendencias": "Anexo 05 do RICMS baixado, consolidação de fevereiro de 2025; revisar tabela e alterações posteriores. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "extracao-parcial",
+      "pendencias": "Anexo 05 atualizado em 18/12/2026, até Decreto 49.323/2026. Extração parcial das linhas completas. Conferir linhas partidas, redações históricas, operações e efeitos dos decretos modificadores."
     },
     {
       "uf": "PE",
@@ -535,8 +535,8 @@
       "url_estadual": "https://portal.fazenda.rj.gov.br/icms/",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "revisao-pendente",
-      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "referencia-verificada",
+      "pendencias": "RICMS (Decreto 27.427/2000), Livro II, Anexo I; consultas oficiais confirmam condições e redução específica da Lei 10.335/2024. Conferir tabela consolidada."
     },
     {
       "uf": "RN",
@@ -606,7 +606,7 @@
       "situacao_pnst": "planilha-extraida",
       "situacao_combustivel": "planilha-extraida",
       "situacao_estadual": "referencia-verificada",
-      "pendencias": "Conferir as revogações de 2026 e atos de MVA por segmento; versão 0085 do PNST antecede exclusões de 2026, inclusive medicamentos, perfumaria, rações, limpeza e autopeças."
+      "pendencias": "PNST 0085 anterior a exclusões em 2026. Portaria SRE 34/2026 revoga dispositivos da CAT 68/2019 e atos de base de cálculo com efeitos em 01/10/2026. Conferir enquadramento por item e demais atos."
     },
     {
       "uf": "TO",
@@ -615,8 +615,8 @@
       "url_estadual": "https://dtri.sefaz.to.gov.br/legislacao/ntributaria/decretos/AnexoDec/Dec2912.06/AnexoXXI.htm",
       "situacao_pnst": "sem-envio",
       "situacao_combustivel": "planilha-extraida",
-      "situacao_estadual": "revisao-pendente",
-      "pendencias": "Anexo XXI localizado em fonte oficial, falha na coleta. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+      "situacao_estadual": "referencia-verificada",
+      "pendencias": "RICMS, Decreto 2.912/2006, Anexo XXI. Decreto 7.103 altera exclusão condicionada de operações internas nos itens 8.29 a 8.51. Confirmar períodos e demais atos."
     }
   ]
 }

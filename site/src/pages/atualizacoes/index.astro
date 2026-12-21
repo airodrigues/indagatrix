@@ -5,6 +5,8 @@ import { ultimasAtualizacoes } from '../../lib/catalogo.ts';
 import { data } from '../../lib/formato.ts';
 const rodadas = ultimasAtualizacoes();
 const tabelas = [...new Set(rodadas.flatMap((r) => r.tabelas.map((t) => t.tabela)))].sort();
+const linhas = rodadas.flatMap(r => r.tabelas.map(t => ({ ...t, data: r.data, dataFormatada: data(r.data) })));
+const limite = 100;
 ---
 <Base titulo={pt.atualizacoes.titulo} descricao={pt.atualizacoes.descricao}>
   <h1>{pt.atualizacoes.titulo}</h1>
@@ -12,14 +14,59 @@ const tabelas = [...new Set(rodadas.flatMap((r) => r.tabelas.map((t) => t.tabela
   <label>{pt.atualizacoes.filtro}: <select id="filtro"><option value="">{pt.atualizacoes.todas}</option>{tabelas.map((t) => <option value={t}>{t}</option>)}</select></label>
   <table>
     <thead><tr><th scope="col">Data</th><th scope="col">Tabela</th><th scope="col">{pt.atualizacoes.incluidos}</th><th scope="col">{pt.atualizacoes.alterados}</th><th scope="col">{pt.atualizacoes.excluidos}</th></tr></thead>
-    <tbody>{rodadas.flatMap((r) => r.tabelas.map((t) => <tr data-tabela={t.tabela}><td><a href={`/atualizacoes/${r.data}`}>{data(r.data)}</a></td><td class="codigo">{t.tabela}</td><td>{t.incluidos}</td><td>{t.alterados}</td><td>{t.excluidos}</td></tr>))}</tbody>
+    <tbody id="rodadas">{linhas.slice(0, limite).map(t => <tr data-tabela={t.tabela}><td><a href={`/atualizacoes/${t.data}`}>{t.dataFormatada}</a></td><td class="codigo">{t.tabela}</td><td>{t.incluidos}</td><td>{t.alterados}</td><td>{t.excluidos}</td></tr>)}</tbody>
   </table>
+  <nav id="paginacao" aria-label="Páginas de atualizações" hidden>
+    <button type="button" id="anterior" disabled>Página anterior</button>
+    <span id="pagina" aria-live="polite"></span>
+    <button type="button" id="proxima">Próxima página</button>
+  </nav>
+  <script type="application/json" id="dados-atualizacoes" set:html={JSON.stringify(linhas).replace(/</g, '\\u003c')} data-limite={limite} />
   <script>
+    interface Linha { tabela: string; data: string; dataFormatada: string; incluidos: number; alterados: number; excluidos: number }
     const sel = document.getElementById('filtro') as HTMLSelectElement;
-    const aplicar = () => { for (const tr of document.querySelectorAll<HTMLTableRowElement>('tr[data-tabela]')) tr.hidden = !!sel.value && tr.dataset.tabela !== sel.value; };
+    const origem = document.getElementById('dados-atualizacoes')!;
+    const linhas: Linha[] = JSON.parse(origem.textContent ?? '[]');
+    const limite = Number(origem.dataset.limite);
+    const corpo = document.getElementById('rodadas')!;
+    const nav = document.getElementById('paginacao')!;
+    const anterior = document.getElementById('anterior') as HTMLButtonElement;
+    const proxima = document.getElementById('proxima') as HTMLButtonElement;
+    const indicador = document.getElementById('pagina')!;
+    let pagina = 1;
+
+    function renderizar() {
+      const filtradas = linhas.filter(l => !sel.value || l.tabela === sel.value);
+      const paginas = Math.max(1, Math.ceil(filtradas.length / limite));
+      pagina = Math.min(paginas, Math.max(1, pagina));
+      const trs = filtradas.slice((pagina - 1) * limite, pagina * limite).map(l => {
+        const tr = document.createElement('tr');
+        tr.dataset.tabela = l.tabela;
+        const link = document.createElement('a');
+        link.href = `/atualizacoes/${l.data}`;
+        link.textContent = l.dataFormatada;
+        tr.insertCell().append(link);
+        const tabela = tr.insertCell();
+        tabela.className = 'codigo';
+        tabela.textContent = l.tabela;
+        for (const n of [l.incluidos, l.alterados, l.excluidos]) tr.insertCell().textContent = String(n);
+        return tr;
+      });
+      corpo.replaceChildren(...trs);
+      nav.hidden = paginas <= 1;
+      anterior.disabled = pagina === 1;
+      proxima.disabled = pagina === paginas;
+      indicador.textContent = `Página ${pagina} de ${paginas}`;
+    }
     sel.value = new URLSearchParams(location.search).get('tabela') ?? '';
-    sel.addEventListener('change', () => { history.replaceState(null, '', sel.value ? `?tabela=${sel.value}` : location.pathname); aplicar(); });
-    aplicar();
+    sel.addEventListener('change', () => {
+      history.replaceState(null, '', sel.value ? `?tabela=${encodeURIComponent(sel.value)}` : location.pathname);
+      pagina = 1;
+      renderizar();
+    });
+    anterior.addEventListener('click', () => { pagina--; renderizar(); });
+    proxima.addEventListener('click', () => { pagina++; renderizar(); });
+    renderizar();
   </script>
 </Base>
-<style>label { display: block; margin: 0.8rem 0; }</style>
+<style>label { display: block; margin: 0.8rem 0; } nav:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }</style>

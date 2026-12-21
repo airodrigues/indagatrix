@@ -84,6 +84,17 @@ export function gerarBaseTeste(): string {
     { ...ctl('538912020009303', { fonte: 'anvisa-cmed' }), ggrem: '538912020009303', ean: '7891106000956', registro: '1705600230032', produto: 'BAYCUTEN N', apresentacao: '10 MG/G CREM', substancia: 'X', laboratorio: 'L', tipo: 'Novo', regime_preco: 'Regulado', pmc_0: '41.22', pmc_17: '49.66', pmc_18: '50.28', pmc_20: '51.53', nota_pmc: '', lista_pis_cofins: 'Negativa', tarja: '-' },
   ]);
   const op = (arquivo: string, tabela: string, linhas: Record<string, string>[]) => csv(arquivo, [...todas.find(d => d.nome === tabela)!.campos], linhas);
+  op('st_segmento', 'st_segmento', [{ ...ctl('03'), codigo: '03', item: '03', descricao: 'Bebidas', anexo: 'IV', url_fonte: 'https://www.confaz.fazenda.gov.br/' }]);
+  const docSt = { uf: 'SP', tipo_fonte: 'pnst', url_fonte: 'https://www.confaz.fazenda.gov.br/teste', versao: '0001', inicio_fonte: '2020-01-01' };
+  op('st_mva_item-pnst-sp', 'st_mva_item', [
+    { ...ctl('item1'), ...docSt, codigo: 'item1', documento: 'doc1', cest: '0302100', segmento: '03', ncm_fonte: '2203', descricao: 'Cerveja', condicao: 'Condição documental' },
+    { ...ctl('item2'), ...docSt, codigo: 'item2', documento: 'doc1', cest: '', descricao: 'Referência coletiva' },
+  ]);
+  op('st_mva_valor-pnst-sp', 'st_mva_valor', [
+    { ...ctl('v1'), ...docSt, codigo: 'v1', item_codigo: 'item1', cest: '0302100', segmento: '03', modalidade: 'mva-original', valor: '0', unidade: 'percentual', estado: 'numerico' },
+    { ...ctl('v2'), ...docSt, codigo: 'v2', item_codigo: 'item1', cest: '0302100', segmento: '03', modalidade: 'mva-ajustada', valor_fonte: '-', estado: 'sem-valor' },
+  ]);
+  op('st_mva_manual-sp', 'st_mva_manual', [{ ...ctl('manual1', { ato: 'Ato de teste', vigencia_inicio: '2020-01-01', vigencia_fim: '2020-12-31' }), uf: 'SP', segmento: '03', codigo: 'manual1', cest: '0302100', descricao: 'Hipótese histórica', modalidade: 'mva-original', valor: '12', unidade: 'percentual', inicio: '2020-01-01', fim: '2020-12-31', dispositivo: 'Anexo', url_fonte: 'https://legislacao.fazenda.sp.gov.br/teste' }]);
   op('cfop', 'cfop', [
     { ...ctl('5100+2024-06-01', { fonte: 'confaz-cfop', vigencia_inicio: '2024-06-01' }), codigo: '5100', nivel: 'subgrupo', descricao: 'Vendas de teste', inicio: '2024-06-01' },
     { ...ctl('5102+2024-06-01', { fonte: 'confaz-cfop', vigencia_inicio: '2024-06-01' }), codigo: '5102', pai: '5100', nivel: 'operacao', descricao: 'Venda de mercadoria de teste', inicio: '2024-06-01' },
@@ -200,7 +211,7 @@ export function gerarBaseTeste(): string {
   ]);
   op('efd_ajuste-ac','efd_ajuste',[{...ctl('AC000001',{fonte:'sped-efd-ajustes'}),uf:'AC',codigo:'AC000001',descricao:'Crédito de teste',inicio_fonte:'01012026',url_fonte:'https://exemplo.gov.br/sped'}]);
   mkdirSync(join(dados, '_atualizacoes'));
-  writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }] }));
+  writeFileSync(join(dados, '_atualizacoes', '2026-12-19.json'), JSON.stringify({ data: '2026-12-19', fontes: ['siscomex-ncm'], diffs: [{ tabela: 'ncm', incluidos: ['22030000'], alterados: [], excluidos: [], reabertos: [] }, ...Array.from({ length: 105 }, (_, i) => ({ tabela: `z_teste_${String(i).padStart(3, '0')}`, incluidos: ['teste'], alterados: [], excluidos: [], reabertos: [] }))] }));
   gerarBase({ dadosDir: dados, saida: BASE_TESTE, hoje: '2026-12-19', tabelas: todas });
   return BASE_TESTE;
 }

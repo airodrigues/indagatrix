@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Paginacao from '../../components/Paginacao.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import { consultar, historico, vigente } from '../../lib/dados.ts';
+import { cest as fmt, data, aliquota } from '../../lib/formato.ts';
+import { cestsSt, documentosSt, fontesSt, LIMITE_ST, matrizSt, origemSt, registrosSt, rotasSt, segmentosSt, tituloCestSt, UFS_ST, valorSt, type RotaSt } from '../../lib/icms-st.ts';
+
+export function getStaticPaths() {
+  return rotasSt().map(r => ({ params: { rota: r.caminho.replace(/^\/icms-st\/?/, '').replace(/\/$/, '') || undefined }, props: { r } }));
+}
+const { r } = Astro.props as { r: RotaSt };
+const segmentos = segmentosSt();
+const segmento = segmentos.find(s => s.codigo === (r.tipo === 'cest' ? r.codigo.slice(0, 2) : r.codigo));
+const c = r.tipo === 'cest' ? vigente('cest', r.codigo) ?? historico('cest', r.codigo).at(-1) : undefined;
+const f = r.tipo === 'uf' ? fontesSt(r.codigo) : undefined;
+const matriz = r.tipo === 'uf' ? matrizSt(r.codigo) : [];
+const documentos = r.tipo === 'uf' ? documentosSt(r.codigo) : [];
+const lista = r.tipo === 'segmento' || r.tipo === 'uf-segmento' ? cestsSt(r.uf, r.codigo).slice((r.pagina - 1) * LIMITE_ST, r.pagina * LIMITE_ST) : [];
+const todos = r.tipo === 'cest' || r.tipo === 'uf' ? registrosSt(r.tipo, r.codigo) : [];
+const linhas = todos.slice((r.pagina - 1) * LIMITE_ST, r.pagina * LIMITE_ST);
+const ncms = r.tipo === 'cest' ? consultar<{ ncm_prefixo: string }>('SELECT DISTINCT ncm_prefixo FROM cest_ncm_vigente WHERE cest = ? ORDER BY ncm_prefixo', r.codigo) : [];
+const titulo = r.tipo === 'inicio' ? 'ICMS-ST — Substituição tributária' : r.tipo === 'mva' ? 'ICMS-ST — Margens de valor agregado (MVA)' : r.tipo === 'segmento' || r.tipo === 'uf-segmento' ? `ICMS-ST ${r.uf ?? ''} — Segmento ${r.codigo} — ${segmento?.descricao ?? ''}` : r.tipo === 'uf' ? `ICMS-ST e MVA — ${r.codigo}` : tituloCestSt(r.codigo);
+const tituloPagina = r.pagina > 1 ? `${titulo} — página ${r.pagina}` : titulo;
+const base = r.caminho.replace(/\/pagina\/\d+$/, '');
+const modalidades: Record<string, string> = { 'mva-original': 'MVA original', 'mva-ajustada': 'MVA ajustada publicada', 'mva-especifica': 'MVA específica', 'mva-informada': 'MVA informada', 'preco-final': 'Preço final', pmpf: 'PMPF', pauta: 'Pauta', 'aliquota-interna': 'Alíquota interna' };
+const tipos: Record<string, string> = { pnst: 'Publicação PNST', estadual: 'Documento estadual', combustivel: 'Publicação de combustíveis', manual: 'Hipótese legal transcrita' };
+---
+<Base titulo={tituloPagina} descricao={`${titulo}. Consulta a códigos, modalidades, condições e fontes oficiais de ICMS-ST.`}
+  migalhas={[{ nome: 'ICMS-ST', url: '/icms-st/' }, ...(r.tipo === 'inicio' ? [] : [{ nome: titulo, url: base }])]}>
+  <nav aria-label="Hierarquia" class="rotulo"><a href="/tabelas">Tabelas</a> › <a href="/icms-st/">ICMS-ST</a> {r.tipo !== 'inicio' && <> › <a href="/icms-st/mva/">MVA</a></>}</nav>
+  <h1>{tituloPagina}</h1>
+  {(r.tipo === 'inicio' || r.tipo === 'mva') && <>
+    <p><a href="/icms-st/mva/">Consulta de MVA por UF e CEST</a> · <a href="https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18">Convênio ICMS 142/2018</a></p>
+    <section class="cartao"><h2>Unidades da Federação</h2><ul class="ufs">{UFS_ST.map(uf => <li><a href={`/icms-st/mva/uf/${uf.toLowerCase()}`}>{uf}</a></li>)}</ul></section>
+    <section class="cartao"><h2>Segmentos</h2>{segmentos.length ? <table><thead><tr><th scope="col">Código</th><th scope="col">Descrição</th><th scope="col">Anexo</th></tr></thead><tbody>{segmentos.map(s => <tr><td><a href={`/icms-st/segmento/${s.codigo}`}>{s.codigo}</a></td><td>{s.descricao}</td><td>{s.anexo}</td></tr>)}</tbody></table> : <FaltaDeDado motivo="Sem segmentos disponíveis." />}</section>
+  </>}
+  {(r.tipo === 'segmento' || r.tipo === 'uf-segmento') && <section class="cartao"><h2>CESTs do segmento</h2><p>{r.uf && <><a href={`/icms-st/mva/uf/${r.uf.toLowerCase()}`}>Referências de {r.uf}</a> · </>}<a href={segmento?.url_fonte}>Fonte nacional — Convênio ICMS 142/2018</a></p>{lista.length ? <table><thead><tr><th scope="col">CEST</th><th scope="col">Descrição</th></tr></thead><tbody>{lista.map(x => <tr><td><a href={`/icms-st/mva/${x.codigo}`}>{fmt(x.codigo)}</a></td><td>{x.descricao || 'Referência estadual sem descrição no catálogo nacional'}</td></tr>)}</tbody></table> : <FaltaDeDado motivo="Sem CESTs disponíveis." />}<Paginacao base={base} pagina={r.pagina} paginas={r.paginas} /></section>}
+  {r.tipo === 'uf' && <>
+    <section class="cartao"><h2>Fontes estaduais</h2>{f ? <><ul>{f.url_estadual && <li><a href={f.url_estadual}>Legislação estadual</a></li>}{f.url_pnst && <li><a href={f.url_pnst}>Portal Nacional da ST</a></li>}{f.url_combustivel && <li><a href={f.url_combustivel}>Planilhas de combustíveis</a></li>}</ul><p>{f.pendencias}</p></> : <FaltaDeDado motivo="Sem referência estadual cadastrada." />}{documentos.length > 0 && <ul>{documentos.map(d => <li><a href={d.url_fonte}>{d.versao || d.titulo}</a>{d.inicio_fonte && ` · início declarado: ${data(d.inicio_fonte)}`}</li>)}</ul>}</section>
+    <section class="cartao"><h2>Ocorrências documentais e legais por segmento</h2><table><thead><tr><th scope="col">Segmento</th><th scope="col">Registros</th></tr></thead><tbody>{segmentos.map(s => { const m = matriz.find(m => m.segmento === s.codigo); return <tr><td>{m?.cests ? <a href={`/icms-st/mva/uf/${r.codigo.toLowerCase()}/segmento/${s.codigo}`}>{s.codigo} — {s.descricao}</a> : `${s.codigo} — ${s.descricao}`}</td><td>{m?.total ?? 'Sem ocorrência'}</td></tr>; })}</tbody></table></section>
+  </>}
+  {r.tipo === 'cest' && <section class="cartao"><h2>{fmt(r.codigo)} {c?.descricao ?? ''}</h2>{c ? <p><a href={`/cest/${r.codigo}`}>Ficha CEST</a> {segmento && <> · <a href={`/icms-st/segmento/${segmento.codigo}`}>{segmento.descricao}</a></>}</p> : <p class="aviso">Referência estadual sem correspondência no catálogo CEST nacional.</p>}{ncms.length > 0 && <p>NCM/SH do catálogo nacional: {ncms.map(n => n.ncm_prefixo).join(', ')}</p>}</section>}
+  {(r.tipo === 'cest' || r.tipo === 'uf') && <section class="cartao">
+    <h2>{r.tipo === 'uf' ? 'Referências sem CEST individual' : 'Margens e hipóteses por UF'} ({todos.length})</h2>
+    <p class="aviso">As publicações documentais podem conter valores históricos. A data da versão é a declarada na fonte. A aplicação fiscal exige a conferência da mercadoria, operação, condições, vigência e ato estadual.</p>
+    {linhas.length ? <table><thead><tr><th scope="col">UF / publicação</th><th scope="col">Mercadoria e hipótese</th><th scope="col">Modalidade / valor</th><th scope="col">Fonte e período</th></tr></thead><tbody>{linhas.map(l => <tr>
+      <td><a href={`/icms-st/mva/uf/${l.uf.toLowerCase()}`}>{l.uf}</a><br />{tipos[l.tipo] ?? l.tipo}</td>
+      <td>{l.descricao}{l.ncm && <p>NCM/SH: {l.ncm}</p>}{l.escopo && <p>Escopo: {l.escopo}</p>}{origemSt(l.origem) && <p>Origem/acordos: {origemSt(l.origem)}</p>}{l.condicao && <p>{l.condicao}</p>}</td>
+      <td>{modalidades[l.modalidade] ?? 'Modalidade não identificada'}<br /><strong>{valorSt(l)}</strong>{l.referencia && <p>Alíquota de referência: {aliquota(l.referencia)}</p>}{l.rotulo && <p>{l.rotulo}</p>}{l.estado !== 'numerico' && l.valor_fonte && l.estado !== 'texto' && <p>Campo publicado: {l.valor_fonte}</p>}</td>
+      <td><a href={l.url}>{l.ato || 'Documento oficial'}</a>{l.dispositivo && <p>{l.dispositivo}</p>}{l.versao && <p>Versão {l.versao}</p>}{l.tipo === 'manual' ? <p>Vigência: {data(l.inicio)} a {l.fim ? data(l.fim) : 'sem fim informado'}</p> : <p>Início declarado: {l.inicio ? data(l.inicio) : 'não informado'}</p>}<p>Coleta: {data(l.visto)}</p></td>
+    </tr>)}</tbody></table> : <FaltaDeDado motivo="Nenhuma hipótese ou margem documentada para esta consulta." />}
+    <Paginacao base={base} pagina={r.pagina} paginas={r.paginas} />
+  </section>}
+</Base>
+<style>.ufs { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; list-style: none; padding: 0; } section { margin-block: var(--espaco); } td { vertical-align: top; } td p { margin: .35rem 0; }</style>

@@ -10,8 +10,19 @@ import { catalogo } from '../src/lib/catalogo.ts';
 import { fichaOperacao, gruposDaRaiz, rotasOperacao, paginasFicha, limiteLinhasDaFicha, documentosRaiz } from '../src/lib/operacoes.ts';
 import { caminhosDaSecao } from '../src/lib/sitemap.ts';
 import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
+import { registrosSt, rotasSt, valorSt } from '../src/lib/icms-st.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('ICMS-ST separa hipótese legal histórica e observação, preserva zero e ausência', () => {
+  const linhas = registrosSt('cest', '0302100');
+  expect(linhas).toHaveLength(3);
+  expect(linhas.filter(l => l.tipo === 'manual')).toMatchObject([{ inicio: '2020-01-01', fim: '2020-12-31', valor: '12' }]);
+  expect(linhas.filter(l => l.tipo === 'pnst').map(valorSt)).toEqual(['0%', 'Sem valor informado']);
+  expect(registrosSt('uf', 'SP').map(l => l.descricao)).toEqual(['Referência coletiva']);
+  expect(rotasSt().map(r => r.caminho)).toEqual(expect.arrayContaining(['/icms-st/', '/icms-st/mva/', '/icms-st/mva/0302100', '/icms-st/mva/uf/sp', '/icms-st/segmento/03', '/icms-st/mva/uf/sp/segmento/03']));
+  expect(registrosSt('cest', '0301000')).toEqual([]);
+});
 
 test('fichas com duas tabelas grandes dividem o orçamento entre as relações', () => {
   const grupo = gruposDaRaiz('cclasstrib')[0]!;

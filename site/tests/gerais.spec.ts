@@ -14,8 +14,12 @@ test('favoritar /ncm/22030000 e vê-lo em /favoritos depois de recarregar', asyn
 test('/atualizacoes/ lista a rodada da fixture e filtra por tabela', async ({ page }) => {
   await page.goto('/atualizacoes/');
   await expect(page.getByRole('link', { name: '19/12/2026' }).first()).toBeVisible();
+  await expect(page.locator('tr[data-tabela]')).toHaveCount(100);
+  await page.getByRole('button', { name: 'Próxima página' }).click();
+  await expect(page.locator('tr[data-tabela]')).toHaveCount(6);
   await page.getByLabel('Filtrar por tabela').selectOption('ncm');
   await expect(page.locator('tr[data-tabela="ncm"]')).toBeVisible();
+  await expect(page.locator('tr[data-tabela]')).toHaveCount(1);
   await page.goto('/atualizacoes/2026-12-19');
   await expect(page.locator('h1')).toContainText('19/12/2026');
 });

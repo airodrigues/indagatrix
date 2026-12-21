@@ -8,6 +8,7 @@ import type { Importador, ResultadoExtracao } from '../tipos.ts';
 import { extrairPublicacoesUf } from './confaz-st.ts';
 import fontes from './st-mva-fontes.json' with {type:'json'};
 import transcricoesXls from './st-mva-xls.json' with {type:'json'};
+import transcricaoPb from './st-mva-pb.json' with {type:'json'};
 
 type Origem='pnst'|'combustivel'|'estadual';
 type Publicacao={uf:string;url:string;versao:string;inicio:string};
@@ -422,6 +423,85 @@ function criarImportadorPlanilha(tipo:'pnst'|'combustivel',fonte:PublicacaoComIn
 
 export const importadoresMvaPnst=fontes.pnst.map(f=>criarImportadorPlanilha('pnst',f));
 export const importadoresMvaCombustivel=fontes.combustivel.map(f=>criarImportadorPlanilha('combustivel',f));
+const pb:Publicacao={uf:'PB',url:'https://sefaz.pb.gov.br/images/anexos/2026/12/ANEXO%20%2005%20REL-%20MERC-EF-%20SUBST-%20TRIB-%20E%20RESP-%20TAX-%20VAL-%20%20AGREG-%20NR%20A%20PARTIR%20DE%2001-01-2024%20-%20ATUALIZADO%20EM%2018-12-2026.pdf',versao:'Anexo 05 — atualização de 18/12/2026',inicio:'2024-01-01'};
+
+/** Linhas completas reconhecidas na grade de sete colunas do PDF oficial.
+ * A redação consolidada pode conter hipóteses históricas e condicionais. */
+export function extrairPbSt(bytes:Uint8Array):ResultadoExtracao {
+  if(sha256(bytes)!==transcricaoPb.sha256)throw new Error('PDF PB de edição ou hash desconhecido: revisar a transcrição');
+  const docCodigo=hash(pb.url),ato='RICMS/PB, Decreto 19.830/1997, art. 390, Anexo 05';
+  const itens:Coletado<LinhaItem>[]=[],valores:Coletado<LinhaValor>[]=[];
+  for(const r of transcricaoPb.linhas){
+    const [item,cestFonte,ncm,descricao,legislacao,mva,aliquota]=r.colunas as [string,string,string,string,string,string,string];
+    const cest=cestFonte.replaceAll('.',''),codigo=hash([docCodigo,r.pagina,r.y,cest,item]);
+    const dados=stMvaItem.esquema.parse({...base(pb,'estadual',codigo,pb.versao,pb.inicio),documento:docCodigo,aba:`PDF p. ${r.pagina}`,linha:String(Math.round(r.y*10)),item,cest,cest_fonte:cestFonte,cests:JSON.stringify([cest]),segmento:cest.slice(0,2),ncm_fonte:ncm,descricao,interna_fonte:'',acordos_fonte:legislacao,condicao:mva,colunas_fonte:JSON.stringify(r.colunas)});
+    itens.push({dados,ato});
+    let coluna=0;
+    const inserir=(texto:string,rotulo:string,modalidade:string,referencia='',unidade:Unidade='percentual')=>{
+      valores.push(valorLinha(pb,dados,{col:++coluna,texto,formato:''},rotulo,{modalidade,unidade,aliquota_referencia:referencia,grupo:''},mva));
+    };
+    const originais=[...mva.matchAll(/Operação Interna\s*\(Original\)\s*=\s*(\d+(?:,\d+)?\s*%)/gi)];
+    const interestaduais=[...mva.matchAll(/Op\.\s*Interestadual\s*(?:c\/\s*(\d+(?:,\d+)?)\s*%)?\s*=\s*(\d+(?:,\d+)?\s*%)/gi)];
+    const rotulo=(v:RegExpMatchArray,label:string)=>{
+      const grupo=[...mva.slice(0,v.index).matchAll(/(?:Com|Sem) contrato de fidelidade|Lista (?:Positiva|Negativa|Neutra)|(?:Lubrificantes )?Não derivados de petróleo|Derivados de petróleo|Outros Produtos, exceto lubrificantes/gi)].at(-1)?.[0];
+      return grupo?`${grupo} | ${label}`:label;
+    };
+    for(const v of originais)inserir(v[1]!,rotulo(v,'Operação interna (original)'),'mva-original');
+    for(const v of interestaduais)inserir(v[2]!,rotulo(v,v[1]?`Operação interestadual c/ ${v[1]}%`:'Operação interestadual'),v[1]?'mva-ajustada':'mva-informada',v[1]?.replace(',','.')??'');
+    if(!originais.length&&!interestaduais.length)inserir(mva,'MVA publicada','mva-informada');
+    inserir(aliquota,'Alíquota publicada','aliquota-interna');
+  }
+  const documento=stMvaDocumento.esquema.parse({...base(pb,'estadual',docCodigo,pb.versao,pb.inicio),aba:'Anexo 05',titulo:'RICMS/PB — relação de mercadorias e taxas de valor agregado',uf_declarada:'PB',versao_indice:pb.versao,inicio_indice:pb.inicio,situacao:'tabela',cabecalho_fonte:JSON.stringify(['ITEM','CEST','NCM/SH','DESCRIÇÃO','LEGISLAÇÃO','MVA','ALÍQUOTA']),notas_fonte:'Extração parcial de linhas completas. Consolidado até Decreto 49.323/2026; efeitos de cada hipótese exigem conferência.'});
+  return {tabelas:{st_mva_documento:[{dados:documento,ato}],st_mva_item:itens,st_mva_valor:valores},rejeitados:[]};
+}
+const importadorPb:Importador={id:'st-mva-estadual-pb',nome:'ICMS-ST/MVA — Anexo 05 PB',orgao:'SEFAZ PB',url:pb.url,formato:'pdf',ondeRoda:'local',fixtureOpcional:true,tabelas,atualizacaoSeparada:'st-mva-estadual-pb',baixar:ctx=>baixarUrl(ctx.fetch,pb.url,{extensao:'pdf'}),extrair:async b=>extrairPbSt(b.bytes)};
+const am:Publicacao={uf:'AM',url:'https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=84be7172-451e-4ca0-802e-1a0303e5f0b2',versao:'Lei 6.108/2022',inicio:''};
+
+/** A SEFAZ-AM oferece três exibições do mesmo ato. A multivigente intercala
+ * redações antigas e novas, por isso usamos as duas versões separadas. */
+export function extrairAmSt(html:string):ResultadoExtracao{
+  const $=cheerio.load(html),documentos:Coletado<LinhaDoc>[]=[],itens:Coletado<LinhaItem>[]=[],valores:Coletado<LinhaValor>[]=[];
+  for(const edicao of ['vigente','original']){
+    const p={...am,versao:`Lei 6.108/2022 — redação ${edicao==='vigente'?'consolidada':'original'}`,inicio:edicao==='original'?'2022-12-23':''};
+    const anexos=$(`#${edicao} .anexo table`).toArray();
+    if(anexos.length!==26)throw new Error(`Anexos da Lei AM 6.108/2022 não reconhecidos na versão ${edicao}`);
+    for(const t of anexos){
+      const anexo=limpar($(t).parent().children('.titulo_padrao').text());
+      if(anexo==='ANEXO I'||anexo==='ANEXO II')continue;
+      const titulo=limpar($(t).parent().children('.titulo_padrao_descricao').text()),ato=`Lei AM 6.108/2022, ${anexo}`;
+      const docCodigo=hash([p.url,edicao,anexo]);
+      const linhas=$(t).find('tr').toArray().map(tr=>$(tr).children('td,th').toArray());
+      const texto=(e:(typeof linhas)[number][number],removerNotas=false)=>{
+        const copia=$(e).clone();
+        if(removerNotas)copia.find('[class*="nota_"]').remove();
+        copia.find('p').each((_,p)=>{$(p).prepend(' ').append(' ');});
+        copia.find('br').replaceWith(' ');
+        return limpar(copia.text());
+      };
+      const bruto=(e:(typeof linhas)[number][number])=>texto(e);
+      const semNotas=(e:(typeof linhas)[number][number])=>texto(e,true);
+      const cabecalho=linhas[0]!.map(semNotas),notas=linhas[0]!.map(bruto);
+      if(cabecalho.length<5||cabecalho[1]!=='CEST'||!cabecalho.slice(4).every(h=>norm(h).startsWith('MVA')))throw new Error('Cabeçalho AM inesperado: '+anexo);
+      const antes=itens.length;
+      for(const [i,c] of linhas.slice(1).entries()){
+        const raw=c.map(bruto),limpas=c.map(semNotas);
+        const cest=cestLista(limpas[1]??'');
+        if(cest.length!==1||c.length!==cabecalho.length)continue;
+        const codigo=hash([docCodigo,i+2,cest[0]]);
+        const dados=stMvaItem.esquema.parse({...base(p,'estadual',codigo,p.versao,p.inicio),documento:docCodigo,aba:`${anexo} — ${titulo}`,linha:String(i+2),item:limpas[0]??'',cest:cest[0],cest_fonte:raw[1],cests:JSON.stringify(cest),segmento:cest[0]!.slice(0,2),ncm_fonte:limpas[2],descricao:limpas[3],interna_fonte:'',acordos_fonte:'',condicao:raw[3]!==limpas[3]?raw[3]:'',colunas_fonte:JSON.stringify(raw)});
+        itens.push({dados,ato});
+        for(let j=4;j<c.length;j++){
+          const condicao=[notas[j]!==cabecalho[j]?notas[j]:'',raw[j]!==limpas[j]?raw[j]:''].filter(Boolean).join(' | ');
+          valores.push(valorLinha(p,dados,{col:j+1,texto:limpas[j]!,formato:''},cabecalho[j]!,{modalidade:'mva-informada',unidade:'percentual',aliquota_referencia:'',grupo:''},condicao));
+        }
+      }
+      if(itens.length===antes)throw new Error('Anexo AM sem mercadoria reconhecida: '+anexo);
+      documentos.push({dados:stMvaDocumento.esquema.parse({...base(p,'estadual',docCodigo,p.versao,p.inicio),aba:anexo,titulo,uf_declarada:'AM',versao_indice:p.versao,inicio_indice:p.inicio,situacao:'tabela',cabecalho_fonte:JSON.stringify(cabecalho),notas_fonte:JSON.stringify(notas)}),ato});
+    }
+  }
+  return {tabelas:{st_mva_documento:documentos,st_mva_item:itens,st_mva_valor:valores},rejeitados:[]};
+}
+const importadorAm:Importador={id:'st-mva-estadual-am',nome:'ICMS-ST/MVA — Lei 6.108/2022 AM',orgao:'SEFAZ AM',url:am.url,formato:'html',ondeRoda:'local',fixtureOpcional:true,tabelas,atualizacaoSeparada:'st-mva-estadual-am',baixar:ctx=>baixarUrl(ctx.fetch,am.url,{extensao:'html'}),extrair:async b=>extrairAmSt(new TextDecoder('windows-1252').decode(b.bytes))};
 type PacoteEstadual=Record<string,string>;
 export const importadoresMvaEstadual:Importador[]=['MG','SP'].map(uf=>{
   const docs=fontes.estadual.filter(f=>f.uf===uf),id='st-mva-estadual-'+uf.toLowerCase(),url=docs[0]!.url;
@@ -449,6 +529,7 @@ export const importadoresMvaEstadual:Importador[]=['MG','SP'].map(uf=>{
     },
   };
 });
+importadoresMvaEstadual.push(importadorPb,importadorAm);
 export const importadorMvaFontes:Importador={
   id:'st-mva-disponibilidade',nome:'ICMS-ST/MVA — disponibilidade revisada das UFs',orgao:'CONFAZ e fiscos estaduais',url:PNST,formato:'json',ondeRoda:'local',fixtureOpcional:true,tabelas:[stMvaFonte],
   baixar:async()=>({bytes:Buffer.from(JSON.stringify(fontes.status),'utf8'),url:PNST,extensao:'json'}),

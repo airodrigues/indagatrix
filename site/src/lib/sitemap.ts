@@ -4,6 +4,7 @@ import { SECOES_SITE, SITE } from './seo.ts';
 import { ROOTS, rotasOperacao } from './operacoes.ts';
 import { rotasIss, rotasMunicipais } from './municipios.ts';
 import { RAIZES_DOCUMENTAIS,rotasDocs } from './documentos.ts';
+import { rotasSt } from './icms-st.ts';
 
 const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
 
@@ -31,7 +32,7 @@ export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
       return ['/cest/', ...col('SELECT DISTINCT segmento FROM cest_vigente', 'segmento').map((s) => `/cest/segmento/${s}`), ...col('SELECT DISTINCT chave FROM cest ORDER BY chave', 'chave').map((c) => `/cest/${c}`)];
     case 'geral':
       return ['/', '/tabelas', '/atualizacoes/', ...col('SELECT DISTINCT data FROM atualizacoes ORDER BY data', 'data').map((d) => `/atualizacoes/${d}`),
-        '/fontes', '/sobre', '/contato', '/termos', '/privacidade', ...['monofasico', 'nesh', 'zona-franca', 'dirbi'].flatMap(generica)];
+        '/fontes', '/sobre', '/contato', '/termos', '/privacidade', ...['monofasico', 'nesh', 'zona-franca', 'dirbi'].flatMap(generica), ...rotasSt().map(r => r.caminho)];
     default:
       return generica(secao);
   }
