@@ -1,0 +1,17 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"RS\",\"pnst\",\"521848be986615e9d4d5e8cc\"]"
+      ],
+      "reabertos": [],
+      "tabela": "confaz-st-mva-pnst-rs"
+    }
+  ],
+  "fontes": [
+    "confaz-st-mva-pnst-rs"
+  ]
+}

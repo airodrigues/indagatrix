@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"SP\",\"estadual\",\"95018492871273b768e60bf4\"]",
+        "[\"SP\",\"estadual\",\"a643be8cc988d3f97d99fcad\"]"
+      ],
+      "reabertos": [],
+      "tabela": "st-mva-estadual-sp"
+    }
+  ],
+  "fontes": [
+    "st-mva-estadual-sp"
+  ]
+}

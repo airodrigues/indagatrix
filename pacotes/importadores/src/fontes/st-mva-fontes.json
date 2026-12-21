@@ -1,0 +1,606 @@
+{
+  "pnst": [
+    {
+      "uf": "AP",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/amapa/v-0002-ap.xlsx",
+      "versao": "0002",
+      "inicio": "",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/amapa"
+    },
+    {
+      "uf": "BA",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/bahia/portal-nacional-ba-planilha-eletronica-substituicao-tributaria-versao-0003_ba-f006fa53613fa5e96546d0bb1aebdfb4.xlsx",
+      "versao": "0003",
+      "inicio": "2023-03-22",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/bahia/portal-nacional-da-substituicao-tributaria-2"
+    },
+    {
+      "uf": "ES",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/espirito-santo/planilha-eletronica-para-portal-st-001.xlsx",
+      "versao": "0001",
+      "inicio": "2020-06-29",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/espirito-santo"
+    },
+    {
+      "uf": "GO",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/goias/planilha_eletronica_st_versao_0001_go_vigencia_a_partir_de_10-07-23.xlsx",
+      "versao": "0001",
+      "inicio": "2023-07-10",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/goias/goias"
+    },
+    {
+      "uf": "MS",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/mato-grosso-do-sul/planilha-st-ms-cv-18-17.xlsx",
+      "versao": "0000",
+      "inicio": "",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/mato-grosso-do-sul"
+    },
+    {
+      "uf": "PA",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/para/planilhas-portal-confaz-para-conv-18-17-efeitos-a-partir-de-01-novembro-2026.xlsx",
+      "versao": "0007",
+      "inicio": "2026-11-01",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/para/para"
+    },
+    {
+      "uf": "PE",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/pernambuco/planilha-eletronica-substituicao-tributaria-versao-0003-pe-retificadora.xlsx",
+      "versao": "0003",
+      "inicio": "",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/pernambuco"
+    },
+    {
+      "uf": "PI",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/piaui/portal-st-planilha-confaz.xlsx",
+      "versao": "0001",
+      "inicio": "2023-03-08",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/piaui/piaui"
+    },
+    {
+      "uf": "PR",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/parana/planilha-eletronica-substituicao-tributaria-pr-md5-julho-2020-460584af3932aefb5bc9cba7b952b4e2.xlsx",
+      "versao": "0003",
+      "inicio": "2020-07-16",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/parana"
+    },
+    {
+      "uf": "RS",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/rio-grande-do-sul/conv-18-17-planilha-eletronica-substituicao-tributaria-rs-versao-0001-final.xlsx",
+      "versao": "0001",
+      "inicio": "2020-07-01",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/rio-grande-do-sul"
+    },
+    {
+      "uf": "SC",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/santa-catarina/versao-0009sc-planilhas-portal-st-todos-os-segmentos.xlsx",
+      "versao": "0009",
+      "inicio": "2024-04-01",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/santa-catarina"
+    },
+    {
+      "uf": "SE",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/sergipe-1/portal-st-se-v0019-1.xlsx",
+      "versao": "0019",
+      "inicio": "2023-07-01",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/sergipe-1"
+    },
+    {
+      "uf": "SP",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/sao-paulo/planilha-eletronica-substituicao-tributaria-versao-0085-sp-retificadora-md5-fd6b06592211e787f77cf8ac938fbcc9.xlsx",
+      "versao": "0085",
+      "inicio": "2026-01-01",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/sao-paulo"
+    }
+  ],
+  "combustivel": [
+    {
+      "uf": "AC",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/ACRE/planilha-mva-ac-61_19-acre.xlsx",
+      "versao": "001",
+      "inicio": "2023-04-01",
+      "rotulo": "AC - V001 - 01.04.23",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/ACRE"
+    },
+    {
+      "uf": "AL",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/alagoas/al-v002-01-11-23.xlsx",
+      "versao": "002",
+      "inicio": "2023-11-01",
+      "rotulo": "AL-v002-01-11-23",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/alagoas"
+    },
+    {
+      "uf": "AM",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amazonas/am-v001-01-03-20.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "AM - V001 - 01.03.20",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amazonas"
+    },
+    {
+      "uf": "AP",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amapa/APV00213.04.21.xlsx",
+      "versao": "001",
+      "inicio": "2021-04-13",
+      "rotulo": "AP - V001 - 13.04.2021",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amapa"
+    },
+    {
+      "uf": "BA",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/bahia/mvaba_001_07_02_20241.xlsx",
+      "versao": "001",
+      "inicio": "2024-02-07",
+      "rotulo": "BA - V001 - 07.02.2024",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/bahia"
+    },
+    {
+      "uf": "CE",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/ceara/ce-v001-01-01-24-xls.xlsx",
+      "versao": "001",
+      "inicio": "2024-01-01",
+      "rotulo": "CE - v001-01-01-24",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/ceara"
+    },
+    {
+      "uf": "DF",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/distrito-federal/df-v002-01-06-24.xlsx",
+      "versao": "002",
+      "inicio": "2024-06-01",
+      "rotulo": "DF - V002- 01.06.24",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/distrito-federal"
+    },
+    {
+      "uf": "GO",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/goias/go-v002-01-01-26.xlsx",
+      "versao": "002",
+      "inicio": "2026-01-01",
+      "rotulo": "GO - V002 - 01.01.26",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/goias"
+    },
+    {
+      "uf": "MA",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/maranhao/ma-v001-01-03-20.xlsx",
+      "versao": "001",
+      "inicio": "2020-04-02",
+      "rotulo": "MA - V001 - 02.04.2020",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/maranhao"
+    },
+    {
+      "uf": "MG",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/minas-gerais/MG_V002_23.09.2020.xlsx",
+      "versao": "002",
+      "inicio": "2020-09-23",
+      "rotulo": "MG - V002 - 23.09.2020",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/minas-gerais"
+    },
+    {
+      "uf": "MS",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso-do-sul/MSV00101.03.20.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "MS - V001 - 01.03.2020",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso-do-sul"
+    },
+    {
+      "uf": "MT",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso/mva-mt_01-03-20.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "MT - V001 - 01.03.20",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso/mato-grosso"
+    },
+    {
+      "uf": "PA",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/para/pa-v004-16-03-23.xlsx",
+      "versao": "004",
+      "inicio": "2023-03-16",
+      "rotulo": "PA - V004 - 16.03.2023",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/para"
+    },
+    {
+      "uf": "PB",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/paraiba/PBV00101.03.20.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "PB - V001 - 01.03.20",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/paraiba"
+    },
+    {
+      "uf": "PI",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/piaui-1/mvas-ato-cotepe-61_19.xlsx",
+      "versao": "003",
+      "inicio": "2025-04-01",
+      "rotulo": "V003 - 01.04.2025",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/piaui-1"
+    },
+    {
+      "uf": "PR",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/parana/pr-v000-01-04-2024.xlsx",
+      "versao": "000",
+      "inicio": "2024-04-01",
+      "rotulo": "PR - V000 - 01.04.2024",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/parana"
+    },
+    {
+      "uf": "RJ",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-de-janeiro/rj-001-01-03-2020.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "RJ - 001 - 01.03.20",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-de-janeiro/rio-de-janeiro"
+    },
+    {
+      "uf": "RN",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-grande-do-norte/rn-v003-20-03-25.xlsx",
+      "versao": "003",
+      "inicio": "2025-03-20",
+      "rotulo": "RN-v003-20-03-25",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-grande-do-norte"
+    },
+    {
+      "uf": "RO",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rondonia/mvaro_001_01_02_2024.xlsx",
+      "versao": "001",
+      "inicio": "2024-02-01",
+      "rotulo": "RO - 001 - 01.02.2024",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rondonia"
+    },
+    {
+      "uf": "RR",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/roraima/rrv001010320.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "RR - 001 - 01.03.2020",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/roraima"
+    },
+    {
+      "uf": "RS",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-grande-do-sul/ANXUNAC6119V001.xlsx",
+      "versao": "001",
+      "inicio": "2022-01-01",
+      "rotulo": "RS - V001 - 01.01.2022",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-grande-do-sul"
+    },
+    {
+      "uf": "SC",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/santa-catarina/sc-v001-01-03-20.xlsx",
+      "versao": "001",
+      "inicio": "2020-03-01",
+      "rotulo": "SC - 001 - 01.03.20",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/santa-catarina"
+    },
+    {
+      "uf": "SE",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/sergipe/sev00201-05-23-6.xlsx",
+      "versao": "002",
+      "inicio": "2023-05-01",
+      "rotulo": "SE - V002 - 01.05.2023",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/sergipe"
+    },
+    {
+      "uf": "SP",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/sao-paulo/MVA_2021_10_20AtoCotepe6119MD52b83db3db6be1dda1b6d3b701d398487.xlsx",
+      "versao": "000",
+      "inicio": "2021-11-01",
+      "rotulo": "SP - V000 - 01.11.2021",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/sao-paulo"
+    },
+    {
+      "uf": "TO",
+      "url": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/tocantins/tabela.xlsx",
+      "versao": "001",
+      "inicio": "2024-01-01",
+      "rotulo": "TO - V001 - 01-01-2024",
+      "url_indice": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/tocantins"
+    }
+  ],
+  "estadual": [
+    {
+      "uf": "MG",
+      "id": "mg-parte-4",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexovii2023_4.html",
+      "versao": "Anexo VII, Parte 2",
+      "inicio": ""
+    },
+    {
+      "uf": "MG",
+      "id": "mg-parte-5",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexovii2023_5.html",
+      "versao": "Anexo VII, Parte 2",
+      "inicio": ""
+    },
+    {
+      "uf": "MG",
+      "id": "mg-parte-6",
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexovii2023_6.html",
+      "versao": "Anexo VII, Parte 2",
+      "inicio": ""
+    },
+    {
+      "uf": "SP",
+      "id": "sp-cat68",
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-CAT-68-de-2019.aspx",
+      "versao": "Portaria CAT 68/2019",
+      "inicio": ""
+    },
+    {
+      "uf": "SP",
+      "id": "sp-sre34",
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-34-de-2026.aspx",
+      "versao": "Portaria SRE 34/2026",
+      "inicio": "2026-10-01"
+    }
+  ],
+  "status": [
+    {
+      "uf": "AC",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/ACRE",
+      "url_estadual": "https://legis.ac.gov.br/detalhar/4788-1",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "AL",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/alagoas",
+      "url_estadual": "https://www.sefaz.al.gov.br/legislacao/",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "AM",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amazonas",
+      "url_estadual": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=cc3888c0-e1b9-4433-b513-3c0f29cc625a",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "AP",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/amapa",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/amapa",
+      "url_estadual": "https://sefaz.portal.ap.gov.br/conteudo/orientacoes/coordenadoria-de-tributacao-cotri",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "BA",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/bahia/portal-nacional-da-substituicao-tributaria-2",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/bahia",
+      "url_estadual": "https://www.sefaz.ba.gov.br/inspetoria-eletronica/icms/comercio-exterior/",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "CE",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/ceara",
+      "url_estadual": "https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=6e01bfd1-bbd2-49d3-bc27-0d44b5147803",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "DF",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/distrito-federal",
+      "url_estadual": "https://ww1.receita.fazenda.df.gov.br/legislacao/visualizar-legislacao?txtNumero=18955&txtAno=1997&txtTipo=6&txtParte=ANEXO%2004%20CADERNO%2001",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Caderno I do Anexo IV identificado; resposta HTML sem corpo legal suficiente. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "ES",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/espirito-santo",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/espirito-santo",
+      "url_estadual": "https://sefaz.es.gov.br/legislacao-destaque",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "xls-pendente",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual. MVA combustível em XLS binário pendente de leitura."
+    },
+    {
+      "uf": "GO",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/goias/goias",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/goias",
+      "url_estadual": "https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/RCTE.htm",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "MA",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/maranhao",
+      "url_estadual": "https://sistemas1.sefaz.ma.gov.br/portalsefaz/pdf?codigo=1822",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "MG",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/minas-gerais",
+      "url_estadual": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexovii2023_4.html",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "tabela-parcial",
+      "pendencias": "Anexo VII, Parte 2, seções 4 a 6 extraídas. Conferir redações complexas, notas de alteração, regimes especiais e demais partes."
+    },
+    {
+      "uf": "MS",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/mato-grosso-do-sul",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso-do-sul",
+      "url_estadual": "https://aacpdappls.net.ms.gov.br/appls/legislacao/serc/legato.nsf/7a2675fdf26e910204256b1f005348a7/d3cc39d3a6aeeda803256cc20066f1fb",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "MT",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/mato-grosso/mato-grosso",
+      "url_estadual": "https://www.sefaz.mt.gov.br/legislacao/SubIndice.aspx?ID=23",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "PA",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/para/para",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/para",
+      "url_estadual": "https://www.sistemas.pa.gov.br/sisleis/legislacao/4755",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "PB",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/paraiba",
+      "url_estadual": "https://www.sefaz.pb.gov.br/attachments/article/1519/ANEXO%20%2005%20REL.%20MERC.EF.%20SUBST.%20TRIB.%20E%20RESP.%20TAX.%20VAL.%20%20AGREG.%20NR%20A%20PARTIR%20DE%2001.01.2024%20-%20ATUALIZADO%20EM%2005.02.2025.pdf",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "arquivo-pendente",
+      "pendencias": "Anexo 05 do RICMS baixado, consolidação de fevereiro de 2025; revisar tabela e alterações posteriores. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "PE",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/pernambuco",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/pernambuco",
+      "url_estadual": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "xls-pendente",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Aba Bicicleta declara SP na planilha PE, isolada sem dados normalizados. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual. MVA combustível em XLS binário pendente de leitura."
+    },
+    {
+      "uf": "PI",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/piaui/piaui",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/piaui-1",
+      "url_estadual": "https://portaldalegislacao.sefaz.pi.gov.br/inicio",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "PR",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/parana",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/parana",
+      "url_estadual": "https://www.legislacao.pr.gov.br/legislacao/exibirAto.do?action=iniciarProcesso&codAto=321803&codItemAto=2038037",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "RJ",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-de-janeiro/rio-de-janeiro",
+      "url_estadual": "https://portal.fazenda.rj.gov.br/icms/",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "RN",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-grande-do-norte",
+      "url_estadual": "https://diariooficial.rn.gov.br/dei/dorn3/documentos/00000001/20220819/783131.htm",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "RO",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rondonia",
+      "url_estadual": "https://legislacao.sefin.ro.gov.br/normas/104",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Índice do Anexo VI atualizado localizado; conferir arquivo consolidado e tabela. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "RR",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/roraima",
+      "url_estadual": "https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F03%20-%20REGULAMENTO%20DE%20ICMS%20-%20ATUALIZADO%20-%20DECRETO%204.335%202001%2FREGULAMENTO%20DE%20ICMS%20-%20DECRETO%204.335%20DE%2003.08.01%20-%20ATUALIZADO%20ATE%20OUTUBRO%202026.pdf",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "RS",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/rio-grande-do-sul",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/rio-grande-do-sul",
+      "url_estadual": "https://www.legislacao.sefaz.rs.gov.br/Site/DocumentView.aspx?inpKey=109362&inpCodDispositive=0&inpStToValidateDoc=&inpForceEdit=&inpDtTimeTunnel=&inpDsKeywords=&Debug=",
+      "situacao_pnst": "indice-documental",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "PNST contém referências ao RICMS, sem tabela individual por CEST; conferir Apêndice II do Livro III. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "SC",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/santa-catarina",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/santa-catarina",
+      "url_estadual": "https://legislacao.sef.sc.gov.br/html/regulamentos/icms/ricms_01_00.htm",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "SE",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/sergipe-1",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/sergipe",
+      "url_estadual": "https://legison.pge.se.gov.br/",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    },
+    {
+      "uf": "SP",
+      "url_pnst": "https://www.confaz.fazenda.gov.br/legislacao/portal-nacional-da-substituicao-tributaria/sao-paulo",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/sao-paulo",
+      "url_estadual": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-CAT-68-de-2019.aspx",
+      "situacao_pnst": "planilha-extraida",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "referencia-verificada",
+      "pendencias": "Conferir as revogações de 2026 e atos de MVA por segmento; versão 0085 do PNST antecede exclusões de 2026, inclusive medicamentos, perfumaria, rações, limpeza e autopeças."
+    },
+    {
+      "uf": "TO",
+      "url_pnst": "",
+      "url_combustivel": "https://www.confaz.fazenda.gov.br/legislacao/substituicao-tributaria/combustiveis/mva/tocantins",
+      "url_estadual": "https://dtri.sefaz.to.gov.br/legislacao/ntributaria/decretos/AnexoDec/Dec2912.06/AnexoXXI.htm",
+      "situacao_pnst": "sem-envio",
+      "situacao_combustivel": "planilha-extraida",
+      "situacao_estadual": "revisao-pendente",
+      "pendencias": "Anexo XXI localizado em fonte oficial, falha na coleta. Conferir lista estadual vigente, atos modificadores, protocolos, condições de incidência e MVA por produto; observações de planilhas não confirmam aplicação atual."
+    }
+  ]
+}

@@ -126,6 +126,10 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `st_publicacao` | `st_publicacao.csv` | UF+código documental | confaz-st-portal | 172 | URLs e versões de planilhas e demais documentos |
 | `st_ato_indice` | `st_ato_indice-{tipo}.csv` | tipo+ano+número | confaz-st-indice-{tipo} | 2.269 | ementas oficiais, atos referenciados e links publicados |
 | `st_ato_documento` | `st_ato_documento-{tipo}.csv` | tipo+ano+número | confaz-st-atos-{tipo}-2026 | 150 | textos de 2026, publicação, efeitos e referências documentais |
+| `st_mva_fonte` | `st_mva_fonte.csv` | UF | st-mva-disponibilidade | 27 | índices, fontes estaduais, disponibilidade e pendências |
+| `st_mva_documento` | `st_mva_documento-{tipo}-{uf}.csv` | UF+tipo+documento | confaz-st-mva / st-mva-estadual | 277 | edição, aba, UF declarada, notas e cabeçalhos |
+| `st_mva_item` | `st_mva_item-{tipo}-{uf}.csv` | UF+tipo+linha documental | confaz-st-mva / st-mva-estadual | 16.989 | CEST/NCM originais, descrição, escopo e células brutas |
+| `st_mva_valor` | `st_mva_valor-{tipo}-{uf}.csv` | UF+tipo+valor documental | confaz-st-mva / st-mva-estadual | 74.020 | margens, preços, alíquotas e marcadores, com valores originais |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 
@@ -144,6 +148,7 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 
 ## Regras específicas por tabela
 
+- MVA por UF: relacionar documento, item e valor por UF, tipo de fonte e identidade referenciada. Conservar edição e início declarado como dados documentais, não como prova de vigência atual de cada hipótese. CESTs históricos e coletivos permanecem na linha original, inclusive quando não existe destino no catálogo atual. Os campos de MVA original, ajustada publicada, específica, preços e alíquota interna são modalidades próprias; a condição e alíquota de referência acompanham o valor. Usar estado numérico, texto ou sem valor para apresentar a unidade de forma inequívoca. As grades de combustíveis guardam contexto de apêndice, produto e operação, sem presumir CEST/NCM. Conferir legislação estadual, sobreposição e monofasia antes de usar alíquotas como parâmetros atuais. Ver [ficha](fontes/icms-st-mva-uf.md).
 - ICMS-ST: o código de segmento oficial pode diferir do número ordinal do Anexo I. `st_mercadoria` conserva ocorrência, CEST, NCM/SH original, descrição e tipo de lista (segmento ou escala), com estado documental, nota precedente, início/fim quando comprovados. A lista principal do Convênio 142/2018 delimita mercadorias passíveis de sujeição e exige o acordo/regulamento aplicável. `st_ato_indice` e `st_ato_documento` se ligam por tipo, ano e número; o documento primário indica publicação, efeitos e citações de UFs/CESTs em contexto, inclusive revogações e divergências do índice. As visões por observação não atestam vigência fiscal. Ver [ficha](fontes/confaz-icms-st.md).
 
 - FCP: consultar fundo, modalidade, vigência e condição em conjunto. O percentual é o adicional em pontos percentuais, com indicação de incorporação à alíquota do ICMS. O quadro `fcp_portal` conserva observações distintas de regras legais, inclusive valores vazios e textos. Vínculos ICMS só por UF, hipótese e início expresso; cBenef/CST apenas se publicados. Tabelas manuais separadas e cobertura parcial por UF. Ver [ficha](fontes/fcp-beneficios-estaduais.md).

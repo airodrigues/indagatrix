@@ -17759,6 +17759,41 @@
       ],
       "reabertos": [],
       "tabela": "st_publicacao"
+    },
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "reabertos": [],
+      "tabela": "st_mva_fonte"
     }
   ],
   "fontes": [
@@ -17766,6 +17801,7 @@
     "confaz-st-portal",
     "fcp-portal-difal",
     "icms-interestadual-nacional",
-    "rfb-tipi"
+    "rfb-tipi",
+    "st-mva-disponibilidade"
   ]
 }

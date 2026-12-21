@@ -1007,6 +1007,34 @@ export const stAtoDocumento = {
   arquivos:['st_ato_documento-protocolo.csv','st_ato_documento-convenio.csv'],
 };
 
+const tipoFonteMva = z.enum(['pnst','combustivel','estadual']);
+const camposFonteMva = ['uf','tipo_fonte','codigo','url_fonte','versao','inicio_fonte'] as const;
+const formasFonteMva = {uf:ufBrasil,tipo_fonte:tipoFonteMva,codigo:z.string().min(1),url_fonte:z.url(),inicio_fonte:dataOpcional};
+const particoesMva = (nome:string) => ({
+  arquivo:(r:{uf?:string;tipo_fonte?:string})=>nome+'-'+tipoFonteMva.parse(r.tipo_fonte)+'-'+ufBrasil.parse(r.uf).toLowerCase()+'.csv',
+  arquivos:ufsBrasil.flatMap(uf=>['pnst','combustivel','estadual'].map(t=>nome+'-'+t+'-'+uf.toLowerCase()+'.csv')),
+});
+/** Edições documentais, inclusive abas sem tabela reconhecível ou com exclusões expressas. */
+export const stMvaDocumento = {
+  ...definir({nome:'st_mva_documento',campos:[...camposFonteMva,'aba','titulo','uf_declarada','versao_indice','inicio_indice','situacao','cabecalho_fonte','notas_fonte'] as const,
+    chave:r=>JSON.stringify([r.uf,r.tipo_fonte,r.codigo]),formas:{...formasFonteMva,inicio_indice:dataOpcional,situacao:z.enum(['tabela','referencia','exclusao','leiaute','nao-reconhecida'])}}),
+  ...particoesMva('st_mva_documento'),
+};
+export const stMvaItem = {
+  ...definir({nome:'st_mva_item',campos:[...camposFonteMva,'documento','aba','linha','item','cest','cest_fonte','cests','segmento','ncm_fonte','descricao','interna_fonte','acordos_fonte','condicao','colunas_fonte'] as const,
+    chave:r=>JSON.stringify([r.uf,r.tipo_fonte,r.codigo]),formas:{...formasFonteMva,documento:z.string().min(1),linha:digitos(1,9),cest:z.union([digitos(7,7),z.literal('')]),segmento:z.union([digitos(2,2),z.literal('')])}}),
+  ...particoesMva('st_mva_item'),
+};
+export const stMvaValor = {
+  ...definir({nome:'st_mva_valor',campos:[...camposFonteMva,'item_codigo','cest','segmento','coluna','modalidade','aliquota_referencia','condicao','rotulo','valor_fonte','formato_fonte','valor','unidade','estado'] as const,
+    chave:r=>JSON.stringify([r.uf,r.tipo_fonte,r.codigo]),formas:{...formasFonteMva,item_codigo:z.string().min(1),
+      cest:z.union([digitos(7,7),z.literal('')]),segmento:z.union([digitos(2,2),z.literal('')]),modalidade:z.enum(['mva-original','mva-ajustada','mva-especifica','mva-informada','preco-final','pmpf','pauta','aliquota-interna']),
+      unidade:z.enum(['percentual','BRL','']),estado:z.enum(['numerico','texto','sem-valor']),valor:z.string().regex(/^(?:-?\d+(?:\.\d+)?)?$/)}}),
+  ...particoesMva('st_mva_valor'),
+};
+export const stMvaFonte = definir({nome:'st_mva_fonte',campos:['uf','url_pnst','url_combustivel','url_estadual','situacao_pnst','situacao_combustivel','situacao_estadual','pendencias'] as const,
+  chave:r=>r.uf,formas:{uf:ufBrasil,url_pnst:z.union([z.url(),z.literal('')]),url_combustivel:z.url(),url_estadual:z.url(),pendencias:z.string().min(1)}});
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -1022,4 +1050,5 @@ export const todas = [
   icmsInterestadual,icmsInterestadualRegra,difalParametro,icmsInterno,icmsInternoManual,icmsInternoFonte,
   fcp,fcpManual,fcpPortal,fcpFonte,beneficioEstadual,beneficioEstadualManual,
   stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
+  stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,
 ];

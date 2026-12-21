@@ -47,6 +47,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 - Tarefa 8: Convênio 142/2018, Portal Nacional da ST (F060, F095, F096) e protocolos/convênios (F122). Reconhecer segmentos, delimitação por NCM/CEST e descrição e atos por origem/destino, efeitos e revogações.
 - Registro da Tarefa 8: [ICMS-ST nacional, fontes, sumários e atos](../../fontes/confaz-icms-st.md); a matriz aplicável por UF depende de conferência estadual e de vigência.
 - Tarefa 9: legislação estadual das 27 UFs, incluindo F040/F042 e outras fontes oficiais. Preservar MVA original e modalidades ajustadas/específicas que o documento publique, bases/pautas, condições, exceções, período e abrangência interestadual. Não calcular MVA ajustada nem determinar aplicação por NCM isoladamente.
+- Registro da Tarefa 9: [ICMS-ST e MVA por UF](../../fontes/icms-st-mva-uf.md), observações documentais e modalidades importadas; revisão normativa e sobreposição de fontes ainda parciais.
 - Tarefa 10: planilhas manuais estruturadas para cada UF/segmento sem automatização, com ato, artigo/anexo, período, CEST/NCM e escopo, modalidade e valor, condição e fonte. Validar duplicidades, conflitos, relação NCM–CEST–segmento–UF e histórico. Relatório por UF/segmento, matriz de pendências e rotas `/icms-st/`, `/icms-st/mva/` e fichas por CEST, sem lacunas preenchidas por estimativa.
 
 ## Tarefa 11 — GNRE
