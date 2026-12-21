@@ -1,0 +1,188 @@
+{
+  "ac": {
+    "url": "https://legis.ac.gov.br/detalhar/191-1",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "926743953aa79c56f3388557cce0cb15e2ac61fc2db6d8fc9c8750c52f384f23"
+  },
+  "am": {
+    "url": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=ac5497ab-4fbd-4bc8-a51b-32405f61dc30",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "a54ee44379643668b6d398b6d82ad5a8ac5b96800f8e05de6b91ecd54ba3b057"
+  },
+  "ap": {
+    "url": "https://elegis.al.ap.leg.br/portal/legislacao/2012",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "8fa4640cbc3e02aa394c7d64d72e0bd81f8136919a8ddf16797426e1a7093b11"
+  },
+  "pa": {
+    "url": "https://www.legispara.pa.gov.br/lei/3356",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "213c698ba10a4fe8f5756890b3afe5319ba8b567fadb8da0dbf238a9e94f2d72"
+  },
+  "ro": {
+    "url": "https://www.sefin.ro.gov.br/portalsefin/anexos/L96-688---consolidada---L24-5716.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "bc64818eb666d862eba288acf5eb5526667ec0dd718812d7c5f3f7ff80b7dce5"
+  },
+  "rr": {
+    "url": "https://sefaz.rr.gov.br/downloads/legislacao?file=02+-+LEGISLACAO+ESTADUAL%2F02+-+CODIGO+TRIBUTARIO+ESTADUAL+-+ATUALIZADO+-+LEI+N+59-93%2FCODIGO+TRIBUTARIO+ESTADUAL+Lei+n.+059+de+28.12.93+-+Atualizado+at+MAIO+2025.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "571e19cf32a4e871fd24be461fd168c064b74c5e405161e61a79c66c23dc0aec"
+  },
+  "to": {
+    "url": "https://www.al.to.leg.br/arquivos/lei_1287-2001_68306.PDF",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "ce709e32f0acb8b303bd3e0df15d14711530c725753e7c07780346561921731b"
+  },
+  "df": {
+    "url": "https://www.sinj.df.gov.br/sinj/Norma/49208/Lei_1254_RET.html",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "1b0be08147f1c0d330b348e80a8262bf6b1b37f8ef86ca2b8603a7b25c89717b"
+  },
+  "go": {
+    "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/RCTE.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "45b30aa202a92b6e33a67a48bfb9f616c2427ccbf38b971091d2b19b7eec598f"
+  },
+  "ms": {
+    "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/serc/legato.nsf/23b657614c182061042579c80053770d/9b9e5fd2565751de042579cf004d33a6",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "9625d9ce5dec0c4f820c6c0d401677144ae5e74d6a2f21e42a6ade1d5f19bad7"
+  },
+  "mt": {
+    "url": "https://app1.sefaz.mt.gov.br/Sistema/legislacao/legislacaotribut.nsf/7c7b6a9347c50f55032569140065ebbf/42abb08790833f6d84257ca200448229/%24FILE/RICMS%20-%202014-20-03-2014.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "33064fb6a80742818ac712080c7ca634efee93d497947136be2c37d6fcb2e261"
+  },
+  "pa-9755": {
+    "url": "https://www.pge.pa.gov.br/sites/default/files/alerta-legislativo/LO9755.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "9a203958f1bb6ca441ba46ee38b2b2fa33a9332546d7be0fb425ae4341ba8b85"
+  },
+  "pa-2949": {
+    "url": "https://www.pge.pa.gov.br/sites/default/files/alerta-legislativo/DE2949.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "70151eb03dca7886d2544b58ce56ebdaa11b822885d909bfa50d3f9ffaecb099"
+  },
+  "df-7326": {
+    "url": "https://sinj.df.gov.br/sinj/Norma/f308fe684e544a29af7a1570ee07ce3f/Lei_7326_2023.html",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "0dc4c47bbeb361c31db59e68dcdc8a89b6e489e11b2ad7a6f5b81d172ce7f0ed"
+  },
+  "df-adi": {
+    "url": "https://www.sinj.df.gov.br/sinj/Norma/e182f02bc6344b5ab70268d922e52db1/Ato_Declarat_rio_Interpretativo_1_15_01_2024.html",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "f45f5b34e3fdce3c48be39d62ab92fa51b65e8b33e019915f314ccd5d7573bc2"
+  },
+  "df-7830": {
+    "url": "https://www.sinj.df.gov.br/sinj/Norma/0b354e64e11643a89c3a4e7f1330f1f9/Lei_7830_23_12_2025.html",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "e121d49fb07e853c98ca0fc8e192c56bf863add649db72475c30c2fa990c7d73"
+  },
+  "am-45973": {
+    "url": "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=d29b2f25-5880-43b1-b162-b159d63c7c87",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "29e209afa323a9bd251f2c0b37fed402ab9f744213c4db73683b2a43ae283916"
+  },
+  "am-244": {
+    "url": "https://sistemas.sefaz.am.gov.br/get/Normas.do?el=d9ebde31-43f6-4020-8243-fda2057b7ec1&metodo=viewDoc&uuidDoc=17cea49b-2c3b-400d-99fa-a390df80d96d",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "6c44608a3edb0af374c72aeb4b19aa55d5688ca701a6a1221edc4286c24df64b"
+  },
+  "mt-708": {
+    "url": "https://app1.sefaz.mt.gov.br/Sistema/legislacao/LeiComplEstadual.nsf/b979ab18684846a403256733004e6f15/c00dc3e16cd3f84c042587a600490791",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "268dd23b9db95ec26a700d57a076ac529e0f5ead1ff3ea2c49c027e49366e61c"
+  },
+  "to-4141": {
+    "url": "https://www.al.to.leg.br/arquivos/lei_4141-2023_62676.PDF",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "ea3662e23a52065c4285bb4dbb2ec7ec76ec9e0fcd9e67a669049d0e82dcb6f8"
+  },
+  "rr-ricms": {
+    "url": "https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F03%20-%20REGULAMENTO%20DE%20ICMS%20-%20ATUALIZADO%20-%20DECRETO%204.335%202001%2FREGULAMENTO%20DE%20ICMS%20-%20DECRETO%204.335%20DE%2003.08.01%20-%20ATUALIZADO%20ATE%20OUTUBRO%202026.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "8dba81d5763562e013138f656f3c2f4074fa3fc3bd70b793b103d1751687d59e"
+  },
+  "go-cte": {
+    "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/Cte/CTE.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "82cdeb070b995e86b8e337410f28477907f270215f2bfffd49e526008810c6c8"
+  },
+  "go-anexo-i": {
+    "url": "https://appasp.economia.go.gov.br/legislacao/arquivos/Rcte/Anexos/ANEXO_01_Aliquota_de_25.htm",
+    "formato": "html",
+    "encoding": "windows-1252",
+    "hash": "56c3efdd93a622930e8e138d8c979407977f99bbe391320d9b10c36a4d876537"
+  },
+  "ro-5634": {
+    "url": "https://legislacao.sefin.ro.gov.br/Download?arquivo=152db174874bc392feb812162a4e279c.pdf&nome=L23-5634+-+Altera+e+acresce+dispositivos+a+L96_688.pdf",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "2895fc666be3b2104d2df9cbea1e133f2da33ef2419f77ad12f0451b44b11d71"
+  },
+  "ac-ricms": {
+    "url": "https://legis.ac.gov.br/detalhar/4788-1",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "103d2995ae3ec980c53fcfc3a279b7c49be82e18d9d51887c2e508335547a6b3"
+  },
+  "ac-11206": {
+    "url": "https://legis.ac.gov.br/detalhar/5541",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "d9147d93e6d24d411cbb8b346f271dd72d1db2182f8fd604526276e09ef558c0"
+  },
+  "mt-1127": {
+    "url": "https://iomat.mt.gov.br/portal/edicoes/download/14934",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "6440a0ac542d100d250b287307988d98d02c30a4af0eb05ff563d1b832f927c7"
+  },
+  "mt-631": {
+    "url": "https://iomat.mt.gov.br/legislacao/diario_oficial/download/225456",
+    "formato": "pdf",
+    "encoding": "utf-8",
+    "hash": "062d83c3e68d73b11985ec480161185ed48918eca5c15ea630a367586cb812eb"
+  },
+  "mt-13189": {
+    "url": "https://iomat.mt.gov.br/apifront/portal/edicoes/publicacoes_ver_conteudo/1791223/18863",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "1cbb6213c32395688473be9a59decb8bf0ae00c1bbd1a2e8c2d2adf8e94213b2"
+  },
+  "mt-2026": {
+    "url": "https://iomat.mt.gov.br/apifront/portal/edicoes/publicacoes_ver_conteudo/1791638/18871",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "904fede374fabcec0db704cddd53b7535e5bdaca959c2b2dcf586ea4a3d890d3"
+  },
+  "mt-portal": {
+    "url": "https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas",
+    "formato": "html",
+    "encoding": "utf-8",
+    "hash": "b8b9d68b4ad98ac17703acc6bb480f61b76b904e44c2bb103c4b6a428cff803a"
+  }
+}

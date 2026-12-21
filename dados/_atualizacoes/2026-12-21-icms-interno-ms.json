@@ -1,0 +1,31 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "MS",
+        "[\"MS\",\"aeronaves\",\"\"]",
+        "[\"MS\",\"armas\",\"2016-02-07\"]",
+        "[\"MS\",\"armas-poder-publico\",\"\"]",
+        "[\"MS\",\"bebidas-fumo\",\"2016-02-07\"]",
+        "[\"MS\",\"cosmeticos\",\"2016-02-07\"]",
+        "[\"MS\",\"embarcacoes\",\"\"]",
+        "[\"MS\",\"energia-comunicacao\",\"2024-01-01\"]",
+        "[\"MS\",\"energia-comunicacao\",\"2027-03-11\"]",
+        "[\"MS\",\"etanol\",\"2024-01-01\"]",
+        "[\"MS\",\"jogos\",\"\"]",
+        "[\"MS\",\"licitacao\",\"2016-01-01\"]",
+        "[\"MS\",\"modal\",\"\"]",
+        "[\"MS\",\"modal\",\"2027-03-11\"]",
+        "[\"MS\",\"pirotecnia\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-ms"
+    }
+  ],
+  "fontes": [
+    "icms-interno-ms"
+  ]
+}

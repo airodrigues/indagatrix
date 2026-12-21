@@ -109,8 +109,13 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `icms_interestadual` | `icms_interestadual.csv` | origem+destino+regra+inicio | icms-interestadual-nacional | 2.934 | 2.808 hipóteses vigentes; 126 históricas de 1989 |
 | `icms_interestadual_regra` | `icms_interestadual_regra.csv` | codigo+inicio | icms-interestadual-nacional | 21 | regras, critérios, exceções e jurisprudência |
 | `difal_parametro` | `difal_parametro.csv` | codigo+inicio | icms-interestadual-nacional | 40 | parâmetros nacionais, históricos e futuros; sem cálculo |
+| `icms_interno` | `icms_interno-{uf}.csv` | UF+código+início | icms-interno-{uf} | 289 | 273 registros vigentes pela data, 14 históricos, 2 futuros; 97 NCMs expressas por hipótese |
+| `icms_interno_fonte` | `icms_interno_fonte-{uf}.csv` | UF | icms-interno-{uf} | 11 | RICMS, portais estaduais, SINTEGRA, hashes e pendências |
+| `icms_interno_manual` | `icms_interno_manual-{uf}.csv` | UF+código+início | manual-icms-interno-{uf} | 0 | 11 modelos para complementação documental |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
+
+- `icms_interno` separa alíquota nominal percentual, isenção e regime; `ncm_fonte` conserva somente a classificação expressa e sua delimitação textual. O percentual nominal não identifica a carga efetiva em presença de benefício. Os códigos NBM/SH permanecem na descrição. Quando houver mais de uma hipótese para o mesmo código, consultar descrição, condição, operação, dispositivo e vigência. Partições por UF e tabela manual separada, sem aplicar precedência automática. [Ficha Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md).
 
 - Campos comparados para decidir se houve mudança: as colunas de dado da tabela, `ato`, `vigencia_inicio` e `vigencia_fim`. A `fonte` não conta.
 - Chave repetida numa mesma coleta é erro (o importador deve consolidar antes).

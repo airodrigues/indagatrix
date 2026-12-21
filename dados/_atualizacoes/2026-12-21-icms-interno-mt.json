@@ -1,0 +1,44 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "MT",
+        "[\"MT\",\"acucar\",\"\"]",
+        "[\"MT\",\"alimentos\",\"\"]",
+        "[\"MT\",\"armas\",\"\"]",
+        "[\"MT\",\"bebidas\",\"2016-11-24\"]",
+        "[\"MT\",\"cerveja\",\"2020-01-15\"]",
+        "[\"MT\",\"cerveja-artesanal\",\"2020-01-15\"]",
+        "[\"MT\",\"combustiveis\",\"\"]",
+        "[\"MT\",\"comunicacao\",\"2022-01-01\"]",
+        "[\"MT\",\"cosmeticos\",\"\"]",
+        "[\"MT\",\"cosmeticos\",\"2017-01-01\"]",
+        "[\"MT\",\"embarcacoes\",\"\"]",
+        "[\"MT\",\"embarcacoes\",\"2017-01-01\"]",
+        "[\"MT\",\"energia\",\"2022-01-01\"]",
+        "[\"MT\",\"energia-residencial\",\"2020-01-01\"]",
+        "[\"MT\",\"energia-rural\",\"2020-01-01\"]",
+        "[\"MT\",\"energia-rural-maior\",\"2022-01-01\"]",
+        "[\"MT\",\"fumo\",\"\"]",
+        "[\"MT\",\"joias\",\"\"]",
+        "[\"MT\",\"joias\",\"2017-01-01\"]",
+        "[\"MT\",\"microcervejaria\",\"2026-01-01\"]",
+        "[\"MT\",\"mistura-pao\",\"\"]",
+        "[\"MT\",\"modal\",\"\"]",
+        "[\"MT\",\"pao-bisnaga\",\"\"]",
+        "[\"MT\",\"pao-especiarias\",\"\"]",
+        "[\"MT\",\"pao-forma\",\"\"]",
+        "[\"MT\",\"pao-frances\",\"\"]",
+        "[\"MT\",\"veiculos-st\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-mt"
+    }
+  ],
+  "fontes": [
+    "icms-interno-mt"
+  ]
+}

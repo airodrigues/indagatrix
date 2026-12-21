@@ -1,0 +1,25 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "RR",
+        "[\"RR\",\"alimentos-insumos\",\"\"]",
+        "[\"RR\",\"combustiveis\",\"2023-04-01\"]",
+        "[\"RR\",\"etanol-hidratado\",\"2024-01-01\"]",
+        "[\"RR\",\"modal\",\"\"]",
+        "[\"RR\",\"modal\",\"2023-03-30\"]",
+        "[\"RR\",\"superfluos\",\"\"]",
+        "[\"RR\",\"telecomunicacoes\",\"\"]",
+        "[\"RR\",\"veiculos-avicao\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-rr"
+    }
+  ],
+  "fontes": [
+    "icms-interno-rr"
+  ]
+}

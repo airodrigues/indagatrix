@@ -1,0 +1,29 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "RO",
+        "[\"RO\",\"alimentos\",\"\"]",
+        "[\"RO\",\"armas-perfumes\",\"\"]",
+        "[\"RO\",\"bebidas-alcoolicas\",\"2024-01-12\"]",
+        "[\"RO\",\"cerveja\",\"2016-03-20\"]",
+        "[\"RO\",\"cerveja\",\"2024-01-12\"]",
+        "[\"RO\",\"energia\",\"\"]",
+        "[\"RO\",\"essenciais\",\"2022-06-23\"]",
+        "[\"RO\",\"fumo\",\"2016-03-20\"]",
+        "[\"RO\",\"fumo\",\"2024-01-30\"]",
+        "[\"RO\",\"modal\",\"2016-03-20\"]",
+        "[\"RO\",\"modal\",\"2024-01-12\"]",
+        "[\"RO\",\"ouro\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-ro"
+    }
+  ],
+  "fontes": [
+    "icms-interno-ro"
+  ]
+}

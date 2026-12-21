@@ -1,0 +1,26 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "PA",
+        "[\"PA\",\"essenciais\",\"2023-03-16\"]",
+        "[\"PA\",\"etanol-hidratado\",\"2023-03-16\"]",
+        "[\"PA\",\"maquinas-importadas\",\"\"]",
+        "[\"PA\",\"modal\",\"\"]",
+        "[\"PA\",\"modal\",\"2023-03-16\"]",
+        "[\"PA\",\"refeicoes\",\"\"]",
+        "[\"PA\",\"refrigerante\",\"\"]",
+        "[\"PA\",\"superfluos\",\"\"]",
+        "[\"PA\",\"veiculos\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-pa"
+    }
+  ],
+  "fontes": [
+    "icms-interno-pa"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "data": "2026-12-21",
+  "diffs": [
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "DF",
+        "[\"DF\",\"areia\",\"\"]",
+        "[\"DF\",\"bebidas-fumo\",\"\"]",
+        "[\"DF\",\"cosmeticos\",\"2024-01-22\"]",
+        "[\"DF\",\"energia\",\"\"]",
+        "[\"DF\",\"essenciais\",\"\"]",
+        "[\"DF\",\"etanol-hidratado\",\"2022-07-15\"]",
+        "[\"DF\",\"informatica\",\"\"]",
+        "[\"DF\",\"maquinas-moveis\",\"\"]",
+        "[\"DF\",\"marcenaria\",\"\"]",
+        "[\"DF\",\"medicamentos\",\"\"]",
+        "[\"DF\",\"modal\",\"\"]",
+        "[\"DF\",\"modal\",\"2024-01-22\"]",
+        "[\"DF\",\"motocicletas\",\"\"]",
+        "[\"DF\",\"moveis-medicos\",\"\"]",
+        "[\"DF\",\"papeis\",\"\"]",
+        "[\"DF\",\"pneus\",\"\"]",
+        "[\"DF\",\"querosene\",\"\"]",
+        "[\"DF\",\"refeicoes\",\"\"]",
+        "[\"DF\",\"registradoras\",\"\"]",
+        "[\"DF\",\"remessa\",\"\"]",
+        "[\"DF\",\"siderurgia\",\"\"]",
+        "[\"DF\",\"superfluos\",\"\"]",
+        "[\"DF\",\"veiculos-nbm\",\"\"]",
+        "[\"DF\",\"vestuario\",\"\"]",
+        "[\"DF\",\"vidros\",\"\"]"
+      ],
+      "reabertos": [],
+      "tabela": "icms-interno-df"
+    }
+  ],
+  "fontes": [
+    "icms-interno-df"
+  ]
+}

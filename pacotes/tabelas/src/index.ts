@@ -872,6 +872,33 @@ export const difalParametro = {
   }), preservarVigenciaDeclarada: true,
 };
 
+const camposIcmsInterno = ['uf','codigo','tipo','natureza','aliquota','unidade','operacao','descricao','condicao',
+  'ncm_fonte','dispositivo','publicacao','inicio','fim','url_fonte'] as const;
+const formasIcmsInterno = {
+  uf: ufBrasil, codigo: z.string().min(1), tipo: z.enum(['modal','especifica','excecao']),
+  natureza: z.enum(['percentual','isencao','regime']), aliquota: z.string().regex(/^(?:\d+(?:\.\d+)?)?$/),
+  unidade: z.enum(['percentual','']), operacao: z.string().min(1), descricao: z.string().min(1),
+  dispositivo: z.string().min(1), publicacao: dataOpcional, inicio: dataOpcional, fim: dataOpcional, url_fonte: z.url(),
+};
+export const icmsInterno = {
+  ...definir({ nome: 'icms_interno', campos: camposIcmsInterno, chave: r => JSON.stringify([r.uf,r.codigo,r.inicio]), formas: formasIcmsInterno }),
+  arquivo: (r: {uf?: string}) => `icms_interno-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos: ufsBrasil.map(uf => `icms_interno-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada: true,
+};
+export const icmsInternoManual = {
+  ...definir({ nome: 'icms_interno_manual', campos: camposIcmsInterno, chave: r => JSON.stringify([r.uf,r.codigo,r.inicio]), formas: formasIcmsInterno }),
+  arquivo: (r: {uf?: string}) => `icms_interno_manual-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos: ufsBrasil.map(uf => `icms_interno_manual-${uf.toLowerCase()}.csv`), preservarVigenciaDeclarada: true,
+};
+export const icmsInternoFonte = {
+  ...definir({ nome: 'icms_interno_fonte', campos: ['uf','lei','url_fonte','ricms','url_ricms','url_sefaz','url_sintegra',
+    'url_difal','documentos','cobertura','pendencias'] as const, chave: r => r.uf,
+    formas: {uf: ufBrasil, url_fonte:z.url(), url_ricms:z.url(), url_sefaz:z.url(), url_sintegra:z.url(), url_difal:z.url(),
+      cobertura:z.enum(['parcial','integral']), pendencias:z.string()} }),
+  arquivo: (r: {uf?: string}) => `icms_interno_fonte-${ufBrasil.parse(r.uf).toLowerCase()}.csv`,
+  arquivos: ufsBrasil.map(uf => `icms_interno_fonte-${uf.toLowerCase()}.csv`),
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -884,5 +911,5 @@ export const todas = [
   esocialEdicao,esocialTabela,esocialItem,esocialFpas,esocialRelacao,
   efdAjuste,efdAjusteFonte,efdAjusteManual,reinfPublicacao,reinfItem,reinfAlteracao,
   mitDocumento,mitLeiaute,mitEsquemaCampo,mitDominio,mitReferencia,
-  icmsInterestadual,icmsInterestadualRegra,difalParametro,
+  icmsInterestadual,icmsInterestadualRegra,difalParametro,icmsInterno,icmsInternoManual,icmsInternoFonte,
 ];

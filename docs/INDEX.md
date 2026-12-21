@@ -4,7 +4,7 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 
 [Auditoria da Órbita e cobertura tributária](AUDITORIA_ORBITA.md) · 21/12/2026
 
-**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 e Tarefas 1 e 2 do Plano 5 integrados à `main`. Tarefa 3 (ICMS interestadual e parâmetros DIFAL) validada localmente, com matriz nacional de 27 UFs. As 1.125 ausências de cobertura do último build real permanecem registradas. Layout Órbita preservado para refinamento visual posterior. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
+**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 e Tarefas 1 a 3 do Plano 5 integrados à `main`. Tarefa 4 testada no PC, com as 11 alíquotas modais do Norte e Centro-Oeste conferidas e cobertura específica parcial explicitada na [ficha](fontes/icms-interno-norte-centro-oeste.md). Próximo: Tarefa 5. As 1.125 ausências de cobertura do último build real permanecem registradas. Layout Órbita preservado para refinamento visual posterior. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|
