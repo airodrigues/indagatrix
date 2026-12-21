@@ -15,7 +15,7 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 | Segredos no GitHub | `CLOUDFLARE_ACCOUNT_ID`, `R2_BUCKET` e `R2_ENDPOINT` cadastrados com autorização; faltam `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY` |
 | Worker `indagatrix` | criado com placeholder (19/12/2026); `workers.dev` e URLs de versão desativadas, conferidos pela API |
 | Cloudflare Access na prévia | aguarda política do usuário |
-| Domínios | `indagatrix.com.br` e `indagatrix.com` são do usuário; ligar só no lançamento (plano 6) |
+| Domínios | `indagatrix.com.br` e `indagatrix.com` são do usuário. As duas zonas estão na Cloudflare (nameservers delegados, `.com.br` conferido no `a.dns.br` em 20/12/2026), só com MX nulo, SPF `-all` e DMARC `reject`. Nenhum registro aponta para o site; o domínio personalizado do Worker é ligado só no lançamento (plano 6) |
 | Runner self-hosted (só se alguma fonte bloquear a nuvem) | não necessário até agora |
 
 ## CI (Tarefa 15)
