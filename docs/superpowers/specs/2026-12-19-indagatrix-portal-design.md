@@ -189,7 +189,7 @@ Metas:
 - a primeira busca baixa menos de 300 KB;
 - o índice inteiro ocupa no máximo **2.000 arquivos**.
 
-**Orçamento de arquivos por versão:** no máximo 90 mil na primeira publicação (decisão do usuário de 20/12/2026, na abertura do Plano 4, após o build de 69.094 arquivos do Plano 3). A margem ante o [limite de 100 mil arquivos do Workers Paid](https://developers.cloudflare.com/workers/platform/limits/#static-assets) é de 10 mil arquivos. O verificador conta todos os arquivos e falha acima do orçamento. As fichas permanecem estáticas.
+**Orçamento de arquivos por versão:** no máximo 95 mil na primeira publicação (decisão do usuário de 21/12/2026, abertura do Plano 5, com base de 89.231 arquivos). A margem ante o [limite de 100 mil arquivos do Workers Paid](https://developers.cloudflare.com/workers/platform/limits/#static-assets) é de 5 mil arquivos. O verificador conta todos os arquivos e falha acima do orçamento. As fichas permanecem estáticas; relações volumosas são agrupadas em páginas e partições.
 
 ### 5.7 Design [minha decisão; o layout das páginas passa por você]
 

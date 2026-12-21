@@ -14,7 +14,7 @@ Lista de trabalho do usuário. Para cada seção, ela diz **qual arquivo oficial
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🔴 | TIPI | Tabela TIPI vigente | NCM, ex-tarifário, descrição do ex, alíquota de IPI (incluindo "NT"), ato da última alteração | Receita Federal, página da TIPI (F083 é a página de aduana; o arquivo ainda não foi achado) |
+| 🔴 | TIPI | Tabela TIPI vigente | NCM, ex-tarifário, descrição do ex, alíquota de IPI (incluindo "NT"), ato da última alteração | PDF e DOCX oficiais da RFB localizados na abertura do Plano 5. Extração e confronto na Tarefa 2. [Reconhecimento](fontes/reconhecimento-plano-5.md) |
 | 🔴 | TEC | Planilha da TEC vigente | NCM, alíquota do II, marca BIT/BK | MDIC/Camex, "tarifas vigentes" (F020) |
 | 🔴 | Exceções à TEC | Planilhas da LETEC, LEBITBK, DCC, desabastecimento, setor aeronáutico, ACE-14 e concessões OMC | NCM, alíquota aplicada, resolução Gecex, vigência | Mesma página (F021–F028) |
 | 🔴 | Ex-tarifários | Lista de ex-tarifários vigentes | NCM, número do ex, descrição, alíquota, resolução, vigência | MDIC, ex-tarifário (F039) |
@@ -82,6 +82,8 @@ O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os port
 | ⚪ | Descrições complementares de produtos ANP | Tabela de apoio I-SIMP T012 (complemento de descrição) | código, descrição, datas oficiais | A lista de códigos NF-e e as descrições do MOC foram importadas. O [endereço ANP](https://csa.anp.gov.br/informacoes/simp) retornou o HTML do sistema no lugar do ZIP indicado no informe técnico. Ver [ficha](fontes/nfe-leiaute.md). |
 
 ## Grupo 5 — Estaduais e arrecadação (plano 5)
+
+O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md) incorpora também IPI/TIPI, parâmetros de IBS/CBS, IS nas fichas e integridade/bidirecionalidade dos relacionamentos. O [reconhecimento inicial](fontes/reconhecimento-plano-5.md) registra as fontes obtidas e candidatas. DARF: JSON SIEF obtido novamente, 1.131 registros, validação e importação na Tarefa 12.
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|

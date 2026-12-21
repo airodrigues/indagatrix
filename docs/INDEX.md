@@ -4,7 +4,7 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 
 [Auditoria da Órbita e cobertura tributária](AUDITORIA_ORBITA.md) · 21/12/2026
 
-**Etapa atual:** Plano 4 (Documentos fiscais) fechado localmente na branch `plano-4` (20/12/2026). Planos 1, 2 e 3 fechados e integrados à `main`. Redesenho Órbita implementado localmente na branch `codex/orbita`. A troca de código na própria órbita está implementada. A apresentação da busca geral nas fichas aguarda revisão visual do usuário. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). As 1.158 ausências de cobertura dos Planos 1 e 2 continuam pendentes. Consulte as sprints e, no PC, o relatório `saida/cobertura.md` para as pendências de cobertura e das fontes. CI remota e publicação Cloudflare permanecem adiadas.
+**Etapa atual:** Plano 5 (Estaduais, arrecadação e integridade tributária) em andamento na branch `plano-5`, derivada de `codex/orbita` em `725db03`. Planos 1 a 4 fechados e integrados à `main`. Layout Órbita preservado para refinamento visual posterior. As 1.168 ausências de cobertura anteriores continuam pendentes. A prévia via Tailscale está documentada em [Operação](OPERACAO.md#prévia-privada-pelo-tailscale). CI remota e publicação Cloudflare permanecem adiadas.
 
 | Área | Arquivo | Conteúdo |
 |---|---|---|
@@ -21,8 +21,13 @@ Comece por aqui. Leia só o que a tarefa atual pede.
 | Sprint arquivada do Plano 3 | [`SPRINT_PLANO_3.md`](SPRINT_PLANO_3.md) | Fechamento local, pendências e decisões do Plano 3 |
 | Reconhecimento inicial do Plano 3 | [`fontes/reconhecimento-plano-3.md`](fontes/reconhecimento-plano-3.md) | Inventário, arquivos oficiais, ISS, chaves e medições preliminares |
 | Plano 4 | [`superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md`](superpowers/plans/2026-12-20-plano-4-documentos-fiscais.md) | Tarefas do Grupo 4 (Documentos fiscais) |
+| Sprint arquivada do Plano 4 | [`SPRINT_PLANO_4.md`](SPRINT_PLANO_4.md) | Fechamento, testes, cobertura e pendências |
 | Reconhecimento inicial do Plano 4 | [`fontes/reconhecimento-plano-4.md`](fontes/reconhecimento-plano-4.md) | Inventário, fontes oficiais, formatos, versões e orçamento de arquivos |
 | Redesenho Órbita | [Plano local](superpowers/plans/2026-12-21-orbita.md) | Referências, integração e conferência do layout |
+| Sprint Órbita | [`SPRINT_ORBITA.md`](SPRINT_ORBITA.md) | Trabalho visual e auditoria preservados |
+| Plano 5 | [`superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md`](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md) | 19 tarefas, incluindo complementos do prompt |
+| Prompt do Plano 5 | [`../PROMPT_PLANO_5.md`](../PROMPT_PLANO_5.md) | Requisitos definidos pelo usuário |
+| Reconhecimento inicial do Plano 5 | [`fontes/reconhecimento-plano-5.md`](fontes/reconhecimento-plano-5.md) | Fontes, inventário, base e orçamento |
 | Arquitetura | [`ARQUITETURA.md`](ARQUITETURA.md) | Pacotes, fluxo de dados, decisões técnicas tomadas na execução |
 | Dados e vigência | [`DADOS.md`](DADOS.md) | Tabelas existentes, modelo de vigência, regras de validação |
 | Fontes oficiais | [`FONTES.md`](FONTES.md) | Situação de cada fonte, mapa do inventário F001–F200 e restrições de acesso; fichas detalhadas em `fontes/<id>.md` |

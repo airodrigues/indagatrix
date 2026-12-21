@@ -81,6 +81,8 @@ A revisão final adicionou links NCM exclusivamente para fichas existentes, mant
 
 ## Medições de orçamento (últimas)
 
+- Plano 5, abertura (21/12/2026): 89.231 arquivos e 2.000 de busca. Usuário aprovou teto interno de 95.000 arquivos, mantendo fichas estáticas e relações volumosas agrupadas. Os limites anteriores de busca, tamanho, DOM e desempenho permanecem. Ver [plano](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
+
 - 21/12/2026 · Órbita. Build local com 86.673 páginas e 89.229 arquivos. O verificador de orçamentos passou nas 95 rotas da amostra. A capa tem 10.746 bytes gzip e 1.028 elementos. A ficha de NCM 2203.00.00 tem 10.338 bytes gzip e 621 elementos. As medições anteriores de LCP da fase documental não foram refeitas nesta etapa.
 
 - 19/12/2026, build real: 10.635 páginas (10.640 arquivos). Fichas NCM mais pesadas (11010010, 19019090, 30049068): ~37 KB de HTML, **7,6 KB gzip**, **478 nós**. Build leva ~10 min na máquina do usuário.

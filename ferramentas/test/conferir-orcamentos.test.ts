@@ -14,8 +14,8 @@ function arquivo(nome: string, texto = '') {
   writeFileSync(caminho, texto, 'utf8');
 }
 
-test('usa os orçamentos aprovados para o Plano 4', () => {
-  expect(LIMITES).toEqual({ arquivos: 90_000, busca: 2_000, gzip: 60_000, nos: 1500 });
+test('usa os orçamentos aprovados para o Plano 5', () => {
+  expect(LIMITES).toEqual({ arquivos: 95_000, busca: 2_000, gzip: 60_000, nos: 1500 });
 });
 
 test('relata cada limite ultrapassado e sai com código 1', () => {

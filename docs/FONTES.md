@@ -69,7 +69,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 |---|---|---|---|
 | 1 | NCM | F013 | **V**. 15.157 nós, 10.516 NCMs de 8 dígitos (igual ao espelho), 957 posições; vigência e ato por linha |
 | 1 | Atributos da Duimp | F010 | **V**. Zip com JSON de 14,7 MB, versão 370, 10.529 NCMs, 1.308 atributos com vigência |
-| 1 | TIPI | F083 | P. A página da RFB está baixada; o arquivo da tabela ainda não foi localizado |
+| 1 | TIPI | F083 e índice TIPI RFB | P. PDF e DOCX consolidados até novembro de 2026 localizados e baixados no Plano 5; extração e validação pendentes na Tarefa 2. [Reconhecimento](fontes/reconhecimento-plano-5.md) |
 | 1 | TEC, regimes e exceções | F020–F028, F039 | P. Página "tarifas vigentes" (TEC, LETEC, LEBITBK, DCC, desabastecimento, aeronáutico, OMC, ACE-14) + página de ex-tarifários |
 | 1 | CEST | F060, F120 | P. HTML do Convênio 142/18 baixado (931 KB), incluindo o Anexo XXVII |
 | 1 | Monofásico PIS/COFINS | F163, F065, F187 | P. Tabelas externas do SPED (estruturadas); as leis no Planalto deram ✗ |
@@ -126,6 +126,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | FCP por UF | F081, F159 | ✗ Portal NF-e / P |
 
 Os formatos, edições, endereços e medições preliminares do Grupo 4 estão no [reconhecimento inicial do Plano 4](fontes/reconhecimento-plano-4.md). As fontes reconhecidas ainda serão validadas após a extração nas tarefas correspondentes.
+
+O [reconhecimento inicial do Plano 5](fontes/reconhecimento-plano-5.md) identifica os arquivos TIPI, a API DARF e os atos do Senado/LC 214 obtidos localmente, além das fontes candidatas estaduais e de arrecadação.
 
 ### Fontes candidatas fora do catálogo (decisão do usuário em `SPRINT_ATUAL.md`)
 
