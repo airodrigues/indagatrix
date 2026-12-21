@@ -1,5 +1,7 @@
 # Órbita · codex/orbita
 
+**Prompt do Plano 5 · Codex, 21/12/2026 · validado** — [Instruções para o agente de construção](../PROMPT_PLANO_5.md) salvas na raiz. Leitura com Node confirmou o texto integral e as oito seções. Inclusão no plano pendente com o agente de construção. Layout preservado.
+
 **Planejamento conferido · Codex, 21/12/2026 · layout adiado a pedido do usuário**
 
 - O usuário concluirá a construção e retomará a revisão visual depois. [Divisão por etapa e pendências de dados](AUDITORIA_ORBITA.md#quando-executar-cada-correção). O Grupo 5 está na especificação, ainda sem plano de tarefas. Ao detalhá-lo, dimensionar páginas e busca, prever vínculos estaduais e avaliar a fonte das alíquotas de IBS/CBS.
