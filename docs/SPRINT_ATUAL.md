@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 11 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (Tarefa 11 em `093a8b3`, com registro documental posterior compartilhado pelas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (Tarefa 12 em `a287820`, com registro documental posterior compartilhado pelas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -182,3 +182,7 @@ Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs. Consultar LC 123, reso
 - pnpm test: 72 arquivos e 300 testes aprovados. pnpm verificar e tsc do site: exit 0. E2E inicialmente identificou seletor ambíguo de data na fixture, pois a data do ato coincidia com a extinção da receita. Corrigida a própria asserção para verificar os dois elementos pelos respectivos papéis. Teste focal e repetição completa: 144 e2e aprovados.
 - Documentação de FONTES, DADOS, BUSCA-DE-FONTES, ERROS_E_CORRECOES, SITE, INDEX, plano, ficha SIEF e sprint atualizada. Build integral do portal e conferência global ficam nas Tarefas 17 e 18. Próximo passo: Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs.
 - Edge local sobre o build isolado real, inclusive pesquisa DARF: seis rotas em 390 e 1.366 px, 12 análises HTTP 200, zero overflow ou violações axe.
+
+### 22/12/2026 — Codex — integração da Tarefa 12
+
+- Tarefa 12 integrada à main por fast-forward, com catálogo DARF e busca testados localmente. GitHub Actions desativado. Envio atômico de main e plano-5. Próximo passo: Tarefa 13 — Simples Nacional.
