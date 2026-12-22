@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Continuar Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 186/2026, 190/2026, 194/2026 e 196/2026, conferir as condições e vigências da opção regular IBS/CBS, os históricos anteriores a 2018, sublimites históricos e futuros e os atos estaduais F143–F157. A primeira etapa tem 50 tabelas dos anexos e 27 sublimites de 2026 importados. Ver [ficha Simples Nacional](fontes/simples-nacional.md). DARF documentado na [ficha SIEF](fontes/rfb-darf-sief.md); GNRE em [Portal GNRE](fontes/portal-gnre.md). As lacunas ST/MVA permanecem na [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
+Tarefa 14 — IBS/CBS: alíquotas nominais, transição e integridade. Pendências da Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 186/2026, 190/2026, 194/2026 e 196/2026, conferir as condições e vigências da opção regular IBS/CBS, os históricos anteriores a 2018, sublimites históricos e futuros e os atos estaduais F143–F157. A primeira etapa tem 50 tabelas dos anexos e 27 sublimites de 2026 importados. Ver [ficha Simples Nacional](fontes/simples-nacional.md). DARF documentado na [ficha SIEF](fontes/rfb-darf-sief.md); GNRE em [Portal GNRE](fontes/portal-gnre.md). As lacunas ST/MVA permanecem na [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -194,3 +194,7 @@ Continuar Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 1
 - `pnpm base --saida saida/tarefa13-plano5/indagatrix.sqlite` → exit 0. Conferência da base e HTML: 10 tabelas vigentes, 40 futuras, valor de R$ 3.600.000,00 para as 27 UFs em 2026. Build Astro isolado em `saida/tarefa13-plano5/dist-simples` → seis rotas e canônicas corretas, cinco anexos com 10 matrizes cada, 27 linhas de sublimite na raiz. Edge local: seis rotas em 390 e 1.366 px, 12 HTTP 200, sem overflow ou violações axe.
 - `pnpm test` → 73 arquivos, 303 testes aprovados. `pnpm verificar` e `pnpm --filter @indagatrix/site exec tsc --noEmit` → exit 0. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 144 testes aprovados.
 - Próximo passo detalhado na [ficha Simples Nacional](fontes/simples-nacional.md): obter os atos CGSN com texto integral e datas, completar histórico, opção IBS/CBS e ICMS estadual. A compilação web da RFB retornou somente a aplicação HTML ao coletor local e o DOU segue com CAPTCHA. Cobertura específica estadual e índice geral de busca pendentes. Documentação da tarefa e das áreas afetadas atualizada; layout Órbita preservado e nenhuma publicação executada.
+
+### 22/12/2026 — Codex — integração da Tarefa 13
+
+- Primeira etapa da Tarefa 13 integrada à main, com anexos e sublimites testados localmente. Pendências legais permanecem abertas. GitHub Actions desativado. Próximo passo autorizado: Tarefa 14.
