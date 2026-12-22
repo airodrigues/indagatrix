@@ -1048,6 +1048,22 @@ export const stMvaManual = {
   arquivos:ufsBrasil.map(uf=>'st_mva_manual-'+uf.toLowerCase()+'.csv'),
 };
 
+/** Catálogo nacional GNRE separado dos cadastros e capacidades por UF. */
+export const gnreReceita = definir({ nome: 'gnre_receita', campos: ['codigo','descricao','url_fonte'] as const,
+  chave: r => r.codigo, formas: { codigo: digitos(6,6), descricao: z.string().min(1), url_fonte: z.url() } });
+export const gnreReceitaUf = definir({ nome: 'gnre_receita_uf', campos: ['uf','tipo_guia','codigo','descricao','url_fonte'] as const,
+  chave: r => JSON.stringify([r.uf,r.tipo_guia,r.codigo,r.descricao]), formas: { uf: ufBrasil, tipo_guia: z.enum(['0','1','2']), codigo: digitos(6,6), descricao: z.string().min(1), url_fonte: z.url() } });
+export const gnreUf = definir({ nome: 'gnre_uf', campos: ['uf','nome','situacao','mult_doc','mult_rec','pix','pix_receitas','url_fonte'] as const,
+  chave: r => r.uf, formas: { uf: ufBrasil, situacao: z.enum(['disponivel','fora-portal']), mult_doc: z.enum(['sim','nao','']), mult_rec: z.enum(['sim','nao','']), pix: z.enum(['todas','parcial','nao-informado']), url_fonte: z.url() } });
+export const gnreVersao = definir({ nome: 'gnre_versao', campos: ['uf','numero','resumo','inicio_uf','fim_uf','inicio_versao','fim_versao','habilitada','vigente','dados_fonte','url_fonte'] as const,
+  chave: r => JSON.stringify([r.uf,r.numero,r.inicio_uf]), formas: { uf: ufBrasil, numero: z.string().min(1), inicio_uf: dataOpcional, fim_uf: dataOpcional, inicio_versao: dataOpcional, fim_versao: dataOpcional, habilitada: z.enum(['sim','nao','']), vigente: z.enum(['sim','nao','']), url_fonte: z.url() } });
+export const gnreDominio = definir({ nome: 'gnre_dominio', campos: ['uf','tipo','receita','codigo','descricao','tipo_campo','obrigatorio','url_fonte'] as const,
+  chave: r => JSON.stringify([r.uf,r.tipo,r.receita,r.codigo,r.descricao,r.tipo_campo,r.obrigatorio]), formas: { uf: z.union([ufBrasil,z.literal('')]), tipo: z.enum(['detalhamento','produto','documento','campo']), receita: z.union([digitos(6,6),z.literal('')]), codigo: digitos(1,20), descricao: z.string().min(1), url_fonte: z.url() } });
+export const gnreTipoGuia = definir({ nome: 'gnre_tipo_guia', campos: ['codigo','descricao','condicao','url_fonte'] as const,
+  chave: r => r.codigo, formas: { codigo: z.enum(['0','1','2']), descricao: z.string().min(1), condicao: z.string().min(1), url_fonte: z.url() } });
+export const gnreConsulta = definir({ nome: 'gnre_consulta', campos: ['uf','tipo','tipo_guia','quantidade','registros_distintos','situacao','url_fonte'] as const,
+  chave: r => JSON.stringify([r.uf,r.tipo,r.tipo_guia]), formas: { uf: z.union([ufBrasil,z.literal('')]), tipo: z.enum(['receita','detalhamento','produto','documento','campo']), tipo_guia: z.enum(['0','1','2','']), quantidade: digitos(1,9), registros_distintos: digitos(1,9), situacao: z.enum(['com-registros','sem-registros']), url_fonte: z.url() } });
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -1064,4 +1080,5 @@ export const todas = [
   fcp,fcpManual,fcpPortal,fcpFonte,beneficioEstadual,beneficioEstadualManual,
   stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
   stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,stMvaManual,
+  gnreReceita,gnreReceitaUf,gnreUf,gnreVersao,gnreDominio,gnreTipoGuia,gnreConsulta,
 ];

@@ -131,6 +131,13 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `st_mva_item` | `st_mva_item-{tipo}-{uf}.csv` | UF+tipo+linha documental | confaz-st-mva / st-mva-estadual | 19.130 | CEST/NCM originais, descrição, escopo e células brutas |
 | `st_mva_valor` | `st_mva_valor-{tipo}-{uf}.csv` | UF+tipo+valor documental | confaz-st-mva / st-mva-estadual | 77.840 | margens, preços, alíquotas e marcadores, com valores originais |
 | `st_mva_manual` | `st_mva_manual-{uf}.csv` | UF+hipótese+início | manual-st-mva-{uf} | 0 | hipótese legal por segmento, escopo, modalidade, fonte e vigências expressas |
+| `gnre_receita` | `gnre_receita.csv` | código | portal-gnre-tabelas | 19 | catálogo nacional |
+| `gnre_receita_uf` | `gnre_receita_uf.csv` | UF+tipo de guia+código+descrição | portal-gnre-tabelas | 419 | variantes estaduais e modalidades |
+| `gnre_uf` | `gnre_uf.csv` | UF | portal-gnre-tabelas | 27 | disponibilidade, modalidades e Pix |
+| `gnre_versao` | `gnre_versao.csv` | UF+versão+início na UF | portal-gnre-tabelas | 25 | datas operacionais e versão declarada |
+| `gnre_dominio` | `gnre_dominio.csv` | UF+tipo+receita+código+descrição+condições | portal-gnre-tabelas | 3.361 | detalhamentos, produtos, documentos e campos adicionais |
+| `gnre_tipo_guia` | `gnre_tipo_guia.csv` | código | portal-gnre-tabelas | 3 | modalidade de guia e condições publicadas |
+| `gnre_consulta` | `gnre_consulta.csv` | UF+tipo+modalidade | portal-gnre-tabelas | 179 | contagem bruta, distinta e disponibilidade |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

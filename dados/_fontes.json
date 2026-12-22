@@ -2983,6 +2983,18 @@
     "ultimo_hash": "e17ffb5eb05ecd7e7affe770fc6c88feb4e921adc7efd9ee58b4e40865f0a296",
     "url": "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/arquivos-dos-esquemas-xsd/schemas_v1-01_atualizado.zip/@@download/file"
   },
+  "portal-gnre-tabelas": {
+    "formato": "json",
+    "id": "portal-gnre-tabelas",
+    "nome": "Portal GNRE — tabelas públicas",
+    "orgao": "SEFAZ-PE / Portal GNRE",
+    "registros": 4033,
+    "situacao": "ok",
+    "ultima_coleta": "2026-12-22",
+    "ultima_mudanca": "2026-12-22",
+    "ultimo_hash": "5c3be8026818ea85dbd41a7879fdeba90b6826d8d0f2e29329ac874ee1adbb31",
+    "url": "https://www.gnre.pe.gov.br:444/gnre/v/tabelas/index"
+  },
   "reinf-tabelas": {
     "formato": "zip/xlsx/pdf",
     "id": "reinf-tabelas",

@@ -84,6 +84,16 @@ export function gerarBaseTeste(): string {
     { ...ctl('538912020009303', { fonte: 'anvisa-cmed' }), ggrem: '538912020009303', ean: '7891106000956', registro: '1705600230032', produto: 'BAYCUTEN N', apresentacao: '10 MG/G CREM', substancia: 'X', laboratorio: 'L', tipo: 'Novo', regime_preco: 'Regulado', pmc_0: '41.22', pmc_17: '49.66', pmc_18: '50.28', pmc_20: '51.53', nota_pmc: '', lista_pis_cofins: 'Negativa', tarja: '-' },
   ]);
   const op = (arquivo: string, tabela: string, linhas: Record<string, string>[]) => csv(arquivo, [...todas.find(d => d.nome === tabela)!.campos], linhas);
+  op('gnre_receita', 'gnre_receita', [{ ...ctl('100056'), codigo: '100056', descricao: 'ICMS Importação', url_fonte: 'https://www.gnre.pe.gov.br/' }]);
+  op('gnre_receita_uf', 'gnre_receita_uf', [
+    { ...ctl('gnre-pe-0'), uf: 'PE', tipo_guia: '0', codigo: '100056', descricao: 'ICMS Importação', url_fonte: 'https://www.gnre.pe.gov.br/' },
+    { ...ctl('gnre-pe-1'), uf: 'PE', tipo_guia: '1', codigo: '100056', descricao: 'ICMS Importação', url_fonte: 'https://www.gnre.pe.gov.br/' },
+    { ...ctl('gnre-pe-courier'), uf: 'PE', tipo_guia: '1', codigo: '100056', descricao: 'ICMS Importação (Courier)', url_fonte: 'https://www.gnre.pe.gov.br/' },
+    { ...ctl('gnre-ce-2'), uf: 'CE', tipo_guia: '2', codigo: '100056', descricao: 'ICMS Importação', url_fonte: 'https://www.gnre.pe.gov.br/' },
+  ]);
+  op('gnre_uf', 'gnre_uf', [{ ...ctl('PE'), uf: 'PE', nome: 'Pernambuco', situacao: 'disponivel', mult_doc: 'sim', mult_rec: 'nao', pix: 'parcial', pix_receitas: '10005-6,', url_fonte: 'https://www.gnre.pe.gov.br/' }, { ...ctl('ES'), uf: 'ES', situacao: 'fora-portal', pix: 'nao-informado', url_fonte: 'https://www.gnre.pe.gov.br/' }, { ...ctl('CE'), uf: 'CE', nome: 'Ceará', situacao: 'disponivel', mult_doc: 'nao', mult_rec: 'nao', pix: 'nao-informado', url_fonte: 'https://www.gnre.pe.gov.br/' }]);
+  op('gnre_dominio', 'gnre_dominio', [{ ...ctl('gnre-produto-pe'), uf: 'PE', tipo: 'produto', receita: '100056', codigo: '01', descricao: 'Produto de teste', url_fonte: 'https://www.gnre.pe.gov.br/' }]);
+  op('gnre_consulta', 'gnre_consulta', [{ ...ctl('gnre-consulta-pe'), uf: 'PE', tipo: 'produto', quantidade: '1', registros_distintos: '1', situacao: 'com-registros', url_fonte: 'https://www.gnre.pe.gov.br/' }, { ...ctl('gnre-consulta-ce'), uf: 'CE', tipo: 'receita', tipo_guia: '2', quantidade: '1', registros_distintos: '1', situacao: 'com-registros', url_fonte: 'https://www.gnre.pe.gov.br/' }]);
   op('st_segmento', 'st_segmento', [{ ...ctl('03'), codigo: '03', item: '03', descricao: 'Bebidas', anexo: 'IV', url_fonte: 'https://www.confaz.fazenda.gov.br/' }]);
   const docSt = { uf: 'SP', tipo_fonte: 'pnst', url_fonte: 'https://www.confaz.fazenda.gov.br/teste', versao: '0001', inicio_fonte: '2020-01-01' };
   op('st_mva_item-pnst-sp', 'st_mva_item', [

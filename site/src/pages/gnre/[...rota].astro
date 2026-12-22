@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Paginacao from '../../components/Paginacao.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import { data } from '../../lib/formato.ts';
+import { cadastrosGnre, consultasGnre, dominiosGnre, DOMINIOS_GNRE, LIMITE_GNRE, PORTAL_GNRE, receitasGnre, rotasGnre, TIPOS_GUIA, tiposGnre, ufGnre, ufsGnre, UFS_GNRE, versoesGnre, type RotaGnre } from '../../lib/gnre.ts';
+export function getStaticPaths() {
+  return rotasGnre().map(r => ({ params: { rota: r.caminho.replace(/^\/gnre\/?/, '').replace(/\/$/, '') || undefined },props:{r} }));
+}
+const {r} = Astro.props as {r:RotaGnre};
+const receitas = receitasGnre();
+const receita = r.tipo === 'receita' ? receitas.find(x=>x.codigo===r.codigo) : undefined;
+const uf = r.tipo === 'uf' ? ufGnre(r.codigo) : undefined;
+const ufs = r.tipo === 'inicio' ? ufsGnre() : [];
+const versoes = r.tipo === 'uf' ? versoesGnre(r.codigo) : [];
+const consultas = r.tipo === 'uf' || r.tipo === 'inicio' ? consultasGnre(r.tipo === 'uf' ? r.codigo : '') : [];
+const modalidadesDivergentes = uf ? consultas.filter(c=>c.tipo==='receita'&&Number(c.registros_distintos)>0&&((c.tipo_guia==='1'&&uf.mult_doc==='nao')||(c.tipo_guia==='2'&&uf.mult_rec==='nao'))) : [];
+const cadastros = r.tipo === 'uf' || r.tipo === 'receita' ? cadastrosGnre(r.tipo,r.codigo) : [];
+const dominios = r.tipo === 'dominio' && r.dominio ? dominiosGnre(r.codigo,r.dominio) : [];
+const inicio = (r.pagina-1)*LIMITE_GNRE;
+const base = r.caminho.replace(/\/pagina\/\d+$/,'');
+const titulo = r.tipo === 'inicio' ? 'GNRE — Guia Nacional de Recolhimento de Tributos Estaduais' : r.tipo === 'uf' ? `GNRE — ${uf?.nome ? `${uf.nome} (${r.codigo})` : r.codigo}` : r.tipo === 'receita' ? `GNRE ${r.codigo} — ${receita?.descricao ?? ''}` : `GNRE ${r.codigo} — ${DOMINIOS_GNRE[r.dominio!]}`;
+const tituloPagina = r.pagina>1 ? `${titulo} — página ${r.pagina}` : titulo;
+const status = (s:string) => s==='sim'?'Sim':s==='nao'?'Não':'Sem informação';
+const tipos=tiposGnre();
+---
+<Base titulo={tituloPagina} descricao={`${titulo}. Consulta das tabelas oficiais do Portal GNRE.`} migalhas={[{nome:'GNRE',url:'/gnre/'},...(r.tipo==='inicio'?[]:[{nome:titulo,url:base}])]}>
+  <nav class="rotulo" aria-label="Hierarquia"><a href="/tabelas">Tabelas</a> › <a href="/gnre/">GNRE</a>{r.tipo==='dominio' && r.codigo && <> › <a href={`/gnre/${r.codigo.toLowerCase()}`}>{r.codigo}</a></>}</nav>
+  <h1>{tituloPagina}</h1>
+  <p><a href={PORTAL_GNRE}>Fonte oficial — Portal GNRE, consulta de tabelas</a></p>
+  <p class="mudo">Cadastros e modalidades publicados no portal. Datas de versão são operacionais; as condições de recolhimento dependem da legislação da UF.</p>
+  {r.tipo==='inicio' && <>
+    <section class="cartao"><h2>Códigos de receita nacionais</h2>{receitas.length?<table><thead><tr><th scope="col">Código</th><th scope="col">Descrição</th></tr></thead><tbody>{receitas.map(x=><tr><td><a class="codigo" href={`/gnre/receita/${x.codigo}`}>{x.codigo}</a></td><td>{x.descricao}</td></tr>)}</tbody></table>:<FaltaDeDado motivo="Sem catálogo de receitas disponível."/>}</section>
+    <section class="cartao"><h2>Unidades da Federação</h2><table><thead><tr><th scope="col">UF</th><th scope="col">Consulta nacional</th></tr></thead><tbody>{UFS_GNRE.map(sigla=>{const u=ufs.find(x=>x.uf===sigla);return <tr><td><a href={`/gnre/${sigla.toLowerCase()}`}>{sigla}{u?.nome && ` — ${u.nome}`}</a></td><td>{u?.situacao==='disponivel'?'Disponível':u?.situacao==='fora-portal'?'UF fora da consulta nacional':'Sem informação'}</td></tr>})}</tbody></table></section>
+    {tipos.length>0 && <section class="cartao"><h2>Modalidades de guia</h2>{tipos.map(t=><div><h3>{t.descricao}</h3><p>{t.condicao}</p></div>)}</section>}
+  </>}
+  {r.tipo==='uf' && <section class="cartao"><h2>Disponibilidade e versões</h2>{uf?.situacao==='disponivel'?<>
+    <dl><dt>Múltiplos documentos</dt><dd>{status(uf.mult_doc)}</dd><dt>Múltiplas receitas</dt><dd>{status(uf.mult_rec)}</dd><dt>Pagamento Pix</dt><dd>{uf.pix==='todas'?'Todas as receitas habilitadas':uf.pix==='parcial'?'Receitas selecionadas':'Sem informação'}</dd>{uf.pix_receitas && <><dt>Relação informada pelo portal</dt><dd>{uf.pix_receitas.split(',').filter(Boolean).join(', ')}</dd></>}</dl>
+    {modalidadesDivergentes.map(c=><p class="aviso">A tabela de modalidades informa {TIPOS_GUIA[c.tipo_guia]} como indisponível, enquanto a consulta de receitas retornou {c.registros_distintos} registro(s). Condição a confirmar na UF.</p>)}
+    {versoes.length>0&&<table><thead><tr><th scope="col">Versão</th><th scope="col">Início na UF</th><th scope="col">Fim</th><th scope="col">Habilitada</th></tr></thead><tbody>{versoes.map(v=><tr><td>{v.numero}</td><td>{v.inicio_uf?data(v.inicio_uf):'Sem data'}</td><td>{v.fim_uf?data(v.fim_uf):'Sem data final'}</td><td>{status(v.habilitada)}</td></tr>)}</tbody></table>}
+  </>:<FaltaDeDado motivo={uf?.situacao==='fora-portal'?'UF ausente da consulta nacional de tabelas do Portal GNRE.':'Disponibilidade estadual ainda sem comprovação.'}/>}</section>}
+  {(r.tipo==='uf'||r.tipo==='receita') && <section class="cartao"><h2>{r.tipo==='uf'?'Receitas cadastradas na UF':'Cadastros por UF'} ({cadastros.length})</h2>{cadastros.length?<table><thead><tr><th scope="col">{r.tipo==='uf'?'Código':'UF'}</th><th scope="col">Descrição publicada</th><th scope="col">Tipo de guia</th></tr></thead><tbody>{cadastros.slice(inicio,inicio+LIMITE_GNRE).map(c=><tr><td>{r.tipo==='uf'?(receitas.some(x=>x.codigo===c.codigo)?<a class="codigo" href={`/gnre/receita/${c.codigo}`}>{c.codigo}</a>:c.codigo):<a href={`/gnre/${c.uf.toLowerCase()}`}>{c.uf}</a>}</td><td>{c.descricao}</td><td>{c.tipos.split(',').map(t=>TIPOS_GUIA[t]??t).join(' · ')}</td></tr>)}</tbody></table>:<FaltaDeDado motivo="Sem cadastro documentado para esta consulta."/>}<Paginacao base={base} pagina={r.pagina} paginas={r.paginas}/></section>}
+  {(r.tipo==='inicio'||r.tipo==='uf') && consultas.some(c=>c.tipo!=='receita') && <section class="cartao"><h2>Tabelas auxiliares</h2><table><thead><tr><th scope="col">Tabela</th><th scope="col">Registros</th></tr></thead><tbody>{consultas.filter(c=>c.tipo!=='receita').map(c=><tr><td>{Number(c.registros_distintos)>0?<a href={`/gnre/${r.tipo==='uf'?`${r.codigo.toLowerCase()}/`:''}${c.tipo}`}>{DOMINIOS_GNRE[c.tipo as keyof typeof DOMINIOS_GNRE]}</a>:DOMINIOS_GNRE[c.tipo as keyof typeof DOMINIOS_GNRE]}</td><td>{c.situacao==='sem-registros'?'Sem registros publicados':c.registros_distintos}</td></tr>)}</tbody></table></section>}
+  {r.tipo==='dominio' && <section class="cartao"><h2>{DOMINIOS_GNRE[r.dominio!]} ({dominios.length})</h2>{dominios.length?<table><thead><tr>{r.codigo&&<th scope="col">Receita</th>}<th scope="col">Código</th><th scope="col">Descrição</th>{r.dominio==='campo'&&<><th scope="col">Tipo</th><th scope="col">Obrigatório</th></>}</tr></thead><tbody>{dominios.slice(inicio,inicio+LIMITE_GNRE).map(d=><tr>{r.codigo&&<td>{receitas.some(x=>x.codigo===d.receita)?<a href={`/gnre/receita/${d.receita}`}>{d.receita}</a>:d.receita}</td>}<td class="codigo">{d.codigo}</td><td>{d.descricao}</td>{r.dominio==='campo'&&<><td>{d.tipo_campo}</td><td>{d.obrigatorio}</td></>}</tr>)}</tbody></table>:<FaltaDeDado motivo="Sem registros publicados nesta consulta."/>}<Paginacao base={base} pagina={r.pagina} paginas={r.paginas}/></section>}
+</Base>
+<style>section { margin-block: var(--espaco); } td { vertical-align: top; } dt { font-weight: bold; } dd { margin: 0 0 .5rem; }</style>

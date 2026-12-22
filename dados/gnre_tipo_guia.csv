@@ -1,0 +1,4 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,codigo,descricao,condicao,url_fonte
+0,,,,2026-12-22,,portal-gnre-tabelas,0,GNRE Simples,"Esta GNRE deverá ser emitida SOMENTE quando existir um único documento de origem ou período de referência, podendo ser acrescido o valor do FECP (Fundo Estadual de Combate à Pobreza)",https://www.gnre.pe.gov.br:444/gnre/v/tabelas/index
+1,,,,2026-12-22,,portal-gnre-tabelas,1,GNRE com Múltiplos Documentos de Origem,"Esta GNRE permite adicionar múltiplos documentos de origem, desde que mantida a mesma UF favorecida, o mesmo Contribuinte Emitente, o mesmo Código de Receita e o mesmo Tipo de Documento de Origem",https://www.gnre.pe.gov.br:444/gnre/v/tabelas/index
+2,,,,2026-12-22,,portal-gnre-tabelas,2,GNRE com Múltiplas Receitas,"Esta GNRE permite adicionar diversos códigos de receitas, desde que mantida a mesma UF favorecida e o mesmo Contribuinte Emitente",https://www.gnre.pe.gov.br:444/gnre/v/tabelas/index

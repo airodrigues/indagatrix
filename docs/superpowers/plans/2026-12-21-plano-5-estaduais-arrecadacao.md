@@ -54,6 +54,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 ## Tarefa 11 — GNRE
 
 - Portal GNRE F076, identificar consultas públicas e arquivos oficiais. Código de receita, UF, produto, descrição, condições, versões e vigências. Separar código genérico de cadastro específico por UF e registrar indisponibilidade. Catálogo de receitas e 27 índices estaduais; nenhum envio de guia.
+- Registro da Tarefa 11: [Portal GNRE](../../fontes/portal-gnre.md). Importação e rotas locais verificadas, datas operacionais preservadas e condições não informadas mantidas pendentes.
 
 ## Tarefa 12 — DARF
 

@@ -18,7 +18,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 8 | ICMS-ST: Convênio, segmentos e protocolos | testado (cobertura normativa parcial) | Codex, 21/12/2026 |
 | 9 | ICMS-ST/MVA por UF | testado (cobertura normativa parcial) | Codex, 21/12/2026 |
 | 10 | Modelos manuais e conferência ST/MVA | testado (rotas e modelos, cobertura legal parcial) | Codex, 21/12/2026 |
-| 11 | GNRE | pendente | — |
+| 11 | GNRE | testado (dados reais e build isolado da seção) | Codex, 22/12/2026 |
 | 12 | DARF | pendente | — |
 | 13 | Simples Nacional e ICMS do Simples nas UFs | pendente | — |
 | 14 | IBS/CBS: alíquotas, transição e integridade | pendente | — |
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 11 — GNRE. Identificar consultas e arquivos oficiais, separar códigos de receita e cadastros por UF, conforme o plano. As lacunas de ICMS-ST/MVA permanecem registradas nos modelos manuais e na matriz por UF/segmento da [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
+Tarefa 12 — DARF. Importar a API SIEF Receitas F173 e conferir o catálogo, versões e códigos do inventário. A documentação da GNRE está em [Portal GNRE](fontes/portal-gnre.md). As lacunas de ICMS-ST/MVA permanecem registradas nos modelos manuais e na matriz por UF/segmento da [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -39,7 +39,7 @@ Tarefa 11 — GNRE. Identificar consultas e arquivos oficiais, separar códigos 
 - ICMS interestadual nacional e parâmetros DIFAL importados. Todas as 27 alíquotas modais conferidas, hipóteses específicas e históricas parciais e pendências documentadas por UF. FCP e benefícios estaduais têm 860 observações das 27 UFs, 89 hipóteses FCP legalmente revisadas em 20 UFs e 34 benefícios; faltam hipóteses normalizadas em AC, AP, MA, PA, PI, RR, SC e complementos nas demais, incluindo a tabela cBenef RJ. Ver [ficha FCP](fontes/fcp-beneficios-estaduais.md). Referências judiciais do DIFAL e do transporte aéreo conferidas manualmente na fonte oficial do STF (coletor local recebeu HTTP 403), devendo ser atualizadas quando houver novas decisões. Transição da Reforma Tributária e catálogos/vínculos ficam nas Tarefas 14, 16 e 17.
 - ICMS-ST: 25 segmentos, 1.043 CESTs principais concordantes com o catálogo existente, 2.269 referências de protocolos/convênios e 150 textos documentais de 2026. Tarefas 9 e 10 importaram 13 planilhas PNST, 27 planilhas de combustíveis (incluídos os XLS históricos de ES/PE) e atos MG/SP; 19.130 ocorrências, 77.840 campos de valor e 27 referências de disponibilidade, incluindo os anexos AM e PB. Cobertura legal estadual parcial, versões antigas e escopos complexos pendentes, 14 UFs sem envio PNST, 162 ocorrências com CEST individual ausente no catálogo atual (160 com referência nacional histórica). O relatório por UF/segmento aponta 375 combinações sem ocorrência normalizada, 47 classificações literais divergentes (37 com correspondência histórica) e 3.446 grupos de sobreposição documental, dos quais 231 têm valores distintos em contexto mais restrito. Ver [ficha nacional](fontes/confaz-icms-st.md) e [ficha por UF](fontes/icms-st-mva-uf.md).
 - A auditoria da Órbita identifica ausência da camada estadual, alíquotas nominais de IBS/CBS, IS exibido apenas por contagem, vínculos e contexto do código central. Tarefas 2 a 17 incorporam os dados e funcionalidades. A apresentação visual será refinada depois por outro agente.
-- Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Build real atual com 91.992 arquivos (margem de 3.008), busca 2.000. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
+- Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Último build integral do portal na Tarefa 10 com 91.996 arquivos após reconstrução isolada do índice de atualizações, busca 2.000. A Tarefa 11 adicionou 166 rotas verificadas em build isolado, com projeção de aproximadamente 92.162 arquivos antes das tarefas restantes. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
 
 ## Registro de sessões
 
@@ -159,3 +159,12 @@ Tarefa 11 — GNRE. Identificar consultas e arquivos oficiais, separar códigos 
 ### 21/12/2026 — Codex — integração da Tarefa 10
 
 - Tarefa 10 integrada por fast-forward à main, incluindo os três commits locais até f63132d, com cobertura normativa parcial e validação local registradas. GitHub Actions verificado como desativado; envio conjunto de main e plano-5. Próximo passo: Tarefa 11 — GNRE.
+
+### 21–22/12/2026 — Codex — Tarefa 11
+
+- Reconhecida a página F076 do Portal GNRE e suas consultas de tabela. A coleta obtém as 25 UFs oficiais, 19 receitas nacionais, 419 cadastros por UF e modalidade, 3.361 registros auxiliares, 25 versões e 179 consultas. ES/SP fora do Portal GNRE foram documentados com referências oficiais DUA e DARE. A divergência CE no código 100080 entre versão e consulta de múltiplas receitas ficou explícita na ficha. Todos os vínculos nacionais e estaduais de receita foram conferidos.
+- TDD de códigos/UF, variantes Courier, zeros preservados, marcadores de ausência e vigências operacionais. Coleta real inicialmente encontrou marcadores de ausência nas tabelas AL e DF. Após ajuste, pnpm importar --fonte portal-gnre-tabelas --forcar --local --dados saida/tarefa11-plano5/validacao/dados e a importação em dados/ concluíram com sucesso, com sete CSVs idênticos byte a byte. 52 consultas sem registros e 15 duplicatas exatas contabilizadas.
+- pnpm base --saida saida/tarefa11-plano5/indagatrix.sqlite: exit 0 e PRAGMA quick_check = ok. Enumeração da base real: 166 rotas únicas, 45/45 destinos do inventário, todas no sitemap geral. Build Astro isolado da seção: 166 HTMLs, 4.216 links internos, 507 nós e 5.918 bytes gzip nos máximos, zero erros. Relatório em saida/tarefa11-plano5/conferencia-rotas.json.
+- pnpm test: 71 arquivos e 297 testes aprovados; pnpm verificar e tsc do site: exit 0. pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5: 143 testes aprovados. Após a inclusão do aviso de discrepância CE, a regressão focada de dados e importadores (21) e o e2e GNRE passaram novamente.
+- Atualizados DADOS, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, SITE, INDEX, plano, ficha de GNRE e sprint. Build integral e ampliação da busca/SEO do Plano 5 nas Tarefas 17 e 18. Trabalho e testes no PC local. Próximo passo: Tarefa 12 — DARF.
+- Edge local sobre o build real isolado: seis rotas em 390 e 1.366 px, 12 análises HTTP 200, zero overflow ou violações axe.

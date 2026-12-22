@@ -11,8 +11,21 @@ import { fichaOperacao, gruposDaRaiz, rotasOperacao, paginasFicha, limiteLinhasD
 import { caminhosDaSecao } from '../src/lib/sitemap.ts';
 import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
 import { registrosSt, rotasSt, valorSt } from '../src/lib/icms-st.ts';
+import { cadastrosGnre, rotasGnre, ufGnre } from '../src/lib/gnre.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('GNRE separa código de receita e cadastro por UF, incluindo UF fora do portal', () => {
+  expect(cadastrosGnre('receita', '100056')).toEqual(expect.arrayContaining([
+    expect.objectContaining({ uf: 'PE', descricao: 'ICMS Importação', tipos: '0,1' }),
+    expect.objectContaining({ uf: 'PE', descricao: 'ICMS Importação (Courier)', tipos: '1' }),
+  ]));
+  expect(ufGnre('ES')?.situacao).toBe('fora-portal');
+  const rotas = rotasGnre().map(r => r.caminho);
+  expect(rotas).toEqual(expect.arrayContaining(['/gnre/', '/gnre/es', '/gnre/pe', '/gnre/receita/100056', '/gnre/pe/produto']));
+  expect(rotas.filter(r => /^\/gnre\/[a-z]{2}$/.test(r))).toHaveLength(27);
+  expect(caminhosDaSecao('geral')).toEqual(expect.arrayContaining(rotas));
+});
 
 test('ICMS-ST separa hipótese legal histórica e observação, preserva zero e ausência', () => {
   const linhas = registrosSt('cest', '0302100');
