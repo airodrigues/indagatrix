@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 9 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`21b0e9c` em ambas as branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 10 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (Tarefa 10 em `f63132d`, com registro documental posterior compartilhado pelas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -155,3 +155,7 @@ Tarefa 11 — GNRE. Identificar consultas e arquivos oficiais, separar códigos 
 - Auditoria integral das 2.665 rotas ST/MVA e sitemap geral: 101.835 links internos e 78.144 registros preservados, zero erros. Máximos do grupo de 1.191 nós e 8.055 bytes gzip. O build integral inicial tinha 91.992 arquivos e 2.000 arquivos de busca.
 - O orçamento global detectou 1.969 nós no índice de atualizações, que cresceu para 221 registros. Corrigida a paginação para manter 100 linhas e a seleção por tabela em toda a lista. TDD: 106 linhas inicialmente renderizadas na fixture, depois 100 e seis na segunda página. Repetidos pnpm test (293), pnpm verificar, tsc e e2e (142), todos aprovados. A página foi reconstruída isoladamente pelo Astro sobre o mesmo SQLite real e incorporada à saída do build local, com 1.126 nós e 221 registros acessíveis. Quatro arquivos de recursos adicionais da reconstrução isolada permanecem na medição de 91.996 arquivos. Edge local validou a terceira página, filtro e axe em 390 e 1.366 px.
 - pnpm orcamentos --dist saida/tarefa10-plano5/dist-validado: exit 0, 95 rotas da amostra e limites de arquivos aprovados. Tarefa 10 testada localmente, cobertura normativa parcial preservada. Atualizados FONTES, DADOS, BUSCA-DE-FONTES, SITE, INDEX, ERROS_E_CORRECOES, plano, ficha de ICMS-ST/MVA e sprint. Próximo passo: Tarefa 11 — GNRE.
+
+### 21/12/2026 — Codex — integração da Tarefa 10
+
+- Tarefa 10 integrada por fast-forward à main, incluindo os três commits locais até f63132d, com cobertura normativa parcial e validação local registradas. GitHub Actions verificado como desativado; envio conjunto de main e plano-5. Próximo passo: Tarefa 11 — GNRE.
