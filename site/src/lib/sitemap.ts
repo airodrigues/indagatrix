@@ -10,6 +10,8 @@ import { rotasGnre } from './gnre.ts';
 import { rotasDarf } from './darf.ts';
 import { rotasSimples } from './simples-nacional.ts';
 import { ROTA_ALIQUOTAS_IBS_CBS } from './ibs-cbs.ts';
+import { LINHAS_FICHA, paginasDe } from './paginacao.ts';
+import { rotasCapitulosNcm, rotasAliquotasTec, rotasAliquotasTipi } from './listas-mercadorias.ts';
 
 const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
 
@@ -20,19 +22,20 @@ export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
   const generica = (id: string) => {
     const s = SECOES.find((x) => x.id === id)!;
     const n = Math.ceil(s.lista().length / POR_PAGINA);
-    return [`/${id}/`, ...Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/${id}/pagina/${i + 2}`), ...s.fichas().map((f) => `/${id}/${f.codigo}`)];
+    return [`/${id}/`, ...Array.from({ length: Math.max(0, n - 1) }, (_, i) => `/${id}/pagina/${i + 2}`),
+      ...s.fichas().flatMap(f => paginasDe(`/${id}/${f.codigo}`, f.tabela?.linhas.length ?? 0, LINHAS_FICHA).map(p => p.caminho))];
   };
   switch (secao) {
     case 'iss': return rotasIss().filter(r => r.tipo !== 'alias').map(r => r.caminho);
     case 'nfse': return [...rotasMunicipais().map(r => r.caminho),...rotasDocs('nfse').map(r=>r.caminho)];
     case 'ncm':
-      return ['/ncm/', ...col('SELECT DISTINCT codigo FROM ncm WHERE length(codigo) = 2 ORDER BY codigo', 'codigo').map((c) => `/ncm/capitulo/${c}`),
+      return ['/ncm/', ...rotasCapitulosNcm().map(r => r.caminho),
         ...col('SELECT numero FROM secao_vigente ORDER BY capitulo_inicio', 'numero').map((n) => `/secao/${n}`),
         ...col('SELECT DISTINCT chave FROM ncm WHERE length(chave) = 8 ORDER BY chave', 'chave').map((c) => `/ncm/${c}`)];
     case 'tec':
-      return ['/tec/', ...col('SELECT DISTINCT aliquota_ii AS a FROM tec_vigente', 'a').map((a) => `/tec/aliquota/${a}`)];
+      return ['/tec/', ...rotasAliquotasTec().map(r => r.caminho)];
     case 'tipi':
-      return ['/tipi/', ...col('SELECT DISTINCT aliquota AS a FROM tipi_vigente', 'a').map((a) => `/tipi/aliquota/${a}`)];
+      return ['/tipi/', ...rotasAliquotasTipi().map(r => r.caminho)];
     case 'cest':
       return ['/cest/', ...col('SELECT DISTINCT segmento FROM cest_vigente', 'segmento').map((s) => `/cest/segmento/${s}`), ...col('SELECT DISTINCT chave FROM cest ORDER BY chave', 'chave').map((c) => `/cest/${c}`)];
     case 'geral':

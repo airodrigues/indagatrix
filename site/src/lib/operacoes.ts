@@ -330,7 +330,7 @@ export function fichaOperacao(g: GrupoOperacao, codigo: string, linhas = consult
 /** Divide a paginação de tabelas que aparecem juntas, preservando o limite individual das fichas simples. */
 export function limiteLinhasDaFicha(f: FichaOperacao): number {
   let limite = TAMANHO_TABELA;
-  while (limite > 1 && f.tabelas.reduce((n, t) => n + Math.min(limite, t.linhas.length), 0) > 80) limite--;
+  while (limite > 1 && f.tabelas.reduce((n, t) => n + Math.min(limite, t.linhas.length), 0) > 72) limite--;
   return limite;
 }
 export function paginasFicha(f: FichaOperacao): number {

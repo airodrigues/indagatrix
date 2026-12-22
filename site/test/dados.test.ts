@@ -18,6 +18,8 @@ import { paginaIsNcm, registrosIsNcm, situacaoIsNcm } from '../src/lib/operacoes
 import { consultarContextoNoSite } from '../src/lib/consulta-fiscal.ts';
 import { criarControladorContexto } from '../src/lib/controlador-contexto.ts';
 import { rotasIcms, registrosIcms } from '@indagatrix/base';
+import { LINHAS_LISTA, paginasDe } from '../src/lib/paginacao.ts';
+import { rotasAliquotasTec, rotasAliquotasTipi, rotasCapitulosNcm } from '../src/lib/listas-mercadorias.ts';
 import type { ResultadoContextoFiscal } from '@indagatrix/base';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
@@ -212,7 +214,7 @@ test('fichas com duas tabelas grandes dividem o orçamento entre as relações',
     const ficha = fichaOperacao(grupo, codigo);
     const limite = limiteLinhasDaFicha(ficha);
     expect(ficha.tabelas).toHaveLength(2);
-    expect(ficha.tabelas.reduce((s, tabela) => s + Math.min(limite, tabela.linhas.length), 0)).toBeLessThanOrEqual(80);
+    expect(ficha.tabelas.reduce((s, tabela) => s + Math.min(limite, tabela.linhas.length), 0)).toBeLessThanOrEqual(72);
     expect(paginasFicha(ficha)).toBe(Math.max(...ficha.tabelas.map(t => Math.ceil(t.linhas.length / limite))));
     for (const tabela of ficha.tabelas) {
       const linhas = Array.from({ length: paginasFicha(ficha) }, (_, i) => tabela.linhas.slice(i * limite, (i + 1) * limite)).flat();
@@ -220,6 +222,23 @@ test('fichas com duas tabelas grandes dividem o orçamento entre as relações',
     }
   }
   expect(limiteLinhasDaFicha(fichaOperacao(grupo, '000001'))).toBe(60);
+});
+
+test('o sitemap inclui as continuações das fichas genéricas', () => {
+  const caminhos = caminhosDaSecao('regime-tarifario');
+  expect(caminhos).toContain('/regime-tarifario/VI');
+  expect(caminhos).toContain('/regime-tarifario/VI/pagina/2');
+  expect(caminhos).not.toContain('/regime-tarifario/VI/pagina/3');
+});
+
+test('lista de capítulo e alíquota compartilha a identidade das continuações', () => {
+  expect(paginasDe('/tec/aliquota/0', LINHAS_LISTA + 1, LINHAS_LISTA).map(p => p.caminho)).toEqual([
+    '/tec/aliquota/0', '/tec/aliquota/0/pagina/2',
+  ]);
+  for (const [secao, rotas] of [['ncm', rotasCapitulosNcm()], ['tec', rotasAliquotasTec()], ['tipi', rotasAliquotasTipi()]] as const) {
+    expect(rotas.length).toBeGreaterThan(0);
+    expect(caminhosDaSecao(secao)).toEqual(expect.arrayContaining(rotas.map(r => r.caminho)));
+  }
 });
 
 test('ISS preserva vigências concorrentes, alíquota vazia, histórico e precedência nacional', () => {

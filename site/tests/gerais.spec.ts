@@ -35,6 +35,7 @@ test('rota inexistente responde 404', async ({ page }) => {
   const r = await page.goto('/nao-existe/abc');
   expect(r?.status()).toBe(404);
   await expect(page.locator('h1')).toContainText('Página não encontrada');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
 
 test('JSON-LD da ficha é válido e tem BreadcrumbList e DefinedTerm', async ({ page }) => {

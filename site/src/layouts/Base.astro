@@ -45,7 +45,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
     <title>{titulo} · {pt.site.nome}</title>
     <meta name="description" content={descricao} />
     {!indexar && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonica} />
+    {Astro.url.pathname.replace(/\/$/, '') !== '/404' && <link rel="canonical" href={canonica} />}
     <meta property="og:title" content={`${titulo} · ${pt.site.nome}`} />
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonica} />

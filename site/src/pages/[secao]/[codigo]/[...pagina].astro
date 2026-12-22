@@ -7,15 +7,13 @@ import Paginacao from '../../../components/Paginacao.astro';
 import { fonteOu } from '../../../lib/ficha-ncm.ts';
 import { data } from '../../../lib/formato.ts';
 import { SECOES, type Ficha, type Secao } from '../../../lib/secoes.ts';
-import { LINHAS_FICHA as POR_PAGINA } from '../../../lib/paginacao.ts';
+import { LINHAS_FICHA as POR_PAGINA, paginasDe } from '../../../lib/paginacao.ts';
 export function getStaticPaths() {
-  return SECOES.flatMap(s => s.fichas().flatMap(f => {
-    const paginas = Math.max(1, Math.ceil((f.tabela?.linhas.length ?? 0) / POR_PAGINA));
-    return Array.from({ length: paginas }, (_, i) => ({
-      params: { secao: s.id, codigo: f.codigo, pagina: i ? `pagina/${i + 1}` : undefined },
-      props: { s, f, pagina: i + 1, paginas },
-    }));
-  }));
+  return SECOES.flatMap(s => s.fichas().flatMap(f =>
+    paginasDe(`/${s.id}/${f.codigo}`, f.tabela?.linhas.length ?? 0, POR_PAGINA).map(p => ({
+      params: { secao: s.id, codigo: f.codigo, pagina: p.parametro },
+      props: { s, f, pagina: p.pagina, paginas: p.paginas },
+    }))));
 }
 const { s, f, pagina, paginas } = Astro.props as { s: Secao; f: Ficha; pagina: number; paginas: number };
 const linhas = f.tabela?.linhas.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA) ?? [];

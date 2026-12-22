@@ -3,19 +3,15 @@ import Base from '../../../../layouts/Base.astro';
 import Hierarquia from '../../../../components/Hierarquia.astro';
 import Paginacao from '../../../../components/Paginacao.astro';
 import { pt } from '../../../../i18n/pt.ts';
-import { consultar, vigente } from '../../../../lib/dados.ts';
+import { vigente } from '../../../../lib/dados.ts';
 import { secaoDoCapitulo } from '../../../../lib/ficha-ncm.ts';
 import { ncm as fmt } from '../../../../lib/formato.ts';
-import { LINHAS_LISTA as POR_PAGINA } from '../../../../lib/paginacao.ts';
+import { rotasCapitulosNcm } from '../../../../lib/listas-mercadorias.ts';
 export function getStaticPaths() {
-  return consultar<{ codigo: string }>('SELECT DISTINCT codigo FROM ncm WHERE length(codigo) = 2').flatMap(r => {
-    const itens = consultar<{ codigo: string; descricao: string }>("SELECT codigo, descricao FROM ncm_vigente WHERE codigo LIKE ? || '%' AND length(codigo) IN (4, 8) ORDER BY codigo", r.codigo);
-    const paginas = Math.max(1, Math.ceil(itens.length / POR_PAGINA));
-    return Array.from({ length: paginas }, (_, i) => ({
-      params: { cap: r.codigo, pagina: i ? `pagina/${i + 1}` : undefined },
-      props: { itens: itens.slice(i * POR_PAGINA, (i + 1) * POR_PAGINA), pagina: i + 1, paginas },
-    }));
-  });
+  return rotasCapitulosNcm().map(r => ({
+    params: { cap: r.codigo, pagina: r.parametro },
+    props: { itens: r.itens, pagina: r.pagina, paginas: r.paginas },
+  }));
 }
 const { cap } = Astro.params as { cap: string };
 const c = vigente<{ descricao: string; codigo: string }>('ncm', cap);
