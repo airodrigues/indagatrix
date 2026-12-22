@@ -14,7 +14,8 @@ Lista de trabalho do usuário. Para cada seção, ela diz **qual arquivo oficial
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|
-| 🟡 | TIPI 2027 | Edição oficial aplicável a partir de 2027 | NCM, EX, alíquota, vigências e atos | Edição de novembro de 2026 importada e conferida integralmente. A RFB ainda anuncia os arquivos de 2027 para breve. Conferir na Tarefa 15. [Ficha](fontes/rfb-tipi.md) |
+| 🟡 | TIPI 2027 | Edição oficial aplicável a partir de 2027 | NCM, EX, alíquota, vigências e atos | Edição de novembro de 2026 importada e conferida integralmente. Em 22/12, a RFB ainda anuncia os arquivos de 2027 para breve. [Ficha](fontes/rfb-tipi.md) |
+| 🔴 | DIRBI | Anexo Único integral da IN RFB 2.353/2026 | número, nome, descrição, atos, tributos e períodos de apuração | [Reconhecimento Tarefa 15](fontes/revisao-pendencias-plano-5.md): 187 itens no DOU; obter itens 125–148 na fonte oficial complementar, extrair e conferir |
 | 🔴 | TEC | Planilha da TEC vigente | NCM, alíquota do II, marca BIT/BK | MDIC/Camex, "tarifas vigentes" (F020) |
 | 🔴 | Exceções à TEC | Planilhas da LETEC, LEBITBK, DCC, desabastecimento, setor aeronáutico, ACE-14 e concessões OMC | NCM, alíquota aplicada, resolução Gecex, vigência | Mesma página (F021–F028) |
 | 🔴 | Ex-tarifários | Lista de ex-tarifários vigentes | NCM, número do ex, descrição, alíquota, resolução, vigência | MDIC, ex-tarifário (F039) |

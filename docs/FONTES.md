@@ -79,7 +79,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 1 | Antidumping | F037 | P |
 | 1 | LESSIN | F012 | P |
 | 1 | Produção nacional | F018 | P |
-| 1 | DIRBI | F072 | P. PDF do DOU de 07/12/2026 baixado |
+| 1 | DIRBI | F072 | P. [IN RFB 2.353/2026](fontes/revisao-pendencias-plano-5.md), páginas 18–35 do DOU recuperadas, 187 itens reconhecidos e 24 ausentes da edição PDF; importação pendente |
 | 1 | Correlação NCM | F197, F200 | P. Rastreador NCM (MDIC) |
 | 1 | uTrib | F097 | ✗ Portal NF-e |
 | 1 | Zona Franca | F162 | P. Listas preliminares do IPI da ZFM para 2027 |

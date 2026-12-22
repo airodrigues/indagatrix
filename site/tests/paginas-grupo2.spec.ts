@@ -46,6 +46,21 @@ test('referência MIN do IS preserva o ato do mineral sem indicar anexo inexiste
   await expect(page.getByRole('link', { name: 'Anexo IV', exact: true }).first()).toBeVisible();
 });
 
+test('NCM expõe alíquota zero, específica, regra e continuação do histórico do IS', async ({page})=>{
+  await page.goto('/ncm/22030000');
+  const tabela=page.getByRole('region',{name:'Parâmetros de Imposto Seletivo por NCM'});
+  await expect(tabela.locator('tbody tr')).toHaveCount(8);
+  await expect(tabela.getByText('0%',{exact:true})).toBeVisible();
+  await expect(tabela.getByText('R$ 3,5 / 20UN',{exact:true})).toBeVisible();
+  await expect(tabela.getByText('VR-TESTE',{exact:false})).toBeVisible();
+  await expect(tabela.getByText('Critério variável de teste',{exact:false})).toBeVisible();
+  await expect(tabela.getByText('EX 01',{exact:false})).toBeVisible();
+  await page.getByRole('link',{name:'Próxima página de registros do IS ›'}).click();
+  await expect(page).toHaveURL(/\/imposto-seletivo\/ncm\/22030000\/pagina\/2\/?$/);
+  await expect(page.getByRole('heading',{name:'Observação encerrada',exact:true})).toBeVisible();
+  await expect(page.getByText('Redação anterior de teste',{exact:true}).first()).toBeVisible();
+});
+
 test('filtro de vigência, relações NCM e continuação dos anexos são navegáveis', async ({ page }) => {
   await page.goto('/imposto-seletivo/ncm/');
   await page.getByRole('link', { name: 'Futuros (2)' }).click();

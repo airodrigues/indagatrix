@@ -24,16 +24,20 @@ export async function buscar(consulta: string, ler = carregar): Promise<Resultad
     let prefixo = codigo.slice(0, 2);
     for (;;) {
       const lista = await ler('codigo/' + prefixo + '.json') as (Resultado & { subdividido?: boolean })[] | null;
-      if (!lista?.length) return [];
+      if (!lista?.length) break;
       if (!lista[0]!.subdividido || prefixo === codigo) {
         const encontrados = lista.filter(doc => codigosDoResultado(doc).some(c => c.startsWith(codigo)));
-        return encontrados.sort((a, b) => Number(codigosDoResultado(b).includes(codigo)) - Number(codigosDoResultado(a).includes(codigo))).slice(0, LIMITE);
+        if(encontrados.length)return encontrados.sort((a, b) => Number(codigosDoResultado(b).includes(codigo)) - Number(codigosDoResultado(a).includes(codigo))).slice(0, LIMITE);
+        break;
       }
       prefixo = codigo.slice(0, prefixo.length + 1);
     }
+    if(/^[\d.\/-]*$/.test(q))return [];
   }
 
-  const palavras = termos(q);
+  // Ex.: CST000 e CFOP5102. A busca direta tem prioridade sobre o texto.
+  const texto=q.replace(/^([a-z]+)-?(\d+(?:[.\/-]\d+)*)$/i,'$1 $2');
+  const palavras = termos(texto);
   if (!palavras.length) return [];
   const prefixos = new Set(await ler('texto/prefixos.json') as string[]);
   const listas = await Promise.all(palavras.map(async palavra => {

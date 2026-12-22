@@ -22,7 +22,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 12 | DARF | testado (dados reais, índice de busca e build isolado) | Codex, 22/12/2026 |
 | 13 | Simples Nacional e ICMS do Simples nas UFs | testado parcial (anexos 2018–2033+ e sublimite 2026; pendências legais abertas) | Codex, 22/12/2026 |
 | 14 | IBS/CBS: alíquotas, transição e integridade | testado parcial (parâmetros nacionais e conferência inicial; hipóteses específicas abertas) | Codex, 22/12/2026 |
-| 15 | IS nas fichas e pendências anteriores | pendente | — |
+| 15 | IS nas fichas e pendências anteriores | em andamento (IS validado nas fichas, busca corrigida e revisão inicial de fontes) | Codex, 22/12/2026 |
 | 16 | Relações bidirecionais e consultas para Órbita | pendente | — |
 | 17 | Catálogo, fichas, busca e SEO | pendente | — |
 | 18 | Cobertura, acessibilidade e orçamentos | pendente | — |
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 15 — Imposto Seletivo na ficha NCM e integridade anterior. Pendências da Tarefa 14 — conferir regulamentos CGIBS/RFB, alíquotas e parâmetros específicos, relações bidirecionais e referências órfãs. Ver [ficha IBS/CBS](fontes/ibs-cbs-parametros.md). Pendências da Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 186/2026, 190/2026, 194/2026 e 196/2026, conferir condições e vigências da opção regular IBS/CBS, históricos anteriores a 2018, sublimites históricos e futuros e atos estaduais F143–F157. Ver [ficha Simples Nacional](fontes/simples-nacional.md). Desenvolvimento e testes locais.
+Continuar Tarefa 15 — completar DIRBI (páginas oficiais 18–35 já recuperadas, 187 itens, localizar publicação oficial complementar dos itens 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). IS nas fichas validado contra os 149 registros e busca por sigla/código colados testada. Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -210,3 +210,13 @@ Tarefa 15 — Imposto Seletivo na ficha NCM e integridade anterior. Pendências 
 ### 22/12/2026 — Codex — integração da Tarefa 14
 
 - Primeira etapa da Tarefa 14 integrada à main e enviada ao GitHub com as pendências específicas preservadas. GitHub Actions desativado. Próxima tarefa autorizada: 15.
+
+### 22/12/2026 — Codex — primeira etapa da Tarefa 15
+
+- Integração da primeira etapa da Tarefa 14 por fast-forward e push atômico de main/plano-5, referências GitHub confirmadas em `86cb930`. GitHub Actions desativado.
+- `pnpm importar --fonte 'camara-is-2027,nfe-ncmis,nfe-cclasstribis' --forcar --local` em pasta de validação e em dados/ → quatro CSVs canônicos idênticos desconsiderando a data de observação, sem mudança de dados. Código 200013 permanece com data original; conferidos o IT 2026.004 e o Anexo VI oficial, vinculados à ficha. Nenhuma correção presumida de valor.
+- TDD dos registros completos do IS na ficha NCM, destaque, zero, ausências, paginação do histórico e busca por sigla/código colados. `pnpm base --saida saida/tarefa15-plano5/indagatrix.sqlite` → exit 0. 117 NCMs, 149 linhas futuras, 32 destaques, 25 múltiplos, 98 ad valorem, 11 zeros, duas específicas, 51 variáveis e 39 com fim. Zero NCM vigente órfã, zero referência IV/V sem correspondência de valores e zero CST órfão.
+- Build isolado de 124 rotas em `saida/tarefa15-plano5/dist-is`, incluindo todas as 117 fichas NCM com IS, amostra sem registro e seis rotas específicas. `conferir-is.mjs` → todas as 149 linhas verificadas no HTML, zero divergências, canônicas e fontes conferidas; máximos das 117 fichas de 769 nós e 12.040 bytes gzip. Edge em oito rotas reais, 390/1.366 px: 16 respostas HTTP 200, zero overflow ou violações axe.
+- `pnpm verificar`, tsc do site → exit 0. `pnpm test` → 74 arquivos, 307 testes passaram. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 145 testes aprovados.
+- Revisão inicial das bases dos Planos 1–4 em `saida/tarefa15-plano5/revisao-base.json`. Índice oficial TIPI 2027 segue anunciando os arquivos para breve. DIRBI: obtidas páginas 18–35 DOU de 07/12/2026, 187 itens identificados, salto impresso 124–149 confirmado visualmente na p. 30. Sijut RFB retornou aplicação sem conteúdo; obter a publicação oficial complementar 125–148 e extrair as colunas. Relatório de hashes e números `saida/tarefa15-plano5/dirbi-reconhecimento.json`. Sem importação DIRBI ou aprovação de exclusões.
+- Documentos atualizados: ficha IS, TIPI, [revisão das pendências](fontes/revisao-pendencias-plano-5.md), FONTES, BUSCA-DE-FONTES, SITE, INDEX, ERROS_E_CORRECOES, plano e sprint. Tarefa 15 em andamento para os demais itens. Layout Órbita preservado.

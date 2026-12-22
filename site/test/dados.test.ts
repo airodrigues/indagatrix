@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { gerarBaseTeste, DIR_TESTE, BASE_TESTE } from './base-teste.ts';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gerarIndice, gerarDadosIss, normalizar, radical } from '@indagatrix/base';
 import { buscar } from '../src/lib/busca-cliente.ts';
@@ -13,8 +13,41 @@ import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
 import { registrosSt, rotasSt, valorSt } from '../src/lib/icms-st.ts';
 import { cadastrosGnre, rotasGnre, ufGnre } from '../src/lib/gnre.ts';
 import { catalogoDarf, fichaDarf, rotasDarf } from '../src/lib/darf.ts';
+import { dadosDaFicha } from '../src/lib/ficha-ncm.ts';
+import { paginaIsNcm, registrosIsNcm, situacaoIsNcm } from '../src/lib/operacoes.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('ficha NCM retorna todas as redações do IS, preserva ausência, zero, EX, observação e paginação',()=>{
+  const linhas=dadosDaFicha('22030000').impostoSeletivo;
+  expect(linhas).toHaveLength(9);
+  expect(linhas).toEqual(registrosIsNcm('22030000'));
+  expect(linhas.find(l=>l.ex_tipi==='01')).toMatchObject({aliquota_ad_valorem:'',aliquota_especifica:'3.5',unidade_tributavel:'20UN',regra_aliquota:'Critério variável de teste',regra_base_calculo:'VR-TESTE',vigencia_fim:'2027-12-31'});
+  expect(linhas.find(l=>!l.ex_tipi&&!l.visto_ate)?.aliquota_ad_valorem).toBe('0');
+  expect(situacaoIsNcm(linhas.find(l=>!!l.visto_ate)!)).toBe('Observação encerrada');
+  expect(situacaoIsNcm(linhas.find(l=>!l.visto_ate)!)).toBe('Futuro');
+  const primeira=paginaIsNcm(linhas,1),segunda=paginaIsNcm(linhas,2);
+  expect(primeira.paginas).toBe(2);
+  expect(primeira.linhas).toHaveLength(8);
+  expect([...primeira.linhas,...segunda.linhas]).toEqual(linhas);
+  const grupo=gruposDaRaiz('imposto-seletivo').find(g=>g.tabela==='is_ncm')!;
+  expect(fichaOperacao(grupo,'22030000').versoes.map(v=>v.registro)).toEqual(linhas);
+  expect(dadosDaFicha('99999999').impostoSeletivo).toEqual([]);
+});
+
+test('busca por sigla e código colados preserva códigos alfanuméricos oficiais',async()=>{
+  const destino=join(DIR_TESTE,'busca-colada');
+  const db=abrirBase(BASE_TESTE);gerarIndice(db,destino);db.close();
+  const ler=async(arquivo:string)=>{
+    const p=join(destino,arquivo);
+    return existsSync(p)?JSON.parse(readFileSync(p,'utf8')):null;
+  };
+  expect((await buscar('cst000',ler)).map(r=>r.u)).toContain('/cst/ibs-cbs/000');
+  expect(await buscar('cst000',ler)).toEqual(await buscar('CST 000',ler));
+  expect(await buscar('cfop5102',ler)).toEqual(await buscar('CFOP 5102',ler));
+  expect((await buscar('cfop5102',ler)).map(r=>r.u)).toContain('/cfop/5102');
+  expect((await buscar('SP010010',ler)).map(r=>r.u)).toContain('/cbenef/sp/sp010010');
+});
 
 test('DARF preserva redações e histórico, com busca pelo código textual e denominações', async () => {
   expect(catalogoDarf()).toEqual([expect.objectContaining({codigo:'0013',nome:'Tributo específico de teste'})]);

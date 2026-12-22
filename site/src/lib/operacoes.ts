@@ -37,16 +37,31 @@ export function situacao(l: Linha): string {
 
 const ordemSituacao = (l: Linha) => ({ 'Vigente': 0, 'Vigente por observação': 0, Futuro: 1, Encerrado: 2, 'Sem vigência': 3 })[situacao(l)]!;
 const ordemVersoes = (a: Linha, b: Linha) => ordemSituacao(a) - ordemSituacao(b) || b.efetivo_inicio!.localeCompare(a.efetivo_inicio!);
+const ordemVersoesIsNcm = (a:Linha,b:Linha) => Number(!!a.visto_ate)-Number(!!b.visto_ate)||ordemVersoes(a,b);
 const filtroDaLinha = (l: Linha): FiltroSituacao => ['vigentes', 'futuros', 'encerrados', 'sem-vigencia'][ordemSituacao(l)] as FiltroSituacao;
 const estado = (l: Linha) => `${situacao(l)} · ${l.vigencia_inicio ? data(l.vigencia_inicio) : 'início não informado'}${l.vigencia_fim ? ` a ${data(l.vigencia_fim)}` : ''}`;
 const consultaGrupo = (g: GrupoOperacao, codigo?: string) => codigo === undefined ? consultar<Linha>(sqlOperacoes(g)) : consultar<Linha>(sqlOperacoes(g, true), codigo.toLowerCase());
 
+/** Mesma coleção e ordenação utilizadas na ficha específica, inclusive redações encerradas. */
+export function registrosIsNcm(codigo:string):Linha[] {
+  const grupo=GRUPOS_FICHAS.find(g=>g.tabela==='is_ncm')!;
+  return consultaGrupo(grupo,codigo).sort(ordemVersoesIsNcm);
+}
+
+export function paginaIsNcm(linhas:Linha[],pagina=1) {
+  return {linhas:linhas.slice((pagina-1)*TAMANHO_VERSOES,pagina*TAMANHO_VERSOES),paginas:Math.max(1,Math.ceil(linhas.length/TAMANHO_VERSOES))};
+}
+
+export function situacaoIsNcm(linha:Linha):string {
+  return linha.visto_ate?'Observação encerrada':situacao(linha);
+}
+
 export function listaGrupo(g: GrupoOperacao): (ItemLista & { filtro: FiltroSituacao })[] {
   const porCodigo = Map.groupBy(consultaGrupo(g), l => l.codigo_rota!);
   return [...porCodigo].map(([codigo, ls]) => {
-    const l = ls.sort(ordemVersoes)[0]!;
+    const l = ls.sort(g.tabela==='is_ncm'?ordemVersoesIsNcm:ordemVersoes)[0]!;
     const descricao = l.descricao_rota || 'Descrição não informada';
-    return { codigo, rotulo: codigo, href: caminhoOperacao(g, codigo), descricao: `${situacao(l)} — ${descricao}`, filtro: filtroDaLinha(l) };
+    return { codigo, rotulo: codigo, href: caminhoOperacao(g, codigo), descricao: `${g.tabela==='is_ncm'?situacaoIsNcm(l):situacao(l)} — ${descricao}`, filtro: g.tabela==='is_ncm'&&l.visto_ate?'encerrados':filtroDaLinha(l) };
   }).sort((a, b) => a.codigo.localeCompare(b.codigo, 'pt-BR', { numeric: true }));
 }
 
@@ -137,6 +152,12 @@ function versao(g: GrupoOperacao, l: Linha): VersaoOperacao {
   if (g.tabela === 'cclass_is') {
     campos.push(campo('CST IS', linkFicha('imposto-seletivo/cst', l.cst!)));
     campos.push(campo('NCM aplicável', l.ncm_aplicavel ? l.ncm_aplicavel.split('; ').map(linkNcm) : 'Não informado'));
+    for(const m of l.ref_lei15588?.matchAll(/\bAnexo (I|II|III|IV|V|VI)\b/g)??[]){
+      campos.push(campo('Anexo legal',linkFicha('imposto-seletivo/anexo',m[1]!,`Anexo ${m[1]}`)));
+    }
+    if(l.codigo==='200013'&&l.tipo_regra_reducao==='data'){
+      campos.push(campo('Referência técnica da regra de redução',{href:'https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=7%2FpL4JcNqWM%3D#page=5',texto:'IT 2026.004 v1.00 — regra dos códigos 200013, 200014 e 200015',externo:true}));
+    }
   }
   if (g.tabela === 'is_ncm') {
     campos.push(campo('NCM', linkNcm(l.ncm!)));
@@ -152,7 +173,7 @@ function versao(g: GrupoOperacao, l: Linha): VersaoOperacao {
   if (g.tabela === 'cst' && l.sistema === 'ibs-cbs') {
     for (const d of consultar<Linha>('SELECT * FROM cst_ibs_cbs WHERE codigo = ? AND inicio = ? ORDER BY visto_em DESC, visto_ate ASC LIMIT 1', l.codigo!, l.inicio!)) campos.push(...camposFonte(d, 'cst_ibs_cbs'));
   }
-  return { estado: estado(l), campos, registro: l };
+  return { estado: g.tabela==='is_ncm'?`${situacaoIsNcm(l)} · ${l.vigencia_inicio?data(l.vigencia_inicio):'início não informado'}${l.vigencia_fim?` a ${data(l.vigencia_fim)}`:''}`:estado(l), campos, registro: l };
 }
 
 function tabelaRelacoes(linhas: Linha[]): TabelaOperacao {
@@ -292,7 +313,7 @@ function tabelasFicha(g: GrupoOperacao, codigo: string, ls: Linha[]): TabelaOper
 }
 
 export function fichaOperacao(g: GrupoOperacao, codigo: string, linhas = consultaGrupo(g, codigo)): FichaOperacao {
-  const ls = [...linhas].sort(ordemVersoes);
+  const ls = [...linhas].sort(g.tabela==='is_ncm'?ordemVersoesIsNcm:ordemVersoes);
   const registro = ls[0]!;
   const descricao = registro.descricao_rota || 'Descrição não informada';
   const tabular = ['lc214_anexo_item', 'lc214_relacao', 'is_anexo_2027', 'cnae_grau_risco'].includes(g.tabela);
@@ -327,7 +348,7 @@ export function rotasOperacao(raiz: string): RotaOperacao[] {
     const linhas = Map.groupBy(consultaGrupo(g), l => l.codigo_rota!);
     const paginas = Math.max(1, Math.ceil(linhas.size / TAMANHO_LISTA));
     for (let pagina = 1; pagina <= paginas; pagina++) rotas.push({ raiz, grupo: g, pagina, paginas, caminho: `/${g.rota}/${pagina === 1 ? '' : `pagina/${pagina}`}` });
-    const filtros = Map.groupBy([...linhas.values()].map(ls => ls.sort(ordemVersoes)[0]!), filtroDaLinha);
+    const filtros = Map.groupBy([...linhas.values()].map(ls => ls.sort(g.tabela==='is_ncm'?ordemVersoesIsNcm:ordemVersoes)[0]!), l=>g.tabela==='is_ncm'&&l.visto_ate?'encerrados':filtroDaLinha(l));
     for (const [filtro, itens] of filtros) {
       const n = Math.ceil(itens.length / TAMANHO_LISTA);
       for (let pagina = 1; pagina <= n; pagina++) rotas.push({ raiz, grupo: g, filtro, pagina, paginas: n, caminho: `/${g.rota}/situacao/${filtro}${pagina === 1 ? '' : `/pagina/${pagina}`}` });

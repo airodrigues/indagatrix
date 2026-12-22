@@ -37,7 +37,7 @@ export function mapaNcm(d: ReturnType<typeof dadosDaFicha>, capa = false): Rede 
       capa ? capitulo : etiqueta, capa ? etiqueta : capitulo,
       { titulo: 'II', valor: ii ? aliquota(ii) : ausente, icone: 'globo', href: base + '#t-ii' },
       { titulo: 'IPI', valor: ipi ? aliquota(ipi) : ausente, icone: 'ipi', href: base + '#t-ipi' },
-      d.impostoSeletivo ? { titulo: o.reforma, valor: o.imposto, icone: 'reforma', href: base + '#t-reforma' }
+      d.impostoSeletivo.length ? { titulo: o.reforma, valor: o.imposto, icone: 'reforma', href: base + '#t-reforma' }
         : { titulo: o.unidade, valor: d.utrib?.unidade || ausente, icone: 'produto', href: base + '#t-utrib' },
     ],
   };

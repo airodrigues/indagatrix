@@ -1,6 +1,7 @@
 import type { EstadoFonte } from '@indagatrix/nucleo';
 import { cestsDoNcm, consultar, futuro, historico, prefixosDe, vigente, type Versao } from './dados.ts';
 import { aliquotasIbsCbs } from './ibs-cbs.ts';
+import { registrosIsNcm } from './operacoes.ts';
 
 type L = Record<string, string>;
 const um = <T>(t: string, ...p: string[]) => consultar<T>(t, ...p)[0];
@@ -53,7 +54,7 @@ export function dadosDaFicha(codigo: string) {
     nesh: vigente<L>('nesh', codigo.slice(0, 4)),
     reforma: consultar<L>(`SELECT DISTINCT r.cclasstrib, r.anexo, r.tipo_anexo, c.reducao_ibs, c.reducao_cbs FROM lc214_relacao_vigente r JOIN cclasstrib_vigente c ON c.codigo = r.cclasstrib AND c.inicio = r.inicio_classificacao WHERE r.tipo_codigo = 'NCM' AND r.codigo IN ${emLista(ps.join(','))} ORDER BY r.cclasstrib, r.anexo`, ...ps),
     aliquotasIbsCbs: aliquotasIbsCbs(),
-    impostoSeletivo: consultar<{ n: number }>('SELECT count(*) AS n FROM is_ncm WHERE ncm = ?', codigo)[0]?.n ?? 0,
+    impostoSeletivo: registrosIsNcm(codigo),
   };
 }
 

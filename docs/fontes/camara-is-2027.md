@@ -1,5 +1,12 @@
 # Imposto Seletivo 2027 — lei e tabelas técnicas
 
+## Revalidação na Tarefa 15 do Plano 5 — 22/12/2026
+
+- `camara-is-2027`, `nfe-ncmis` e `nfe-cclasstribis` coletadas novamente e comparadas com os CSVs anteriores por chave e conteúdo, desconsiderando a data de observação: 83 parâmetros legais, 149 NCMIS, cinco CST e 39 classificações idênticos. Reimportação em dados/ sem mudança.
+- Os 149 registros correspondem a 117 NCMs, 32 destaques e 25 NCMs com múltiplas linhas (máximo cinco). São 98 alíquotas ad valorem, 11 delas zero, duas alíquotas específicas e 51 regras variáveis; 39 linhas têm fim declarado. Todos os 149 registros são futuros na data da revisão. Todas as NCMs existem no catálogo vigente, todas as referências numéricas IV/V correspondem aos valores legais e nenhum CST IS está órfão.
+- As fichas NCM apresentam alíquotas, destaque, regra, unidade, base própria, fator de importação, ato, observação e vigência de cada registro, com no máximo oito por bloco inicial e continuação na ficha IS existente. Ausência de linha NCMIS é explícita. A unidade monetária da alíquota específica é confirmada no [IT 2026.004 v1.00, p. 5](https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=7%2FpL4JcNqWM%3D#page=5).
+- A coleta oficial ainda apresenta a célula de 200013 como data. O IT 2026.004 v1.00, pp. 4–5, menciona expressamente os três códigos 200013/200014/200015 e a regra do art. 22, IV, Anexo VI. A ficha cClassTribIS liga ao Anexo VI legal e ao informe técnico, preservando a data original e o campo textual vazio até a correção da planilha.
+
 **Situação:** V, importado e validado no PC em 19/12/2026 (Plano 2, Tarefa 8).
 
 ## Atos oficiais e situação em 19/12/2026

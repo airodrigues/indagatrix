@@ -135,6 +135,12 @@ export function gerarBaseTeste(): string {
   ]);
   op('is_ncm', 'is_ncm', [
     { ...ctl('22030000++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02' }), ncm: '22030000', descricao: 'Produto IS de teste', linha_anexo: 'IV-1', aliquota_ad_valorem: '0', inicio: '2027-02-02' },
+    { ...ctl('22030000+01+2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02', vigencia_fim:'2027-12-31', ato:'Lei nº 15.588/2026, Anexo IV' }), ncm:'22030000', ex_tipi:'01', descricao:'Destaque específico de teste', linha_anexo:'IV-1', aliquota_especifica:'3.5', unidade_tributavel:'20UN', regra_aliquota:'Critério variável de teste', regra_base_calculo:'VR-TESTE', fator_importacao:'1.45', inicio:'2027-02-02', url_fonte:'https://exemplo.gov.br/ncmis' },
+    ...Array.from({length:6},(_,i)=>{
+      const ex=String(i+2).padStart(2,'0');
+      return {...ctl(`22030000+${ex}+2027-02-02`,{fonte:'nfe-ncmis',vigencia_inicio:'2027-02-02'}),ncm:'22030000',ex_tipi:ex,descricao:`Destaque de teste ${ex}`,linha_anexo:'IV-1',aliquota_ad_valorem:'4.2',inicio:'2027-02-02'};
+    }),
+    {...ctl('22030000++2027-02-02',{fonte:'nfe-ncmis',vigencia_inicio:'2027-02-02',visto_em:'2026-12-18',visto_ate:'2026-12-19'}),ncm:'22030000',descricao:'Redação anterior de teste',linha_anexo:'IV-1',aliquota_ad_valorem:'5',inicio:'2027-02-02'},
     { ...ctl('26011100++2027-02-02', { fonte: 'nfe-ncmis', vigencia_inicio: '2027-02-02', ato: 'Lei nº 15.588/2026, art. 22, III, a, 3' }), ncm: '26011100', descricao: 'Mineral de teste', linha_anexo: 'MIN', aliquota_ad_valorem: '0', inicio: '2027-02-02' },
   ]);
   op('cst_is', 'cst_is', [{ ...ctl('000+2027-02-02', { fonte: 'nfe-cclasstribis', vigencia_inicio: '2027-02-02' }), codigo: '000', descricao: 'Tributação integral IS', inicio: '2027-02-02', ind_gis: '1' }]);

@@ -1,0 +1,45 @@
+---
+import { aliquota, data } from '../lib/formato.ts';
+import { paginaIsNcm, situacaoIsNcm, linkFicha } from '../lib/operacoes.ts';
+import { fonteOu } from '../lib/ficha-ncm.ts';
+import Celula from './Celula.astro';
+import FaltaDeDado from './FaltaDeDado.astro';
+interface Props { codigo:string; registros:Record<string,string>[] }
+const {codigo,registros}=Astro.props;
+const {linhas,paginas}=paginaIsNcm(registros);
+const base=`/imposto-seletivo/ncm/${codigo}`;
+const vazio=(valor?:string)=>valor||'Não informado';
+---
+<h3 id="t-is-ncm">Imposto Seletivo — parâmetros oficiais por NCM</h3>
+{registros.length>0?<>
+  <p class="mudo">Registros NCMIS por destaque e redação. Consulte as condições legais e a classificação da operação.</p>
+  <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Parâmetros de Imposto Seletivo por NCM">
+    <table>
+      <thead><tr><th scope="col">Produto e EX TIPI</th><th scope="col">Ad valorem</th><th scope="col">Alíquota específica</th><th scope="col">Regras e base</th><th scope="col">Vigência e fonte</th></tr></thead>
+      <tbody>
+        {linhas.map(l=>{
+          const anexo=l.linha_anexo?.match(/^(IV|V)-\d+$/)?.[1];
+          const url=l.url_fonte||fonteOu(l.fonte!)?.url;
+          return <tr>
+            <th scope="row">{l.ex_tipi?`EX ${l.ex_tipi}`:'Sem EX TIPI'}<p>{l.descricao}</p>{anexo?<Celula c={linkFicha('imposto-seletivo/anexo',anexo,l.linha_anexo)}/>:vazio(l.linha_anexo)}</th>
+            <td>{l.aliquota_ad_valorem?aliquota(l.aliquota_ad_valorem):'Não informada'}</td>
+            <td>{l.aliquota_especifica?`R$ ${l.aliquota_especifica.replace('.',',')}${l.unidade_tributavel?' / '+l.unidade_tributavel:' (unidade não informada)'}`:'Não informada'}</td>
+            <td><p><strong>Regra da alíquota</strong><br/>{vazio(l.regra_aliquota)}</p><p><strong>Regra própria da base de cálculo</strong><br/>{vazio(l.regra_base_calculo)}</p><p><strong>Fator de importação</strong><br/>{vazio(l.fator_importacao)}</p></td>
+            <td><strong>{situacaoIsNcm(l)}</strong><p>{l.vigencia_inicio?data(l.vigencia_inicio):'Início não informado'}{l.vigencia_fim?` a ${data(l.vigencia_fim)}`:' — fim não informado'}</p>
+              <p>Observado em {data(l.visto_em!)}{l.visto_ate&&` a ${data(l.visto_ate)}`}</p>
+              {url?<a href={url}>{l.ato||'Fonte NCMIS'}</a>:vazio(l.ato)}
+            </td>
+          </tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+  {paginas>1&&<p>Mostrando {linhas.length} de {registros.length} registros. <a href={`${base}/pagina/2`}>Próxima página de registros do IS ›</a></p>}
+  <p><a href={base}>Ficha completa do Imposto Seletivo por NCM</a></p>
+</>:<FaltaDeDado motivo="Nenhuma linha NCMIS encontrada para este código nas edições carregadas."/>}
+<style>
+  .tabela-rolavel { overflow-x:auto; }
+  table { width:100%; }
+  td,th { vertical-align:top; white-space:pre-wrap; overflow-wrap:anywhere; }
+  td p,th p { margin-block:.25rem; }
+</style>

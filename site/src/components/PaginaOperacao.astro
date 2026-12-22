@@ -13,7 +13,7 @@ import { consultar } from '../lib/dados.ts';
 import { fonteOu } from '../lib/ficha-ncm.ts';
 import { data } from '../lib/formato.ts';
 import { RAIZES_SERVICOS } from '@indagatrix/base';
-import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, limiteLinhasDaFicha, documentosRaiz, type RotaOperacao } from '../lib/operacoes.ts';
+import { ROOTS, FILTROS_SITUACAO, fichaOperacao, listaGrupo, resumoRaiz, situacao, situacaoIsNcm, TAMANHO_LISTA, TAMANHO_TABELA, TAMANHO_VERSOES, limiteLinhasDaFicha, documentosRaiz, type RotaOperacao } from '../lib/operacoes.ts';
 interface Props { r: RotaOperacao }
 const { r } = Astro.props;
 const { raiz, grupo: g, codigo, filtro, pagina, paginas } = r;
@@ -68,7 +68,7 @@ if (versoes[0]) pontos.push({ titulo: situacao(versoes[0].registro), valor: data
     {parametrosIbsCbs.length>0&&<section class="cartao bloco"><ResumoIbsCbs parametros={parametrosIbsCbs} nivel={2}/></section>}
     {ficha.versoes.length === 0 && <Origem fonte={exibicaoFonte(ficha.registro).nome} url={exibicaoFonte(ficha.registro).url} ato={ficha.registro.ato || undefined} conferido={exibicaoFonte(ficha.registro).conferido} />}
     {versoes.map(v => <section class="cartao bloco">
-      <h2>{situacao(v.registro)}</h2>
+      <h2>{g?.tabela==='is_ncm'?situacaoIsNcm(v.registro):situacao(v.registro)}</h2>
       <p class="mudo">{v.estado} · Observado em {data(v.registro.visto_em!)}{v.registro.visto_ate && ` até ${data(v.registro.visto_ate)}`}</p>
       <Origem fonte={exibicaoFonte(v.registro).nome} url={exibicaoFonte(v.registro).url} ato={v.registro.ato || undefined} conferido={exibicaoFonte(v.registro).conferido} />
       <dl class="campos">{v.campos.map(([k, vals]) => <><dt>{k}</dt><dd>{vals.length ? vals.map((c, i) => <>{i > 0 && ', '}<Celula c={c} /></>) : 'Não informado'}</dd></>)}</dl>
