@@ -1072,6 +1072,12 @@ export const darfFundamento = definir({ nome: 'darf_fundamento', campos: ['seque
 export const darfReceitaFundamento = definir({ nome: 'darf_receita_fundamento', campos: ['receita_chave','codigo','sequencial','url_fonte'] as const,
   chave: r => JSON.stringify([r.receita_chave,r.sequencial]), formas: { receita_chave: z.string().min(1), codigo: digitos(4,4), sequencial: digitos(1,12), url_fonte: z.url() } });
 
+/** Tabelas legais do Simples, incluindo cabeçalhos, notas e exceções de partilha. */
+export const simplesAnexo = definir({ nome: 'simples_anexo', campos: ['anexo','tipo','titulo','inicio','fim','linhas','redacao','url_fonte'] as const,
+  chave: r => JSON.stringify([r.anexo,r.tipo,r.inicio]), formas: { anexo: z.enum(['I','II','III','IV','V']), tipo: z.enum(['aliquotas','partilha']), titulo: z.string().min(1), inicio: z.iso.date(), fim: dataOpcional, linhas: z.string().min(1), url_fonte: z.url() } });
+export const simplesSublimite = definir({ nome: 'simples_sublimite', campos: ['uf','valor','tributos','inicio','fim','url_fonte'] as const,
+  chave: r => JSON.stringify([r.uf,r.tributos,r.inicio]), formas: { uf: ufBrasil, valor: z.string().regex(/^\d+\.\d{2}$/), tributos: z.string().min(1), inicio: z.iso.date(), fim: dataOpcional, url_fonte: z.url() } });
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -1089,5 +1095,5 @@ export const todas = [
   stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
   stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,stMvaManual,
   gnreReceita,gnreReceitaUf,gnreUf,gnreVersao,gnreDominio,gnreTipoGuia,gnreConsulta,
-  darfReceita,darfFundamento,darfReceitaFundamento,
+  darfReceita,darfFundamento,darfReceitaFundamento,simplesAnexo,simplesSublimite,
 ];

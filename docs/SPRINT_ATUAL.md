@@ -20,7 +20,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 10 | Modelos manuais e conferência ST/MVA | testado (rotas e modelos, cobertura legal parcial) | Codex, 21/12/2026 |
 | 11 | GNRE | testado (dados reais e build isolado da seção) | Codex, 22/12/2026 |
 | 12 | DARF | testado (dados reais, índice de busca e build isolado) | Codex, 22/12/2026 |
-| 13 | Simples Nacional e ICMS do Simples nas UFs | pendente | — |
+| 13 | Simples Nacional e ICMS do Simples nas UFs | em andamento (anexos 2018–2033+ e sublimite 2026 importados e testados) | Codex, 22/12/2026 |
 | 14 | IBS/CBS: alíquotas, transição e integridade | pendente | — |
 | 15 | IS nas fichas e pendências anteriores | pendente | — |
 | 16 | Relações bidirecionais e consultas para Órbita | pendente | — |
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs. Consultar LC 123, resoluções CGSN e atos estaduais conforme o plano. O catálogo DARF e seus fundamentos estão documentados na [ficha SIEF](fontes/rfb-darf-sief.md). A documentação da GNRE está em [Portal GNRE](fontes/portal-gnre.md). As lacunas de ICMS-ST/MVA permanecem registradas nos modelos manuais e na matriz por UF/segmento da [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
+Continuar Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 186/2026, 190/2026, 194/2026 e 196/2026, conferir as condições e vigências da opção regular IBS/CBS, os históricos anteriores a 2018, sublimites históricos e futuros e os atos estaduais F143–F157. A primeira etapa tem 50 tabelas dos anexos e 27 sublimites de 2026 importados. Ver [ficha Simples Nacional](fontes/simples-nacional.md). DARF documentado na [ficha SIEF](fontes/rfb-darf-sief.md); GNRE em [Portal GNRE](fontes/portal-gnre.md). As lacunas ST/MVA permanecem na [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -186,3 +186,11 @@ Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs. Consultar LC 123, reso
 ### 22/12/2026 — Codex — integração da Tarefa 12
 
 - Tarefa 12 integrada à main por fast-forward, com catálogo DARF e busca testados localmente. GitHub Actions desativado. Envio atômico de main e plano-5. Próximo passo: Tarefa 13 — Simples Nacional.
+
+### 22/12/2026 — Codex — primeira etapa da Tarefa 13
+
+- Main e plano-5 confirmadas no GitHub em `4b442cf` após a integração da Tarefa 12. Tarefa 13 iniciada localmente na branch plano-5.
+- Reconhecidos os 10 quadros da LC 123 consolidada e os 40 da LC 214 atualizada pela LC 227, mais Portaria CGSN 54/2025 e comunicado oficial. TDD dos cinco anexos, vigências, seis faixas, notas, células mescladas e alcance das 27 UFs. `pnpm importar --fonte camara-simples-anexos --forcar --local` → 50 tabelas, 15 de alíquotas e deduções e 35 de partilha. `pnpm importar --fonte cgsn-sublimite-2026 --forcar --local` → 27 registros. Ambas as fontes repetidas → sem mudança. Brutos e coleta em diretórios locais.
+- `pnpm base --saida saida/tarefa13-plano5/indagatrix.sqlite` → exit 0. Conferência da base e HTML: 10 tabelas vigentes, 40 futuras, valor de R$ 3.600.000,00 para as 27 UFs em 2026. Build Astro isolado em `saida/tarefa13-plano5/dist-simples` → seis rotas e canônicas corretas, cinco anexos com 10 matrizes cada, 27 linhas de sublimite na raiz. Edge local: seis rotas em 390 e 1.366 px, 12 HTTP 200, sem overflow ou violações axe.
+- `pnpm test` → 73 arquivos, 303 testes aprovados. `pnpm verificar` e `pnpm --filter @indagatrix/site exec tsc --noEmit` → exit 0. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 144 testes aprovados.
+- Próximo passo detalhado na [ficha Simples Nacional](fontes/simples-nacional.md): obter os atos CGSN com texto integral e datas, completar histórico, opção IBS/CBS e ICMS estadual. A compilação web da RFB retornou somente a aplicação HTML ao coletor local e o DOU segue com CAPTCHA. Cobertura específica estadual e índice geral de busca pendentes. Documentação da tarefa e das áreas afetadas atualizada; layout Órbita preservado e nenhuma publicação executada.

@@ -130,7 +130,8 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | MVA / ICMS-ST | F060, F095, F096, F040, F042, F122 | P — [segmentos, índices e atos](fontes/confaz-icms-st.md), [planilhas e legislação estadual](fontes/icms-st-mva-uf.md), 27 UFs com publicações de combustíveis, modelos manuais, anexos AM/PB e conferência por segmento; cobertura legal parcial |
 | 5 | GNRE | F076 | **V** — [tabelas públicas GNRE](fontes/portal-gnre.md), 19 receitas nacionais, 25 UFs no portal e 2 ausências estaduais documentadas |
 | 5 | DARF | F173 | **V** — [SIEF Receitas DARF](fontes/rfb-darf-sief.md), catálogo de 1.131 códigos e 2.816 vínculos com fundamentos |
-| 5 | Simples Nacional (anexos) | F118, F019 | ✗ Planalto / DOU |
+| 5 | Simples Nacional (anexos) | F118, F019 | **V parcial** — [LC 123 e LC 214 na Câmara](fontes/simples-nacional.md), 50 tabelas legais; anteriores a 2018 e resoluções CGSN pendentes |
+| 5 | Simples Nacional (sublimite 2026) | complemento CGSN | **V** — [Portaria CGSN 54/2025](fontes/simples-nacional.md), 27 UFs |
 | 5 | FCP por UF e benefícios | F081, F159 | P — [27 UFs no Portal DIFAL, atos estaduais e pendências](fontes/fcp-beneficios-estaduais.md) |
 
 Os formatos, edições, endereços e medições preliminares do Grupo 4 estão no [reconhecimento inicial do Plano 4](fontes/reconhecimento-plano-4.md). As fontes reconhecidas ainda serão validadas após a extração nas tarefas correspondentes.

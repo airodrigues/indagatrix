@@ -64,6 +64,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 ## Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs
 
 - LC 123/2006, anexos I–V em versões vigentes, futuras e históricas, Resoluções CGSN 140/2018, 196/2026 e alterações pertinentes, incluindo regras de opção pelo regime regular de IBS/CBS e tabelas de 2027 (somente quando publicadas). Faixas, limites, alíquotas nominais, deduções, partilha por tributo, exceções e vigência. Preservar limites estaduais e dados do ICMS Simples por UF conforme atos (F143–F157 e novas fontes estaduais). Relacionar CNAE/regime/operação somente se declarado. Sem apuração de RBT12, fator R, cálculo efetivo ou simulador.
+- Registro da primeira etapa: [Simples Nacional](../../fontes/simples-nacional.md). Tabelas dos cinco anexos de 2018 a 2033 em diante e sublimite de 2026 das 27 UFs importados. A tarefa permanece em andamento para os atos CGSN, históricos anteriores, opção IBS/CBS e hipóteses legais estaduais.
 
 ## Tarefa 14 — IBS/CBS: alíquotas nominais, transição e integridade
 

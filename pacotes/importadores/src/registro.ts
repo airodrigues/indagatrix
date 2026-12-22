@@ -76,6 +76,7 @@ import { importadoresMvaPnst, importadoresMvaCombustivel, importadoresMvaEstadua
 import { importadoresMvaManuais, manuaisMva } from './fontes/st-mva-manual.ts';
 import { importadorGnre } from './fontes/gnre.ts';
 import { importadorDarf } from './fontes/darf.ts';
+import { importadorSimplesAnexos, importadorSimplesSublimite } from './fontes/simples-nacional.ts';
 
 /** Planilhas manuais registradas. `pnpm modelos` gera um modelo para cada. */
 export const manuais: DefinicaoManual<any>[] = [...manuaisDoGrupo1, manualCstFederal, ...manuaisCbenef, manualNebs, manualIss, ...manuaisServicosMunicipais, manualRatHistorico, manualNr04, manualNaturezaJuridica];
@@ -108,3 +109,5 @@ manuais.push(...manuaisMva);
 importadores.push(...importadoresMvaManuais);
 importadores.push(importadorGnre);
 importadores.push(importadorDarf);
+importadores.push(importadorSimplesAnexos);
+importadores.push(importadorSimplesSublimite);

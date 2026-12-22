@@ -95,6 +95,7 @@ O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.m
 | 🟡 | FCP por UF e benefícios | Atos e tabelas estaduais vigentes, especialmente AC, AP, MA, PA, PI, RR, SC e cBenef RJ | UF, percentual, modalidade, produtos, condições, ato e vigência | [Ficha da Tarefa 7](fontes/fcp-beneficios-estaduais.md), Portal DIFAL e leis estaduais. Portal NF-e (F081) bloqueado. |
 | 🟡 | ICMS-ST e MVA | Consolidação dos atos estaduais, incluindo as 14 UFs sem envio no PNST, condições e situações especiais | CEST, NCM, UF, MVA, ato, vigência | [Tarefas 9 e 10](fontes/icms-st-mva-uf.md): 13 planilhas PNST, 27 arquivos de combustíveis (ES/PE históricos em XLS), atos MG/SP, anexos AM/PB, modelos por UF e matriz de 675 combinações (375 sem ocorrência); cobertura legal parcial |
 | 🟢 | GNRE | Tabelas por UF | código de receita, produto, UF | [Portal GNRE (F076)](fontes/portal-gnre.md), importação conferida, ES/SP fora da consulta nacional e divergência de modalidade CE preservada |
-| ⚪ | Simples Nacional | Anexos I a V vigentes e os de 2027 | faixas, alíquotas, partilha | LC 123 (F118) e Resolução CGSN 196/2026 (F019) |
+| 🟡 | Simples Nacional | Anexos I a V e atos CGSN | faixas, alíquotas, partilha, opção IBS/CBS | [LC 123 e LC 214](fontes/simples-nacional.md), tabelas 2018–2033 em diante importadas; versões antigas e atos CGSN pendentes |
+| 🟢 | Sublimites do Simples em 2026 | Portaria CGSN 54/2025 | UF, valor, tributos, vigência | [27 UFs conferidas](fontes/simples-nacional.md) |
 | ⚪ | ICMS do Simples por UF | Atos de cada UF | UF, benefício, faixa, ato | Leis estaduais (F143–F157; vários PDFs já baixados) |
 | ⚪ | Sintegra e RICMS | Link oficial de cada UF | UF, URL | **[eu]** |

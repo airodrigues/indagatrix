@@ -141,8 +141,12 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `darf_receita` | `darf_receita.csv` | código+início+fim+denominação | rfb-darf-sief | 1.131 | código textual, denominação e períodos publicados |
 | `darf_fundamento` | `darf_fundamento.csv` | sequencial SIEF | rfb-darf-sief | 435 | ato, tipo, número, data e órgãos |
 | `darf_receita_fundamento` | `darf_receita_fundamento.csv` | receita-redação+sequencial | rfb-darf-sief | 2.816 | vínculo de fundamento por redação |
+| `simples_anexo` | `simples_anexo.csv` | anexo+tipo+início | camara-simples-anexos | 50 | matrizes legais e vigências de 2018 a 2033 em diante |
+| `simples_sublimite` | `simples_sublimite.csv` | UF+tributos+início | cgsn-sublimite-2026 | 27 | sublimite ICMS/ISS de 2026 por UF |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
+
+- `simples_anexo` guarda a matriz da fonte em JSON com texto das células, colspan e rowspan, inclusive notas e condições. As datas de início e fim distinguem alíquotas nominais e partilha, que podem ter intervalos diferentes. `simples_sublimite` guarda o valor decimal em reais e os tributos abrangidos pelo ato anual. Ver [ficha Simples Nacional](fontes/simples-nacional.md).
 
 - `icms_interno` separa alíquota nominal percentual, isenção e regime; `ncm_fonte` conserva somente a classificação expressa e sua delimitação textual. O percentual nominal não identifica a carga efetiva em presença de benefício. Os códigos NBM/SH permanecem na descrição. Quando houver mais de uma hipótese para o mesmo código, consultar descrição, condição, operação, dispositivo e vigência. Partições por UF e tabela manual separada, sem aplicar precedência automática, com 27 UFs nas Tarefas 4 a 6. [Ficha Norte e Centro-Oeste](fontes/icms-interno-norte-centro-oeste.md), [Ficha Nordeste](fontes/icms-interno-nordeste.md), [Ficha Sudeste e Sul](fontes/icms-interno-sul-sudeste.md).
 

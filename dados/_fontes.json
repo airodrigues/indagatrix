@@ -203,6 +203,18 @@
     "ultimo_hash": "05ac349e3c3b408c2d66bf2c34789f880e02147d82f5c9916565d7348f2af042",
     "url": "https://www2.camara.leg.br/legin/fed/decret/1999/decreto-3048-6-maio-1999-368532-normaatualizada-pe.html"
   },
+  "camara-simples-anexos": {
+    "formato": "json",
+    "id": "camara-simples-anexos",
+    "nome": "Câmara — anexos do Simples Nacional (LC 123 e LC 214)",
+    "orgao": "Câmara dos Deputados",
+    "registros": 50,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-22",
+    "ultima_mudanca": "2026-12-22",
+    "ultimo_hash": "77b5aa3872c023b2cad562cff459645dcc1e58a3a92de7a4f68d27ceebdaee5d",
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2006/leicomplementar-123-14-dezembro-2006-548099-normaatualizada-pl.html"
+  },
   "camex-tec": {
     "formato": "xlsx",
     "id": "camex-tec",
@@ -226,6 +238,18 @@
     "ultima_mudanca": "2026-12-20",
     "ultimo_hash": "17b835057c7139aa41f6a37028a95ab81fe70eaa1c2143ee04c7e960cab31f2e",
     "url": "https://www.cgibs.gov.br/declaracao-de-regimes-especificos-dere"
+  },
+  "cgsn-sublimite-2026": {
+    "formato": "html",
+    "id": "cgsn-sublimite-2026",
+    "nome": "CGSN — sublimite ICMS e ISS 2026",
+    "orgao": "Comitê Gestor do Simples Nacional",
+    "registros": 27,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-22",
+    "ultima_mudanca": "2026-12-22",
+    "ultimo_hash": "1898f4a649d8c16de6af8545e24130f88b3db09cdfa136f59db75fea5c1ea37a",
+    "url": "https://www8.receita.fazenda.gov.br/SIMPLESNACIONAL/noticias/NoticiaCompleta.aspx?id=94c10cc2-7eb5-4ef0-bfb2-5479e72caff8"
   },
   "confaz-cest": {
     "formato": "html",

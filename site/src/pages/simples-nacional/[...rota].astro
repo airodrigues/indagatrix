@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import Origem from '../../components/Origem.astro';
+import Transparencia from '../../components/Transparencia.astro';
+import { fonteOu } from '../../lib/ficha-ncm.ts';
+import { data } from '../../lib/formato.ts';
+import { ANEXOS_SIMPLES, tabelasSimples, sublimitesSimples } from '../../lib/simples-nacional.ts';
+
+export function getStaticPaths() {
+  return [{params:{rota:undefined},props:{codigo:''}},...ANEXOS_SIMPLES.map(a=>({params:{rota:`anexo-${a.codigo.toLowerCase()}`},props:{codigo:a.codigo}}))];
+}
+const {codigo}=Astro.props;
+const anexo=ANEXOS_SIMPLES.find(a=>a.codigo===codigo);
+const titulo=anexo?`Simples Nacional — Anexo ${anexo.codigo}: ${anexo.nome}`:'Simples Nacional';
+const tabelas=anexo?tabelasSimples(anexo.codigo):[];
+const fonte=fonteOu('camara-simples-anexos');
+const sublimites=anexo?[]:sublimitesSimples();
+const fonteSublimites=fonteOu('cgsn-sublimite-2026');
+---
+<Base titulo={titulo} descricao={`${titulo}. Faixas, alíquotas nominais, valores a deduzir e partilha por tributo, com vigências legais.`} migalhas={[{nome:'Simples Nacional',url:'/simples-nacional/'},...(anexo?[{nome:`Anexo ${anexo.codigo}`,url:`/simples-nacional/anexo-${anexo.codigo.toLowerCase()}`}]:[])]}>
+  <nav class="rotulo" aria-label="Hierarquia"><a href="/tabelas">Tabelas</a> › <a href="/simples-nacional/">Simples Nacional</a>{anexo&&<> › <span aria-current="page">Anexo {anexo.codigo}</span></>}</nav>
+  <h1>{titulo}</h1>
+  {fonte&&<Origem fonte={fonte.nome} url={fonte.url} conferido={data(fonte.ultima_coleta)}/>}
+  {!anexo&&<section class="cartao">
+    <h2>Anexos da Lei Complementar nº 123/2006</h2>
+    <ul>{ANEXOS_SIMPLES.map(a=><li><a href={`/simples-nacional/anexo-${a.codigo.toLowerCase()}`}>Anexo {a.codigo} — {a.nome}</a></li>)}</ul>
+    <p><a href="https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278">Resolução CGSN nº 140/2018 — texto consolidado</a></p>
+  </section>}
+  {!anexo&&<section class="cartao">
+    <h2>Sublimites de ICMS e ISS por UF</h2>
+    {sublimites.length?<div class="tabela-rolavel" tabindex="0" role="region" aria-label="Sublimites estaduais"><table><thead><tr><th scope="col">UF</th><th scope="col">Sublimite</th><th scope="col">Vigência</th><th scope="col">Ato</th></tr></thead><tbody>
+      {sublimites.map(s=><tr><th scope="row">{s.uf}</th><td>{Number(s.valor).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</td><td>{data(s.inicio)} a {data(s.fim)}</td><td><a href={s.url_fonte}>{s.ato}</a></td></tr>)}
+    </tbody></table></div>:<FaltaDeDado motivo="Sublimites estaduais ainda indisponíveis na base."/>}
+    {fonteSublimites&&<Origem fonte={fonteSublimites.nome} url={fonteSublimites.url} conferido={data(fonteSublimites.ultima_coleta)}/>}
+  </section>}
+  {anexo&&tabelas.map(t=><section class="cartao">
+    <h2>{t.tipo==='aliquotas'?'Faixas e alíquotas nominais':'Partilha por tributo'} — {data(t.inicio)}{t.fim?` a ${data(t.fim)}`:' em diante'}</h2>
+    <p><a href={t.url_fonte}>{t.ato}</a>{t.redacao&&<> · {t.redacao}</>}</p>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label={`Anexo ${codigo}, ${t.tipo}, vigência de ${data(t.inicio)}`}>
+      <table>
+        <caption>{t.titulo}</caption>
+        <thead>{t.celulas.slice(0,t.tipo==='aliquotas'?1:2).map(l=><tr>{l.map(c=><th colspan={c.colspan} rowspan={c.rowspan}>{c.texto}</th>)}</tr>)}</thead>
+        <tbody>{t.celulas.slice(t.tipo==='aliquotas'?1:2).map(l=><tr>{l.map((c,i)=>i===0&&l.length>1?<th scope="row" colspan={c.colspan} rowspan={c.rowspan}>{c.texto}</th>:<td colspan={c.colspan} rowspan={c.rowspan}>{c.texto}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>)}
+  {anexo&&!tabelas.length&&<FaltaDeDado motivo="Tabelas do anexo ainda indisponíveis na base."/>}
+  {fonte&&<Transparencia fontes={[fonte,...(!anexo&&fonteSublimites?[fonteSublimites]:[])]} inicio={fonte.ultima_coleta}/>}
+</Base>
+<style>
+  section { margin-block: var(--espaco); }
+  .tabela-rolavel { overflow-x: auto; }
+  caption { text-align: left; padding-block: .5rem; }
+  td, th { vertical-align: top; }
+</style>
