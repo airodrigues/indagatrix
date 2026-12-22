@@ -4,11 +4,13 @@ O fluxo (robô diário, PR, merge e publicação, build diário de vigência) es
 
 **Decisões do usuário (19/12/2026):** desenvolvimento e testes no PC até a Tarefa 6 do Plano 3; a partir desse marco, o usuário autorizou a sincronização com o GitHub e o desenvolvimento e testes no Codex Cloud. GitHub Actions foi desativado no repositório e o CI que ainda rodava foi cancelado. O Worker mantém os endereços desativados. Os passos de ativação abaixo ficam reservados à etapa de publicação.
 
+**Decisões vigentes em 22/12/2026:** o Plano 5 é desenvolvido, importado, testado e construído no PC local. Sincronização do código e da documentação com o GitHub autorizada. CI remota e publicação em Cloudflare continuam adiadas. Orçamento interno de 95.000 arquivos estáticos.
+
 ## Estado da infraestrutura
 
 | Item | Estado |
 |---|---|
-| Repositório GitHub privado | `airodrigues/indagatrix`, `main` padrão; `main` e `plano-3` sincronizadas até a Tarefa 6 do Plano 3 |
+| Repositório GitHub privado | `airodrigues/indagatrix`, `main` padrão; integração do Plano 5 registrada na [sprint de fechamento](SPRINT_PLANO_5.md) |
 | Codex Cloud | ambiente privado `indagatrix` publicado e validado em 19/12/2026, restrito ao repositório e a domínios oficiais selecionados |
 | Cloudflare Workers Paid | assinado (informado pelo usuário em 19/12/2026) |
 | Bucket R2 `indagatrix-brutos` | criado (19/12/2026); acesso r2.dev desativado e sem domínios personalizados, conferidos pela API |
@@ -32,7 +34,7 @@ Na raiz do repositório, com Node e pnpm do projeto:
 - `pnpm site:dev` serve o site no próprio PC para navegar e desenvolver.
 - `pnpm test`, `pnpm verificar` e `pnpm --filter @indagatrix/site e2e` verificam a implementação.
 - `pnpm site:build`, `pnpm orcamentos` e `pnpm cobertura` conferem a versão estática. A cobertura pode falhar pelas ausências ainda pendentes de aprovação.
-- Plano 5: para confrontar o build integral corrigido com a base correspondente, usar `pnpm cobertura --dist saida/tarefa18-plano5/dist-corrigido --base saida/tarefa18-plano5/indagatrix.sqlite --relatorio saida/tarefa18-plano5/cobertura-final.md`. A equivalência de segmentos ST usa as denominações oficiais da base; a situação por UF e as lacunas documentais são relatadas independentemente da existência das rotas. O relatório e o inventário permanecem locais. Executar builds Astro da mesma raiz sequencialmente, pois saídas externas distintas podem compartilhar os arquivos temporários.
+- Plano 5: para confrontar o build final com a base correspondente, usar `pnpm cobertura --dist saida/tarefa19-plano5/dist --base saida/tarefa19-plano5/indagatrix.sqlite --relatorio saida/tarefa19-plano5/cobertura.md` e `pnpm orcamentos --dist saida/tarefa19-plano5/dist`. A equivalência de segmentos ST usa as denominações oficiais da base; a situação por UF e as lacunas documentais são relatadas independentemente da existência das rotas. O relatório e o inventário permanecem locais. Executar builds Astro da mesma raiz sequencialmente, pois saídas externas distintas podem compartilhar os arquivos temporários.
 
 ### Prévia privada pelo Tailscale
 
