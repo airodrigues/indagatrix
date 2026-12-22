@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 e as primeiras etapas das Tarefas 13 a 16 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`6acca43`, incluindo o registro documental). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 e as primeiras etapas das Tarefas 13 a 17 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`e67396d`, com registro documental posterior). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 17 — primeira etapa implementada: catálogos estaduais, busca do Grupo 5 e destinos compartilhados. Ampliar a matriz de rotas e vínculos, especialmente atos, protocolos, versões documentais e ligações inversas nas fichas existentes; confrontar o inventário de Grupo 5 na Tarefa 18, com build integral e orçamento. Pendências da Tarefa 16: ampliar a conferência dos vínculos e da documentação oficial, especialmente a classificação estadual condicional, anexos legais ainda sem relações estruturadas e referências de CFOP nos demais campos documentais. Ver [contrato de consulta fiscal](CONSULTAS_FISCAIS.md). Pendências da Tarefa 15: completar DIRBI (187 itens reconhecidos, faltam 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
+Tarefa 18 — cobertura, acessibilidade e orçamentos locais, incluindo build integral e confronto com o inventário do Grupo 5. Pendências da Tarefa 17: ampliar a matriz de rotas e vínculos, especialmente atos, protocolos, versões documentais e ligações inversas nas fichas existentes. Pendências da Tarefa 16: ampliar a conferência dos vínculos e da documentação oficial, especialmente a classificação estadual condicional, anexos legais ainda sem relações estruturadas e referências de CFOP nos demais campos documentais. Ver [contrato de consulta fiscal](CONSULTAS_FISCAIS.md). Pendências da Tarefa 15: completar DIRBI (187 itens reconhecidos, faltam 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -244,3 +244,7 @@ Tarefa 17 — primeira etapa implementada: catálogos estaduais, busca do Grupo 
 - Base real reaproveitada de `saida/tarefa16-plano5/indagatrix.sqlite` (dados fiscais inalterados). `node saida/tarefa17-plano5/build-icms.mjs` e `auditoria.mjs` → 178 páginas (1 índice, 2 DIFAL, 28 internas, 60 interestaduais, 27 FCP, 27 benefícios, 33 observações); 4.272 links da seção e canônicas sem erros, máximos de 10.658 bytes gzip e 1.010 nós. `destinos.mjs` → 5.466 links internos das coleções confrontados com rotas enumeradas, 1.617 destinos de busca novos ou ampliados, zero inválidos.
 - `node saida/tarefa17-plano5/indice.mjs` → índice real de 1.999 arquivos e 53.781.893 bytes, consultas por ICMS SP, FCP São Paulo, GNRE 100056, Simples anexo IV, IBS CBS alíquotas e MVA 0302100 SP verificadas. Projeção a partir do último build de aproximadamente 93.490 arquivos (1.510 abaixo do limite); apuração efetiva e busca fria na Tarefa 18. Nenhuma exclusão de cobertura.
 - Documentos afetados: SITE, INDEX, plano e sprint. Permanecem em aberto a matriz integral de atos/protocolos/versões, relações inversas e cobertura contra o inventário; fontes legais e pendências anteriores preservadas. Layout Órbita mantido.
+
+### 22/12/2026 — Codex — integração da Tarefa 17
+
+- Primeira etapa da Tarefa 17 integrada à main e enviada ao GitHub, preservadas as pendências de matriz integral. GitHub Actions desativado. Próxima tarefa autorizada: 18.
