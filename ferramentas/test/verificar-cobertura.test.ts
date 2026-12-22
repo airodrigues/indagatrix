@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
 let raiz: string;
@@ -11,6 +12,7 @@ beforeEach(() => {
   mkdirSync(join(raiz, 'dist'));
   // A CLI lê as exclusões junto do script. Isole a lista real das exclusões de teste.
   copyFileSync(new URL('../verificar-cobertura.ts', import.meta.url), join(raiz, 'verificar-cobertura.ts'));
+  copyFileSync(new URL('../cobertura-grupo5.ts', import.meta.url), join(raiz, 'cobertura-grupo5.ts'));
   writeFileSync(join(raiz, 'cobertura-exclusoes.json'), '[]', 'utf8');
 });
 afterEach(() => rmSync(raiz, { recursive: true, force: true }));
@@ -148,7 +150,7 @@ test('Grupo 4 confere fichas documentais com grafia exata, separa ferramentas e 
   mapa(1, ['/nfe', '/nfe/rejeicoes', '/nfe/rejeicoes/539', '/nfe/tags-xml/cnpj', '/gtve/tags-xml/demi',
     '/nfse/erros/e001', '/nfse/tags-xml/infdps', '/reforma/tags-xml/refdfe', '/reforma/erros-calculadora/cal-001',
     '/nfe/simulador', '/nfse/validador-xml', '/bpe/transmissao', '/dfe/cclass', '/darf/0013', '/nfse/ctribnac/010101']);
-  for (const rota of ['nfe', 'nfe/rejeicoes', 'nfe/rejeicoes/539', 'nfe/tags-xml/CNPJ', 'nfse/erros/e001',
+  for (const rota of ['nfe', 'nfe/rejeicoes', 'nfe/rejeicoes/539', 'nfe/tags-xml/CNPJ', 'nfse/erros/e001', 'darf/0013',
     'nfse/tags-xml/infdps', 'reforma/erros-calculadora/cal-001', 'ctribnac/010101']) pagina(rota);
   const rodada = executar();
   expect(rodada.status).toBe(1);
@@ -164,7 +166,7 @@ test('Grupo 4 confere fichas documentais com grafia exata, separa ferramentas e 
   for (const rota of ['/nfe/simulador', '/nfse/validador-xml', '/bpe/transmissao'])
     expect(md).toContain('| ' + rota + ' | ferramenta fora do produto |');
   expect(md).toContain('| /dfe/cclass | página complementar não gerada |');
-  expect(md).toMatch(/darf.*grupo futuro/);
+  expect(md).toContain('| darf | 1 | 0 | 0 | 0 | 0 |');
   expect(md).toContain('- cnpj');
 
   const exclusoes = [{ secao: 'gtve/tags-xml', codigo: 'demi', motivo: 'Evento 110170 do modelo 67' },
@@ -175,4 +177,42 @@ test('Grupo 4 confere fichas documentais com grafia exata, separa ferramentas e 
   expect(relatorio()).toContain('- demi — Evento 110170 do modelo 67');
   writeFileSync(join(raiz, 'cobertura-exclusoes.json'), JSON.stringify([{ secao: 'gtve/eventos', codigo: 'demi', motivo: 'x' }]), 'utf8');
   expect(executar().stderr).toMatch(/exclusão/i);
+});
+
+test('Grupo 5 confere identidades oficiais, agrupamentos, índices, ferramentas e lacunas', () => {
+  const db = new DatabaseSync(join(raiz, 'base.sqlite'));
+  db.exec(`CREATE TABLE st_segmento(codigo TEXT, descricao TEXT, visto_ate TEXT); INSERT INTO st_segmento VALUES ('03', 'Cervejas, chopes e refrigerantes', '');
+    CREATE TABLE cest(codigo TEXT); INSERT INTO cest VALUES ('0302100');
+    CREATE TABLE st_mercadoria(cest TEXT);
+    CREATE TABLE st_mva_item(uf TEXT,cest TEXT,cests TEXT,visto_ate TEXT);
+    INSERT INTO st_mva_item VALUES ('SP','0302100','["0302100"]','');
+    CREATE TABLE st_mva_manual(uf TEXT,cest TEXT,visto_ate TEXT);
+    CREATE TABLE meta(chave TEXT,valor TEXT); INSERT INTO meta VALUES ('hoje','2026-12-22');
+    CREATE TABLE darf_receita(codigo TEXT,inicio TEXT,fim TEXT,visto_ate TEXT);
+    INSERT INTO darf_receita VALUES ('0013','2001-01-01','2005-01-06',''),('0030','2027-01-01','','')`);
+  db.close();
+  mapa(1, ['/icms', '/icms/sp', '/icms/sp/ricms', '/icms-st', '/icms-st/mva/sp',
+    '/icms-st/mva/cest/0302100', '/icms-st/mva/cest/0301000', '/icms-st/cervejas-chopes-e-refrigerantes',
+    '/icms-st/cervejas-chopes-e-refrigerantes/sp', '/icms-st/cervejas-chopes-e-refrigerantes/rj',
+    '/gnre/receita/100056', '/darf/0013', '/darf/0019', '/simples-nacional/anexo-i',
+    '/icms-st/simulador', '/simples-nacional/calculadora-ibs-cbs', '/difal']);
+  for (const rota of ['icms', 'icms/sp', 'icms/sp/fcp', 'icms-st', 'icms-st/mva/uf/sp',
+    'icms-st/mva/0302100', 'icms-st/mva/0302100/pagina/2', 'icms-st/segmento/03',
+    'icms-st/mva/uf/sp/segmento/03', 'gnre/receita/100056', 'darf/0013', 'darf/0030', 'simples-nacional/anexo-i']) pagina(rota);
+  const rodada=spawnSync(process.execPath,['verificar-cobertura.ts','--espelho','espelho','--dist','dist','--base','base.sqlite'], { cwd:raiz,encoding:'utf8' });
+  expect(rodada.status, rodada.stderr).toBe(1);
+  const md=relatorio();
+  expect(md).toContain('## Grupo 5');
+  expect(md).toContain('| darf | 1 | 1 | 1 | 0 | 1 |');
+  expect(md).toContain('| icms-st/mva | 1 | 1 | 0 | 0 | 1 |');
+  expect(md).toContain('/icms-st/mva/cest/0302100 | /icms-st/mva/0302100');
+  expect(md).toContain('/icms-st/mva/cest/0302100 | /icms-st/mva/0302100 | gerado | ficha | ocorrência documental de ST/MVA');
+  expect(md).toContain('/icms-st/mva/cest/0301000 | /icms-st/mva/0301000 | destino não gerado | ficha | sem registro identificado na base');
+  expect(md).toContain('/icms-st/cervejas-chopes-e-refrigerantes/rj | /icms-st/mva/uf/rj/segmento/03 | lacuna documental');
+  expect(md).toContain('/icms/sp/ricms');
+  expect(md).toContain('/darf/0013 | /darf/0013 | gerado | ficha | código encerrado conforme fim declarado');
+  expect(md).toContain('/darf/0019 | /darf/0019 | destino não gerado | ficha | sem registro identificado na base');
+  expect(md).toContain('/simples-nacional/calculadora-ibs-cbs | ferramenta fora do produto');
+  expect(md).not.toMatch(/darf.*grupo futuro/);
+  expect(rodada.stdout).toContain('Ausências sem justificativa: 4');
 });

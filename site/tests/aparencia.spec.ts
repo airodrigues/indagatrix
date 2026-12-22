@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const paletas = ['atlantico', 'jade', 'ambar', 'hibisco', 'carbono'];
 const modos = ['claro', 'escuro'] as const;
-const paginas = ['/', '/ncm/22030000/', '/cbenef/sp/sp010010/', '/lc116/1-01/', '/iss/ro/alta-floresta-d-oeste/'];
+const paginas = ['/', '/ncm/22030000/', '/cbenef/sp/sp010010/', '/lc116/1-01/', '/iss/ro/alta-floresta-d-oeste/', '/icms/sp'];
 
 for (const pagina of paginas) {
   for (const paleta of paletas) {

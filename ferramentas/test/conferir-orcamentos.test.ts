@@ -75,3 +75,12 @@ test('mede os arquivos ISS e rejeita recurso acima de 25 MiB', () => {
   truncateSync(join(dist, 'dados/iss/2400.json'), 25 * 1024 * 1024 + 1);
   expect(conferir(dist, ['/']).erros.join('\n')).toContain('25 MiB');
 });
+
+test('amostra inclui catálogos, fichas e continuações representativas do Grupo 5', () => {
+  const rotas = ['icms/sp', 'icms/sp/interestadual/pagina/2', 'icms/sp/fcp', 'icms/sp/beneficios',
+    'icms/sp/portal', 'icms/difal', 'icms-st/mva/0302100', 'icms-st/mva/uf/sp',
+    'icms-st/mva/uf/sp/segmento/03', 'icms-st/segmento/03', 'gnre/receita/100056', 'gnre/pe',
+    'gnre/pe/produto', 'darf/0013', 'simples-nacional/anexo-i', 'reforma/aliquotas'];
+  for (const rota of rotas) arquivo(rota + '/index.html');
+  expect(amostra(dist)).toEqual(expect.arrayContaining(rotas.map(r => '/' + r)));
+});

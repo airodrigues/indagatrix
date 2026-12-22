@@ -10,6 +10,18 @@ export const LIMITES = { arquivos: 95_000, busca: 2_000, gzip: 60_000, nos: 1500
 const FIXAS = ['/', '/ncm/22030000', '/cest/0302100', '/tipi', '/atualizacoes'];
 const FICHA = /^\/(?:ncm\/\d{8}|cest\/\d{7}|(?:lessin|producao-nacional|regime-tarifario|duimp|correlacao-ncm|antidumping|medicamentos|nesh|dirbi|monofasico|zona-franca)\/[^/]+)$/;
 const LIMITE_ARQUIVO_BYTES = 25 * 1024 * 1024;
+const COLECOES_GRUPO5 = [
+  /^\/icms$/, /^\/icms\/[a-z]{2}$/, /^\/icms\/[a-z]{2}\/interestadual$/,
+  /^\/icms\/[a-z]{2}\/interestadual\/pagina\/\d+$/, /^\/icms\/[a-z]{2}\/fcp$/,
+  /^\/icms\/[a-z]{2}\/beneficios$/, /^\/icms\/[a-z]{2}\/portal$/, /^\/icms\/difal$/,
+  /^\/icms-st$/, /^\/icms-st\/mva$/, /^\/icms-st\/mva\/\d{7}$/,
+  /^\/icms-st\/mva\/\d{7}\/pagina\/\d+$/, /^\/icms-st\/mva\/uf\/[a-z]{2}$/,
+  /^\/icms-st\/mva\/uf\/[a-z]{2}\/segmento\/\d{2}$/, /^\/icms-st\/segmento\/\d{2}$/,
+  /^\/gnre$/, /^\/gnre\/receita\/\d{6}$/, /^\/gnre\/[a-z]{2}$/,
+  /^\/gnre\/[a-z]{2}\/(?:produto|detalhamento|documento|campo)$/,
+  /^\/darf$/, /^\/darf\/\d{4}$/, /^\/darf\/pagina\/\d+$/,
+  /^\/simples-nacional$/, /^\/simples-nacional\/anexo-[iv]+$/, /^\/reforma\/aliquotas$/,
+];
 
 function arquivosDo(dist: string) {
   return readdirSync(dist, { withFileTypes: true, recursive: true })
@@ -29,7 +41,11 @@ function selecionar(arquivos: string[]) {
     const ficha = fichas.find(f => f.rota.startsWith(prefixo) && padrao.test(f.rota.slice(prefixo.length)));
     return ficha ? [ficha.rota] : [];
   });
-  return [...FIXAS, ...mercadorias, ...tributarias];
+  const estaduais = COLECOES_GRUPO5.flatMap(padrao => {
+    const ficha = fichas.find(f => padrao.test(f.rota));
+    return ficha ? [ficha.rota] : [];
+  });
+  return [...new Set([...FIXAS, ...mercadorias, ...tributarias, ...estaduais])];
 }
 
 export function amostra(dist: string) {

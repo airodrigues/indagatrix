@@ -88,7 +88,14 @@ export function gerarBaseTeste(): string {
   op('icms_interno-sp', 'icms_interno', [
     { ...ctl('modal-atual', { ato: 'Lei de teste' }), uf: 'SP', codigo: 'modal', tipo: 'modal', natureza: 'percentual', aliquota: '0', unidade: 'percentual', descricao: 'Hipótese estadual de teste', inicio: '2026-01-01', url_fonte: 'https://legislacao.fazenda.sp.gov.br/teste' },
     { ...ctl('modal-anterior', { ato: 'Lei anterior de teste', visto_ate: '2026-01-01' }), uf: 'SP', codigo: 'modal', tipo: 'modal', natureza: 'percentual', aliquota: '18', unidade: 'percentual', descricao: 'Hipótese histórica estadual', inicio: '2025-01-01', fim: '2025-12-31', url_fonte: 'https://legislacao.fazenda.sp.gov.br/teste' },
+    { ...ctl('produto-sp', { ato:'Lei de teste produto', vigencia_inicio:'2026-01-01'}), uf:'SP', codigo:'produto', tipo:'especifica', natureza:'percentual', aliquota:'12', unidade:'percentual', descricao:'Hipótese específica de teste', condicao:'Condição de teste', ncm_fonte:'2203.00.00', inicio:'2026-01-01', url_fonte:'https://legislacao.fazenda.sp.gov.br/teste' },
   ]);
+  op('fcp-mg', 'fcp', [{ ...ctl('fcp-mg', { ato:'Ato de teste FCP', vigencia_inicio:'2027-01-01'}), uf:'MG', codigo:'produto', fundo:'FCP', modalidade:'interna', natureza:'adicional', percentual:'2', incorporado:'nao', descricao:'Hipótese FCP de teste', condicao:'Condição de teste', ncm_fonte:'2203.00.00', inicio:'2027-01-01', url_fonte:'https://www.fazenda.mg.gov.br/teste' }]);
+  op('simples_anexo','simples_anexo',[{ ...ctl('simples-i',{ato:'Ato de teste Simples'}), anexo:'I', tipo:'aliquotas', titulo:'Faixa de teste', inicio:'2026-01-01', fim:'2026-12-31', linhas:JSON.stringify([
+    [{texto:'Faixa',colspan:1,rowspan:1},{texto:'Alíquota',colspan:1,rowspan:1}],
+    [{texto:'Primeira faixa',colspan:1,rowspan:1},{texto:'4%',colspan:1,rowspan:1}],
+  ]), url_fonte:'https://www.camara.leg.br/teste' }]);
+  op('ibs_cbs_parametro','ibs_cbs_parametro',[{ ...ctl('ibs-teste',{ato:'Ato de teste IBS',vigencia_inicio:'2027-01-01'}),codigo:'ibs-teste',tributo:'IBS',esfera:'estadual',natureza:'aliquota-nominal',descricao:'Parâmetro de teste',valor:'0',unidade:'%',inicio:'2027-01-01',dispositivo:'Artigo de teste',texto_fonte:'Condição de teste',url_fonte:'https://www.camara.leg.br/teste' }]);
   const antigoDarf = JSON.stringify(['0013','2001-01-01','2005-01-06','Taxa antiga de teste']);
   const atualDarf = JSON.stringify(['0013','2005-01-07','','Tributo específico de teste']);
   op('darf_receita', 'darf_receita', [

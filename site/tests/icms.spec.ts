@@ -8,7 +8,7 @@ test('ICMS estadual mostra o valor zero, histórico, origem e ausência de FCP',
   await expect(page.getByRole('heading', { name: /^ICMS interno/ })).toBeVisible();
   await expect(page.getByText('0%', { exact: true })).toBeVisible();
   await expect(page.getByText('Registro substituído em 01/01/2026')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Lei de teste' })).toHaveAttribute('href', 'https://legislacao.fazenda.sp.gov.br/teste');
+  await expect(page.getByRole('link', { name: 'Lei de teste', exact:true })).toHaveAttribute('href', 'https://legislacao.fazenda.sp.gov.br/teste');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('link', { name: 'FCP — Fundo de Combate à Pobreza' }).click();

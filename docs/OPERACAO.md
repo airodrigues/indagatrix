@@ -32,6 +32,7 @@ Na raiz do repositório, com Node e pnpm do projeto:
 - `pnpm site:dev` serve o site no próprio PC para navegar e desenvolver.
 - `pnpm test`, `pnpm verificar` e `pnpm --filter @indagatrix/site e2e` verificam a implementação.
 - `pnpm site:build`, `pnpm orcamentos` e `pnpm cobertura` conferem a versão estática. A cobertura pode falhar pelas ausências ainda pendentes de aprovação.
+- Plano 5: para confrontar um build isolado com a base correspondente, usar `pnpm cobertura --dist saida/tarefa18-plano5/dist --base saida/tarefa18-plano5/indagatrix.sqlite --relatorio saida/tarefa18-plano5/cobertura.md`. A equivalência de segmentos ST usa as denominações oficiais da base; a situação por UF e as lacunas documentais são relatadas independentemente da existência das rotas. O relatório e o inventário permanecem locais.
 
 ### Prévia privada pelo Tailscale
 

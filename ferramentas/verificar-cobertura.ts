@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
+import { DatabaseSync } from 'node:sqlite';
+import { pertenceGrupo5, verificarGrupo5 } from './cobertura-grupo5.ts';
 
 // A chave é o prefixo de inventário normalizado. O diretório é o que o Astro gera.
 const mercadorias = [
@@ -57,8 +59,6 @@ const raizesServicos = new Set(servicos.map(([secao]) => secao.split('/')[0]));
 const indicesServicos = new Set([...raizesServicos, ...servicos.map(([secao]) => secao),
   'nfse/codigo-de-servico', 'nfse/codigo-de-servico/rio-de-janeiro', 'nfse/ctiss', 'nfse/ctiss/belo-horizonte', 'nfse/ctiss/salvador']);
 
-const futuras = new Set(['simples-nacional', 'icms', 'icms-st', 'darf', 'gnre']);
-
 // Grupo 4: as identidades documentais são textuais e conferidas com a grafia exata do build.
 const raizesDocumentos = new Set(['nfe', 'nfce', 'cte', 'cte-os', 'mdfe', 'bpe', 'nf3e', 'nfcom', 'nfgas', 'nfag',
   'nfsvia', 'nfe-abi', 'dce', 'dfe', 'gtve', 'dere', 'dctfweb', 'esocial', 'efd-reinf', 'efd-icms-ipi']);
@@ -101,7 +101,7 @@ function codigoCanonico(secao: string, codigo: string) {
 
 function inventario(espelho: string) {
   const codigos = new Map<string, Set<string>>();
-  const futuros = new Map<string, Set<string>>();
+  const grupo5 = new Set<string>();
   const fora = new Map<string, Set<string>>();
   const indices = new Set<string>();
   const documentos = new Set<string>();
@@ -114,6 +114,10 @@ function inventario(espelho: string) {
     for (const [, url] of locais) {
       total++;
       const caminho = decodeURIComponent(new URL(url!).pathname).replace(/\/+$/, '').slice(1);
+      if (pertenceGrupo5(caminho)) {
+        grupo5.add(caminho);
+        continue;
+      }
       const raiz = caminho.split('/')[0]!;
       // Os catálogos cIndOp e cTribNac do inventário têm prefixos históricos próprios.
       const normalizado = raizesOperacoes.has(raiz) || raizesServicos.has(raiz)
@@ -129,18 +133,17 @@ function inventario(espelho: string) {
       }
       const [secao, ...partes] = normalizado.split('/');
       if (!secao || !partes.length || secao === 'blog') continue;
-      const subsecao = secao + '/' + partes[0];
-      const chave = regra?.[0] ?? (futuras.has(subsecao) ? subsecao : secao);
+      const chave = regra?.[0] ?? secao;
       const codigo = normalizado.slice(chave.length + 1);
-      const destino = regra ? codigos : futuras.has(chave) ? futuros : fora;
+      const destino = regra ? codigos : fora;
       const conjunto = destino.get(chave) ?? new Set<string>();
       conjunto.add(codigoCanonico(chave, codigo));
       destino.set(chave, conjunto);
     }
     if (!total) throw new Error('Sitemap sem URLs: ' + arquivo.name);
   }
-  if (!codigos.size && !futuros.size && !documentos.size) throw new Error('Nenhum código encontrado nos sitemaps de ' + espelho);
-  return { codigos, futuros, fora, indices, documentos };
+  if (!codigos.size && !grupo5.size && !documentos.size) throw new Error('Nenhum código encontrado nos sitemaps de ' + espelho);
+  return { codigos, grupo5, fora, indices, documentos };
 }
 
 /** Os aliases municipais gerados pelo Astro contam somente se o redirecionamento leva à ficha existente. */
@@ -177,7 +180,7 @@ function paginas(dist: string, secao: string, pasta: string, padrao: RegExp, ali
   return encontrados;
 }
 
-export function verificarCobertura(espelho: string, dist: string, exclusoes: Exclusao[]) {
+export function verificarCobertura(espelho: string, dist: string, exclusoes: Exclusao[], db?: DatabaseSync) {
   if (!existsSync(dist)) throw new Error('Diretório do build ausente: ' + dist);
   const motivos = new Map<string, string>();
   const exclusoesDocumentais: string[] = [];
@@ -185,16 +188,17 @@ export function verificarCobertura(espelho: string, dist: string, exclusoes: Exc
     const regra = rotas.find(([nome]) => nome === secao);
     const ficha = typeof codigo === 'string' && identidadeDocumental.test(codigo) ? documento(secao + '/' + codigo) : undefined;
     const documental = !!ficha && 'colecao' in ficha && ficha.colecao === secao;
-    if (typeof codigo !== 'string' || !(regra?.[2].test(codigo) || documental) || typeof motivo !== 'string' || !motivo.trim())
+    const estadual = pertenceGrupo5(secao) && /^[a-z0-9][a-z0-9._/-]*$/i.test(codigo);
+    if (typeof codigo !== 'string' || !(regra?.[2].test(codigo) || documental || estadual) || typeof motivo !== 'string' || !motivo.trim())
       throw new Error('Exclusão exige seção, código e motivo válidos: ' + secao + '/' + codigo);
-    motivos.set(secao + '/' + (documental ? codigo : codigoCanonico(secao, codigo)), motivo.trim());
-    if (documental) exclusoesDocumentais.push(secao + '/' + codigo);
+    motivos.set(secao + '/' + (documental || estadual ? codigo : codigoCanonico(secao, codigo)), motivo.trim());
+    if (documental || estadual) exclusoesDocumentais.push(secao + '/' + codigo);
   }
 
-  const { codigos, futuros, fora, indices, documentos } = inventario(espelho);
+  const { codigos, grupo5, fora, indices, documentos } = inventario(espelho);
   // Uma exclusão documental só vale para uma ficha que o inventário realmente lista.
   for (const caminho of exclusoesDocumentais)
-    if (!documentos.has(caminho)) throw new Error('Exclusão exige seção, código e motivo válidos: ' + caminho);
+    if (!documentos.has(caminho) && !grupo5.has(caminho)) throw new Error('Exclusão exige seção, código e motivo válidos: ' + caminho);
   const linhas = [
     '# Cobertura das fichas de mercadorias, operações tributárias, serviços, atividades e documentos fiscais', '',
     'Ausentes incluem as exclusões justificadas. Apenas os pendentes causam falha.', '',
@@ -276,10 +280,12 @@ export function verificarCobertura(espelho: string, dist: string, exclusoes: Exc
     for (const [alias, destino] of redirecionamentos.sort(([a],[b]) => a.localeCompare(b))) linhas.push(`| ${alias} | ${destino} |`);
     linhas.push('');
   }
-  if (futuros.size || fora.size) {
+  const estadual = verificarGrupo5(grupo5, dist, motivos, db);
+  pendentes += estadual.pendentes;
+  linhas.push(...estadual.linhas);
+  if (fora.size) {
     linhas.push('## Outras rotas dos sitemaps', '', '| Seção | Rotas distintas | Situação |', '|---|---:|---|');
-    for (const [nome, itens] of [...futuros].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | grupo futuro |');
-    for (const [nome, itens] of [...fora].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | fora dos padrões de fichas dos Planos 1 a 4 |');
+    for (const [nome, itens] of [...fora].sort()) linhas.push('| ' + nome + ' | ' + itens.size + ' | fora dos padrões de fichas dos Planos 1 a 5 |');
     linhas.push('');
   }
   return { pendentes, markdown: [...linhas, ...detalhes].join('\n') };
@@ -289,11 +295,16 @@ if (import.meta.main) {
   const { values } = parseArgs({ options: {
     espelho: { type: 'string', default: 'D:\\IA\\FiscalWeb\\mirror' },
     dist: { type: 'string', default: 'site/dist' },
+    base: { type: 'string' },
+    relatorio: { type: 'string', default: 'saida/cobertura.md' },
   } });
   const arquivo = new URL('./cobertura-exclusoes.json', import.meta.url);
-  const resultado = verificarCobertura(values.espelho, values.dist, JSON.parse(readFileSync(arquivo, 'utf8')));
-  mkdirSync('saida', { recursive: true });
-  writeFileSync('saida/cobertura.md', resultado.markdown, 'utf8');
-  console.log('Cobertura em saida/cobertura.md. Ausências sem justificativa:', resultado.pendentes);
+  const base = values.base ?? (existsSync('saida/indagatrix.sqlite') ? 'saida/indagatrix.sqlite' : undefined);
+  const db = base ? new DatabaseSync(base, {readOnly:true}) : undefined;
+  const resultado = verificarCobertura(values.espelho, values.dist, JSON.parse(readFileSync(arquivo, 'utf8')), db);
+  db?.close();
+  mkdirSync(dirname(values.relatorio), { recursive: true });
+  writeFileSync(values.relatorio, resultado.markdown, 'utf8');
+  console.log('Cobertura em ' + values.relatorio + '. Ausências sem justificativa:', resultado.pendentes);
   if (resultado.pendentes) process.exitCode = 1;
 }

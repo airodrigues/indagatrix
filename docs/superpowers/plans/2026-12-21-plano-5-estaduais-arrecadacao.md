@@ -106,6 +106,7 @@ Matriz de aceite de relações (consultas e destinos nos dois sentidos quando su
 ## Tarefa 18 — Cobertura, acessibilidade, orçamentos e regressões
 
 - Expandir verificador e amostra do Grupo 5; apurar identidades e cobertura por tributo e UF, índices e extras, distinguir fonte ausente, código encerrado, página fora do produto e lacuna documental. Comparar as 1.168 ausências históricas, preservar justificativas sem aprovação como pendentes. Testar todas as relações da matriz, zero/NT/ausência/vigência futura, filtros, código central, navegação e cinco paletas × dois modos. Rodar `pnpm test`, `pnpm verificar`, tsc site, Playwright, `pnpm base`, build real, cobertura e orçamentos, auditoria de links/âncoras/sitemaps, busca fria real e LCP local. Conservar a prévia privada e ressalvas de medição já documentadas. Sem alteração de limite por conveniência.
+- Primeira etapa: verificador de cobertura do Grupo 5, estados documentais e matriz por UF, amostra de orçamentos incluindo as seções novas e regressões de contexto e acessibilidade. As medições reais e as pendências estão no registro da sprint.
 
 ## Tarefa 19 — Fechamento local e revisão independente
 

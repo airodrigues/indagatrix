@@ -88,6 +88,24 @@ test('consulta fiscal aplica EX expresso e mantém operação e regime sem enqua
   expect(()=>consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22030000',data:'2026-02-30'})).toThrow();
 });
 
+test('consultas de ICMS e FCP separam hipótese por NCM, UF, vigência e escopo geral', () => {
+  const sp=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22030000',data:'2026-12-22',uf:'SP'});
+  expect(sp.colecoes.find(c=>c.tabela==='icms_interno'&&c.escopo==='relacao-oficial')?.registros).toEqual([
+    expect.objectContaining({dados:expect.objectContaining({uf:'SP',codigo:'produto',condicao:'Condição de teste'}),vigencia:expect.objectContaining({estado:'vigente'})}),
+  ]);
+  expect(sp.colecoes.find(c=>c.tabela==='icms_interno'&&c.escopo==='contexto-uf')?.registros).toEqual(expect.arrayContaining([
+    expect.objectContaining({dados:expect.objectContaining({codigo:'modal'}),valores:{aliquota:'zero'}}),
+  ]));
+  expect(sp.colecoes.filter(c=>c.tabela==='fcp').flatMap(c=>c.registros)).toEqual([]);
+  const mg=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22030000',data:'2026-12-22',uf:'MG'});
+  expect(mg.colecoes.filter(c=>c.tabela==='icms_interno').flatMap(c=>c.registros)).toEqual([]);
+  expect(mg.colecoes.find(c=>c.tabela==='fcp'&&c.escopo==='relacao-oficial')?.registros).toEqual([
+    expect.objectContaining({dados:expect.objectContaining({uf:'MG',incorporado:'nao'}),vigencia:expect.objectContaining({estado:'futuro'}),valores:{percentual:'numerico'}}),
+  ]);
+  const outro=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'01022110',data:'2027-01-01',uf:'MG'});
+  expect(outro.colecoes.filter(c=>c.tabela==='fcp').flatMap(c=>c.registros)).toEqual([]);
+});
+
 test('CFOP e regra DF-e se referenciam nos dois sentidos apenas quando expressos no documento',()=>{
   const cfop=consultarContextoNoSite({tipo:'cfop',codigo:'5.102',data:'2026-12-22'});
   expect(cfop.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'regra-dfe',codigo:'TESTE01',documento:'nfe'}),estado:'catalogado',href:'/nfe/rejeicoes/539'})]));
