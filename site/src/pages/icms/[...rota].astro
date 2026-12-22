@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import Paginacao from '../../components/Paginacao.astro';
+import { base, consultar, temFichaNcm } from '../../lib/dados.ts';
+import { aliquota, data } from '../../lib/formato.ts';
+import { GRUPOS_ICMS, GRUPOS_FICHAS, LIMITE_ICMS, nomesUfsIcms, registrosIcms, rotasIcms, UFS_ICMS, caminhoOperacao, sqlOperacoes, type RotaIcms } from '@indagatrix/base';
+
+export function getStaticPaths() {
+  return rotasIcms(base()).map(r => ({
+    params: { rota: r.caminho.replace(/^\/icms\/?/, '').replace(/\/$/, '') || undefined },
+    props: { r },
+  }));
+}
+const { r } = Astro.props as { r: RotaIcms };
+const caminho = r.caminho.replace(/\/pagina\/\d+$/, '');
+const titulo = r.pagina === 1 ? r.titulo : `${r.titulo} — página ${r.pagina}`;
+const registros = r.tipo === 'inicio' ? [] : registrosIcms(base(), r.tipo, r.uf);
+const linhas = registros.slice((r.pagina - 1) * LIMITE_ICMS, r.pagina * LIMITE_ICMS);
+const estadual = r.uf ? consultar<{lei:string;ricms:string;url_ricms:string;url_fonte:string;url_sefaz:string;cobertura:string;pendencias:string}>("SELECT * FROM icms_interno_fonte WHERE uf = ? AND visto_ate = '' ORDER BY visto_em DESC LIMIT 1", r.uf)[0] : undefined;
+const fcp = r.uf ? consultar<{cobertura:string;pendencias:string;url_fonte:string;url_cbenef:string;cbenef_estado:string}>("SELECT * FROM fcp_fonte WHERE uf = ? AND visto_ate = '' ORDER BY visto_em DESC LIMIT 1", r.uf)[0] : undefined;
+const ufBase = r.uf ? `/icms/${r.uf.toLowerCase()}` : '';
+const valor = (v:string, unidade:string) => !v ? 'Sem valor informado' : unidade === 'percentual' ? aliquota(v) : [v, unidade].filter(Boolean).join(' ');
+const fonte = r.tipo === 'fcp' || r.tipo === 'beneficios' || r.tipo === 'portal' ? fcp : r.tipo === 'interno' ? estadual : undefined;
+const nomes = nomesUfsIcms(base());
+const grupos = GRUPOS_FICHAS.filter(g => g.rota === `cbenef/${r.uf.toLowerCase()}` || g.rota === 'cst/icms');
+const destinos = new Set(grupos.flatMap(g => consultar<{ codigo_rota: string }>(sqlOperacoes(g)).map(l => caminhoOperacao(g, l.codigo_rota))));
+const referenciaNcm = (texto:string) => {
+  const codigo = texto.replaceAll('.', '');
+  return /^[\d.]+$/.test(texto) && temFichaNcm(codigo) ? `/ncm/${codigo}` : undefined;
+};
+---
+<Base titulo={titulo} descricao={`${r.titulo}. Registros oficiais, condições, vigência e fundamentos legais.`} migalhas={[{nome:'ICMS',url:'/icms/'},...(r.tipo==='inicio'?[]:[{nome:r.titulo,url:caminho}])]}>
+  <nav class="rotulo" aria-label="Hierarquia"><a href="/tabelas">Tabelas</a> › <a href="/icms/">ICMS</a>{r.uf && <> › <a href={ufBase}>{r.uf}</a></>}</nav>
+  <h1>{titulo}</h1>
+  {r.tipo === 'inicio' ? <>
+    <section class="cartao"><h2>Unidades da Federação</h2><ul>{UFS_ICMS.map(uf => <li><a href={`/icms/${uf.toLowerCase()}`}>{uf}{nomes.has(uf) && ` — ${nomes.get(uf)}`}</a></li>)}</ul></section>
+    <section class="cartao"><h2>Consultas relacionadas</h2><ul><li><a href="/icms/difal">DIFAL e regras interestaduais</a></li><li><a href="/icms-st/">ICMS-ST e MVA</a></li><li><a href="/simples-nacional/">Simples Nacional</a></li><li><a href="/reforma/aliquotas">IBS e CBS</a></li></ul></section>
+  </> : <>
+    {r.uf && <section class="cartao"><h2>Consultas em {r.uf}</h2><ul>
+      {(['interno','interestadual','fcp','beneficios','portal'] as const).map(tipo => <li><a href={tipo==='interno'?ufBase:`${ufBase}/${tipo}`}>{GRUPOS_ICMS[tipo]}</a></li>)}
+      <li><a href={`/icms-st/mva/uf/${r.uf.toLowerCase()}`}>ICMS-ST e MVA</a></li>
+      <li><a href={`/gnre/${r.uf.toLowerCase()}`}>GNRE</a></li>
+    </ul></section>}
+    {estadual && r.tipo==='interno' && <section class="cartao"><h2>Legislação e portais</h2><ul>
+      {estadual.url_fonte && <li><a href={estadual.url_fonte}>{estadual.lei}</a></li>}
+      {estadual.url_ricms && <li><a href={estadual.url_ricms}>{estadual.ricms}</a></li>}
+      {estadual.url_sefaz && <li><a href={estadual.url_sefaz}>SEFAZ {r.uf}</a></li>}
+    </ul></section>}
+    {fonte && <section class="cartao"><h2>Cobertura da fonte</h2><p>{fonte.cobertura}</p>{fonte.pendencias && <p>{fonte.pendencias}</p>}{fonte.url_fonte && <p><a href={fonte.url_fonte}>Fonte oficial</a></p>}</section>}
+    <section class="cartao"><h2>Registros documentados ({registros.length})</h2>
+      {r.tipo==='portal' && <p class="mudo">Observações publicadas no Portal DIFAL. A vigência legal depende de conferência dos atos estaduais.</p>}
+      {linhas.length ? <div class="tabela-rolavel" tabindex="0" role="region" aria-label={r.titulo}><table>
+        <thead><tr><th scope="col">Hipótese</th><th scope="col">Valor publicado</th><th scope="col">Vigência e observação</th><th scope="col">Fundamento</th></tr></thead>
+        <tbody>{linhas.map(l => <tr>
+          <th scope="row">{l.categoria}<br/>{l.descricao}{l.condicao && <p>{l.condicao}</p>}
+            {l.referencia && <p>{r.tipo==='interestadual' && UFS_ICMS.includes(l.referencia) ? <a href={`/icms/${l.referencia.toLowerCase()}`}>{l.referencia}</a> : r.tipo==='portal' ? l.referencia : l.referencia.split(';').map((texto,i)=>{const href=referenciaNcm(texto.trim());return <>{i>0 && '; '}{href?<a href={href}>{texto.trim()}</a>:texto.trim()}</>})}</p>}
+            {l.cbenef && <p>cBenef: {l.cbenef.split(';').map((codigo,i)=>{const href=`/cbenef/${r.uf.toLowerCase()}/${codigo.trim().toLowerCase()}`;return <>{i>0 && '; '}{destinos.has(href)?<a href={href}>{codigo.trim()}</a>:codigo.trim()}</>})}</p>}
+            {l.csts && <p>CST: {l.csts.split(';').map((codigo,i)=>{const href=`/cst/icms/${codigo.trim()}`;return <>{i>0 && '; '}{destinos.has(href)?<a href={href}>{codigo.trim()}</a>:codigo.trim()}</>})}</p>}
+          </th>
+          <td><strong>{valor(l.valor,l.unidade)}</strong>{l.natureza && <p>{l.natureza}</p>}</td>
+          <td>{l.inicio ? data(l.inicio) : 'Início legal não informado'}{l.fim && ` a ${data(l.fim)}`}{l.data_fonte && <><br/>Data informada pela fonte: {data(l.data_fonte)}</>}<br/>Consultado em {data(l.visto_em)}{l.visto_ate && <><br/>Registro substituído em {data(l.visto_ate)}</>}</td>
+          <td>{l.url_fonte ? <a href={l.url_fonte}>{l.ato || 'Fonte oficial'}</a> : l.ato || 'Sem fundamento informado'}</td>
+        </tr>)}</tbody>
+      </table></div> : <FaltaDeDado motivo="Sem registros documentados para esta consulta."/>}
+      <Paginacao base={caminho} pagina={r.pagina} paginas={r.paginas}/>
+    </section>
+  </>}
+</Base>
+<style>
+  section { margin-block: var(--espaco); }
+  .tabela-rolavel { overflow-x: auto; }
+  td, th { vertical-align: top; }
+</style>

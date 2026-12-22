@@ -1,4 +1,5 @@
-import { consultar } from './dados.ts';
+import { base, consultar } from './dados.ts';
+import { rotasIcms } from '@indagatrix/base';
 import { POR_PAGINA, SECOES } from './secoes.ts';
 import { SECOES_SITE, SITE } from './seo.ts';
 import { ROOTS, rotasOperacao } from './operacoes.ts';
@@ -36,7 +37,7 @@ export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
       return ['/cest/', ...col('SELECT DISTINCT segmento FROM cest_vigente', 'segmento').map((s) => `/cest/segmento/${s}`), ...col('SELECT DISTINCT chave FROM cest ORDER BY chave', 'chave').map((c) => `/cest/${c}`)];
     case 'geral':
       return ['/', '/tabelas', '/atualizacoes/', ...col('SELECT DISTINCT data FROM atualizacoes ORDER BY data', 'data').map((d) => `/atualizacoes/${d}`),
-        '/fontes', '/sobre', '/contato', '/termos', '/privacidade', ...['monofasico', 'nesh', 'zona-franca', 'dirbi'].flatMap(generica), ...rotasSt().map(r => r.caminho), ...rotasGnre().map(r => r.caminho), ...rotasDarf().map(r => r.caminho), ...rotasSimples()];
+        '/fontes', '/sobre', '/contato', '/termos', '/privacidade', ...['monofasico', 'nesh', 'zona-franca', 'dirbi'].flatMap(generica), ...rotasIcms(base()).map(r => r.caminho), ...rotasSt().map(r => r.caminho), ...rotasGnre().map(r => r.caminho), ...rotasDarf().map(r => r.caminho), ...rotasSimples()];
     default:
       return generica(secao);
   }

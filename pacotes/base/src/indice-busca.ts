@@ -4,6 +4,9 @@ import type { DatabaseSync } from 'node:sqlite';
 import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, formatoCodigoBusca,termos, type Resultado } from '@indagatrix/nucleo/busca';
 import { catalogoDocumental,limiteFichaDocumental } from './documentos.ts';
 import { SQL_DARF, resumoDarf, type LinhaDarf } from './darf.ts';
+import { LIMITE_ICMS, registrosIcms, rotasIcms, UFS_ICMS } from './icms.ts';
+import { cestsStBase, rotasStBase, segmentosStBase } from './icms-st.ts';
+import { ANEXOS_SIMPLES, caminhoAnexoSimples, caminhoReceitaGnre, receitasGnreBase, ROTA_ALIQUOTAS_IBS_CBS } from './arrecadacao.ts';
 import { caminhoOperacao, GRUPOS_FICHAS, sqlOperacoes } from './operacoes.ts';
 import { ALIASES_ISS, CIDADES_MUNICIPAIS, SQL_CODIGOS_MUNICIPAIS, SQL_MUNICIPIOS, baseMunicipal, caminhoCodigoMunicipal, caminhoIss, type MunicipioPublico, type CodigoMunicipalPublico } from './municipios.ts';
 export { normalizar, radical } from '@indagatrix/nucleo/busca';
@@ -28,6 +31,31 @@ const fontes = [
 
 export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: number; bytes: number } {
   const fichas = new Map<string, Resultado & { palavras: Set<string> }>();
+  const incluir = (c: string, t: string, d: string, u: string, texto = '') => {
+    fichas.set(u, { c, t, d: d.length > 90 ? d.slice(0, 89) + '…' : d, u, palavras: new Set(termos(`${c} ${t} ${d} ${texto}`)) });
+  };
+  for (const r of rotasIcms(db)) {
+    const linhas = r.tipo === 'inicio' ? [] : registrosIcms(db, r.tipo, r.uf).slice((r.pagina - 1) * LIMITE_ICMS, r.pagina * LIMITE_ICMS);
+    incluir(r.uf || 'ICMS', r.tipo === 'inicio' ? 'ICMS' : r.titulo, r.pagina === 1 ? r.titulo : `${r.titulo} — página ${r.pagina}`, r.caminho,
+      linhas.map(l => `${l.descricao} ${l.condicao} ${l.ato} ${l.referencia} ${l.cbenef} ${l.csts}`).join(' '));
+  }
+  const cestsSt = new Map(cestsStBase(db).map(c => [c.codigo, c.descricao]));
+  const segmentosSt = new Map(segmentosStBase(db).map(s => [s.codigo, s.descricao]));
+  const ufsCest = Map.groupBy(db.prepare(`SELECT DISTINCT cest, uf FROM (
+      SELECT cest, uf FROM st_mva_item WHERE visto_ate = '' AND cest <> ''
+      UNION SELECT cest, uf FROM st_mva_manual WHERE visto_ate = '' AND cest <> '')`).all() as {cest:string;uf:string}[], l => l.cest);
+  for (const r of rotasStBase(db).filter(r => r.pagina === 1)) {
+    const codigo = r.codigo || 'ICMS-ST';
+    const descricao = r.tipo === 'cest' ? cestsSt.get(codigo) : r.tipo === 'segmento' || r.tipo === 'uf-segmento' ? segmentosSt.get(codigo) : undefined;
+    incluir(codigo, 'ICMS-ST MVA', descricao || (r.tipo === 'uf' ? r.codigo : 'Substituição tributária e margens de valor agregado'), r.caminho,
+      [r.uf, ...(ufsCest.get(codigo) ?? []).map(x => x.uf)].filter(Boolean).join(' '));
+  }
+  incluir('GNRE', 'GNRE', 'Guia Nacional de Recolhimento de Tributos Estaduais', '/gnre/');
+  for (const uf of UFS_ICMS) incluir(uf, 'GNRE por UF', uf, `/gnre/${uf.toLowerCase()}`);
+  for (const r of receitasGnreBase(db)) incluir(r.codigo, 'GNRE', r.descricao, caminhoReceitaGnre(r.codigo));
+  incluir('Simples', 'Simples Nacional', 'Anexos e sublimites', '/simples-nacional/');
+  for (const a of ANEXOS_SIMPLES) incluir(a.codigo, 'Simples Nacional', `Anexo ${a.codigo} — ${a.nome}`, caminhoAnexoSimples(a.codigo));
+  incluir('IBS CBS', 'IBS CBS', 'Alíquotas e transição da Reforma Tributária', ROTA_ALIQUOTAS_IBS_CBS);
   for (const [t, rota, sql] of fontes) {
     for (const { c, d } of db.prepare(sql + ' ORDER BY c, d').iterate() as Iterable<{ c: string; d: string }>) {
       const u = `/${rota}/${c}`;
@@ -123,9 +151,11 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
       fichas.set(u,{c:l.codigo,t,d:l.descricao.slice(0,90),u,palavras:new Set(termos(`${t} ${l.codigo} ${l.descricao}`))});
     }
   }
-  const prioridade = (t: string) => t === 'NCM' ? 0 : t === 'CEST' ? 1 : 2;
+  // Os catálogos centrais precisam aparecer mesmo quando uma sigla ocorre em muitas regras DF-e.
+  const prioridade = (f: Resultado) => f.t === 'NCM' ? 0 : f.t === 'CEST' ? 1 :
+    /^\/icms\/[a-z]{2}$/.test(f.u) || f.u === ROTA_ALIQUOTAS_IBS_CBS || f.u.startsWith('/simples-nacional/anexo-') ? 2 : 3;
   const ordenadas = [...fichas.values()].sort((a, b) =>
-    prioridade(a.t) - prioridade(b.t) || a.c.localeCompare(b.c, 'pt-BR', { numeric: true }));
+    prioridade(a) - prioridade(b) || a.c.localeCompare(b.c, 'pt-BR', { numeric: true }));
   const docs: Resultado[] = [];
   const codigos = new Map<string, Resultado[]>();
   const texto = new Map<string, Map<string, number[]>>();

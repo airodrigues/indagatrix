@@ -17,9 +17,27 @@ import { dadosDaFicha } from '../src/lib/ficha-ncm.ts';
 import { paginaIsNcm, registrosIsNcm, situacaoIsNcm } from '../src/lib/operacoes.ts';
 import { consultarContextoNoSite } from '../src/lib/consulta-fiscal.ts';
 import { criarControladorContexto } from '../src/lib/controlador-contexto.ts';
+import { rotasIcms, registrosIcms } from '@indagatrix/base';
 import type { ResultadoContextoFiscal } from '@indagatrix/base';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('catálogo estadual, sitemap e busca compartilham destinos e preservam ausência', async () => {
+  const rotas = rotasIcms(base());
+  expect(rotas.filter(r => r.tipo === 'interno' && r.pagina === 1)).toHaveLength(27);
+  expect(caminhosDaSecao('geral')).toEqual(expect.arrayContaining(rotas.map(r => r.caminho)));
+  expect(registrosIcms(base(), 'interno', 'AC')).toEqual([]);
+  expect(registrosIcms(base(), 'interno', 'SP')).toEqual(expect.arrayContaining([
+    expect.objectContaining({valor:'0', inicio:'2026-01-01'}),
+    expect.objectContaining({valor:'18', fim:'2025-12-31', visto_ate:'2026-01-01'}),
+  ]));
+  const destino = join(DIR_TESTE, 'busca-estaduais');
+  gerarIndice(base(), destino);
+  const ler = async (arquivo: string) => JSON.parse(readFileSync(join(destino, arquivo), 'utf8'));
+  for (const [q, caminho] of [['ICMS SP', '/icms/sp'], ['FCP SP', '/icms/sp/fcp'], ['GNRE 100056', '/gnre/receita/100056'], ['Simples anexo IV', '/simples-nacional/anexo-iv'], ['IBS CBS alíquotas', '/reforma/aliquotas'], ['MVA 0302100 SP', '/icms-st/mva/0302100']]) {
+    expect((await buscar(q!, ler)).map(r => r.u)).toContain(caminho);
+  }
+});
 
 test('consulta fiscal preserva evidência, período, EX, zero, NT e o caminho inverso',()=>{
   const ncm=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'2203.00.00',data:'2026-12-22',uf:'SP'});

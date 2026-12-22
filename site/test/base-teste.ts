@@ -85,6 +85,10 @@ export function gerarBaseTeste(): string {
     { ...ctl('538912020009303', { fonte: 'anvisa-cmed' }), ggrem: '538912020009303', ean: '7891106000956', registro: '1705600230032', produto: 'BAYCUTEN N', apresentacao: '10 MG/G CREM', substancia: 'X', laboratorio: 'L', tipo: 'Novo', regime_preco: 'Regulado', pmc_0: '41.22', pmc_17: '49.66', pmc_18: '50.28', pmc_20: '51.53', nota_pmc: '', lista_pis_cofins: 'Negativa', tarja: '-' },
   ]);
   const op = (arquivo: string, tabela: string, linhas: Record<string, string>[]) => csv(arquivo, [...todas.find(d => d.nome === tabela)!.campos], linhas);
+  op('icms_interno-sp', 'icms_interno', [
+    { ...ctl('modal-atual', { ato: 'Lei de teste' }), uf: 'SP', codigo: 'modal', tipo: 'modal', natureza: 'percentual', aliquota: '0', unidade: 'percentual', descricao: 'Hipótese estadual de teste', inicio: '2026-01-01', url_fonte: 'https://legislacao.fazenda.sp.gov.br/teste' },
+    { ...ctl('modal-anterior', { ato: 'Lei anterior de teste', visto_ate: '2026-01-01' }), uf: 'SP', codigo: 'modal', tipo: 'modal', natureza: 'percentual', aliquota: '18', unidade: 'percentual', descricao: 'Hipótese histórica estadual', inicio: '2025-01-01', fim: '2025-12-31', url_fonte: 'https://legislacao.fazenda.sp.gov.br/teste' },
+  ]);
   const antigoDarf = JSON.stringify(['0013','2001-01-01','2005-01-06','Taxa antiga de teste']);
   const atualDarf = JSON.stringify(['0013','2005-01-07','','Tributo específico de teste']);
   op('darf_receita', 'darf_receita', [

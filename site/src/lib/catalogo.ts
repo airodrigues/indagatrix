@@ -25,6 +25,7 @@ export function catalogo(): { nome: string; href: string; info: string; ok: bool
     ['ISS por município', '/iss/', n('municipio'), 'localidades'],
     ['Códigos municipais e CTISS', '/nfse/', n('servico_municipal'), 'registros vigentes ou observados'],
     ['ICMS-ST e MVA', '/icms-st/', n('st_segmento'), 'segmentos'],
+    ['ICMS e FCP por UF', '/icms/', Number(consultar<{n:number}>("SELECT count(DISTINCT uf) AS n FROM icms_interno WHERE visto_ate = ''")[0]?.n ?? 0), 'UFs com dados'],
     ['GNRE', '/gnre/', n('gnre_receita'), 'códigos de receita'],
     ['DARF', '/darf/', Number(consultar<{n:number}>('SELECT count(DISTINCT codigo) AS n FROM darf_receita')[0]?.n ?? 0), 'códigos de receita'],
     ['Simples Nacional', '/simples-nacional/', Number(consultar<{n:number}>('SELECT count(DISTINCT anexo) AS n FROM simples_anexo WHERE visto_ate=\'\'')[0]?.n ?? 0), 'anexos'],

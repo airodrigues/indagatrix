@@ -1,17 +1,12 @@
 import { consultar } from './dados.ts';
 
-export const ANEXOS_SIMPLES = [
-  {codigo:'I',nome:'Comércio'},
-  {codigo:'II',nome:'Indústria'},
-  {codigo:'III',nome:'Locação de bens móveis e serviços'},
-  {codigo:'IV',nome:'Serviços do § 5º-C do art. 18'},
-  {codigo:'V',nome:'Serviços do § 5º-I do art. 18'},
-] as const;
+import { ANEXOS_SIMPLES, caminhoAnexoSimples } from '@indagatrix/base';
+export { ANEXOS_SIMPLES };
 
 type Celula = {texto:string;colspan:number;rowspan:number};
 type Tabela = {anexo:string;tipo:'aliquotas'|'partilha';titulo:string;inicio:string;fim:string;linhas:string;redacao:string;url_fonte:string;ato:string};
 
-export const rotasSimples = () => ['/simples-nacional/', ...ANEXOS_SIMPLES.map(a=>`/simples-nacional/anexo-${a.codigo.toLowerCase()}`)];
+export const rotasSimples = () => ['/simples-nacional/', ...ANEXOS_SIMPLES.map(a=>caminhoAnexoSimples(a.codigo))];
 
 export function tabelasSimples(anexo:string) {
   return consultar<Tabela>('SELECT anexo,tipo,titulo,inicio,fim,linhas,redacao,url_fonte,ato FROM simples_anexo WHERE anexo=? AND visto_ate=\'\' ORDER BY inicio,tipo',anexo)

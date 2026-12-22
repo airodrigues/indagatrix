@@ -1,4 +1,5 @@
-import { consultar } from './dados.ts';
+import { base, consultar } from './dados.ts';
+import { caminhoReceitaGnre, receitasGnreBase } from '@indagatrix/base';
 
 export const UFS_GNRE = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
 export const PORTAL_GNRE = 'https://www.gnre.pe.gov.br:444/gnre/v/tabelas/index';
@@ -11,7 +12,7 @@ type Uf = { uf: string; nome: string; situacao: string; mult_doc: string; mult_r
 type Cadastro = Receita & { uf: string; tipos: string };
 type Dominio = { uf: string; tipo: string; receita: string; codigo: string; descricao: string; tipo_campo: string; obrigatorio: string; url_fonte: string };
 
-export const receitasGnre = () => consultar<Receita>("SELECT codigo, descricao, url_fonte FROM gnre_receita WHERE visto_ate = '' ORDER BY codigo");
+export const receitasGnre = () => receitasGnreBase(base());
 export const ufsGnre = () => consultar<Uf>("SELECT * FROM gnre_uf WHERE visto_ate = '' ORDER BY uf");
 export const ufGnre = (uf: string) => consultar<Uf>("SELECT * FROM gnre_uf WHERE uf = ? AND visto_ate = ''", uf)[0];
 export const versoesGnre = (uf: string) => consultar<{ numero: string; inicio_uf: string; fim_uf: string; habilitada: string; vigente: string }>("SELECT numero,inicio_uf,fim_uf,habilitada,vigente FROM gnre_versao WHERE uf = ? AND visto_ate = '' ORDER BY inicio_uf,numero", uf);
@@ -36,7 +37,7 @@ export function rotasGnre(): RotaGnre[] {
   };
   adicionar('/gnre/','inicio');
   for(const uf of UFS_GNRE) adicionar(`/gnre/${uf.toLowerCase()}`,'uf',uf,cadastrosGnre('uf',uf).length);
-  for(const r of receitasGnre()) adicionar(`/gnre/receita/${r.codigo}`,'receita',r.codigo,cadastrosGnre('receita',r.codigo).length);
+  for(const r of receitasGnre()) adicionar(caminhoReceitaGnre(r.codigo),'receita',r.codigo,cadastrosGnre('receita',r.codigo).length);
   const dominios=consultar<{uf:string;tipo:DominioGnre;total:number}>("SELECT uf,tipo,count(*) AS total FROM gnre_dominio WHERE visto_ate = '' GROUP BY uf,tipo ORDER BY uf,tipo");
   for(const d of dominios)adicionar(`/gnre/${d.uf ? `${d.uf.toLowerCase()}/` : ''}${d.tipo}`,'dominio',d.uf,d.total,d.tipo);
   return rotas;

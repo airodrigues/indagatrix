@@ -7,3 +7,6 @@ export * from './iss.ts';
 export * from './documentos.ts';
 export * from './darf.ts';
 export * from './contexto-fiscal.ts';
+export * from './icms.ts';
+export * from './arrecadacao.ts';
+export * from './icms-st.ts';

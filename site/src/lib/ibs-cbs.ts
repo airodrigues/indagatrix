@@ -5,7 +5,7 @@ export type ParametroIbsCbs = {
   codigo:string;tributo:string;esfera:string;natureza:string;descricao:string;valor:string;unidade:string;
   inicio:string;fim:string;dispositivo:string;texto_fonte:string;url_fonte:string;visto_em:string;visto_ate:string;
 };
-export const ROTA_ALIQUOTAS_IBS_CBS='/reforma/aliquotas';
+export { ROTA_ALIQUOTAS_IBS_CBS } from '@indagatrix/base';
 
 export function parametrosIbsCbs():ParametroIbsCbs[] {
   return consultar<ParametroIbsCbs>("SELECT * FROM ibs_cbs_parametro WHERE visto_ate='' ORDER BY inicio,tributo,esfera,natureza,codigo");

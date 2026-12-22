@@ -101,6 +101,7 @@ Matriz de aceite de relações (consultas e destinos nos dois sentidos quando su
 ## Tarefa 17 — Catálogos, fichas, busca e SEO do Grupo 5
 
 - Reusar componentes atuais sem redesenho. Catálogos por UF, segmento, CEST, receita, anexo/versão e atos; vincular as fichas existentes de NCM/CEST/CST/cBenef, cClassTrib/serviço e dados de IS/IBS/CBS/TIPI. Exibir estados de fonte e vigência. Usar enumeração comum para sites estáticos, sitemaps e destinos de busca. Particionar tabelas extensas por chaves estáveis e tamanho; manter conteúdo navegável, sem gerar página por produto × UF × período. Incluir pesquisa por código e UF, termos oficiais e histórico. Matriz de rotas e links sem destinos fictícios. Medir cada coleção contra capacidade e limites.
+- Primeira etapa: catálogo de ICMS com cinco consultas por UF, parâmetros DIFAL, histórico e 60 registros por página. Enumeração comum de ICMS e ST/MVA, busca ampliada para GNRE, Simples e IBS/CBS. Ver [SITE](../../SITE.md) e o registro da sprint. Matriz de atos, protocolos, versões e vínculos inversos permanece em andamento.
 
 ## Tarefa 18 — Cobertura, acessibilidade, orçamentos e regressões
 
