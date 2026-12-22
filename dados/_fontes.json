@@ -1355,6 +1355,18 @@
     "ultimo_hash": "cf005d0277172793bc3c3409a926aeae307dff6a3468d75c7edf8ffb7b49cf7a",
     "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
   },
+  "ibs-cbs-parametros-legais": {
+    "formato": "json",
+    "id": "ibs-cbs-parametros-legais",
+    "nome": "Parâmetros legais de IBS/CBS e transição",
+    "orgao": "Câmara dos Deputados, Senado Federal e Anvisa",
+    "registros": 17,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-22",
+    "ultima_mudanca": "2026-12-22",
+    "ultimo_hash": "809a363b0a57bf87093a4986a87bef381b6bc769dde436dac251d54c29ebfb3f",
+    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+  },
   "icms-interestadual-nacional": {
     "formato": "json",
     "id": "icms-interestadual-nacional",

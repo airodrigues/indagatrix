@@ -70,6 +70,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 
 - EC 132/2023, LC 214/2025 consolidada, LC 227/2026, atos do Senado, CGIBS e RFB, incluindo Resolução do Senado 61/2026 reconhecida para CBS 2027. Verificar alíquotas nominais e de referência, período, UF/município quando fonte expressa, regras de transição, redução, diferimento, suspensão e outros parâmetros. Separar natureza de cada parâmetro de eventual alíquota efetiva e do percentual de redução divulgado em cClassTrib. Ausência explícita para o que ainda não foi publicado.
 - Reaproveitar CST, cClassTrib, cIndOp, cCredPres, relações/anexos LC 214, NCM, NBS, LC 116, cTribNac e documentos fiscais. Conferir vínculos nos dois sentidos quando oficiais e manter referências órfãs justapostas sem inferência de incidência fiscal. Dados nominais e condicionantes ficam consultáveis diretamente nas fichas de produto/serviço e disponíveis para o resumo futuro.
+- Primeira etapa: [IBS/CBS — parâmetros legais e transição](../../fontes/ibs-cbs-parametros.md). 17 registros nacionais e consulta de alíquotas nas fichas; cobertura das hipóteses específicas, atos futuros e conferência integral das relações permanecem em andamento.
 
 ## Tarefa 15 — Imposto Seletivo na ficha NCM e integridade anterior
 

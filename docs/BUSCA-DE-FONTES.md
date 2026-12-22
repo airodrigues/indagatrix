@@ -97,5 +97,6 @@ O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.m
 | 🟢 | GNRE | Tabelas por UF | código de receita, produto, UF | [Portal GNRE (F076)](fontes/portal-gnre.md), importação conferida, ES/SP fora da consulta nacional e divergência de modalidade CE preservada |
 | 🟡 | Simples Nacional | Anexos I a V e atos CGSN | faixas, alíquotas, partilha, opção IBS/CBS | [LC 123 e LC 214](fontes/simples-nacional.md), tabelas 2018–2033 em diante importadas; versões antigas e atos CGSN pendentes |
 | 🟢 | Sublimites do Simples em 2026 | Portaria CGSN 54/2025 | UF, valor, tributos, vigência | [27 UFs conferidas](fontes/simples-nacional.md) |
+| 🟡 | IBS/CBS | Alíquotas, redutores, regras de transição e regimes específicos | natureza, valor, unidade, período, fundamento | [17 parâmetros oficiais importados](fontes/ibs-cbs-parametros.md); faltam atos futuros, hipóteses específicas e alíquotas próprias |
 | ⚪ | ICMS do Simples por UF | Atos de cada UF | UF, benefício, faixa, ato | Leis estaduais (F143–F157; vários PDFs já baixados) |
 | ⚪ | Sintegra e RICMS | Link oficial de cada UF | UF, URL | **[eu]** |

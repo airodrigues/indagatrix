@@ -8588,11 +8588,37 @@
       ],
       "reabertos": [],
       "tabela": "simples_sublimite"
+    },
+    {
+      "alterados": [],
+      "excluidos": [],
+      "incluidos": [
+        "[\"cbs-2026\",\"2026-01-01\"]",
+        "[\"cbs-2027-padrao\",\"2027-01-01\"]",
+        "[\"cbs-2027-referencia\",\"2027-01-01\"]",
+        "[\"cbs-compras-publicas-2027\",\"2027-01-01\"]",
+        "[\"cbs-transicao-2027-2028\",\"2027-01-01\"]",
+        "[\"criterios-2026\",\"2026-01-01\"]",
+        "[\"dispensa-2026\",\"2026-01-01\"]",
+        "[\"ibs-estadual-2026\",\"2026-01-01\"]",
+        "[\"ibs-estadual-2027-2028\",\"2027-01-01\"]",
+        "[\"ibs-municipal-2027-2028\",\"2027-01-01\"]",
+        "[\"icms-iss-2029\",\"2029-01-01\"]",
+        "[\"icms-iss-2030\",\"2030-01-01\"]",
+        "[\"icms-iss-2031\",\"2031-01-01\"]",
+        "[\"icms-iss-2032\",\"2032-01-01\"]",
+        "[\"icms-iss-extincao\",\"2033-01-01\"]",
+        "[\"referencias-cbs-futuras\",\"2028-01-01\"]",
+        "[\"referencias-ibs-futuras\",\"2029-01-01\"]"
+      ],
+      "reabertos": [],
+      "tabela": "ibs_cbs_parametro"
     }
   ],
   "fontes": [
     "camara-simples-anexos",
     "cgsn-sublimite-2026",
+    "ibs-cbs-parametros-legais",
     "portal-gnre-tabelas",
     "rfb-darf-sief"
   ]

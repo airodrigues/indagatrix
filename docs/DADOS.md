@@ -143,8 +143,11 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `darf_receita_fundamento` | `darf_receita_fundamento.csv` | receita-redação+sequencial | rfb-darf-sief | 2.816 | vínculo de fundamento por redação |
 | `simples_anexo` | `simples_anexo.csv` | anexo+tipo+início | camara-simples-anexos | 50 | matrizes legais e vigências de 2018 a 2033 em diante |
 | `simples_sublimite` | `simples_sublimite.csv` | UF+tributos+início | cgsn-sublimite-2026 | 27 | sublimite ICMS/ISS de 2026 por UF |
+| `ibs_cbs_parametro` | `ibs_cbs_parametro.csv` | código+início | ibs-cbs-parametros-legais | 17 | alíquotas nominais, referências, redutores e disposições de transição |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
+
+- `ibs_cbs_parametro` mantém natureza, esfera, valor, unidade, dispositivo, texto oficial e período. Os valores percentuais, pontos percentuais e proporções são unidades independentes; os critérios sem valor numérico não recebem zero. Períodos legais preservados para o histórico e futuro. Ver [ficha IBS/CBS](fontes/ibs-cbs-parametros.md).
 
 - `simples_anexo` guarda a matriz da fonte em JSON com texto das células, colspan e rowspan, inclusive notas e condições. As datas de início e fim distinguem alíquotas nominais e partilha, que podem ter intervalos diferentes. `simples_sublimite` guarda o valor decimal em reais e os tributos abrangidos pelo ato anual. Ver [ficha Simples Nacional](fontes/simples-nacional.md).
 

@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (Tarefa 12 em `a287820`, com registro documental posterior compartilhado pelas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 e a primeira etapa da Tarefa 13 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (`5daad94` nas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -20,8 +20,8 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 10 | Modelos manuais e conferência ST/MVA | testado (rotas e modelos, cobertura legal parcial) | Codex, 21/12/2026 |
 | 11 | GNRE | testado (dados reais e build isolado da seção) | Codex, 22/12/2026 |
 | 12 | DARF | testado (dados reais, índice de busca e build isolado) | Codex, 22/12/2026 |
-| 13 | Simples Nacional e ICMS do Simples nas UFs | em andamento (anexos 2018–2033+ e sublimite 2026 importados e testados) | Codex, 22/12/2026 |
-| 14 | IBS/CBS: alíquotas, transição e integridade | pendente | — |
+| 13 | Simples Nacional e ICMS do Simples nas UFs | testado parcial (anexos 2018–2033+ e sublimite 2026; pendências legais abertas) | Codex, 22/12/2026 |
+| 14 | IBS/CBS: alíquotas, transição e integridade | em andamento (parâmetros nacionais e conferência inicial) | Codex, 22/12/2026 |
 | 15 | IS nas fichas e pendências anteriores | pendente | — |
 | 16 | Relações bidirecionais e consultas para Órbita | pendente | — |
 | 17 | Catálogo, fichas, busca e SEO | pendente | — |
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 14 — IBS/CBS: alíquotas nominais, transição e integridade. Pendências da Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 186/2026, 190/2026, 194/2026 e 196/2026, conferir as condições e vigências da opção regular IBS/CBS, os históricos anteriores a 2018, sublimites históricos e futuros e os atos estaduais F143–F157. A primeira etapa tem 50 tabelas dos anexos e 27 sublimites de 2026 importados. Ver [ficha Simples Nacional](fontes/simples-nacional.md). DARF documentado na [ficha SIEF](fontes/rfb-darf-sief.md); GNRE em [Portal GNRE](fontes/portal-gnre.md). As lacunas ST/MVA permanecem na [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
+Continuar Tarefa 14 — conferir regulamentos CGIBS/RFB, alíquotas e parâmetros específicos, relações bidirecionais e referências órfãs. A primeira etapa importou 17 parâmetros legais e a consulta geral nas fichas. Ver [ficha IBS/CBS](fontes/ibs-cbs-parametros.md). Pendências da Tarefa 13 — obter o texto integral das Resoluções CGSN 140/2018, 186/2026, 190/2026, 194/2026 e 196/2026, conferir condições e vigências da opção regular IBS/CBS, históricos anteriores a 2018, sublimites históricos e futuros e atos estaduais F143–F157. Ver [ficha Simples Nacional](fontes/simples-nacional.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -198,3 +198,11 @@ Tarefa 14 — IBS/CBS: alíquotas nominais, transição e integridade. Pendênci
 ### 22/12/2026 — Codex — integração da Tarefa 13
 
 - Primeira etapa da Tarefa 13 integrada à main, com anexos e sublimites testados localmente. Pendências legais permanecem abertas. GitHub Actions desativado. Próximo passo autorizado: Tarefa 14.
+
+### 22/12/2026 — Codex — início da Tarefa 14
+
+- Integração da primeira etapa da Tarefa 13 por fast-forward, push atômico de main e plano-5 e confirmação das duas referências remotas em `5daad94`. GitHub Actions segue desativado. Desenvolvimento na branch plano-5.
+- Reconhecidas as fontes EC 132/2023, LC 214 atualizada pela LC 227, Resolução do Senado 61/2026, Anvisa e confirmação na cartilha RFB. TDD de identidade, valores e vigências, diferenciação das naturezas e rejeição de divergências. `pnpm importar --fonte ibs-cbs-parametros-legais --forcar --local` em validação e em dados/ → 17 registros, zero rejeições. Repetição → sem mudança.
+- `pnpm base --saida saida/tarefa14-plano5/indagatrix.sqlite` → exit 0. Conferência local 4.449 relações LC 214, zero classificações sem correspondência por código e início; 12 relações NCM em cinco códigos e 36 relações NBS em 12 códigos sem correspondência. 1.609 correlações NFS-e, 191 ocorrências relativas a oito códigos cTribNac ausentes; demais referências preenchidas conferidas no catálogo histórico. Relatório `saida/tarefa14-plano5/conferencia-base.json`.
+- Build isolado de dez rotas reais em `saida/tarefa14-plano5/dist-ibs`: consulta geral, capa da reforma, duas fichas NCM, NBS, LC 116, cTribNac, duas cClassTrib e CST IBS/CBS. 17 destinos de âncora, canônicas corretas, valores gerais nas oito fichas amostradas. Edge real a 390/1.366 px, 20 respostas HTTP 200, zero overflow e violações axe.
+- `pnpm test` → 74 arquivos, 305 testes aprovados. `pnpm verificar` e tsc do site → exit 0. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 144 testes aprovados. Documentação da área e [ficha IBS/CBS](fontes/ibs-cbs-parametros.md) atualizadas. Layout Órbita preservado. Hipóteses específicas, referências futuras e conferência integral dos vínculos permanecem em aberto.

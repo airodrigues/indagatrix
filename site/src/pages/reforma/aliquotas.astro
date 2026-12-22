@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import Origem from '../../components/Origem.astro';
+import Transparencia from '../../components/Transparencia.astro';
+import { fonteOu } from '../../lib/ficha-ncm.ts';
+import { data } from '../../lib/formato.ts';
+import { parametrosIbsCbs, NATUREZA_IBS_CBS, periodoParametro, situacaoParametro, valorParametro } from '../../lib/ibs-cbs.ts';
+const parametros=parametrosIbsCbs();
+const fonte=fonteOu('ibs-cbs-parametros-legais');
+const titulo='IBS e CBS — alíquotas e transição';
+---
+<Base titulo={titulo} descricao="Alíquotas nominais e de referência, redutores, vigências e dispositivos legais da reforma tributária." migalhas={[{nome:'Reforma tributária',url:'/reforma/'},{nome:'Alíquotas e transição',url:'/reforma/aliquotas'}]}>
+  <nav class="rotulo" aria-label="Hierarquia"><a href="/tabelas">Tabelas</a> › <a href="/reforma/">Reforma tributária</a> › <span aria-current="page">Alíquotas e transição</span></nav>
+  <h1>{titulo}</h1>
+  {fonte&&<Origem fonte={fonte.nome} url={fonte.url} conferido={data(fonte.ultima_coleta)}/>}
+  <section class="cartao bloco">
+    <h2>Parâmetros legais por vigência ({parametros.length})</h2>
+    <p>Consulte a natureza do parâmetro e as condições do ato. As alíquotas gerais dependem do enquadramento da operação.</p>
+    {parametros.length?<div class="tabela-rolavel" tabindex="0" role="region" aria-label="Parâmetros legais de IBS e CBS">
+      <table><thead><tr><th scope="col">Tributo e natureza</th><th scope="col">Valor publicado</th><th scope="col">Vigência</th><th scope="col">Fundamento</th></tr></thead><tbody>
+        {parametros.map(p=><tr id={p.codigo}><th scope="row">{p.tributo} · {p.esfera}<br/>{NATUREZA_IBS_CBS[p.natureza]}<br/>{p.descricao}</th><td>{valorParametro(p)}</td><td>{periodoParametro(p)}<br/>{situacaoParametro(p)}</td><td><a href={p.url_fonte}>{p.dispositivo}</a><details><summary>Dispositivos e condições</summary><p class="texto-legal">{p.texto_fonte}</p></details></td></tr>)}
+      </tbody></table>
+    </div>:<FaltaDeDado motivo="Parâmetros legais ainda indisponíveis."/>}
+  </section>
+  <section class="cartao bloco"><h2>Alíquotas ainda sem valor na base</h2><p>Referências da CBS a partir de 2028 e do IBS a partir de 2029, alíquotas próprias de Estados e Municípios e parâmetros específicos não importados. Consulte os dispositivos de fixação anual.</p><p><a href="/cclasstrib/">Classificações tributárias (cClassTrib)</a> · <a href="/cst/ibs-cbs/">CST IBS/CBS</a> · <a href="/reforma/">Anexos legais</a></p></section>
+  {fonte&&<Transparencia fontes={[fonte]} inicio={fonte.ultima_coleta}/>}
+</Base>
+<style>
+  .bloco { margin-block: var(--espaco); }
+  .tabela-rolavel { overflow-x: auto; }
+  .texto-legal { white-space: pre-wrap; overflow-wrap: anywhere; }
+  td, th { vertical-align: top; }
+</style>

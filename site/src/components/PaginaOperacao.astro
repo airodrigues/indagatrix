@@ -7,6 +7,8 @@ import Celula from './Celula.astro';
 import Origem from './Origem.astro';
 import Transparencia from './Transparencia.astro';
 import Paginacao from './Paginacao.astro';
+import ResumoIbsCbs from './ResumoIbsCbs.astro';
+import { aliquotasIbsCbs, ROTA_ALIQUOTAS_IBS_CBS } from '../lib/ibs-cbs.ts';
 import { consultar } from '../lib/dados.ts';
 import { fonteOu } from '../lib/ficha-ncm.ts';
 import { data } from '../lib/formato.ts';
@@ -17,6 +19,7 @@ const { r } = Astro.props;
 const { raiz, grupo: g, codigo, filtro, pagina, paginas } = r;
 const root = ROOTS[raiz]!;
 const ficha = g && codigo ? fichaOperacao(g, codigo) : undefined;
+const parametrosIbsCbs=ficha&&pagina===1&&(['nbs','lc116','ctribnac','cclasstrib'].includes(g!.tabela)||g!.rota==='cst/ibs-cbs')?aliquotasIbsCbs():[];
 const todos = g && !codigo ? listaGrupo(g) : [];
 const lista = filtro ? todos.filter(i => i.filtro === filtro) : todos;
 const filtros = Map.groupBy(todos, i => i.filtro);
@@ -54,7 +57,7 @@ if (versoes[0]) pontos.push({ titulo: situacao(versoes[0].registro), valor: data
   {ficha && ficha.versoes.length > 0 && <p slot="titulo" class="mudo">{descricao}</p>}
   {(!ficha || ficha.versoes.length === 0) && <p class="mudo">{descricao}</p>}
   {grupos.length > 0 && <ul class="grade grupos">{grupos.map(({ g: sub, total }) => <li class="cartao"><a href={`/${sub.rota}/`}>{sub.nome}</a><p class="mudo">{total ? `${total.toLocaleString('pt-BR')} códigos` : 'Sem dados oficiais carregados'}</p></li>)}</ul>}
-  {raiz==='reforma'&&!g&&<ul class="grade grupos">{gruposDocs('reforma').map(grupo=><li class="cartao"><a href={grupo.caminho}>{grupo.titulo}</a></li>)}</ul>}
+  {raiz==='reforma'&&!g&&<ul class="grade grupos"><li class="cartao"><a href={ROTA_ALIQUOTAS_IBS_CBS}>IBS e CBS — alíquotas e transição</a></li>{gruposDocs('reforma').map(grupo=><li class="cartao"><a href={grupo.caminho}>{grupo.titulo}</a></li>)}</ul>}
   {g && !codigo && <>
     {todos.length > 0 && <nav class="filtros" aria-label="Filtrar por situação"><a href={`/${g.rota}/`} aria-current={!filtro ? 'page' : undefined}>Todos ({todos.length})</a>{[...filtros].map(([id, itens]) => <a href={`/${g.rota}/situacao/${id}`} aria-current={filtro === id ? 'page' : undefined}>{FILTROS_SITUACAO[id]} ({itens.length})</a>)}</nav>}
     {lista.length ? <><p class="mudo">{lista.length.toLocaleString('pt-BR')} códigos ou agrupamentos.</p><ListaCodigos itens={lista.slice((pagina - 1) * TAMANHO_LISTA, pagina * TAMANHO_LISTA)} {pagina} {paginas} base={base} /></> : <FaltaDeDado motivo="Nenhum código oficial disponível para esta tabela." />}
@@ -62,6 +65,7 @@ if (versoes[0]) pontos.push({ titulo: situacao(versoes[0].registro), valor: data
   </>}
   {documentos.map(t => <section class="cartao bloco"><h2>{t.titulo}</h2><table><thead><tr>{t.cabecalho.map(c => <th scope="col">{c}</th>)}</tr></thead><tbody>{t.linhas.map(l => <tr>{l.map(c => <td><Celula c={c} /></td>)}</tr>)}</tbody></table></section>)}
   {ficha && <>
+    {parametrosIbsCbs.length>0&&<section class="cartao bloco"><ResumoIbsCbs parametros={parametrosIbsCbs} nivel={2}/></section>}
     {ficha.versoes.length === 0 && <Origem fonte={exibicaoFonte(ficha.registro).nome} url={exibicaoFonte(ficha.registro).url} ato={ficha.registro.ato || undefined} conferido={exibicaoFonte(ficha.registro).conferido} />}
     {versoes.map(v => <section class="cartao bloco">
       <h2>{situacao(v.registro)}</h2>

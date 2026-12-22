@@ -1078,6 +1078,16 @@ export const simplesAnexo = definir({ nome: 'simples_anexo', campos: ['anexo','t
 export const simplesSublimite = definir({ nome: 'simples_sublimite', campos: ['uf','valor','tributos','inicio','fim','url_fonte'] as const,
   chave: r => JSON.stringify([r.uf,r.tributos,r.inicio]), formas: { uf: ufBrasil, valor: z.string().regex(/^\d+\.\d{2}$/), tributos: z.string().min(1), inicio: z.iso.date(), fim: dataOpcional, url_fonte: z.url() } });
 
+export const ibsCbsParametro = {
+  ...definir({ nome: 'ibs_cbs_parametro', campos: ['codigo','tributo','esfera','natureza','descricao','valor','unidade','inicio','fim','dispositivo','texto_fonte','url_fonte'] as const,
+    chave: r => JSON.stringify([r.codigo,r.inicio]), formas: {
+      codigo:z.string().min(1), tributo:z.enum(['IBS','CBS','IBS/CBS','ICMS/ISS']), esfera:z.enum(['estadual','municipal','federal','nacional']),
+      natureza:z.enum(['aliquota-nominal','aliquota-referencia','redutor','redutor-transicao','proporcao','dispensa','criterio','extincao']),
+      descricao:z.string().min(1), valor:z.string().regex(/^(?:\d+(?:\.\d+)?|\d+\/\d+)?$/), unidade:z.enum(['','%','p.p.','proporção']),
+      inicio:dataOpcional, fim:dataOpcional, dispositivo:z.string().min(1), texto_fonte:z.string().min(1), url_fonte:z.url(),
+    } }), preservarVigenciaDeclarada:true,
+};
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -1095,5 +1105,5 @@ export const todas = [
   stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
   stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,stMvaManual,
   gnreReceita,gnreReceitaUf,gnreUf,gnreVersao,gnreDominio,gnreTipoGuia,gnreConsulta,
-  darfReceita,darfFundamento,darfReceitaFundamento,simplesAnexo,simplesSublimite,
+  darfReceita,darfFundamento,darfReceitaFundamento,simplesAnexo,simplesSublimite,ibsCbsParametro,
 ];

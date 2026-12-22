@@ -132,6 +132,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | DARF | F173 | **V** — [SIEF Receitas DARF](fontes/rfb-darf-sief.md), catálogo de 1.131 códigos e 2.816 vínculos com fundamentos |
 | 5 | Simples Nacional (anexos) | F118, F019 | **V parcial** — [LC 123 e LC 214 na Câmara](fontes/simples-nacional.md), 50 tabelas legais; anteriores a 2018 e resoluções CGSN pendentes |
 | 5 | Simples Nacional (sublimite 2026) | complemento CGSN | **V** — [Portaria CGSN 54/2025](fontes/simples-nacional.md), 27 UFs |
+| 5 | IBS/CBS (parâmetros e transição) | EC 132, LC 214, LC 227, RS 61/2026 e Anvisa | **V parcial** — [17 parâmetros nacionais](fontes/ibs-cbs-parametros.md), demais hipóteses específicas e referências futuras pendentes |
 | 5 | FCP por UF e benefícios | F081, F159 | P — [27 UFs no Portal DIFAL, atos estaduais e pendências](fontes/fcp-beneficios-estaduais.md) |
 
 Os formatos, edições, endereços e medições preliminares do Grupo 4 estão no [reconhecimento inicial do Plano 4](fontes/reconhecimento-plano-4.md). As fontes reconhecidas ainda serão validadas após a extração nas tarefas correspondentes.

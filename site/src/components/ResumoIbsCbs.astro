@@ -1,0 +1,12 @@
+---
+import { aliquotasIbsCbs, NATUREZA_IBS_CBS, periodoParametro, ROTA_ALIQUOTAS_IBS_CBS, valorParametro, type ParametroIbsCbs } from '../lib/ibs-cbs.ts';
+interface Props { parametros?:ParametroIbsCbs[]; nivel?:2|3 }
+const {parametros=aliquotasIbsCbs(),nivel=3}=Astro.props;
+const Titulo=nivel===2?'h2':'h3';
+---
+{parametros.length>0&&<>
+  <Titulo>Alíquotas gerais publicadas de IBS e CBS</Titulo>
+  <p class="mudo">Parâmetros nacionais por período. O enquadramento depende da operação, do regime e das condições legais.</p>
+  <ul class="limpa">{parametros.map(p=><li><a href={`${ROTA_ALIQUOTAS_IBS_CBS}#${p.codigo}`}>{p.tributo} {p.esfera} — {NATUREZA_IBS_CBS[p.natureza]} {valorParametro(p)}</a> · {periodoParametro(p)}</li>)}</ul>
+  <p><a href={ROTA_ALIQUOTAS_IBS_CBS}>Vigências, fundamentos e regras de transição de IBS/CBS</a></p>
+</>}

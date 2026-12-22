@@ -8,12 +8,13 @@ import { rotasSt } from './icms-st.ts';
 import { rotasGnre } from './gnre.ts';
 import { rotasDarf } from './darf.ts';
 import { rotasSimples } from './simples-nacional.ts';
+import { ROTA_ALIQUOTAS_IBS_CBS } from './ibs-cbs.ts';
 
 const col = <T extends string>(t: string, c: T) => consultar<Record<T, string>>(t).map((r) => r[c]);
 
 /** Caminhos publicados de cada seção (sem /favoritos e 404, que não são indexados). */
 export function caminhosDaSecao(secao: (typeof SECOES_SITE)[number]): string[] {
-  if (Object.hasOwn(ROOTS, secao)) return [...rotasOperacao(secao).map(r => r.caminho),...(secao==='reforma'?rotasDocs(secao).map(r=>r.caminho):[])];
+  if (Object.hasOwn(ROOTS, secao)) return [...rotasOperacao(secao).map(r => r.caminho),...(secao==='reforma'?[ROTA_ALIQUOTAS_IBS_CBS,...rotasDocs(secao).map(r=>r.caminho)]:[])];
   if(Object.hasOwn(RAIZES_DOCUMENTAIS,secao)&&secao!=='nfse')return rotasDocs(secao).map(r=>r.caminho);
   const generica = (id: string) => {
     const s = SECOES.find((x) => x.id === id)!;
