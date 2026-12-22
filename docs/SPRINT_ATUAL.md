@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 e as primeiras etapas das Tarefas 13 e 14 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (parâmetros IBS/CBS em `279ea24`, com registro documental posterior). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 12 e as primeiras etapas das Tarefas 13 a 15 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (primeira etapa da Tarefa 15 em `89ec924`, com registro documental posterior). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -22,7 +22,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 12 | DARF | testado (dados reais, índice de busca e build isolado) | Codex, 22/12/2026 |
 | 13 | Simples Nacional e ICMS do Simples nas UFs | testado parcial (anexos 2018–2033+ e sublimite 2026; pendências legais abertas) | Codex, 22/12/2026 |
 | 14 | IBS/CBS: alíquotas, transição e integridade | testado parcial (parâmetros nacionais e conferência inicial; hipóteses específicas abertas) | Codex, 22/12/2026 |
-| 15 | IS nas fichas e pendências anteriores | em andamento (IS validado nas fichas, busca corrigida e revisão inicial de fontes) | Codex, 22/12/2026 |
+| 15 | IS nas fichas e pendências anteriores | testado parcial (IS validado nas fichas, busca corrigida, revisão de fontes em aberto) | Codex, 22/12/2026 |
 | 16 | Relações bidirecionais e consultas para Órbita | pendente | — |
 | 17 | Catálogo, fichas, busca e SEO | pendente | — |
 | 18 | Cobertura, acessibilidade e orçamentos | pendente | — |
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Continuar Tarefa 15 — completar DIRBI (páginas oficiais 18–35 já recuperadas, 187 itens, localizar publicação oficial complementar dos itens 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). IS nas fichas validado contra os 149 registros e busca por sigla/código colados testada. Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
+Tarefa 16 — relações bidirecionais e consultas para a futura Órbita. Pendências da Tarefa 15: completar DIRBI (páginas oficiais 18–35 já recuperadas, 187 itens, localizar publicação oficial complementar dos itens 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -220,3 +220,7 @@ Continuar Tarefa 15 — completar DIRBI (páginas oficiais 18–35 já recuperad
 - `pnpm verificar`, tsc do site → exit 0. `pnpm test` → 74 arquivos, 307 testes passaram. `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 145 testes aprovados.
 - Revisão inicial das bases dos Planos 1–4 em `saida/tarefa15-plano5/revisao-base.json`. Índice oficial TIPI 2027 segue anunciando os arquivos para breve. DIRBI: obtidas páginas 18–35 DOU de 07/12/2026, 187 itens identificados, salto impresso 124–149 confirmado visualmente na p. 30. Sijut RFB retornou aplicação sem conteúdo; obter a publicação oficial complementar 125–148 e extrair as colunas. Relatório de hashes e números `saida/tarefa15-plano5/dirbi-reconhecimento.json`. Sem importação DIRBI ou aprovação de exclusões.
 - Documentos atualizados: ficha IS, TIPI, [revisão das pendências](fontes/revisao-pendencias-plano-5.md), FONTES, BUSCA-DE-FONTES, SITE, INDEX, ERROS_E_CORRECOES, plano e sprint. Tarefa 15 em andamento para os demais itens. Layout Órbita preservado.
+
+### 22/12/2026 — Codex — integração da Tarefa 15
+
+- Primeira etapa da Tarefa 15 integrada à main e enviada ao GitHub, preservando as fontes pendentes. GitHub Actions desativado. Próxima tarefa autorizada: 16.
