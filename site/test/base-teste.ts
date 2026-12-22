@@ -84,6 +84,14 @@ export function gerarBaseTeste(): string {
     { ...ctl('538912020009303', { fonte: 'anvisa-cmed' }), ggrem: '538912020009303', ean: '7891106000956', registro: '1705600230032', produto: 'BAYCUTEN N', apresentacao: '10 MG/G CREM', substancia: 'X', laboratorio: 'L', tipo: 'Novo', regime_preco: 'Regulado', pmc_0: '41.22', pmc_17: '49.66', pmc_18: '50.28', pmc_20: '51.53', nota_pmc: '', lista_pis_cofins: 'Negativa', tarja: '-' },
   ]);
   const op = (arquivo: string, tabela: string, linhas: Record<string, string>[]) => csv(arquivo, [...todas.find(d => d.nome === tabela)!.campos], linhas);
+  const antigoDarf = JSON.stringify(['0013','2001-01-01','2005-01-06','Taxa antiga de teste']);
+  const atualDarf = JSON.stringify(['0013','2005-01-07','','Tributo específico de teste']);
+  op('darf_receita', 'darf_receita', [
+    { ...ctl(antigoDarf, { vigencia_inicio:'2001-01-01',vigencia_fim:'2005-01-06' }), codigo:'0013',codigo_fonte:'13',nome:'Taxa antiga de teste',inicio:'2001-01-01',fim:'2005-01-06',url_fonte:'https://siefreceitas.receita.economia.gov.br/api/receitas' },
+    { ...ctl(atualDarf, { vigencia_inicio:'2005-01-07' }), codigo:'0013',codigo_fonte:'13',nome:'Tributo específico de teste',inicio:'2005-01-07',fim:'',url_fonte:'https://siefreceitas.receita.economia.gov.br/api/receitas' },
+  ]);
+  op('darf_fundamento','darf_fundamento',[{ ...ctl('10'),sequencial:'10',numero:'7',tipo_codigo:'8',tipo:'ATO DECLARATÓRIO EXECUTIVO',data:'2005-01-06',orgaos:'[{"codigo":"21501","nome":"CODAC"}]',url_fonte:'https://siefreceitas.receita.economia.gov.br/api/receitas' }]);
+  op('darf_receita_fundamento','darf_receita_fundamento',[{ ...ctl('darf-relacao',{vigencia_inicio:'2005-01-07'}),receita_chave:atualDarf,codigo:'0013',sequencial:'10',url_fonte:'https://siefreceitas.receita.economia.gov.br/api/receitas' }]);
   op('gnre_receita', 'gnre_receita', [{ ...ctl('100056'), codigo: '100056', descricao: 'ICMS Importação', url_fonte: 'https://www.gnre.pe.gov.br/' }]);
   op('gnre_receita_uf', 'gnre_receita_uf', [
     { ...ctl('gnre-pe-0'), uf: 'PE', tipo_guia: '0', codigo: '100056', descricao: 'ICMS Importação', url_fonte: 'https://www.gnre.pe.gov.br/' },

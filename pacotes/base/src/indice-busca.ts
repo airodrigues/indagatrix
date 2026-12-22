@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { LIMITE, LOTE, PARTE, codigoBusca, codigosDoResultado, formatoCodigoBusca,termos, type Resultado } from '@indagatrix/nucleo/busca';
 import { catalogoDocumental,limiteFichaDocumental } from './documentos.ts';
+import { SQL_DARF, resumoDarf, type LinhaDarf } from './darf.ts';
 import { caminhoOperacao, GRUPOS_FICHAS, sqlOperacoes } from './operacoes.ts';
 import { ALIASES_ISS, CIDADES_MUNICIPAIS, SQL_CODIGOS_MUNICIPAIS, SQL_MUNICIPIOS, baseMunicipal, caminhoCodigoMunicipal, caminhoIss, type MunicipioPublico, type CodigoMunicipalPublico } from './municipios.ts';
 export { normalizar, radical } from '@indagatrix/nucleo/busca';
@@ -35,6 +36,14 @@ export function gerarIndice(db: DatabaseSync, destino: string): { arquivos: numb
       if (!/^\d+$/.test(c)) for (const termo of termos(c)) ficha.palavras.add(termo);
       fichas.set(u, ficha);
     }
+  }
+  // Um destino por código DARF, incluindo termos de redações extintas e a
+  // representação numérica fornecida pelo SIEF quando os zeros são omitidos.
+  for(const [c,linhas] of Map.groupBy(db.prepare(SQL_DARF).all('','') as unknown as LinhaDarf[], l=>l.codigo)) {
+    const u=`/darf/${c}`, d=resumoDarf(linhas).nome;
+    const palavras=new Set(termos(`DARF ${c} ${linhas.map(l=>`${l.codigo_fonte} ${l.nome}`).join(' ')}`));
+    const codigosAlternativos=[...new Set(linhas.map(l=>codigoBusca(l.codigo_fonte)).filter(x=>x!==c))];
+    fichas.set(u,{c,t:'DARF',d:d.length>90?d.slice(0,89)+'…':d,u,palavras,...(codigosAlternativos.length?{codigosAlternativos}:{})});
   }
   // O Grupo 2 tem fichas de normas futuras e históricas, inclusive as do IS 2027.
   for (const g of GRUPOS_FICHAS) {

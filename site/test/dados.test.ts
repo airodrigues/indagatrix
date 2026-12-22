@@ -12,8 +12,23 @@ import { caminhosDaSecao } from '../src/lib/sitemap.ts';
 import { fichaIss, rotasIss, rotasMunicipais } from '../src/lib/municipios.ts';
 import { registrosSt, rotasSt, valorSt } from '../src/lib/icms-st.ts';
 import { cadastrosGnre, rotasGnre, ufGnre } from '../src/lib/gnre.ts';
+import { catalogoDarf, fichaDarf, rotasDarf } from '../src/lib/darf.ts';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('DARF preserva redações e histórico, com busca pelo código textual e denominações', async () => {
+  expect(catalogoDarf()).toEqual([expect.objectContaining({codigo:'0013',nome:'Tributo específico de teste'})]);
+  const ficha=fichaDarf('0013');
+  expect(ficha).toHaveLength(2);
+  expect(ficha[0]).toMatchObject({nome:'Tributo específico de teste',estado:'Vigente',fundamentos:[{numero:'7'}]});
+  expect(ficha[1]).toMatchObject({nome:'Taxa antiga de teste',estado:'Extinta',fundamentos:[]});
+  expect(rotasDarf().map(r=>r.caminho)).toEqual(['/darf/','/darf/0013']);
+  expect(caminhosDaSecao('geral')).toContain('/darf/0013');
+  const destino=join(DIR_TESTE,'busca-darf');
+  const db=abrirBase(BASE_TESTE); gerarIndice(db,destino); db.close();
+  const ler=async (arquivo:string)=>JSON.parse(readFileSync(join(destino,arquivo),'utf8'));
+  for(const q of ['0013','13','DARF tributo específico','DARF taxa antiga']) expect((await buscar(q,ler)).map(r=>r.u)).toContain('/darf/0013');
+});
 
 test('GNRE separa código de receita e cadastro por UF, incluindo UF fora do portal', () => {
   expect(cadastrosGnre('receita', '100056')).toEqual(expect.arrayContaining([

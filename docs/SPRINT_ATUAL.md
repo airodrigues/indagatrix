@@ -19,7 +19,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 9 | ICMS-ST/MVA por UF | testado (cobertura normativa parcial) | Codex, 21/12/2026 |
 | 10 | Modelos manuais e conferência ST/MVA | testado (rotas e modelos, cobertura legal parcial) | Codex, 21/12/2026 |
 | 11 | GNRE | testado (dados reais e build isolado da seção) | Codex, 22/12/2026 |
-| 12 | DARF | pendente | — |
+| 12 | DARF | testado (dados reais, índice de busca e build isolado) | Codex, 22/12/2026 |
 | 13 | Simples Nacional e ICMS do Simples nas UFs | pendente | — |
 | 14 | IBS/CBS: alíquotas, transição e integridade | pendente | — |
 | 15 | IS nas fichas e pendências anteriores | pendente | — |
@@ -30,7 +30,7 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 
 ## Próximo passo
 
-Tarefa 12 — DARF. Importar a API SIEF Receitas F173 e conferir o catálogo, versões e códigos do inventário. A documentação da GNRE está em [Portal GNRE](fontes/portal-gnre.md). As lacunas de ICMS-ST/MVA permanecem registradas nos modelos manuais e na matriz por UF/segmento da [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
+Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs. Consultar LC 123, resoluções CGSN e atos estaduais conforme o plano. O catálogo DARF e seus fundamentos estão documentados na [ficha SIEF](fontes/rfb-darf-sief.md). A documentação da GNRE está em [Portal GNRE](fontes/portal-gnre.md). As lacunas de ICMS-ST/MVA permanecem registradas nos modelos manuais e na matriz por UF/segmento da [ficha de fontes](fontes/icms-st-mva-uf.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -39,7 +39,7 @@ Tarefa 12 — DARF. Importar a API SIEF Receitas F173 e conferir o catálogo, ve
 - ICMS interestadual nacional e parâmetros DIFAL importados. Todas as 27 alíquotas modais conferidas, hipóteses específicas e históricas parciais e pendências documentadas por UF. FCP e benefícios estaduais têm 860 observações das 27 UFs, 89 hipóteses FCP legalmente revisadas em 20 UFs e 34 benefícios; faltam hipóteses normalizadas em AC, AP, MA, PA, PI, RR, SC e complementos nas demais, incluindo a tabela cBenef RJ. Ver [ficha FCP](fontes/fcp-beneficios-estaduais.md). Referências judiciais do DIFAL e do transporte aéreo conferidas manualmente na fonte oficial do STF (coletor local recebeu HTTP 403), devendo ser atualizadas quando houver novas decisões. Transição da Reforma Tributária e catálogos/vínculos ficam nas Tarefas 14, 16 e 17.
 - ICMS-ST: 25 segmentos, 1.043 CESTs principais concordantes com o catálogo existente, 2.269 referências de protocolos/convênios e 150 textos documentais de 2026. Tarefas 9 e 10 importaram 13 planilhas PNST, 27 planilhas de combustíveis (incluídos os XLS históricos de ES/PE) e atos MG/SP; 19.130 ocorrências, 77.840 campos de valor e 27 referências de disponibilidade, incluindo os anexos AM e PB. Cobertura legal estadual parcial, versões antigas e escopos complexos pendentes, 14 UFs sem envio PNST, 162 ocorrências com CEST individual ausente no catálogo atual (160 com referência nacional histórica). O relatório por UF/segmento aponta 375 combinações sem ocorrência normalizada, 47 classificações literais divergentes (37 com correspondência histórica) e 3.446 grupos de sobreposição documental, dos quais 231 têm valores distintos em contexto mais restrito. Ver [ficha nacional](fontes/confaz-icms-st.md) e [ficha por UF](fontes/icms-st-mva-uf.md).
 - A auditoria da Órbita identifica ausência da camada estadual, alíquotas nominais de IBS/CBS, IS exibido apenas por contagem, vínculos e contexto do código central. Tarefas 2 a 17 incorporam os dados e funcionalidades. A apresentação visual será refinada depois por outro agente.
-- Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Último build integral do portal na Tarefa 10 com 91.996 arquivos após reconstrução isolada do índice de atualizações, busca 2.000. A Tarefa 11 adicionou 166 rotas verificadas em build isolado, com projeção de aproximadamente 92.162 arquivos antes das tarefas restantes. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
+- Em 21/12/2026 o usuário aprovou até 95.000 arquivos, fichas estáticas e relações volumosas agrupadas. Último build integral do portal na Tarefa 10 com 91.996 arquivos após reconstrução isolada do índice de atualizações, busca 2.000. As Tarefas 11 e 12 adicionaram 166 e 1.143 rotas verificadas em builds isolados, com projeção de aproximadamente 93.305 arquivos antes das tarefas restantes. Nenhum deploy Cloudflare, CI desativada e prévia privada preservada.
 
 ## Registro de sessões
 
@@ -172,3 +172,13 @@ Tarefa 12 — DARF. Importar a API SIEF Receitas F173 e conferir o catálogo, ve
 ### 22/12/2026 — Codex — integração da Tarefa 11
 
 - Tarefa 11 integrada à main por fast-forward, com dados e rotas GNRE testados localmente. GitHub Actions desativado. Envio atômico das branches main e plano-5. Próximo passo: Tarefa 12 — DARF.
+
+### 22/12/2026 — Codex — Tarefa 12
+
+- API SIEF F173 consultada em 22/12. Os 1.131 registros coincidem com o bruto da Tarefa 1 após ordenar receitas/atos/órgãos. TDD de zeros iniciais, múltiplas redações, datas invertidas e conflito de fundamento. Importação em pasta de validação e em dados/ gerou três CSVs idênticos. Repetição forçada de pnpm importar --fonte rfb-darf-sief --forcar --local: sem mudança.
+- pnpm base --saida saida/tarefa12-plano5/indagatrix.sqlite: exit 0, PRAGMA quick_check = ok. Conferência da base: 1.131 códigos, 947 vigentes, 184 extintos, 435 fundamentos, 2.816 vínculos, zero órfãos e 199 códigos sem fundamento informado. Catálogo e histórico preservam cada vigência expressa.
+- Enumeração: 1.143 rotas, 1.132/1.132 destinos do inventário privado, todas no sitemap geral. Build Astro isolado com base real em saida/tarefa12-plano5/dist-darf: 1.143 rotas, 2.296 links internos DARF, 2.816 fundamentos exibidos, 199 ausências explícitas, zero erros. Máximos de 730 nós e 8.417 bytes gzip.
+- Índice real em saida/tarefa12-plano5/busca: 1.999 JSONs e 52.903.793 bytes, todos os 1.131 destinos DARF indexados. Cinco consultas reais por código/denominação (inclusive registros extintos e código sem zeros) localizaram o destino esperado.
+- pnpm test: 72 arquivos e 300 testes aprovados. pnpm verificar e tsc do site: exit 0. E2E inicialmente identificou seletor ambíguo de data na fixture, pois a data do ato coincidia com a extinção da receita. Corrigida a própria asserção para verificar os dois elementos pelos respectivos papéis. Teste focal e repetição completa: 144 e2e aprovados.
+- Documentação de FONTES, DADOS, BUSCA-DE-FONTES, ERROS_E_CORRECOES, SITE, INDEX, plano, ficha SIEF e sprint atualizada. Build integral do portal e conferência global ficam nas Tarefas 17 e 18. Próximo passo: Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs.
+- Edge local sobre o build isolado real, inclusive pesquisa DARF: seis rotas em 390 e 1.366 px, 12 análises HTTP 200, zero overflow ou violações axe.

@@ -1064,6 +1064,14 @@ export const gnreTipoGuia = definir({ nome: 'gnre_tipo_guia', campos: ['codigo',
 export const gnreConsulta = definir({ nome: 'gnre_consulta', campos: ['uf','tipo','tipo_guia','quantidade','registros_distintos','situacao','url_fonte'] as const,
   chave: r => JSON.stringify([r.uf,r.tipo,r.tipo_guia]), formas: { uf: z.union([ufBrasil,z.literal('')]), tipo: z.enum(['receita','detalhamento','produto','documento','campo']), tipo_guia: z.enum(['0','1','2','']), quantidade: digitos(1,9), registros_distintos: digitos(1,9), situacao: z.enum(['com-registros','sem-registros']), url_fonte: z.url() } });
 
+/** SIEF: código de receita textual, redações e períodos expressos na consulta pública. */
+export const darfReceita = definir({ nome: 'darf_receita', campos: ['codigo','codigo_fonte','nome','inicio','fim','url_fonte'] as const,
+  chave: r => JSON.stringify([r.codigo,r.inicio,r.fim,r.nome]), formas: { codigo: digitos(4,4), codigo_fonte: digitos(1,4), nome: z.string().min(1), inicio: z.iso.date(), fim: dataOpcional, url_fonte: z.url() } });
+export const darfFundamento = definir({ nome: 'darf_fundamento', campos: ['sequencial','numero','tipo_codigo','tipo','data','texto','orgaos','receitas_fonte','url_fonte'] as const,
+  chave: r => r.sequencial, formas: { sequencial: digitos(1,12), tipo: z.string().min(1), data: dataOpcional, url_fonte: z.url() } });
+export const darfReceitaFundamento = definir({ nome: 'darf_receita_fundamento', campos: ['receita_chave','codigo','sequencial','url_fonte'] as const,
+  chave: r => JSON.stringify([r.receita_chave,r.sequencial]), formas: { receita_chave: z.string().min(1), codigo: digitos(4,4), sequencial: digitos(1,12), url_fonte: z.url() } });
+
 /** Todas as tabelas, inclusive as ainda sem fonte (a base cria vazias para o site mostrar falta de dado). */
 export const todas = [
   secao, ncm, tipi, tipiNota, tec, cest, cestNcm, monofasicoNcm, antidumping, antidumpingNcm, utrib, nesh,
@@ -1081,4 +1089,5 @@ export const todas = [
   stSegmento,stMercadoria,stDispositivo,stFonteUf,stPublicacao,stAtoIndice,stAtoDocumento,
   stMvaDocumento,stMvaItem,stMvaValor,stMvaFonte,stMvaManual,
   gnreReceita,gnreReceitaUf,gnreUf,gnreVersao,gnreDominio,gnreTipoGuia,gnreConsulta,
+  darfReceita,darfFundamento,darfReceitaFundamento,
 ];

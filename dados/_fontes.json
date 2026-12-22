@@ -3019,6 +3019,18 @@
     "ultimo_hash": "26d65bc202dfbdaa63a1919dd2dcab5324e0273c5cb17b5f29e4c932c5760b33",
     "url": "https://www.gov.br/mme/pt-br/arquivos/do-11-02-2010-s1.pdf/@@download/file"
   },
+  "rfb-darf-sief": {
+    "formato": "json",
+    "id": "rfb-darf-sief",
+    "nome": "Receita Federal — códigos de receita DARF (SIEF)",
+    "orgao": "Receita Federal do Brasil",
+    "registros": 4382,
+    "situacao": "sem-mudanca",
+    "ultima_coleta": "2026-12-22",
+    "ultima_mudanca": "2026-12-22",
+    "ultimo_hash": "6e20e3d6fdd15776e8e4f29e1c31044cb3bbf27ee549471f279358ecc14d5618",
+    "url": "https://siefreceitas.receita.economia.gov.br/api/receitas"
+  },
   "rfb-erros-rtc": {
     "formato": "json",
     "id": "rfb-erros-rtc",

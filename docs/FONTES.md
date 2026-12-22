@@ -129,7 +129,7 @@ V = arquivo oficial conferido nesta data. P = página oficial conhecida, falta l
 | 5 | ICMS interno por UF | F040/F042, legislação SEFAZ e Portal Nacional DIFAL/SVRS | P. Portal obtido na Tarefa 3; dados estaduais e vigências a conferir nas Tarefas 4–6. |
 | 5 | MVA / ICMS-ST | F060, F095, F096, F040, F042, F122 | P — [segmentos, índices e atos](fontes/confaz-icms-st.md), [planilhas e legislação estadual](fontes/icms-st-mva-uf.md), 27 UFs com publicações de combustíveis, modelos manuais, anexos AM/PB e conferência por segmento; cobertura legal parcial |
 | 5 | GNRE | F076 | **V** — [tabelas públicas GNRE](fontes/portal-gnre.md), 19 receitas nacionais, 25 UFs no portal e 2 ausências estaduais documentadas |
-| 5 | DARF | F173 | **V**. JSON da API SIEF Receitas baixado (708 KB) |
+| 5 | DARF | F173 | **V** — [SIEF Receitas DARF](fontes/rfb-darf-sief.md), catálogo de 1.131 códigos e 2.816 vínculos com fundamentos |
 | 5 | Simples Nacional (anexos) | F118, F019 | ✗ Planalto / DOU |
 | 5 | FCP por UF e benefícios | F081, F159 | P — [27 UFs no Portal DIFAL, atos estaduais e pendências](fontes/fcp-beneficios-estaduais.md) |
 

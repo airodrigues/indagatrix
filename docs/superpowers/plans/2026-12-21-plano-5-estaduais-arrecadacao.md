@@ -59,6 +59,7 @@ Escopo da seção 7, Grupo 5, da [spec](../specs/2026-12-19-indagatrix-portal-de
 ## Tarefa 12 — DARF
 
 - API SIEF Receitas F173 (arquivo baixado e reconhecido na Tarefa 1). Código textual com zeros, nome, datas, fundamentos, múltiplas linhas e histórico. Confrontar JSON/API e 1.131 códigos do inventário. Catálogo estático e busca por código/denominação; nenhum preenchimento ou emissão.
+- Registro da Tarefa 12: [SIEF Receitas DARF](../../fontes/rfb-darf-sief.md). Catálogo, vínculos e índice de busca conferidos contra a fonte real e o inventário local.
 
 ## Tarefa 13 — Simples Nacional e ICMS do Simples nas UFs
 

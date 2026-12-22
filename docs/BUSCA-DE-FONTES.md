@@ -83,7 +83,7 @@ O [reconhecimento inicial](fontes/reconhecimento-plano-4.md) identificou os port
 
 ## Grupo 5 — Estaduais e arrecadação (plano 5)
 
-O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md) incorpora também IPI/TIPI, parâmetros de IBS/CBS, IS nas fichas e integridade/bidirecionalidade dos relacionamentos. O [reconhecimento inicial](fontes/reconhecimento-plano-5.md) registra as fontes obtidas e candidatas. DARF: JSON SIEF obtido novamente, 1.131 registros, validação e importação na Tarefa 12.
+O [plano detalhado](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md) incorpora também IPI/TIPI, parâmetros de IBS/CBS, IS nas fichas e integridade/bidirecionalidade dos relacionamentos. O [reconhecimento inicial](fontes/reconhecimento-plano-5.md) registra as fontes obtidas e candidatas. DARF: [SIEF Receitas](fontes/rfb-darf-sief.md), 1.131 códigos importados e conferidos na Tarefa 12, com 199 códigos sem fundamento informado na API.
 
 | Pri. | Seção | Arquivo que falta | O arquivo precisa ter | Por onde começar |
 |---|---|---|---|---|

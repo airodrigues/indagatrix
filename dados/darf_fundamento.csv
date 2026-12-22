@@ -1,0 +1,436 @@
+chave,vigencia_inicio,vigencia_fim,ato,visto_em,visto_ate,fonte,sequencial,numero,tipo_codigo,tipo,data,texto,orgaos,receitas_fonte,url_fonte
+1,,,,2026-12-22,,rfb-darf-sief,1,8,8,ATO DECLARATÓRIO EXECUTIVO,2001-09-19,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+10,,,,2026-12-22,,rfb-darf-sief,10,7,8,ATO DECLARATÓRIO EXECUTIVO,2017-02-15,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+102,,,,2026-12-22,,rfb-darf-sief,102,14,8,ATO DECLARATÓRIO EXECUTIVO,2007-02-22,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+103,,,,2026-12-22,,rfb-darf-sief,103,21,8,ATO DECLARATÓRIO EXECUTIVO,2007-03-23,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+104,,,,2026-12-22,,rfb-darf-sief,104,22,8,ATO DECLARATÓRIO EXECUTIVO,2007-03-23,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+105,,,,2026-12-22,,rfb-darf-sief,105,65,8,ATO DECLARATÓRIO EXECUTIVO,2013-12-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+106,,,,2026-12-22,,rfb-darf-sief,106,18,8,ATO DECLARATÓRIO EXECUTIVO,2007-03-09,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+112,,,,2026-12-22,,rfb-darf-sief,112,71,8,ATO DECLARATÓRIO EXECUTIVO,2012-07-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+113,,,,2026-12-22,,rfb-darf-sief,113,3,41,INSTRUÇÃO NORMATIVA,1997-01-13,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+114,,,,2026-12-22,,rfb-darf-sief,114,89,41,INSTRUÇÃO NORMATIVA,2000-09-18,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+115,,,,2026-12-22,,rfb-darf-sief,115,61,8,ATO DECLARATÓRIO EXECUTIVO,2013-12-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+116,,,,2026-12-22,,rfb-darf-sief,116,23,8,ATO DECLARATÓRIO EXECUTIVO,2009-03-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+117,,,,2026-12-22,,rfb-darf-sief,117,34,8,ATO DECLARATÓRIO EXECUTIVO,2015-11-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+118,,,,2026-12-22,,rfb-darf-sief,118,66,41,INSTRUÇÃO NORMATIVA,1999-06-14,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+119,,,,2026-12-22,,rfb-darf-sief,119,62,8,ATO DECLARATÓRIO EXECUTIVO,2013-12-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+121,,,,2026-12-22,,rfb-darf-sief,121,93,8,ATO DECLARATÓRIO EXECUTIVO,2012-10-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+122,,,,2026-12-22,,rfb-darf-sief,122,99,8,ATO DECLARATÓRIO EXECUTIVO,2012-11-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+123,,,,2026-12-22,,rfb-darf-sief,123,100,8,ATO DECLARATÓRIO EXECUTIVO,2012-11-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+124,,,,2026-12-22,,rfb-darf-sief,124,106,8,ATO DECLARATÓRIO EXECUTIVO,2012-11-26,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+125,,,,2026-12-22,,rfb-darf-sief,125,90,8,ATO DECLARATÓRIO EXECUTIVO,2012-09-20,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+127,,,,2026-12-22,,rfb-darf-sief,127,2,8,ATO DECLARATÓRIO EXECUTIVO,2012-01-16,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+128,,,,2026-12-22,,rfb-darf-sief,128,56,8,ATO DECLARATÓRIO EXECUTIVO,2013-10-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+13,,,,2026-12-22,,rfb-darf-sief,13,31,8,ATO DECLARATÓRIO EXECUTIVO,2007-04-27,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+132,,,,2026-12-22,,rfb-darf-sief,132,38,8,ATO DECLARATÓRIO EXECUTIVO,2011-06-14,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+133,,,,2026-12-22,,rfb-darf-sief,133,77,8,ATO DECLARATÓRIO EXECUTIVO,2012-07-12,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+134,,,,2026-12-22,,rfb-darf-sief,134,70,8,ATO DECLARATÓRIO EXECUTIVO,2011-09-19,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+135,,,,2026-12-22,,rfb-darf-sief,135,77,8,ATO DECLARATÓRIO EXECUTIVO,2011-10-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+136,,,,2026-12-22,,rfb-darf-sief,136,17,8,ATO DECLARATÓRIO EXECUTIVO,2011-02-23,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+137,,,,2026-12-22,,rfb-darf-sief,137,25,41,INSTRUÇÃO NORMATIVA,1980-03-27,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+138,,,,2026-12-22,,rfb-darf-sief,138,64,8,ATO DECLARATÓRIO EXECUTIVO,2007-08-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+139,,,,2026-12-22,,rfb-darf-sief,139,68,8,ATO DECLARATÓRIO EXECUTIVO,2011-09-19,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+14,,,,2026-12-22,,rfb-darf-sief,14,48,8,ATO DECLARATÓRIO EXECUTIVO,2012-04-25,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+141,,,,2026-12-22,,rfb-darf-sief,141,85,8,ATO DECLARATÓRIO EXECUTIVO,2011-12-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+142,,,,2026-12-22,,rfb-darf-sief,142,69,8,ATO DECLARATÓRIO EXECUTIVO,2011-09-19,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+144,,,,2026-12-22,,rfb-darf-sief,144,78,8,ATO DECLARATÓRIO EXECUTIVO,2012-07-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+146,,,,2026-12-22,,rfb-darf-sief,146,86,8,ATO DECLARATÓRIO EXECUTIVO,2011-12-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+147,,,,2026-12-22,,rfb-darf-sief,147,47,8,ATO DECLARATÓRIO EXECUTIVO,2012-04-25,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+148,,,,2026-12-22,,rfb-darf-sief,148,33,8,ATO DECLARATÓRIO EXECUTIVO,2013-04-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+149,,,,2026-12-22,,rfb-darf-sief,149,31,8,ATO DECLARATÓRIO EXECUTIVO,2013-04-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+15,,,,2026-12-22,,rfb-darf-sief,15,72,8,ATO DECLARATÓRIO EXECUTIVO,2008-12-05,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+151,,,,2026-12-22,,rfb-darf-sief,151,16,8,ATO DECLARATÓRIO EXECUTIVO,2011-02-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+152,,,,2026-12-22,,rfb-darf-sief,152,19,8,ATO DECLARATÓRIO EXECUTIVO,2003-02-25,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+153,,,,2026-12-22,,rfb-darf-sief,153,82,8,ATO DECLARATÓRIO EXECUTIVO,2003-12-18,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+154,,,,2026-12-22,,rfb-darf-sief,154,83,41,INSTRUÇÃO NORMATIVA,1982-12-01,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+156,,,,2026-12-22,,rfb-darf-sief,156,97,8,ATO DECLARATÓRIO EXECUTIVO,2006-12-15,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+157,,,,2026-12-22,,rfb-darf-sief,157,30,8,ATO DECLARATÓRIO EXECUTIVO,2004-05-19,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+158,,,,2026-12-22,,rfb-darf-sief,158,63,8,ATO DECLARATÓRIO EXECUTIVO,2004-08-03,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+159,,,,2026-12-22,,rfb-darf-sief,159,55,8,ATO DECLARATÓRIO EXECUTIVO,2004-07-26,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+16,,,,2026-12-22,,rfb-darf-sief,16,95,8,ATO DECLARATÓRIO EXECUTIVO,2009-12-01,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+161,,,,2026-12-22,,rfb-darf-sief,161,140,41,INSTRUÇÃO NORMATIVA,1990-12-28,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+162,,,,2026-12-22,,rfb-darf-sief,162,93,41,INSTRUÇÃO NORMATIVA,1980-09-08,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+163,,,,2026-12-22,,rfb-darf-sief,163,100,41,INSTRUÇÃO NORMATIVA,1982-12-14,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+164,,,,2026-12-22,,rfb-darf-sief,164,81,41,INSTRUÇÃO NORMATIVA,1993-09-28,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+165,,,,2026-12-22,,rfb-darf-sief,165,6,8,ATO DECLARATÓRIO EXECUTIVO,2007-01-17,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+166,,,,2026-12-22,,rfb-darf-sief,166,22,8,ATO DECLARATÓRIO EXECUTIVO,2013-03-21,,"[{""codigo"":""21400"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+167,,,,2026-12-22,,rfb-darf-sief,167,44,8,ATO DECLARATÓRIO EXECUTIVO,2002-03-27,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+168,,,,2026-12-22,,rfb-darf-sief,168,110,8,ATO DECLARATÓRIO EXECUTIVO,2002-10-20,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+169,,,,2026-12-22,,rfb-darf-sief,169,5,8,ATO DECLARATÓRIO EXECUTIVO,2011-01-19,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+17,,,,2026-12-22,,rfb-darf-sief,17,107,8,ATO DECLARATÓRIO EXECUTIVO,2012-12-18,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+170,,,,2026-12-22,,rfb-darf-sief,170,48,8,ATO DECLARATÓRIO EXECUTIVO,2011-07-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+171,,,,2026-12-22,,rfb-darf-sief,171,49,8,ATO DECLARATÓRIO EXECUTIVO,2011-07-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+172,,,,2026-12-22,,rfb-darf-sief,172,50,8,ATO DECLARATÓRIO EXECUTIVO,2011-07-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+173,,,,2026-12-22,,rfb-darf-sief,173,51,8,ATO DECLARATÓRIO EXECUTIVO,2011-07-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+174,,,,2026-12-22,,rfb-darf-sief,174,23,8,ATO DECLARATÓRIO EXECUTIVO,2011-03-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+175,,,,2026-12-22,,rfb-darf-sief,175,37,8,ATO DECLARATÓRIO EXECUTIVO,2011-06-14,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+176,,,,2026-12-22,,rfb-darf-sief,176,25,8,ATO DECLARATÓRIO EXECUTIVO,2010-04-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+178,,,,2026-12-22,,rfb-darf-sief,178,18,8,ATO DECLARATÓRIO EXECUTIVO,2010-03-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+179,,,,2026-12-22,,rfb-darf-sief,179,22,8,ATO DECLARATÓRIO EXECUTIVO,2010-03-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+18,,,,2026-12-22,,rfb-darf-sief,18,9,8,ATO DECLARATÓRIO EXECUTIVO,2013-02-20,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+180,,,,2026-12-22,,rfb-darf-sief,180,11,8,ATO DECLARATÓRIO EXECUTIVO,2008-02-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+181,,,,2026-12-22,,rfb-darf-sief,181,20,8,ATO DECLARATÓRIO EXECUTIVO,2010-03-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+182,,,,2026-12-22,,rfb-darf-sief,182,2,8,ATO DECLARATÓRIO EXECUTIVO,2011-01-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+183,,,,2026-12-22,,rfb-darf-sief,183,35,8,ATO DECLARATÓRIO EXECUTIVO,2010-05-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+184,,,,2026-12-22,,rfb-darf-sief,184,47,8,ATO DECLARATÓRIO EXECUTIVO,2010-07-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+185,,,,2026-12-22,,rfb-darf-sief,185,61,8,ATO DECLARATÓRIO EXECUTIVO,2010-09-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+186,,,,2026-12-22,,rfb-darf-sief,186,33,8,ATO DECLARATÓRIO EXECUTIVO,2010-05-25,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+187,,,,2026-12-22,,rfb-darf-sief,187,78,8,ATO DECLARATÓRIO EXECUTIVO,2010-10-27,,"[{""codigo"":""21400"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+188,,,,2026-12-22,,rfb-darf-sief,188,95,8,ATO DECLARATÓRIO EXECUTIVO,2010-12-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+189,,,,2026-12-22,,rfb-darf-sief,189,22,8,ATO DECLARATÓRIO EXECUTIVO,2006-03-20,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+19,,,,2026-12-22,,rfb-darf-sief,19,25,8,ATO DECLARATÓRIO EXECUTIVO,2013-03-21,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+190,,,,2026-12-22,,rfb-darf-sief,190,76,8,ATO DECLARATÓRIO EXECUTIVO,2010-10-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+193,,,,2026-12-22,,rfb-darf-sief,193,65,8,ATO DECLARATÓRIO EXECUTIVO,2010-09-20,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+195,,,,2026-12-22,,rfb-darf-sief,195,40,8,ATO DECLARATÓRIO EXECUTIVO,2014-11-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+196,,,,2026-12-22,,rfb-darf-sief,196,16,8,ATO DECLARATÓRIO EXECUTIVO,2009-03-16,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+197,,,,2026-12-22,,rfb-darf-sief,197,27,8,ATO DECLARATÓRIO EXECUTIVO,2009-04-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+198,,,,2026-12-22,,rfb-darf-sief,198,88,8,ATO DECLARATÓRIO EXECUTIVO,2009-11-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+199,,,,2026-12-22,,rfb-darf-sief,199,13,8,ATO DECLARATÓRIO EXECUTIVO,2015-05-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+2,,,,2026-12-22,,rfb-darf-sief,2,27,8,ATO DECLARATÓRIO EXECUTIVO,2002-02-07,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+20,,,,2026-12-22,,rfb-darf-sief,20,9,8,ATO DECLARATÓRIO EXECUTIVO,2017-03-29,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+200,,,,2026-12-22,,rfb-darf-sief,200,70,8,ATO DECLARATÓRIO EXECUTIVO,2008-12-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+201,,,,2026-12-22,,rfb-darf-sief,201,21,8,ATO DECLARATÓRIO EXECUTIVO,2015-07-29,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+202,,,,2026-12-22,,rfb-darf-sief,202,8,8,ATO DECLARATÓRIO EXECUTIVO,2009-02-02,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+203,,,,2026-12-22,,rfb-darf-sief,203,19,8,ATO DECLARATÓRIO EXECUTIVO,2010-03-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+205,,,,2026-12-22,,rfb-darf-sief,205,56,8,ATO DECLARATÓRIO EXECUTIVO,2010-08-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+206,,,,2026-12-22,,rfb-darf-sief,206,63,8,ATO DECLARATÓRIO EXECUTIVO,2010-09-03,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+207,,,,2026-12-22,,rfb-darf-sief,207,70,8,ATO DECLARATÓRIO EXECUTIVO,2010-10-04,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+208,,,,2026-12-22,,rfb-darf-sief,208,77,8,ATO DECLARATÓRIO EXECUTIVO,2010-10-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+209,,,,2026-12-22,,rfb-darf-sief,209,49,8,ATO DECLARATÓRIO EXECUTIVO,2012-04-25,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+21,,,,2026-12-22,,rfb-darf-sief,21,17,8,ATO DECLARATÓRIO EXECUTIVO,2017-06-08,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+210,,,,2026-12-22,,rfb-darf-sief,210,43,8,ATO DECLARATÓRIO EXECUTIVO,2014-12-15,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+211,,,,2026-12-22,,rfb-darf-sief,211,3,8,ATO DECLARATÓRIO EXECUTIVO,2011-01-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+215,,,,2026-12-22,,rfb-darf-sief,215,750,41,INSTRUÇÃO NORMATIVA,2007-06-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+216,,,,2026-12-22,,rfb-darf-sief,216,63,8,ATO DECLARATÓRIO EXECUTIVO,2007-08-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+217,,,,2026-12-22,,rfb-darf-sief,217,65,8,ATO DECLARATÓRIO EXECUTIVO,2009-07-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+218,,,,2026-12-22,,rfb-darf-sief,218,55,8,ATO DECLARATÓRIO EXECUTIVO,2013-10-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+219,,,,2026-12-22,,rfb-darf-sief,219,67,8,ATO DECLARATÓRIO EXECUTIVO,2013-12-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+22,,,,2026-12-22,,rfb-darf-sief,22,14,8,ATO DECLARATÓRIO EXECUTIVO,2017-05-26,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+220,,,,2026-12-22,,rfb-darf-sief,220,17,8,ATO DECLARATÓRIO EXECUTIVO,2014-05-23,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+221,,,,2026-12-22,,rfb-darf-sief,221,24,8,ATO DECLARATÓRIO EXECUTIVO,2014-07-23,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+222,,,,2026-12-22,,rfb-darf-sief,222,48,8,ATO DECLARATÓRIO EXECUTIVO,2007-07-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+223,,,,2026-12-22,,rfb-darf-sief,223,90,8,ATO DECLARATÓRIO EXECUTIVO,2007-12-20,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+224,,,,2026-12-22,,rfb-darf-sief,224,38,8,ATO DECLARATÓRIO EXECUTIVO,2008-06-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+225,,,,2026-12-22,,rfb-darf-sief,225,26,8,ATO DECLARATÓRIO EXECUTIVO,2009-04-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+226,,,,2026-12-22,,rfb-darf-sief,226,85,8,ATO DECLARATÓRIO EXECUTIVO,2012-08-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+227,,,,2026-12-22,,rfb-darf-sief,227,68,8,ATO DECLARATÓRIO EXECUTIVO,2007-09-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+228,,,,2026-12-22,,rfb-darf-sief,228,94,8,ATO DECLARATÓRIO EXECUTIVO,2010-12-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+229,,,,2026-12-22,,rfb-darf-sief,229,119,41,INSTRUÇÃO NORMATIVA,2002-01-10,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+230,,,,2026-12-22,,rfb-darf-sief,230,84,8,ATO DECLARATÓRIO EXECUTIVO,2012-08-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+232,,,,2026-12-22,,rfb-darf-sief,232,2,8,ATO DECLARATÓRIO EXECUTIVO,2010-01-14,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+237,,,,2026-12-22,,rfb-darf-sief,237,86,8,ATO DECLARATÓRIO EXECUTIVO,2012-08-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+238,,,,2026-12-22,,rfb-darf-sief,238,71,8,ATO DECLARATÓRIO EXECUTIVO,2009-08-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+239,,,,2026-12-22,,rfb-darf-sief,239,18,8,ATO DECLARATÓRIO EXECUTIVO,2012-03-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+24,,,,2026-12-22,,rfb-darf-sief,24,22,8,ATO DECLARATÓRIO EXECUTIVO,2016-08-23,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+240,,,,2026-12-22,,rfb-darf-sief,240,73,8,ATO DECLARATÓRIO EXECUTIVO,2012-07-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+244,,,,2026-12-22,,rfb-darf-sief,244,36,8,ATO DECLARATÓRIO EXECUTIVO,2009-05-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+245,,,,2026-12-22,,rfb-darf-sief,245,72,8,ATO DECLARATÓRIO EXECUTIVO,2012-07-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+247,,,,2026-12-22,,rfb-darf-sief,247,69,8,ATO DECLARATÓRIO EXECUTIVO,2009-08-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+248,,,,2026-12-22,,rfb-darf-sief,248,68,8,ATO DECLARATÓRIO EXECUTIVO,2009-08-03,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+249,,,,2026-12-22,,rfb-darf-sief,249,73,8,ATO DECLARATÓRIO EXECUTIVO,2009-08-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+251,,,,2026-12-22,,rfb-darf-sief,251,86,8,ATO DECLARATÓRIO EXECUTIVO,2009-11-03,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+252,,,,2026-12-22,,rfb-darf-sief,252,89,8,ATO DECLARATÓRIO EXECUTIVO,2009-11-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+253,,,,2026-12-22,,rfb-darf-sief,253,38,41,INSTRUÇÃO NORMATIVA,1992-03-26,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+254,,,,2026-12-22,,rfb-darf-sief,254,50,41,INSTRUÇÃO NORMATIVA,1999-05-10,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+255,,,,2026-12-22,,rfb-darf-sief,255,34,41,INSTRUÇÃO NORMATIVA,1996-06-19,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+256,,,,2026-12-22,,rfb-darf-sief,256,52,8,ATO DECLARATÓRIO EXECUTIVO,2000-05-16,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+257,,,,2026-12-22,,rfb-darf-sief,257,76,41,INSTRUÇÃO NORMATIVA,2001-09-18,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+259,,,,2026-12-22,,rfb-darf-sief,259,9,8,ATO DECLARATÓRIO EXECUTIVO,2002-01-16,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+26,,,,2026-12-22,,rfb-darf-sief,26,11,8,ATO DECLARATÓRIO EXECUTIVO,2016-05-12,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+260,,,,2026-12-22,,rfb-darf-sief,260,20,8,ATO DECLARATÓRIO EXECUTIVO,2009-03-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+261,,,,2026-12-22,,rfb-darf-sief,261,28,8,ATO DECLARATÓRIO EXECUTIVO,2002-02-13,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+262,,,,2026-12-22,,rfb-darf-sief,262,16,8,ATO DECLARATÓRIO EXECUTIVO,2012-03-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+263,,,,2026-12-22,,rfb-darf-sief,263,54,8,ATO DECLARATÓRIO EXECUTIVO,2002-04-18,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+264,,,,2026-12-22,,rfb-darf-sief,264,22,8,ATO DECLARATÓRIO EXECUTIVO,2001-10-09,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+265,,,,2026-12-22,,rfb-darf-sief,265,17,8,ATO DECLARATÓRIO EXECUTIVO,2001-09-26,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+266,,,,2026-12-22,,rfb-darf-sief,266,56,8,ATO DECLARATÓRIO EXECUTIVO,2004-07-26,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+267,,,,2026-12-22,,rfb-darf-sief,267,65,8,ATO DECLARATÓRIO EXECUTIVO,2004-08-05,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+268,,,,2026-12-22,,rfb-darf-sief,268,63,8,ATO DECLARATÓRIO EXECUTIVO,2006-08-31,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+269,,,,2026-12-22,,rfb-darf-sief,269,67,8,ATO DECLARATÓRIO EXECUTIVO,2007-09-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+27,,,,2026-12-22,,rfb-darf-sief,27,21,8,ATO DECLARATÓRIO EXECUTIVO,2016-08-23,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+270,,,,2026-12-22,,rfb-darf-sief,270,15,8,ATO DECLARATÓRIO EXECUTIVO,2009-03-16,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+271,,,,2026-12-22,,rfb-darf-sief,271,74,8,ATO DECLARATÓRIO EXECUTIVO,2009-08-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+272,,,,2026-12-22,,rfb-darf-sief,272,52,8,ATO DECLARATÓRIO EXECUTIVO,2011-07-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+273,,,,2026-12-22,,rfb-darf-sief,273,59,8,ATO DECLARATÓRIO EXECUTIVO,2011-08-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+274,,,,2026-12-22,,rfb-darf-sief,274,17,8,ATO DECLARATÓRIO EXECUTIVO,2012-03-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+275,,,,2026-12-22,,rfb-darf-sief,275,24,8,ATO DECLARATÓRIO EXECUTIVO,2011-03-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+276,,,,2026-12-22,,rfb-darf-sief,276,8,8,ATO DECLARATÓRIO EXECUTIVO,2013-02-20,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+277,,,,2026-12-22,,rfb-darf-sief,277,94,8,ATO DECLARATÓRIO EXECUTIVO,2012-10-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+278,,,,2026-12-22,,rfb-darf-sief,278,30,8,ATO DECLARATÓRIO EXECUTIVO,2013-04-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+279,,,,2026-12-22,,rfb-darf-sief,279,71,8,ATO DECLARATÓRIO EXECUTIVO,2013-12-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+280,,,,2026-12-22,,rfb-darf-sief,280,4,8,ATO DECLARATÓRIO EXECUTIVO,2014-02-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+281,,,,2026-12-22,,rfb-darf-sief,281,39,8,ATO DECLARATÓRIO EXECUTIVO,2014-11-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+282,,,,2026-12-22,,rfb-darf-sief,282,26,8,ATO DECLARATÓRIO EXECUTIVO,2015-09-24,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+283,,,,2026-12-22,,rfb-darf-sief,283,1,8,ATO DECLARATÓRIO EXECUTIVO,2016-01-08,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+284,,,,2026-12-22,,rfb-darf-sief,284,9,8,ATO DECLARATÓRIO EXECUTIVO,2016-03-24,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+285,,,,2026-12-22,,rfb-darf-sief,285,12,8,ATO DECLARATÓRIO EXECUTIVO,2016-05-12,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+286,,,,2026-12-22,,rfb-darf-sief,286,24,8,ATO DECLARATÓRIO EXECUTIVO,2016-09-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+287,,,,2026-12-22,,rfb-darf-sief,287,6,41,INSTRUÇÃO NORMATIVA,1983-02-02,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+289,,,,2026-12-22,,rfb-darf-sief,289,34,8,ATO DECLARATÓRIO EXECUTIVO,2008-06-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+290,,,,2026-12-22,,rfb-darf-sief,290,35,8,ATO DECLARATÓRIO EXECUTIVO,2008-06-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+291,,,,2026-12-22,,rfb-darf-sief,291,28,8,ATO DECLARATÓRIO EXECUTIVO,2008-05-08,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+292,,,,2026-12-22,,rfb-darf-sief,292,48,8,ATO DECLARATÓRIO EXECUTIVO,2008-08-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+293,,,,2026-12-22,,rfb-darf-sief,293,36,8,ATO DECLARATÓRIO EXECUTIVO,2008-06-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+294,,,,2026-12-22,,rfb-darf-sief,294,37,8,ATO DECLARATÓRIO EXECUTIVO,2008-06-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+295,,,,2026-12-22,,rfb-darf-sief,295,887,41,INSTRUÇÃO NORMATIVA,2008-11-12,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+296,,,,2026-12-22,,rfb-darf-sief,296,895,41,INSTRUÇÃO NORMATIVA,2008-12-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+297,,,,2026-12-22,,rfb-darf-sief,297,992,41,INSTRUÇÃO NORMATIVA,2010-01-22,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+298,,,,2026-12-22,,rfb-darf-sief,298,1116,41,INSTRUÇÃO NORMATIVA,2010-12-30,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+299,,,,2026-12-22,,rfb-darf-sief,299,1141,41,INSTRUÇÃO NORMATIVA,2011-03-31,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+3,,,,2026-12-22,,rfb-darf-sief,3,107,8,ATO DECLARATÓRIO EXECUTIVO,2002-10-08,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+30,,,,2026-12-22,,rfb-darf-sief,30,47,8,ATO DECLARATÓRIO EXECUTIVO,2014-12-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+300,,,,2026-12-22,,rfb-darf-sief,300,1500,41,INSTRUÇÃO NORMATIVA,2014-10-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+301,,,,2026-12-22,,rfb-darf-sief,301,57,8,ATO DECLARATÓRIO EXECUTIVO,2008-10-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+302,,,,2026-12-22,,rfb-darf-sief,302,58,8,ATO DECLARATÓRIO EXECUTIVO,2008-10-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+303,,,,2026-12-22,,rfb-darf-sief,303,59,8,ATO DECLARATÓRIO EXECUTIVO,2008-10-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+304,,,,2026-12-22,,rfb-darf-sief,304,60,8,ATO DECLARATÓRIO EXECUTIVO,2008-10-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+305,,,,2026-12-22,,rfb-darf-sief,305,40,41,INSTRUÇÃO NORMATIVA,1978-08-09,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+306,,,,2026-12-22,,rfb-darf-sief,306,83,8,ATO DECLARATÓRIO EXECUTIVO,2003-12-18,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+307,,,,2026-12-22,,rfb-darf-sief,307,96,8,ATO DECLARATÓRIO EXECUTIVO,2004-11-24,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+308,,,,2026-12-22,,rfb-darf-sief,308,84,8,ATO DECLARATÓRIO EXECUTIVO,2004-09-29,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+309,,,,2026-12-22,,rfb-darf-sief,309,9,8,ATO DECLARATÓRIO EXECUTIVO,2009-02-05,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+310,,,,2026-12-22,,rfb-darf-sief,310,87,8,ATO DECLARATÓRIO EXECUTIVO,2009-11-03,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+311,,,,2026-12-22,,rfb-darf-sief,311,109,8,ATO DECLARATÓRIO EXECUTIVO,2012-12-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+312,,,,2026-12-22,,rfb-darf-sief,312,474,41,INSTRUÇÃO NORMATIVA,2004-12-03,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+313,,,,2026-12-22,,rfb-darf-sief,313,689,41,INSTRUÇÃO NORMATIVA,2006-11-13,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+314,,,,2026-12-22,,rfb-darf-sief,314,934,41,INSTRUÇÃO NORMATIVA,2009-04-27,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+315,,,,2026-12-22,,rfb-darf-sief,315,1435,41,INSTRUÇÃO NORMATIVA,2013-12-30,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+316,,,,2026-12-22,,rfb-darf-sief,316,35,8,ATO DECLARATÓRIO EXECUTIVO,2009-05-22,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+317,,,,2026-12-22,,rfb-darf-sief,317,1,8,ATO DECLARATÓRIO EXECUTIVO,2014-01-14,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+318,,,,2026-12-22,,rfb-darf-sief,318,769,41,INSTRUÇÃO NORMATIVA,2007-08-21,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+319,,,,2026-12-22,,rfb-darf-sief,319,1516,41,INSTRUÇÃO NORMATIVA,2014-11-26,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+320,,,,2026-12-22,,rfb-darf-sief,320,77,8,ATO DECLARATÓRIO EXECUTIVO,2007-10-26,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+321,,,,2026-12-22,,rfb-darf-sief,321,88,8,ATO DECLARATÓRIO EXECUTIVO,2006-11-21,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+322,,,,2026-12-22,,rfb-darf-sief,322,78,8,ATO DECLARATÓRIO EXECUTIVO,2007-10-26,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+324,,,,2026-12-22,,rfb-darf-sief,324,73,8,ATO DECLARATÓRIO EXECUTIVO,2007-10-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+325,,,,2026-12-22,,rfb-darf-sief,325,58,8,ATO DECLARATÓRIO EXECUTIVO,2007-08-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+326,,,,2026-12-22,,rfb-darf-sief,326,60,8,ATO DECLARATÓRIO EXECUTIVO,2007-08-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+327,,,,2026-12-22,,rfb-darf-sief,327,63,8,ATO DECLARATÓRIO EXECUTIVO,2011-08-30,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+328,,,,2026-12-22,,rfb-darf-sief,328,59,8,ATO DECLARATÓRIO EXECUTIVO,2007-08-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+33,,,,2026-12-22,,rfb-darf-sief,33,87,8,ATO DECLARATÓRIO EXECUTIVO,2011-12-01,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+330,,,,2026-12-22,,rfb-darf-sief,330,34,8,ATO DECLARATÓRIO EXECUTIVO,2007-05-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+332,,,,2026-12-22,,rfb-darf-sief,332,3,8,ATO DECLARATÓRIO EXECUTIVO,2007-01-05,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+333,,,,2026-12-22,,rfb-darf-sief,333,91,8,ATO DECLARATÓRIO EXECUTIVO,2007-12-20,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+334,,,,2026-12-22,,rfb-darf-sief,334,92,8,ATO DECLARATÓRIO EXECUTIVO,2007-12-20,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+338,,,,2026-12-22,,rfb-darf-sief,338,61,8,ATO DECLARATÓRIO EXECUTIVO,2004-07-28,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+339,,,,2026-12-22,,rfb-darf-sief,339,57,8,ATO DECLARATÓRIO EXECUTIVO,2007-08-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+340,,,,2026-12-22,,rfb-darf-sief,340,115,8,ATO DECLARATÓRIO EXECUTIVO,2002-11-14,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+341,,,,2026-12-22,,rfb-darf-sief,341,60,8,ATO DECLARATÓRIO EXECUTIVO,2004-07-27,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+342,,,,2026-12-22,,rfb-darf-sief,342,53,8,ATO DECLARATÓRIO EXECUTIVO,2007-07-27,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+349,,,,2026-12-22,,rfb-darf-sief,349,124,41,INSTRUÇÃO NORMATIVA,1987-09-11,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+351,,,,2026-12-22,,rfb-darf-sief,351,87,8,ATO DECLARATÓRIO EXECUTIVO,2006-11-21,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+352,,,,2026-12-22,,rfb-darf-sief,352,86,8,ATO DECLARATÓRIO EXECUTIVO,2006-11-21,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+353,,,,2026-12-22,,rfb-darf-sief,353,85,8,ATO DECLARATÓRIO EXECUTIVO,2006-11-21,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+354,,,,2026-12-22,,rfb-darf-sief,354,70,8,ATO DECLARATÓRIO EXECUTIVO,2006-09-11,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+355,,,,2026-12-22,,rfb-darf-sief,355,69,8,ATO DECLARATÓRIO EXECUTIVO,2006-09-11,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+356,,,,2026-12-22,,rfb-darf-sief,356,62,8,ATO DECLARATÓRIO EXECUTIVO,2006-08-30,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+357,,,,2026-12-22,,rfb-darf-sief,357,61,8,ATO DECLARATÓRIO EXECUTIVO,2006-08-30,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+358,,,,2026-12-22,,rfb-darf-sief,358,95,8,ATO DECLARATÓRIO EXECUTIVO,2006-12-04,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+359,,,,2026-12-22,,rfb-darf-sief,359,81,8,ATO DECLARATÓRIO EXECUTIVO,2003-12-18,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+36,,,,2026-12-22,,rfb-darf-sief,36,12,8,ATO DECLARATÓRIO EXECUTIVO,2015-05-21,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+360,,,,2026-12-22,,rfb-darf-sief,360,51,8,ATO DECLARATÓRIO EXECUTIVO,2004-07-16,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+361,,,,2026-12-22,,rfb-darf-sief,361,71,8,ATO DECLARATÓRIO EXECUTIVO,2005-11-24,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+362,,,,2026-12-22,,rfb-darf-sief,362,72,8,ATO DECLARATÓRIO EXECUTIVO,2005-11-24,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+364,,,,2026-12-22,,rfb-darf-sief,364,32,8,ATO DECLARATÓRIO EXECUTIVO,2005-04-05,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+365,,,,2026-12-22,,rfb-darf-sief,365,10,8,ATO DECLARATÓRIO EXECUTIVO,2005-01-27,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+367,,,,2026-12-22,,rfb-darf-sief,367,76,8,ATO DECLARATÓRIO EXECUTIVO,2005-12-19,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+368,,,,2026-12-22,,rfb-darf-sief,368,306,41,INSTRUÇÃO NORMATIVA,2003-03-12,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+369,,,,2026-12-22,,rfb-darf-sief,369,78,8,ATO DECLARATÓRIO EXECUTIVO,2005-12-22,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+37,,,,2026-12-22,,rfb-darf-sief,37,25,8,ATO DECLARATÓRIO EXECUTIVO,2016-09-13,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+372,,,,2026-12-22,,rfb-darf-sief,372,72,8,ATO DECLARATÓRIO EXECUTIVO,2004-08-12,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+373,,,,2026-12-22,,rfb-darf-sief,373,77,8,ATO DECLARATÓRIO EXECUTIVO,2004-09-08,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+374,,,,2026-12-22,,rfb-darf-sief,374,100,8,ATO DECLARATÓRIO EXECUTIVO,2004-12-09,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+376,,,,2026-12-22,,rfb-darf-sief,376,101,8,ATO DECLARATÓRIO EXECUTIVO,2004-12-09,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+379,,,,2026-12-22,,rfb-darf-sief,379,17,8,ATO DECLARATÓRIO EXECUTIVO,2007-03-06,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+38,,,,2026-12-22,,rfb-darf-sief,38,18,8,ATO DECLARATÓRIO EXECUTIVO,2017-06-26,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+382,,,,2026-12-22,,rfb-darf-sief,382,14,8,ATO DECLARATÓRIO EXECUTIVO,2005-02-03,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+383,,,,2026-12-22,,rfb-darf-sief,383,15,8,ATO DECLARATÓRIO EXECUTIVO,2005-02-03,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+384,,,,2026-12-22,,rfb-darf-sief,384,16,8,ATO DECLARATÓRIO EXECUTIVO,2005-02-03,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+385,,,,2026-12-22,,rfb-darf-sief,385,39,8,ATO DECLARATÓRIO EXECUTIVO,2006-05-17,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+386,,,,2026-12-22,,rfb-darf-sief,386,91,8,ATO DECLARATÓRIO EXECUTIVO,2006-11-22,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+387,,,,2026-12-22,,rfb-darf-sief,387,13,8,ATO DECLARATÓRIO EXECUTIVO,2019-06-19,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+389,,,,2026-12-22,,rfb-darf-sief,389,36,8,ATO DECLARATÓRIO EXECUTIVO,2006-05-12,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+390,,,,2026-12-22,,rfb-darf-sief,390,89,8,ATO DECLARATÓRIO EXECUTIVO,2007-12-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+392,,,,2026-12-22,,rfb-darf-sief,392,62,8,ATO DECLARATÓRIO EXECUTIVO,2008-10-30,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+393,,,,2026-12-22,,rfb-darf-sief,393,95,8,ATO DECLARATÓRIO EXECUTIVO,2012-10-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+396,,,,2026-12-22,,rfb-darf-sief,396,6,8,ATO DECLARATÓRIO EXECUTIVO,2005-01-10,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+397,,,,2026-12-22,,rfb-darf-sief,397,69,41,INSTRUÇÃO NORMATIVA,1983-07-15,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+4,,,,2026-12-22,,rfb-darf-sief,4,1,8,ATO DECLARATÓRIO EXECUTIVO,2017-01-25,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+402,,,,2026-12-22,,rfb-darf-sief,402,34,41,INSTRUÇÃO NORMATIVA,1991-05-10,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+403,,,,2026-12-22,,rfb-darf-sief,403,115,41,INSTRUÇÃO NORMATIVA,1980-11-11,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+404,,,,2026-12-22,,rfb-darf-sief,404,37,41,INSTRUÇÃO NORMATIVA,1992-03-24,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+405,,,,2026-12-22,,rfb-darf-sief,405,36,41,INSTRUÇÃO NORMATIVA,1996-06-21,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+406,,,,2026-12-22,,rfb-darf-sief,406,16,8,ATO DECLARATÓRIO EXECUTIVO,2001-09-26,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+415,,,,2026-12-22,,rfb-darf-sief,415,31,8,ATO DECLARATÓRIO EXECUTIVO,2009-04-30,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+416,,,,2026-12-22,,rfb-darf-sief,416,37,8,ATO DECLARATÓRIO EXECUTIVO,2010-06-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+417,,,,2026-12-22,,rfb-darf-sief,417,94,8,ATO DECLARATÓRIO EXECUTIVO,2009-12-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+42,,,,2026-12-22,,rfb-darf-sief,42,23,8,ATO DECLARATÓRIO EXECUTIVO,2017-07-04,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+426,,,,2026-12-22,,rfb-darf-sief,426,53,8,ATO DECLARATÓRIO EXECUTIVO,2011-07-28,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+427,,,,2026-12-22,,rfb-darf-sief,427,101,8,ATO DECLARATÓRIO EXECUTIVO,2012-11-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+428,,,,2026-12-22,,rfb-darf-sief,428,38,8,ATO DECLARATÓRIO EXECUTIVO,2014-11-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+429,,,,2026-12-22,,rfb-darf-sief,429,42,8,ATO DECLARATÓRIO EXECUTIVO,2014-11-19,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+430,,,,2026-12-22,,rfb-darf-sief,430,15,8,ATO DECLARATÓRIO EXECUTIVO,2015-06-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+431,,,,2026-12-22,,rfb-darf-sief,431,13,8,ATO DECLARATÓRIO EXECUTIVO,2016-05-12,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+432,,,,2026-12-22,,rfb-darf-sief,432,9,8,ATO DECLARATÓRIO EXECUTIVO,2015-03-30,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+433,,,,2026-12-22,,rfb-darf-sief,433,34,8,ATO DECLARATÓRIO EXECUTIVO,2013-04-24,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+439,,,,2026-12-22,,rfb-darf-sief,439,60,8,ATO DECLARATÓRIO EXECUTIVO,2013-12-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+44,,,,2026-12-22,,rfb-darf-sief,44,27,8,ATO DECLARATÓRIO EXECUTIVO,2017-08-14,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+446,,,,2026-12-22,,rfb-darf-sief,446,44,8,ATO DECLARATÓRIO EXECUTIVO,2013-06-25,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+449,,,,2026-12-22,,rfb-darf-sief,449,3,41,INSTRUÇÃO NORMATIVA,1990-01-15,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+450,,,,2026-12-22,,rfb-darf-sief,450,3,8,ATO DECLARATÓRIO EXECUTIVO,2005-01-04,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+453,,,,2026-12-22,,rfb-darf-sief,453,9,8,ATO DECLARATÓRIO EXECUTIVO,2005-01-27,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+454,,,,2026-12-22,,rfb-darf-sief,454,43,8,ATO DECLARATÓRIO EXECUTIVO,2001-12-26,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+455,,,,2026-12-22,,rfb-darf-sief,455,49,8,ATO DECLARATÓRIO EXECUTIVO,2001-12-28,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+456,,,,2026-12-22,,rfb-darf-sief,456,67,8,ATO DECLARATÓRIO EXECUTIVO,2002-05-29,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+457,,,,2026-12-22,,rfb-darf-sief,457,106,8,ATO DECLARATÓRIO EXECUTIVO,2002-10-03,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+459,,,,2026-12-22,,rfb-darf-sief,459,26,8,ATO DECLARATÓRIO EXECUTIVO,2003-03-27,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+460,,,,2026-12-22,,rfb-darf-sief,460,58,8,ATO DECLARATÓRIO EXECUTIVO,2003-09-04,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+461,,,,2026-12-22,,rfb-darf-sief,461,80,8,ATO DECLARATÓRIO EXECUTIVO,2003-12-18,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+462,,,,2026-12-22,,rfb-darf-sief,462,23,8,ATO DECLARATÓRIO EXECUTIVO,2004-04-29,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+463,,,,2026-12-22,,rfb-darf-sief,463,29,8,ATO DECLARATÓRIO EXECUTIVO,2004-05-14,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+464,,,,2026-12-22,,rfb-darf-sief,464,98,8,ATO DECLARATÓRIO EXECUTIVO,2004-11-29,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+465,,,,2026-12-22,,rfb-darf-sief,465,46,8,ATO DECLARATÓRIO EXECUTIVO,2006-06-20,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+466,,,,2026-12-22,,rfb-darf-sief,466,103,8,ATO DECLARATÓRIO EXECUTIVO,2012-11-13,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+469,,,,2026-12-22,,rfb-darf-sief,469,23,41,INSTRUÇÃO NORMATIVA,1980-03-20,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+471,,,,2026-12-22,,rfb-darf-sief,471,23,41,INSTRUÇÃO NORMATIVA,1982-04-30,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+472,,,,2026-12-22,,rfb-darf-sief,472,49,41,INSTRUÇÃO NORMATIVA,1989-05-10,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+473,,,,2026-12-22,,rfb-darf-sief,473,2,55,PORTARIA,2006-07-20,,"[{""codigo"":""1"",""nome"":""RFB""},{""codigo"":""8000001"",""nome"":""PGFN""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+475,,,,2026-12-22,,rfb-darf-sief,475,48,8,ATO DECLARATÓRIO EXECUTIVO,2012-04-25,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+476,,,,2026-12-22,,rfb-darf-sief,476,43,41,INSTRUÇÃO NORMATIVA,1997-05-07,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+477,,,,2026-12-22,,rfb-darf-sief,477,73,41,INSTRUÇÃO NORMATIVA,2000-07-18,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+48,,,,2026-12-22,,rfb-darf-sief,48,38,8,ATO DECLARATÓRIO EXECUTIVO,2017-12-15,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+480,,,,2026-12-22,,rfb-darf-sief,480,60,41,INSTRUÇÃO NORMATIVA,2001-06-06,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+481,,,,2026-12-22,,rfb-darf-sief,481,256,41,INSTRUÇÃO NORMATIVA,2002-12-11,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+495,,,,2026-12-22,,rfb-darf-sief,495,107,41,INSTRUÇÃO NORMATIVA,1990-08-22,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+502,,,,2026-12-22,,rfb-darf-sief,502,44,41,INSTRUÇÃO NORMATIVA,1996-08-02,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+507,,,,2026-12-22,,rfb-darf-sief,507,150,41,INSTRUÇÃO NORMATIVA,1983-12-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+51,,,,2026-12-22,,rfb-darf-sief,51,9,8,ATO DECLARATÓRIO EXECUTIVO,2018-07-10,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+513,,,,2026-12-22,,rfb-darf-sief,513,57,41,INSTRUÇÃO NORMATIVA,1997-06-26,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+514,,,,2026-12-22,,rfb-darf-sief,514,90,41,INSTRUÇÃO NORMATIVA,1998-07-31,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+515,,,,2026-12-22,,rfb-darf-sief,515,267,41,INSTRUÇÃO NORMATIVA,2002-12-23,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+52,,,,2026-12-22,,rfb-darf-sief,52,10,8,ATO DECLARATÓRIO EXECUTIVO,2002-01-18,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+521,,,,2026-12-22,,rfb-darf-sief,521,663,41,INSTRUÇÃO NORMATIVA,2006-07-21,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+522,,,,2026-12-22,,rfb-darf-sief,522,44,41,INSTRUÇÃO NORMATIVA,1991-06-27,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+523,,,,2026-12-22,,rfb-darf-sief,523,74,41,INSTRUÇÃO NORMATIVA,1991-09-19,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+525,,,,2026-12-22,,rfb-darf-sief,525,85,41,INSTRUÇÃO NORMATIVA,1992-07-03,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+541,,,,2026-12-22,,rfb-darf-sief,541,150,41,INSTRUÇÃO NORMATIVA,1988-10-04,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+547,,,,2026-12-22,,rfb-darf-sief,547,72,41,INSTRUÇÃO NORMATIVA,1989-07-12,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+548,,,,2026-12-22,,rfb-darf-sief,548,475,41,INSTRUÇÃO NORMATIVA,2004-12-06,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+553,,,,2026-12-22,,rfb-darf-sief,553,36,55,PORTARIA,2001-10-25,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+556,,,,2026-12-22,,rfb-darf-sief,556,8,8,ATO DECLARATÓRIO EXECUTIVO,2014-02-26,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+560,,,,2026-12-22,,rfb-darf-sief,560,12,9,ATO DECLARATÓRIO INTERPRETATIVO,2005-11-11,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+564,,,,2026-12-22,,rfb-darf-sief,564,35,41,INSTRUÇÃO NORMATIVA,1985-04-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+566,,,,2026-12-22,,rfb-darf-sief,566,42,41,INSTRUÇÃO NORMATIVA,1995-09-15,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+567,,,,2026-12-22,,rfb-darf-sief,567,111,41,INSTRUÇÃO NORMATIVA,1985-12-19,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+568,,,,2026-12-22,,rfb-darf-sief,568,447,41,INSTRUÇÃO NORMATIVA,2004-09-06,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+569,,,,2026-12-22,,rfb-darf-sief,569,74,41,INSTRUÇÃO NORMATIVA,1996-12-24,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+570,,,,2026-12-22,,rfb-darf-sief,570,9,41,INSTRUÇÃO NORMATIVA,1999-02-10,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+571,,,,2026-12-22,,rfb-darf-sief,571,34,41,INSTRUÇÃO NORMATIVA,2001-03-30,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+572,,,,2026-12-22,,rfb-darf-sief,572,355,41,INSTRUÇÃO NORMATIVA,2003-08-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+573,,,,2026-12-22,,rfb-darf-sief,573,608,41,INSTRUÇÃO NORMATIVA,2006-01-09,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+575,,,,2026-12-22,,rfb-darf-sief,575,250,41,INSTRUÇÃO NORMATIVA,2002-11-26,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+580,,,,2026-12-22,,rfb-darf-sief,580,13,6,ATO DECLARATÓRIO,1983-12-07,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+581,,,,2026-12-22,,rfb-darf-sief,581,18,8,ATO DECLARATÓRIO EXECUTIVO,2019-09-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+582,,,,2026-12-22,,rfb-darf-sief,582,19,8,ATO DECLARATÓRIO EXECUTIVO,2019-09-11,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+583,,,,2026-12-22,,rfb-darf-sief,583,102,41,INSTRUÇÃO NORMATIVA,1983-09-19,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+585,,,,2026-12-22,,rfb-darf-sief,585,46,41,INSTRUÇÃO NORMATIVA,2001-05-02,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+586,,,,2026-12-22,,rfb-darf-sief,586,907,41,INSTRUÇÃO NORMATIVA,2009-01-09,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+587,,,,2026-12-22,,rfb-darf-sief,587,5,41,INSTRUÇÃO NORMATIVA,1998-01-16,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+588,,,,2026-12-22,,rfb-darf-sief,588,961,55,PORTARIA,2003-06-16,,"[{""codigo"":""1"",""nome"":""RFB""},{""codigo"":""8000001"",""nome"":""PGFN""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+589,,,,2026-12-22,,rfb-darf-sief,589,43,41,INSTRUÇÃO NORMATIVA,2000-04-25,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+590,,,,2026-12-22,,rfb-darf-sief,590,137,41,INSTRUÇÃO NORMATIVA,1998-11-23,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+594,,,,2026-12-22,,rfb-darf-sief,594,900,55,PORTARIA,2002-07-19,,"[{""codigo"":""1"",""nome"":""RFB""},{""codigo"":""8000001"",""nome"":""PGFN""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+595,,,,2026-12-22,,rfb-darf-sief,595,1082,55,PORTARIA,2002-09-11,,"[{""codigo"":""1"",""nome"":""RFB""},{""codigo"":""8000001"",""nome"":""PGFN""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+597,,,,2026-12-22,,rfb-darf-sief,597,7,55,PORTARIA,2003-01-08,,"[{""codigo"":""1"",""nome"":""RFB""},{""codigo"":""8000001"",""nome"":""PGFN""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+599,,,,2026-12-22,,rfb-darf-sief,599,76,41,INSTRUÇÃO NORMATIVA,1987-05-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+602,,,,2026-12-22,,rfb-darf-sief,602,1225,55,PORTARIA,2002-10-31,,"[{""codigo"":""1"",""nome"":""RFB""},{""codigo"":""8000001"",""nome"":""PGFN""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+606,,,,2026-12-22,,rfb-darf-sief,606,54,41,INSTRUÇÃO NORMATIVA,2000-05-19,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+608,,,,2026-12-22,,rfb-darf-sief,608,89,41,INSTRUÇÃO NORMATIVA,2001-10-31,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+609,,,,2026-12-22,,rfb-darf-sief,609,126,41,INSTRUÇÃO NORMATIVA,2002-01-25,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+616,,,,2026-12-22,,rfb-darf-sief,616,141,41,INSTRUÇÃO NORMATIVA,2002-02-28,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+618,,,,2026-12-22,,rfb-darf-sief,618,107,41,INSTRUÇÃO NORMATIVA,2001-12-28,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+619,,,,2026-12-22,,rfb-darf-sief,619,422,41,INSTRUÇÃO NORMATIVA,2004-05-17,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+623,,,,2026-12-22,,rfb-darf-sief,623,72,41,INSTRUÇÃO NORMATIVA,1981-10-29,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+624,,,,2026-12-22,,rfb-darf-sief,624,38,41,INSTRUÇÃO NORMATIVA,1985-05-06,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+625,,,,2026-12-22,,rfb-darf-sief,625,1022,41,INSTRUÇÃO NORMATIVA,2010-04-05,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+626,,,,2026-12-22,,rfb-darf-sief,626,23,8,ATO DECLARATÓRIO EXECUTIVO,2019-12-04,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+628,,,,2026-12-22,,rfb-darf-sief,628,2,8,ATO DECLARATÓRIO EXECUTIVO,2020-01-09,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+630,,,,2026-12-22,,rfb-darf-sief,630,5,8,ATO DECLARATÓRIO EXECUTIVO,2020-02-06,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+632,,,,2026-12-22,,rfb-darf-sief,632,8,8,ATO DECLARATÓRIO EXECUTIVO,2020-02-17,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+633,,,,2026-12-22,,rfb-darf-sief,633,10,8,ATO DECLARATÓRIO EXECUTIVO,2020-03-03,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+636,,,,2026-12-22,,rfb-darf-sief,636,21,8,ATO DECLARATÓRIO EXECUTIVO,2020-06-16,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+638,,,,2026-12-22,,rfb-darf-sief,638,23,8,ATO DECLARATÓRIO EXECUTIVO,2020-07-20,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+639,,,,2026-12-22,,rfb-darf-sief,639,1,8,ATO DECLARATÓRIO EXECUTIVO,2020-07-30,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+64,,,,2026-12-22,,rfb-darf-sief,64,1,8,ATO DECLARATÓRIO EXECUTIVO,2015-01-12,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+640,,,,2026-12-22,,rfb-darf-sief,640,2,8,ATO DECLARATÓRIO EXECUTIVO,2020-07-30,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+641,,,,2026-12-22,,rfb-darf-sief,641,1585,41,INSTRUÇÃO NORMATIVA,2015-08-31,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+642,,,,2026-12-22,,rfb-darf-sief,642,6,8,ATO DECLARATÓRIO EXECUTIVO,2020-09-02,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+644,,,,2026-12-22,,rfb-darf-sief,644,10,8,ATO DECLARATÓRIO EXECUTIVO,2020-11-09,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+645,,,,2026-12-22,,rfb-darf-sief,645,11,8,ATO DECLARATÓRIO EXECUTIVO,2020-12-11,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+647,,,,2026-12-22,,rfb-darf-sief,647,3,8,ATO DECLARATÓRIO EXECUTIVO,2021-02-26,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+649,,,,2026-12-22,,rfb-darf-sief,649,5,8,ATO DECLARATÓRIO EXECUTIVO,2021-03-25,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+651,,,,2026-12-22,,rfb-darf-sief,651,10,8,ATO DECLARATÓRIO EXECUTIVO,2021-05-25,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+654,,,,2026-12-22,,rfb-darf-sief,654,14,8,ATO DECLARATÓRIO EXECUTIVO,2021-07-15,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+655,,,,2026-12-22,,rfb-darf-sief,655,15,8,ATO DECLARATÓRIO EXECUTIVO,2021-07-28,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+658,,,,2026-12-22,,rfb-darf-sief,658,18,8,ATO DECLARATÓRIO EXECUTIVO,2021-12-09,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+659,,,,2026-12-22,,rfb-darf-sief,659,3,8,ATO DECLARATÓRIO EXECUTIVO,2022-03-03,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+66,,,,2026-12-22,,rfb-darf-sief,66,19,8,ATO DECLARATÓRIO EXECUTIVO,2014-07-01,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+661,,,,2026-12-22,,rfb-darf-sief,661,8,8,ATO DECLARATÓRIO EXECUTIVO,2022-06-13,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+662,,,,2026-12-22,,rfb-darf-sief,662,9,8,ATO DECLARATÓRIO EXECUTIVO,2022-06-29,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+665,,,,2026-12-22,,rfb-darf-sief,665,1,8,ATO DECLARATÓRIO EXECUTIVO,2023-01-05,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+666,,,,2026-12-22,,rfb-darf-sief,666,2,8,ATO DECLARATÓRIO EXECUTIVO,2023-01-05,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+667,,,,2026-12-22,,rfb-darf-sief,667,3,8,ATO DECLARATÓRIO EXECUTIVO,2023-01-27,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+67,,,,2026-12-22,,rfb-darf-sief,67,3,8,ATO DECLARATÓRIO EXECUTIVO,2014-02-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+670,,,,2026-12-22,,rfb-darf-sief,670,9,8,ATO DECLARATÓRIO EXECUTIVO,2023-04-24,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+671,,,,2026-12-22,,rfb-darf-sief,671,13,8,ATO DECLARATÓRIO EXECUTIVO,2023-07-06,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+672,,,,2026-12-22,,rfb-darf-sief,672,17,8,ATO DECLARATÓRIO EXECUTIVO,2023-08-14,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+674,,,,2026-12-22,,rfb-darf-sief,674,19,8,ATO DECLARATÓRIO EXECUTIVO,2023-09-27,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+675,,,,2026-12-22,,rfb-darf-sief,675,21,8,ATO DECLARATÓRIO EXECUTIVO,2023-12-14,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+676,,,,2026-12-22,,rfb-darf-sief,676,23,8,ATO DECLARATÓRIO EXECUTIVO,2023-12-21,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+677,,,,2026-12-22,,rfb-darf-sief,677,24,8,ATO DECLARATÓRIO EXECUTIVO,2023-12-21,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+678,,,,2026-12-22,,rfb-darf-sief,678,3,8,ATO DECLARATÓRIO EXECUTIVO,2024-02-08,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+679,,,,2026-12-22,,rfb-darf-sief,679,14,8,ATO DECLARATÓRIO EXECUTIVO,2023-07-12,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+68,,,,2026-12-22,,rfb-darf-sief,68,28,8,ATO DECLARATÓRIO EXECUTIVO,2014-09-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+681,,,,2026-12-22,,rfb-darf-sief,681,5,8,ATO DECLARATÓRIO EXECUTIVO,2024-03-27,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+682,,,,2026-12-22,,rfb-darf-sief,682,6,8,ATO DECLARATÓRIO EXECUTIVO,2024-04-02,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+683,,,,2026-12-22,,rfb-darf-sief,683,7,8,ATO DECLARATÓRIO EXECUTIVO,2024-04-11,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+684,,,,2026-12-22,,rfb-darf-sief,684,9,8,ATO DECLARATÓRIO EXECUTIVO,2024-04-19,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+685,,,,2026-12-22,,rfb-darf-sief,685,10,8,ATO DECLARATÓRIO EXECUTIVO,2024-04-19,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+686,,,,2026-12-22,,rfb-darf-sief,686,11,8,ATO DECLARATÓRIO EXECUTIVO,2024-04-29,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+687,,,,2026-12-22,,rfb-darf-sief,687,14,8,ATO DECLARATÓRIO EXECUTIVO,2024-05-09,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+688,,,,2026-12-22,,rfb-darf-sief,688,13,8,ATO DECLARATÓRIO EXECUTIVO,2024-05-09,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+689,,,,2026-12-22,,rfb-darf-sief,689,16,8,ATO DECLARATÓRIO EXECUTIVO,2024-05-16,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+69,,,,2026-12-22,,rfb-darf-sief,69,44,8,ATO DECLARATÓRIO EXECUTIVO,2014-12-15,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+690,,,,2026-12-22,,rfb-darf-sief,690,15,8,ATO DECLARATÓRIO EXECUTIVO,2024-05-16,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+691,,,,2026-12-22,,rfb-darf-sief,691,19,8,ATO DECLARATÓRIO EXECUTIVO,2024-06-06,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+696,,,,2026-12-22,,rfb-darf-sief,696,23,8,ATO DECLARATÓRIO EXECUTIVO,2024-09-02,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+697,,,,2026-12-22,,rfb-darf-sief,697,24,8,ATO DECLARATÓRIO EXECUTIVO,2024-09-06,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+698,,,,2026-12-22,,rfb-darf-sief,698,26,8,ATO DECLARATÓRIO EXECUTIVO,2024-09-24,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+699,,,,2026-12-22,,rfb-darf-sief,699,25,8,ATO DECLARATÓRIO EXECUTIVO,2024-09-24,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+70,,,,2026-12-22,,rfb-darf-sief,70,34,8,ATO DECLARATÓRIO EXECUTIVO,2014-10-07,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+701,,,,2026-12-22,,rfb-darf-sief,701,30,8,ATO DECLARATÓRIO EXECUTIVO,2024-11-14,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+702,,,,2026-12-22,,rfb-darf-sief,702,32,8,ATO DECLARATÓRIO EXECUTIVO,2024-12-23,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+703,,,,2026-12-22,,rfb-darf-sief,703,31,8,ATO DECLARATÓRIO EXECUTIVO,2024-12-23,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+706,,,,2026-12-22,,rfb-darf-sief,706,14,8,ATO DECLARATÓRIO EXECUTIVO,2025-06-06,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+707,,,,2026-12-22,,rfb-darf-sief,707,16,8,ATO DECLARATÓRIO EXECUTIVO,2025-06-25,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+709,,,,2026-12-22,,rfb-darf-sief,709,22,8,ATO DECLARATÓRIO EXECUTIVO,2025-08-29,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+72,,,,2026-12-22,,rfb-darf-sief,72,33,8,ATO DECLARATÓRIO EXECUTIVO,2014-10-07,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+73,,,,2026-12-22,,rfb-darf-sief,73,27,8,ATO DECLARATÓRIO EXECUTIVO,2018-12-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+75,,,,2026-12-22,,rfb-darf-sief,75,5,8,ATO DECLARATÓRIO EXECUTIVO,2013-01-17,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+76,,,,2026-12-22,,rfb-darf-sief,76,2,8,ATO DECLARATÓRIO EXECUTIVO,2013-01-15,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+77,,,,2026-12-22,,rfb-darf-sief,77,26,8,ATO DECLARATÓRIO EXECUTIVO,2013-03-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+79,,,,2026-12-22,,rfb-darf-sief,79,40,8,ATO DECLARATÓRIO EXECUTIVO,2013-06-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+8,,,,2026-12-22,,rfb-darf-sief,8,56,8,ATO DECLARATÓRIO EXECUTIVO,2005-08-23,,"[{""codigo"":""20200"",""nome"":""CORAT""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+80,,,,2026-12-22,,rfb-darf-sief,80,25,8,ATO DECLARATÓRIO EXECUTIVO,2015-09-24,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+81,,,,2026-12-22,,rfb-darf-sief,81,39,8,ATO DECLARATÓRIO EXECUTIVO,2013-06-10,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+810,,,,2026-12-22,,rfb-darf-sief,810,19,8,ATO DECLARATÓRIO EXECUTIVO,2026-06-16,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+812,,,,2026-12-22,,rfb-darf-sief,812,83,8,ATO DECLARATÓRIO EXECUTIVO,2026-10-14,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+813,,,,2026-12-22,,rfb-darf-sief,813,84,8,ATO DECLARATÓRIO EXECUTIVO,2026-10-19,,"[{""codigo"":""22006"",""nome"":""CODAR""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+82,,,,2026-12-22,,rfb-darf-sief,82,43,8,ATO DECLARATÓRIO EXECUTIVO,2013-06-25,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+83,,,,2026-12-22,,rfb-darf-sief,83,23,8,ATO DECLARATÓRIO EXECUTIVO,2013-03-21,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+84,,,,2026-12-22,,rfb-darf-sief,84,1,8,ATO DECLARATÓRIO EXECUTIVO,2013-01-04,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+85,,,,2026-12-22,,rfb-darf-sief,85,49,8,ATO DECLARATÓRIO EXECUTIVO,2013-07-31,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+86,,,,2026-12-22,,rfb-darf-sief,86,13,8,ATO DECLARATÓRIO EXECUTIVO,2013-03-06,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+89,,,,2026-12-22,,rfb-darf-sief,89,493,41,INSTRUÇÃO NORMATIVA,2005-01-13,,"[{""codigo"":""1"",""nome"":""RFB""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+9,,,,2026-12-22,,rfb-darf-sief,9,5,8,ATO DECLARATÓRIO EXECUTIVO,2017-02-08,,"[{""codigo"":""21501"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas
+90,,,,2026-12-22,,rfb-darf-sief,90,29,8,ATO DECLARATÓRIO EXECUTIVO,2014-09-18,,"[{""codigo"":""22001"",""nome"":""CODAC""}]",,https://siefreceitas.receita.economia.gov.br/api/receitas

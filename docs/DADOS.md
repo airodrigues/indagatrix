@@ -138,6 +138,9 @@ O modelo (campos de controle, regra de mudança, vigência futura) está na spec
 | `gnre_dominio` | `gnre_dominio.csv` | UF+tipo+receita+código+descrição+condições | portal-gnre-tabelas | 3.361 | detalhamentos, produtos, documentos e campos adicionais |
 | `gnre_tipo_guia` | `gnre_tipo_guia.csv` | código | portal-gnre-tabelas | 3 | modalidade de guia e condições publicadas |
 | `gnre_consulta` | `gnre_consulta.csv` | UF+tipo+modalidade | portal-gnre-tabelas | 179 | contagem bruta, distinta e disponibilidade |
+| `darf_receita` | `darf_receita.csv` | código+início+fim+denominação | rfb-darf-sief | 1.131 | código textual, denominação e períodos publicados |
+| `darf_fundamento` | `darf_fundamento.csv` | sequencial SIEF | rfb-darf-sief | 435 | ato, tipo, número, data e órgãos |
+| `darf_receita_fundamento` | `darf_receita_fundamento.csv` | receita-redação+sequencial | rfb-darf-sief | 2.816 | vínculo de fundamento por redação |
 
 ## Detalhes da regra de vigência (implementada em `pacotes/nucleo/src/vigencia.ts`)
 

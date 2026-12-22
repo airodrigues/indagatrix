@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Paginacao from '../../components/Paginacao.astro';
+import FaltaDeDado from '../../components/FaltaDeDado.astro';
+import Origem from '../../components/Origem.astro';
+import Transparencia from '../../components/Transparencia.astro';
+import { fonteOu } from '../../lib/ficha-ncm.ts';
+import { data } from '../../lib/formato.ts';
+import { catalogoDarf, fichaDarf, LIMITE_DARF, orgaosDarf, PORTAL_DARF, rotasDarf, type RotaDarf } from '../../lib/darf.ts';
+import { resumoDarf } from '@indagatrix/base';
+export function getStaticPaths() {
+  return rotasDarf().map(r=>({params:{rota:r.caminho.replace(/^\/darf\/?/,'').replace(/\/$/,'')||undefined},props:{r}}));
+}
+const {r}=Astro.props as {r:RotaDarf};
+const catalogo=r.tipo==='lista'?catalogoDarf():[];
+const ficha=r.tipo==='ficha'&&r.codigo?fichaDarf(r.codigo):[];
+const resumo=ficha.length?resumoDarf(ficha):undefined;
+const titulo=r.tipo==='lista'?'DARF — Códigos de receita':`DARF ${r.codigo} — ${resumo?.nome??''}`;
+const tituloPagina=r.pagina>1?`${titulo} — página ${r.pagina}`:titulo;
+const fonte=fonteOu('rfb-darf-sief');
+---
+<Base titulo={tituloPagina} descricao={`${titulo}. Denominações, períodos e fundamentos publicados pelo SIEF da Receita Federal.`} migalhas={[{nome:'DARF',url:'/darf/'},...(r.tipo==='ficha'?[{nome:r.codigo!,url:r.caminho}]:[])]} termo={r.tipo==='ficha'&&resumo?{codigo:resumo.codigo,nome:resumo.nome,conjunto:'DARF — códigos de receita',urlConjunto:'/darf/'}:undefined}>
+  <nav class="rotulo" aria-label="Hierarquia"><a href="/tabelas">Tabelas</a> › <a href="/darf/">DARF</a>{r.tipo==='ficha'&& <> › <span aria-current="page">{r.codigo}</span></>}</nav>
+  <h1>{tituloPagina}</h1>
+  <p><a href={PORTAL_DARF}>Consulta oficial de códigos de receita — Receita Federal (SIEF)</a></p>
+  {fonte&&<Origem fonte={fonte.nome} url={fonte.url} conferido={data(fonte.ultima_coleta)}/>}
+  {r.tipo==='lista'&&<section class="cartao">
+    <h2>Códigos de receita ({catalogo.length})</h2>
+    <form action="/busca" method="get"><label for="consulta-darf">Buscar código ou denominação</label><input id="consulta-darf" name="q" placeholder="DARF 0013 ou DARF IRRF" required/><button type="submit">Buscar</button></form>
+    {catalogo.length?<table><thead><tr><th scope="col">Código</th><th scope="col">Denominação</th><th scope="col">Situação</th></tr></thead><tbody>{catalogo.slice((r.pagina-1)*LIMITE_DARF,r.pagina*LIMITE_DARF).map(c=><tr><td><a class="codigo" href={`/darf/${c.codigo}`}>{c.codigo}</a></td><td>{c.nome}</td><td>{c.estado}</td></tr>)}</tbody></table>:<FaltaDeDado motivo="Sem códigos de receita disponíveis."/>}
+    <Paginacao base="/darf" pagina={r.pagina} paginas={r.paginas}/>
+  </section>}
+  {r.tipo==='ficha'&&<>
+    {ficha.map(l=><section class="cartao"><h2>{l.codigo} — {l.nome}</h2>
+      <dl><dt>Situação no SIEF</dt><dd>{l.estado}</dd><dt>Data de criação</dt><dd>{data(l.inicio)}</dd><dt>Data de extinção</dt><dd>{l.fim?data(l.fim):'Sem data informada'}</dd><dt>Observado em</dt><dd>{data(l.visto_em)}{l.visto_ate&&` a ${data(l.visto_ate)}`}</dd></dl>
+      <h3>Fundamentos legais</h3>{l.fundamentos.length?<table><thead><tr><th scope="col">Ato</th><th scope="col">Órgão</th><th scope="col">Data</th></tr></thead><tbody>{l.fundamentos.map(f=><tr><td>{f.tipo}{f.numero&&` nº ${f.numero}`}{f.texto&&<p>{f.texto}</p>}</td><td>{orgaosDarf(f.orgaos)||'Sem órgão informado'}</td><td>{f.data?data(f.data):'Sem data informada'}</td></tr>)}</tbody></table>:<FaltaDeDado motivo="Fundamento legal ainda não informado pela fonte."/>}
+    </section>)}
+    {!ficha.length&&<FaltaDeDado motivo="Código de receita sem registro na fonte."/>}
+  </>}
+  {fonte&&<Transparencia fontes={[fonte]} inicio={ficha.length?ficha.map(x=>x.visto_em).sort()[0]!:fonte.ultima_coleta}/>}
+</Base>
+<style>section { margin-block: var(--espaco); } dt { font-weight: bold; } dd { margin: 0 0 .55rem; } form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; } form input { flex: 1; min-width: 10rem; } td { vertical-align: top; }</style>

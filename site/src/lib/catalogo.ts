@@ -26,6 +26,7 @@ export function catalogo(): { nome: string; href: string; info: string; ok: bool
     ['Códigos municipais e CTISS', '/nfse/', n('servico_municipal'), 'registros vigentes ou observados'],
     ['ICMS-ST e MVA', '/icms-st/', n('st_segmento'), 'segmentos'],
     ['GNRE', '/gnre/', n('gnre_receita'), 'códigos de receita'],
+    ['DARF', '/darf/', Number(consultar<{n:number}>('SELECT count(DISTINCT codigo) AS n FROM darf_receita')[0]?.n ?? 0), 'códigos de receita'],
   ];
   const operacoes = Object.entries(ROOTS).map(([raiz, r]) => {
     const total = resumoRaiz(raiz).reduce((s, x) => s + x.total, 0);
