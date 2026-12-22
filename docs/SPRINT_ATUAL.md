@@ -2,7 +2,7 @@
 
 **Branch:** `plano-5` · **Ambiente:** PC local · **Plano:** [tarefas 1 a 19](superpowers/plans/2026-12-21-plano-5-estaduais-arrecadacao.md).
 
-A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 10 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (Tarefa 10 em `f63132d`, com registro documental posterior compartilhado pelas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
+A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabalho da Órbita. O Plano 4 está fechado e integrado à main em `5863d01`. As Tarefas 1 a 11 do Plano 5 foram integradas por fast-forward à main e enviadas ao GitHub (Tarefa 11 em `093a8b3`, com registro documental posterior compartilhado pelas duas branches). Histórico preservado em [Plano 4](SPRINT_PLANO_4.md) e [Órbita](SPRINT_ORBITA.md). O [prompt do usuário](../PROMPT_PLANO_5.md) foi lido integralmente e incorporado às tarefas.
 
 ## Tarefas
 
@@ -168,3 +168,7 @@ Tarefa 12 — DARF. Importar a API SIEF Receitas F173 e conferir o catálogo, ve
 - pnpm test: 71 arquivos e 297 testes aprovados; pnpm verificar e tsc do site: exit 0. pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5: 143 testes aprovados. Após a inclusão do aviso de discrepância CE, a regressão focada de dados e importadores (21) e o e2e GNRE passaram novamente.
 - Atualizados DADOS, FONTES, BUSCA-DE-FONTES, ERROS_E_CORRECOES, SITE, INDEX, plano, ficha de GNRE e sprint. Build integral e ampliação da busca/SEO do Plano 5 nas Tarefas 17 e 18. Trabalho e testes no PC local. Próximo passo: Tarefa 12 — DARF.
 - Edge local sobre o build real isolado: seis rotas em 390 e 1.366 px, 12 análises HTTP 200, zero overflow ou violações axe.
+
+### 22/12/2026 — Codex — integração da Tarefa 11
+
+- Tarefa 11 integrada à main por fast-forward, com dados e rotas GNRE testados localmente. GitHub Actions desativado. Envio atômico das branches main e plano-5. Próximo passo: Tarefa 12 — DARF.
