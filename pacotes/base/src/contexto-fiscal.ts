@@ -196,7 +196,7 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
 
   if(tipo==='ncm'||tipo==='is-ncm'){
     const ps=prefixos(codigo);
-    if(tipo==='is-ncm')for(const l of selecionar('is_ncm','ncm=?',[codigo]))vincular({tipo:'ncm',codigo},'is_ncm',l);
+    if(tipo==='is-ncm')for(const l of selecionar('is_ncm',contexto.ex?'ncm=? AND ex_tipi=?':'ncm=?',contexto.ex?[codigo,contexto.ex]:[codigo]))vincular({tipo:'ncm',codigo},'is_ncm',l);
     if(tipo==='ncm'){
       for(const l of consultar('tipi','identidade',contexto.ex?'ncm=? AND ex=?':'ncm=?',contexto.ex?[codigo,contexto.ex]:[codigo]))vincular({tipo:'tipi-aliquota',codigo:l.aliquota!},'tipi',l);
       for(const l of consultar('tec','identidade','ncm=?',[codigo]))vincular({tipo:'tec-aliquota',codigo:l.aliquota_ii!},'tec',l);
@@ -220,7 +220,7 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
   const campoServico=nsfColunas.find(([t])=>t===tipo)?.[1];
   if(campoServico){
     relacoesServico(campoServico,codigo);
-    if(tipo!=='cclasstrib')consultar('ibs_cbs_parametro','contexto-geral',"tributo IN ('IBS','CBS','IBS/CBS')");
+    consultar('ibs_cbs_parametro','contexto-geral',"tributo IN ('IBS','CBS','IBS/CBS')");
   }
   if(tipo==='lc116'||tipo==='ctribnac'){
     const campo=tipo==='lc116'?'lc116_codigo':'codigo';
@@ -238,6 +238,7 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
   }
   if(tipo==='cst'&&contexto.sistema==='ibs-cbs'){
     for(const l of consultar('cclasstrib','relacao-oficial','cst=?',[codigo]))vincular({tipo:'cclasstrib',codigo:l.codigo!},'cclasstrib',l,'exato',l.inicio);
+    consultar('ibs_cbs_parametro','contexto-geral',"tributo IN ('IBS','CBS','IBS/CBS')");
   }
   if(tipo==='cst'&&contexto.sistema==='icms'&&codigo.length===2){
     for(const l of consultar('cbenef','relacao-oficial',"( ';' || csts || ';' ) LIKE ? AND tipo_registro='codigo' AND (?='' OR uf=?)",[`%;${codigo};%`,uf??'',uf??'']))vincular({tipo:'cbenef',codigo:l.codigo!,uf:l.uf},'cbenef',l);
@@ -257,7 +258,13 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
     for(const l of selecionar(refCentral!.tabela,refCentral!.where,refCentral!.params))for(const c of cfopsDaRegra(l.regra!))vincular({tipo:'cfop',codigo:c},refCentral!.tabela,l,'referencia-documental');
   }
 
-  const produto=tipo==='ncm'?codigo:contexto.produto;
+  const produtoInformado=tipo==='ncm'?codigo:contexto.produto;
+  // O produto informado em uma consulta CEST só fornece contexto fiscal se houver relação documentada.
+  const produtoCestSemVinculo=tipo==='cest'&&!!produtoInformado&&!selecionar('cest_ncm','cest=?',[codigo])
+    .some(l=>produtoInformado.startsWith(l.ncm_prefixo!));
+  const produto=produtoCestSemVinculo?undefined:produtoInformado;
+  const produtoCompativelComCest=(l:Linha)=>tipo!=='cest'||!produto||
+    !codigosNcmPublicados(l.ncm_fonte??'').length||mencionaNcm(l,produto);
   if(tipo==='uf'&&produto){
     const ps=prefixos(produto);
     for(const l of consultar('cest_ncm','contexto-geral',`ncm_prefixo IN (${placeholders(ps)})`,ps))cests.add(l.cest!);
@@ -268,7 +275,9 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
   }
   if((tipo==='ncm'||tipo==='cest')&&(cests.size||produto)){
     const cs=[...cests];
-    const mercadorias=selecionar('st_mercadoria',`(${cs.length?`cest IN (${placeholders(cs)})`:'0'} OR ${produto?'ncm_fonte LIKE ?':'0'})`,[...cs,...(produto?[`%${produto.slice(0,2)}%`]:[])]).filter(l=>cs.includes(l.cest!)||!!produto&&mencionaNcm(l,produto));
+    const buscarProduto=tipo!=='cest'&&produto;
+    const mercadorias=selecionar('st_mercadoria',`(${cs.length?`cest IN (${placeholders(cs)})`:'0'} OR ${buscarProduto?'ncm_fonte LIKE ?':'0'})`,[...cs,...(buscarProduto?[`%${buscarProduto.slice(0,2)}%`]:[])]).filter(l=>(
+      cs.includes(l.cest!)||!!buscarProduto&&mencionaNcm(l,buscarProduto))&&produtoCompativelComCest(l));
     adicionar('st_mercadoria','documental',mercadorias);
     const segmentos=[...new Set(mercadorias.map(m=>m.segmento!).filter(Boolean))];
     if(segmentos.length)consultar('st_segmento','relacao-oficial',`codigo IN (${placeholders(segmentos)})`,segmentos);
@@ -278,7 +287,7 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
       const rows=selecionar(t,"(?='' OR uf=?)",[uf??'',uf??'']).filter(l=>produto?mencionaNcm(l,produto)||!!uf&&!l.ncm_fonte:!!uf);
       // Uma hipótese geral da UF e uma referência NCM possuem âmbitos diferentes.
       adicionar(t,'relacao-oficial',produto?rows.filter(l=>mencionaNcm(l,produto)):[]);
-      if(uf)adicionar(t,'contexto-uf',produto?rows.filter(l=>!l.ncm_fonte):rows);
+      if(uf)adicionar(t,'contexto-uf',produto||tipo==='cest'?rows.filter(l=>!l.ncm_fonte):rows);
       if(tipo==='ncm')for(const l of rows.filter(l=>produto&&mencionaNcm(l,produto)))vincular({tipo:'uf',codigo:l.uf!},t,l,'referencia-documental');
     }
     if(uf){
@@ -293,7 +302,8 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
     const filtroCest=cs.length?`(cest IN (${placeholders(cs)}) OR ${cs.map(()=>'cests LIKE ?').join(' OR ')})`:'0';
     const candidatos=uf?['uf=?']:[];
     const paramsUf=uf?[uf]:[];
-    const filtroProduto=produto?'ncm_fonte LIKE ?':'0';
+    const buscarProduto=tipo!=='cest'&&produto;
+    const filtroProduto=buscarProduto?'ncm_fonte LIKE ?':'0';
     if(!todosDaUf)candidatos.push(`(${filtroCest} OR ${filtroProduto})`);
     const temCest=(l:Linha)=>{
       if(cs.includes(l.cest!))return true;
@@ -305,7 +315,8 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
       ...(temCest(l)?['cest-publicado' as const]:[]),
       ...(produto&&mencionaNcm(l,produto)?['ncm-publicado' as const]:[]),
     ];
-    const itens=selecionar('st_mva_item',candidatos.join(' AND '),[...paramsUf,...cs,...cs.map(c=>`%"${c}"%`),...(produto?[`%${produto.slice(0,2)}%`]:[])]).filter(l=>todosDaUf||temCest(l)||!!produto&&mencionaNcm(l,produto));
+    const itens=selecionar('st_mva_item',candidatos.join(' AND '),[...paramsUf,...cs,...cs.map(c=>`%"${c}"%`),...(buscarProduto?[`%${buscarProduto.slice(0,2)}%`]:[])]).filter(l=>(
+      todosDaUf||temCest(l)||!!buscarProduto&&mencionaNcm(l,buscarProduto))&&produtoCompativelComCest(l));
     adicionar('st_mva_item','documental',itens,selecaoMva);
     const valores:Linha[]=[];
     const selecaoValores=new Map<string,NonNullable<RegistroFiscal['selecionadoPor']>>();
@@ -324,7 +335,8 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
       }
     }
     adicionar('st_mva_valor','documental',valores,v=>selecaoValores.get(JSON.stringify([v.chave,v.visto_em,v.visto_ate])));
-    const manuais=selecionar('st_mva_manual',"(?='' OR uf=?)",[uf??'',uf??'']).filter(l=>todosDaUf||cs.includes(l.cest!)||!!produto&&mencionaNcm(l,produto));
+    const manuais=selecionar('st_mva_manual',"(?='' OR uf=?)",[uf??'',uf??'']).filter(l=>(
+      todosDaUf||cs.includes(l.cest!)||!!buscarProduto&&mencionaNcm(l,buscarProduto))&&produtoCompativelComCest(l));
     adicionar('st_mva_manual','relacao-oficial',manuais,selecaoMva);
     if(tipo==='ncm'||tipo==='cest')for(const l of [...itens,...manuais])vincular({tipo:'uf',codigo:l.uf!},l.tipo_fonte?'st_mva_item':'st_mva_manual',l,'referencia-documental');
     if(tipo==='uf'){
@@ -339,7 +351,7 @@ export function consultarContextoFiscal(db:DatabaseSync,entrada:EntradaContextoF
   const idsFonte=new Set(colecoes.flatMap(c=>c.fontes));
   const fontes:Record<string,EstadoFonte>={};
   for(const f of idsFonte){const l=fonte.get(f) as unknown as EstadoFonte|undefined;if(l)fontes[f]=l;}
-  const contextoNaoResolvido=[...(contexto.operacao?['operacao']:[]),...(contexto.regime?['regime']:[]),...(contexto.ex&&tipo!=='ncm'&&tipo!=='is-ncm'?['ex']:[]),...(!!origem!==!!destino?['par-interestadual']:[])];
+  const contextoNaoResolvido=[...(contexto.operacao?['operacao']:[]),...(contexto.regime?['regime']:[]),...(contexto.ex&&tipo!=='ncm'&&tipo!=='is-ncm'?['ex']:[]),...(!!origem!==!!destino?['par-interestadual']:[]),...(produtoCestSemVinculo?['produto-cest']:[])];
   const listaVinculos=[...vinculos.values()];
   const resumo={
     colecoes:colecoes.map(c=>({tabela:c.tabela,escopo:c.escopo,total:c.registros.length,

@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { gerarBaseTeste, DIR_TESTE, BASE_TESTE } from './base-teste.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { gerarIndice, gerarDadosIss, normalizar, radical, consultarContextoFiscal } from '@indagatrix/base';
 import { buscar } from '../src/lib/busca-cliente.ts';
 import { secao } from '../src/lib/secoes.ts';
@@ -79,6 +80,11 @@ test('consulta fiscal mantém vínculos de serviço e classificação sem fabric
   expect(beneficio.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cst',codigo:'40',sistema:'icms'})})]));
   const cstIcms=consultarContextoFiscal(base(),{tipo:'cst',sistema:'icms',codigo:'40',uf:'SP',data:'2026-12-22'});
   expect(cstIcms.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cbenef',codigo:'SP010010',uf:'SP'})})]));
+  for (const r of [cst, cclass]) {
+    expect(r.colecoes.find(c=>c.tabela==='ibs_cbs_parametro'&&c.escopo==='contexto-geral')?.registros).toEqual([
+      expect.objectContaining({dados:expect.objectContaining({codigo:'ibs-teste',natureza:'aliquota-nominal'}),valores:{valor:'zero'}}),
+    ]);
+  }
 });
 
 test('consulta fiscal aplica EX expresso e mantém operação e regime sem enquadramento automático',()=>{
@@ -106,6 +112,48 @@ test('consultas de ICMS e FCP separam hipótese por NCM, UF, vigência e escopo 
   ]);
   const outro=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'01022110',data:'2027-01-01',uf:'MG'});
   expect(outro.colecoes.filter(c=>c.tabela==='fcp').flatMap(c=>c.registros)).toEqual([]);
+});
+
+test('consulta por CEST central sinaliza produto sem vínculo e não mistura resultados de outro CEST', () => {
+  const incompat = consultarContextoFiscal(base(), {tipo:'cest',codigo:'0301000',produto:'22030000',uf:'SP',data:'2026-12-22'});
+  expect(incompat.contextoNaoResolvido).toContain('produto-cest');
+  expect(incompat.colecoes.filter(c=>c.tabela.startsWith('st_mva_')).flatMap(c=>c.registros).every(r=>r.dados.cest==='0301000')).toBe(true);
+  expect(incompat.colecoes.find(c=>c.tabela==='icms_interno'&&c.escopo==='relacao-oficial')?.registros).toEqual([]);
+  expect(incompat.colecoes.find(c=>c.tabela==='icms_interno'&&c.escopo==='contexto-uf')?.registros.every(r=>!r.dados.ncm_fonte)).toBe(true);
+  const vinculado = consultarContextoFiscal(base(), {tipo:'cest',codigo:'0302100',produto:'22030000',uf:'SP',data:'2026-12-22'});
+  expect(vinculado.contextoNaoResolvido).not.toContain('produto-cest');
+  expect(vinculado.colecoes.find(c=>c.tabela==='st_mva_item')?.registros).toEqual([
+    expect.objectContaining({dados:expect.objectContaining({cest:'0302100'}),selecionadoPor:['cest-publicado','ncm-publicado']}),
+  ]);
+});
+
+test('a evidência da consulta IS respeita o EX solicitado', () => {
+  const r=consultarContextoFiscal(base(),{tipo:'is-ncm',codigo:'22030000',ex:'01',data:'2026-12-22'});
+  const registros=r.colecoes.find(c=>c.tabela==='is_ncm'&&c.escopo==='central')!.registros;
+  expect(registros).toHaveLength(1);
+  expect(r.vinculos.find(v=>v.destino.tipo==='ncm')?.evidencia.map(e=>e.chave)).toEqual(registros.map(l=>l.dados.chave));
+  const ausente=consultarContextoFiscal(base(),{tipo:'is-ncm',codigo:'22030000',ex:'99',data:'2026-12-22'});
+  expect(ausente.colecoes.find(c=>c.tabela==='is_ncm')?.registros).toEqual([]);
+  expect(ausente.vinculos).toEqual([]);
+});
+
+test('fundamentos DARF históricos exigem interseção das três observações', () => {
+  const anterior=base(), db=new DatabaseSync(':memory:');
+  db.exec(`
+    CREATE TABLE meta(chave TEXT,valor TEXT); INSERT INTO meta VALUES ('hoje','2026-12-22');
+    CREATE TABLE darf_receita(chave TEXT,codigo TEXT,codigo_fonte TEXT,nome TEXT,inicio TEXT,fim TEXT,url_fonte TEXT,visto_em TEXT,visto_ate TEXT);
+    INSERT INTO darf_receita VALUES ('r','0013','13','Histórico','2025-01-01','','','2026-01-01','2026-02-01');
+    CREATE TABLE darf_receita_fundamento(receita_chave TEXT,sequencial TEXT,visto_em TEXT,visto_ate TEXT);
+    INSERT INTO darf_receita_fundamento VALUES ('r','1','2026-01-01','2026-01-15'),('r','2','2026-02-01','');
+    CREATE TABLE darf_fundamento(sequencial TEXT,numero TEXT,tipo TEXT,data TEXT,orgaos TEXT,texto TEXT,url_fonte TEXT,visto_em TEXT,visto_ate TEXT);
+    INSERT INTO darf_fundamento VALUES ('1','1','Ato','2025-01-01','[]','Antigo','','2026-01-01','2026-01-15'),
+      ('1','2','Ato','2025-01-01','[]','Posterior ao vínculo','','2026-01-15','2026-02-01'),
+      ('2','3','Ato','2025-01-01','[]','Posterior à receita','','2026-02-01','');
+  `);
+  try {
+    usarBase(db);
+    expect(fichaDarf('0013')[0]?.fundamentos.map(f=>f.texto)).toEqual(['Antigo']);
+  } finally { usarBase(anterior); db.close(); }
 });
 
 test('CFOP e regra DF-e se referenciam nos dois sentidos apenas quando expressos no documento',()=>{

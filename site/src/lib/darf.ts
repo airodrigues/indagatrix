@@ -14,7 +14,8 @@ export function fichaDarf(codigo:string) {
     const fundamentos = consultar<Fundamento>(`SELECT DISTINCT f.sequencial,f.numero,f.tipo,f.data,f.orgaos,f.texto,f.url_fonte,f.visto_em,f.visto_ate
       FROM darf_receita_fundamento r JOIN darf_fundamento f ON f.sequencial=r.sequencial
       WHERE r.receita_chave=? AND ((?='' AND r.visto_ate='' AND f.visto_ate='') OR
-      (?<>'' AND r.visto_em<=? AND (r.visto_ate='' OR r.visto_ate>=?) AND f.visto_em<=? AND (f.visto_ate='' OR f.visto_ate>=?)))
+      (?<>'' AND r.visto_em<? AND (r.visto_ate='' OR r.visto_ate>?) AND f.visto_em<? AND (f.visto_ate='' OR f.visto_ate>?)
+      AND (r.visto_ate='' OR f.visto_em<r.visto_ate) AND (f.visto_ate='' OR r.visto_em<f.visto_ate)))
       ORDER BY f.data,f.sequencial,f.visto_em`,l.chave,l.visto_ate,l.visto_ate,l.visto_ate,l.visto_em,l.visto_ate,l.visto_em);
     return {...l,estado:ESTADOS_DARF[l.ordem]!,fundamentos};
   });
