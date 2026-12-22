@@ -23,14 +23,14 @@ A branch parte de `725db03` de `codex/orbita`, mantendo o layout e todo o trabal
 | 13 | Simples Nacional e ICMS do Simples nas UFs | testado parcial (anexos 2018–2033+ e sublimite 2026; pendências legais abertas) | Codex, 22/12/2026 |
 | 14 | IBS/CBS: alíquotas, transição e integridade | testado parcial (parâmetros nacionais e conferência inicial; hipóteses específicas abertas) | Codex, 22/12/2026 |
 | 15 | IS nas fichas e pendências anteriores | testado parcial (IS validado nas fichas, busca corrigida, revisão de fontes em aberto) | Codex, 22/12/2026 |
-| 16 | Relações bidirecionais e consultas para Órbita | pendente | — |
+| 16 | Relações bidirecionais e consultas para Órbita | em andamento (contrato local e matriz inicial verificados) | Codex, 22/12/2026 |
 | 17 | Catálogo, fichas, busca e SEO | pendente | — |
 | 18 | Cobertura, acessibilidade e orçamentos | pendente | — |
 | 19 | Fechamento local e revisão independente | pendente | — |
 
 ## Próximo passo
 
-Tarefa 16 — relações bidirecionais e consultas para a futura Órbita. Pendências da Tarefa 15: completar DIRBI (páginas oficiais 18–35 já recuperadas, 187 itens, localizar publicação oficial complementar dos itens 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
+Continuar Tarefa 16 — ampliar a conferência dos vínculos e da documentação oficial, especialmente a classificação estadual condicional, anexos legais ainda sem relações estruturadas e referências de CFOP nos demais campos documentais. O [contrato de consulta fiscal](CONSULTAS_FISCAIS.md) local e controle de seleção concorrente estão implementados e testados. A paginação/acesso dinâmico e apresentação ficam para as etapas seguintes. Pendências da Tarefa 15: completar DIRBI (187 itens reconhecidos, faltam 125–148), demais fontes e integridade documental conforme a [revisão das pendências](fontes/revisao-pendencias-plano-5.md). Pendências das Tarefas 13 e 14 preservadas nas fichas [Simples Nacional](fontes/simples-nacional.md) e [IBS/CBS](fontes/ibs-cbs-parametros.md). Desenvolvimento e testes locais.
 
 ## Pendências preservadas
 
@@ -224,3 +224,10 @@ Tarefa 16 — relações bidirecionais e consultas para a futura Órbita. Pendê
 ### 22/12/2026 — Codex — integração da Tarefa 15
 
 - Primeira etapa da Tarefa 15 integrada à main e enviada ao GitHub, preservando as fontes pendentes. GitHub Actions desativado. Próxima tarefa autorizada: 16.
+
+### 22/12/2026 — Codex — primeira etapa da Tarefa 16
+
+- Integração da primeira etapa da Tarefa 15 à main por fast-forward e push atômico das duas branches. Referências remotas confirmadas em `7bd1860`, Actions desativado.
+- TDD de consulta estruturada por identidade, data, UF e filtros, com coleção de valores, vigência declarada, observação, fonte, vínculos e resumo. Matriz inicial NCM/CEST/TIPI/TEC/IS, UF/MVA/ICMS/FCP, NCM/NBS/cClassTrib/anexos, serviço/CST/cBenef e CFOP/regra documental. Contextos de operação/regime não resolvidos são sinalizados. O controlador assíncrono aceita somente a resposta da seleção atual, rejeita chave/contexto divergentes e descarta respostas atrasadas.
+- `pnpm base --saida saida/tarefa16-plano5/indagatrix.sqlite` → exit 0. `node saida/tarefa16-plano5/conferir-contexto.mjs` → 17 consultas na base real, troca NCM 22030000/SP e 01022110/MG, vínculos inversos e orfandades preservados, 2.418 destinos distintos confrontados com enumeração estática. Relatório `saida/tarefa16-plano5/conferencia-contexto.json`. Nenhum arquivo estático ou fonte fiscal adicional.
+- `pnpm verificar` e tsc do site → exit 0. `pnpm test` → 74 arquivos, 312 testes aprovados; `pnpm --filter @indagatrix/site e2e --fully-parallel --workers=5` → 145 testes aprovados. Ajuste final da proveniência por UF revalidado com os 26 testes focais de dados e consulta real RJ: coleção cBenef vazia e fonte manual `sem-fonte`, separadamente. Documentação do [contrato de consulta](CONSULTAS_FISCAIS.md), arquitetura, INDEX, plano e sprint atualizada. Pendências: expandir auditoria, vínculos condicionais, complementos documentais e integrar carregamento paginado à interface futura. A coleta de fontes fiscais e o layout Órbita continuam preservados.

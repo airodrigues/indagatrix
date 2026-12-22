@@ -28,6 +28,7 @@ export function gerarBaseTeste(): string {
     n('22021000', 'Águas, incluindo as águas minerais.', 'subitem'),
     n('22029900', 'Outras', 'subitem'),
     n('22030000', 'Cervejas de malte.', 'subitem'),
+    n('01022110', 'Bovinos de teste', 'subitem'),
     n('22049999', 'Código de teste extinto', 'subitem', { visto_ate: '2026-12-10' }),
     n('22050000', 'Código de teste futuro', 'subitem', { vigencia_inicio: '2027-01-01' }),
   ]);
@@ -224,7 +225,7 @@ export function gerarBaseTeste(): string {
     {...ctl('539-mensagem',{fonte:'nfe-moc'}),cstat:'539',mensagem:'Duplicidade de documento de teste',situacao_documental:'publicada',tipo_edicao:'consolidacao',edicao_fonte:'MOC teste',url_fonte:'https://exemplo.gov.br/moc'},
   ]);
   op('nfe_regra','nfe_regra',[
-    {...ctl('539-regra',{fonte:'nfe-moc'}),cstat:'539',codigo_regra:'TESTE01',mensagem:'Duplicidade de documento de teste',regra:'Condição fiscal oficial de teste',modelos:'55/65',situacao_documental:'publicada',tipo_edicao:'documento-primario',edicao_fonte:'NT teste',url_fonte:'https://exemplo.gov.br/nt'},
+    {...ctl('539-regra',{fonte:'nfe-moc'}),cstat:'539',codigo_regra:'TESTE01',mensagem:'Duplicidade de documento de teste',regra:'Condição fiscal oficial de teste. CFOP 5102, 6102.',modelos:'55/65',situacao_documental:'publicada',tipo_edicao:'documento-primario',edicao_fonte:'NT teste',url_fonte:'https://exemplo.gov.br/nt'},
   ]);
   op('dfe_mensagem-nfse','dfe_mensagem',[
     {...ctl('E0123-mensagem',{fonte:'nfse-documentacao'}),documento:'nfse',cstat:'E0123',mensagem:'Erro de envio de teste',situacao_documental:'publicada',url_fonte:'https://exemplo.gov.br/nfse'},

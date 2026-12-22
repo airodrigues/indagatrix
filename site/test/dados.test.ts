@@ -2,10 +2,10 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { gerarBaseTeste, DIR_TESTE, BASE_TESTE } from './base-teste.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { gerarIndice, gerarDadosIss, normalizar, radical } from '@indagatrix/base';
+import { gerarIndice, gerarDadosIss, normalizar, radical, consultarContextoFiscal } from '@indagatrix/base';
 import { buscar } from '../src/lib/busca-cliente.ts';
 import { secao } from '../src/lib/secoes.ts';
-import { abrirBase, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
+import { abrirBase, base, cestsDoNcm, filhos, fonte, futuro, historico, irmaosMesmaAliquota, usarBase, vigente } from '../src/lib/dados.ts';
 import { catalogo } from '../src/lib/catalogo.ts';
 import { fichaOperacao, gruposDaRaiz, rotasOperacao, paginasFicha, limiteLinhasDaFicha, documentosRaiz } from '../src/lib/operacoes.ts';
 import { caminhosDaSecao } from '../src/lib/sitemap.ts';
@@ -15,8 +15,93 @@ import { cadastrosGnre, rotasGnre, ufGnre } from '../src/lib/gnre.ts';
 import { catalogoDarf, fichaDarf, rotasDarf } from '../src/lib/darf.ts';
 import { dadosDaFicha } from '../src/lib/ficha-ncm.ts';
 import { paginaIsNcm, registrosIsNcm, situacaoIsNcm } from '../src/lib/operacoes.ts';
+import { consultarContextoNoSite } from '../src/lib/consulta-fiscal.ts';
+import { criarControladorContexto } from '../src/lib/controlador-contexto.ts';
+import type { ResultadoContextoFiscal } from '@indagatrix/base';
 
 beforeAll(() => usarBase(abrirBase(gerarBaseTeste())));
+
+test('consulta fiscal preserva evidência, período, EX, zero, NT e o caminho inverso',()=>{
+  const ncm=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'2203.00.00',data:'2026-12-22',uf:'SP'});
+  expect(ncm.contexto.codigo).toBe('22030000');
+  expect(ncm.colecoes.find(c=>c.tabela==='is_ncm')?.registros).toEqual(expect.arrayContaining([
+    expect.objectContaining({dados:expect.objectContaining({aliquota_ad_valorem:'0'}),vigencia:expect.objectContaining({estado:'futuro'}),valores:expect.objectContaining({aliquota_ad_valorem:'zero'})}),
+  ]));
+  expect(ncm.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cest',codigo:'0302100'}),estado:'catalogado',href:'/cest/0302100'})]));
+  expect(ncm.colecoes.find(c=>c.tabela==='cest')?.registros).toEqual(expect.arrayContaining([expect.objectContaining({dados:expect.objectContaining({codigo:'0302100',segmento:'03',descricao:'Cerveja'})})]));
+  expect(ncm.colecoes.find(c=>c.tabela==='cclasstrib')?.registros).toEqual(expect.arrayContaining([expect.objectContaining({dados:expect.objectContaining({codigo:'000001',inicio:'2025-05-01'}),valores:expect.objectContaining({reducao_ibs:'zero'})})]));
+  expect(ncm.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:{tipo:'tipi-aliquota',codigo:'5'},estado:'catalogado',href:undefined})]));
+  const taxa=consultarContextoFiscal(base(),{tipo:'tipi-aliquota',codigo:'5',data:'2027-01-01'});
+  expect(taxa.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:{tipo:'ncm',codigo:'22030000'},href:'/ncm/22030000'})]));
+  const cest=consultarContextoFiscal(base(),{tipo:'cest',codigo:'03.021.00',data:'2026-12-22',uf:'SP'});
+  expect(cest.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'ncm',codigo:'22030000'}),estado:'catalogado'})]));
+  expect(cest.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'ncm',codigo:'99999999'}),estado:'sem-destino',href:undefined})]));
+  expect(cest.colecoes.find(c=>c.tabela==='st_mva_valor')?.registros[0]?.valores.valor).toBe('zero');
+  expect(cest.colecoes.find(c=>c.tabela==='st_mva_valor')?.registros[0]?.selecionadoPor).toEqual(['cest-publicado']);
+  const uf=consultarContextoFiscal(base(),{tipo:'uf',codigo:'SP',data:'2026-12-22'});
+  expect(uf.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cest',codigo:'0302100'})})]));
+  expect(uf.colecoes.filter(c=>c.tabela.startsWith('st_mva')).flatMap(c=>c.registros).every(r=>r.dados.uf==='SP')).toBe(true);
+  const outro=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22021000',data:'2026-12-22'});
+  expect(outro.colecoes.find(c=>c.tabela==='tipi')?.registros).toEqual(expect.arrayContaining([expect.objectContaining({valores:expect.objectContaining({aliquota:'nao-tributado'})})]));
+  expect(outro.colecoes.find(c=>c.tabela==='is_ncm')?.registros).toEqual([]);
+});
+
+test('consulta fiscal mantém vínculos de serviço e classificação sem fabricar destino',()=>{
+  const nbs=consultarContextoFiscal(base(),{tipo:'nbs',codigo:'1.0101.11.00',data:'2026-12-22'});
+  expect(nbs.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'lc116',codigo:'01.01'}),href:'/lc116/1-01'})]));
+  const lc=consultarContextoFiscal(base(),{tipo:'lc116',codigo:'1-01',data:'2026-12-22'});
+  expect(lc.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'nbs',codigo:'999999999'}),estado:'sem-destino',href:undefined})]));
+  const cst=consultarContextoFiscal(base(),{tipo:'cst',codigo:'000',sistema:'ibs-cbs',data:'2026-12-22'});
+  expect(cst.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cclasstrib',codigo:'000001'})})]));
+  const cclass=consultarContextoFiscal(base(),{tipo:'cclasstrib',codigo:'000001',data:'2026-12-22'});
+  expect(cclass.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cst',codigo:'000',sistema:'ibs-cbs'})})]));
+  const beneficio=consultarContextoFiscal(base(),{tipo:'cbenef',codigo:'SP010010',uf:'SP',data:'2026-12-22'});
+  expect(beneficio.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cst',codigo:'40',sistema:'icms'})})]));
+  const cstIcms=consultarContextoFiscal(base(),{tipo:'cst',sistema:'icms',codigo:'40',uf:'SP',data:'2026-12-22'});
+  expect(cstIcms.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cbenef',codigo:'SP010010',uf:'SP'})})]));
+});
+
+test('consulta fiscal aplica EX expresso e mantém operação e regime sem enquadramento automático',()=>{
+  const r=consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22021000',data:'2026-12-22',ex:'01',operacao:'Venda',regime:'Normal'});
+  expect(r.colecoes.find(c=>c.tabela==='tipi')?.registros).toEqual([expect.objectContaining({dados:expect.objectContaining({ex:'01'}),valores:{aliquota:'zero'}})]);
+  expect(r.contextoNaoResolvido).toEqual(['operacao','regime']);
+  expect(r.colecoes.find(c=>c.tabela==='is_ncm')).toMatchObject({disponibilidade:'sem-registros',fontes:['nfe-ncmis']});
+  expect(()=>consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22030000',produto:'01022110',data:'2026-12-22'})).toThrow();
+  expect(()=>consultarContextoFiscal(base(),{tipo:'ncm',codigo:'22030000',data:'2026-02-30'})).toThrow();
+});
+
+test('CFOP e regra DF-e se referenciam nos dois sentidos apenas quando expressos no documento',()=>{
+  const cfop=consultarContextoNoSite({tipo:'cfop',codigo:'5.102',data:'2026-12-22'});
+  expect(cfop.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'regra-dfe',codigo:'TESTE01',documento:'nfe'}),estado:'catalogado',href:'/nfe/rejeicoes/539'})]));
+  const regra=consultarContextoNoSite({tipo:'regra-dfe',codigo:'TESTE01',documento:'nfe',data:'2026-12-22'});
+  expect(regra.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cfop',codigo:'5102'}),href:'/cfop/5102'})]));
+  expect(regra.vinculos).toEqual(expect.arrayContaining([expect.objectContaining({destino:expect.objectContaining({tipo:'cfop',codigo:'6102'}),estado:'sem-destino',href:undefined})]));
+});
+
+test('controle concorrente da seleção troca NCM, serviço e classificações sem reutilizar resultados anteriores',async()=>{
+  const pendentes=new Map<string,()=>void>();
+  const controlador=criarControladorContexto(e=>new Promise(resolve=>{
+    pendentes.set(e.codigo,()=>resolve(consultarContextoNoSite(e)));
+  }));
+  const primeira=controlador.selecionar({tipo:'ncm',codigo:'22030000',data:'2026-12-22',uf:'SP'});
+  const segunda=controlador.selecionar({tipo:'ncm',codigo:'01022110',data:'2027-02-02',uf:'MG'});
+  expect(controlador.estado()).toMatchObject({situacao:'carregando',contexto:{codigo:'01022110',uf:'MG'}});
+  pendentes.get('01022110')!();
+  expect(await segunda).toMatchObject({contexto:{codigo:'01022110'}});
+  pendentes.get('22030000')!();
+  expect(await primeira).toBeUndefined();
+  expect(controlador.estado()).toMatchObject({situacao:'pronto',resultado:{contexto:{codigo:'01022110',uf:'MG'}}});
+  expect((controlador.estado() as {resultado:ResultadoContextoFiscal}).resultado.resumo.colecoes.find(c=>c.tabela==='is_ncm')?.total).toBe(0);
+  for(const [tipo,codigo] of [['cfop','5102'],['cest','0302100'],['nbs','101011100'],['lc116','01.01']] as const){
+    const p=controlador.selecionar({tipo,codigo,data:'2026-12-22'});
+    pendentes.get(codigo)!();
+    expect(await p).toMatchObject({contexto:{tipo,codigo}});
+  }
+  const respostaErrada:ResultadoContextoFiscal=consultarContextoNoSite({tipo:'ncm',codigo:'22030000',data:'2026-12-22'});
+  const outro=criarControladorContexto(async()=>respostaErrada);
+  expect(await outro.selecionar({tipo:'ncm',codigo:'01022110',data:'2026-12-22'})).toBeUndefined();
+  expect(outro.estado()).toMatchObject({situacao:'erro',contexto:{codigo:'01022110'}});
+});
 
 test('ficha NCM retorna todas as redações do IS, preserva ausência, zero, EX, observação e paginação',()=>{
   const linhas=dadosDaFicha('22030000').impostoSeletivo;

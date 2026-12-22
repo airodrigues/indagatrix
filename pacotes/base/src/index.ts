@@ -6,3 +6,4 @@ export * from './municipios.ts';
 export * from './iss.ts';
 export * from './documentos.ts';
 export * from './darf.ts';
+export * from './contexto-fiscal.ts';

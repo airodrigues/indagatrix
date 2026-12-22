@@ -96,6 +96,7 @@ Matriz de aceite de relações (consultas e destinos nos dois sentidos quando su
 | Produtos e serviços ↔ anexos da Reforma | Identidades e condições do anexo legal/tabela técnica |
 
 - Uma consulta estruturada por tipo/código central, data e UF e quando disponível origem, destino, produto, operação e regime; retornar registros, vínculos, proveniência, fundamentos e histórico. Separar estado da coleta, vínculo, vigência e valor: ausência de dado, zero expresso, NT/não tributado expresso, futuro e encerrado. Testar troca entre NCM 22030000 e 01022110, CFOP, CEST, NBS e serviço; resposta de um código nunca é usada para outro, mesmo em requisições assíncronas concorrentes. Garantir atualização das conexões e resumo de dados no contexto do código selecionado; se mapa for prévia, contexto identificável. Entregar contrato e testes para o agente visual, preservar composição, paletas, fontes e navegação atual.
+- Primeira etapa: [contrato de consulta fiscal](../../CONSULTAS_FISCAIS.md), vínculos oficiais iniciais, estados, controles de seleção assíncrona e conferência real em 17 contextos. Auditoria integral, hipóteses específicas, carregamento paginado e interface ficam em andamento.
 
 ## Tarefa 17 — Catálogos, fichas, busca e SEO do Grupo 5
 

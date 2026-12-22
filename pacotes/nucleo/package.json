@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./busca": "./src/busca.ts"
+    "./busca": "./src/busca.ts",
+    "./contexto-fiscal": "./src/contexto-fiscal.ts"
   },
   "dependencies": {
     "csv-parse": "7.0.3",
