@@ -1,4 +1,4 @@
-# Indagatrix
+# ![Indagatrix](./.github/capa.jpg)
 
 O Indagatrix organiza tabelas fiscais brasileiras em uma interface de pesquisa. Quem já conhece o código pode abrir a ficha correspondente. Quem está explorando uma classificação pode começar pelo capítulo da NCM e percorrer os itens.
 
